@@ -14,10 +14,10 @@ tags:
   - agent-skills
   - canvas
 status: active
-quality_percentile: 62
+quality_percentile: 61
 selection_reason: quality_percentile
 first_seen: 2026-10-26
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: melonjs/melonJS
@@ -25,17 +25,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 6506
-  last_commit: 2026-11-16T09:03:16Z
-  stars_delta_7d: 64
-  stars_growth_pct: 1
-  trending_score: 64.64
+  stars: 6517
+  last_commit: 2026-11-23T09:46:31Z
+  stars_delta_7d: 11
+  stars_growth_pct: 0.2
+  trending_score: 11.02
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 6419
     - 6442
     - 6442
     - 6506
+    - 6517
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: melonjs/melonJS
   path: packages/melonjs/skills/melonjs-camera-and-drawing/SKILL.md
   branch: master
-  fetched_at: 2026-11-16T09:16:39.034Z
+  fetched_at: 2026-11-23T10:33:16.174Z
   truncated: false
 type: agent_skill
 skill:
@@ -56,11 +56,11 @@ skill:
     back. Triggers on: Camera2d, viewport, follow, offset, look ahead,
     setBounds, minimap, second camera, split screen, cullMask, visibilityLayer,
     hide from a camera, zoom, roll, shake, fadeIn, fadeOut, CameraEffect,
-    addCameraEffect, MaskEffect, PixelateTransitionEffect, worldToLocal,
-    localToWorld, worldToScreen, screenToRay, screenToWorld, colorMatrix,
-    renderer.fill, renderer.stroke, setGlobalAlpha, fillArc, Rect, Ellipse,
-    Polygon, Line, Path2D, SVG path, Gradient, clipRect, mask,
-    CanvasRenderTarget, NoiseTexture2d, lookAt, setBasis, toImageData,
+    addCameraEffect, MaskEffect, iris, image mask, PixelateTransitionEffect,
+    worldToLocal, localToWorld, worldToScreen, screenToRay, screenToWorld,
+    colorMatrix, renderer.fill, renderer.stroke, setGlobalAlpha, fillArc, Rect,
+    Ellipse, Polygon, Line, Path2D, SVG path, Gradient, clipRect, mask,
+    CanvasRenderTarget, NoiseTexture2d, lookAt, setBasis, orbit, toImageData,
     getImageData, toBlob, toDataURL, screenshot, read pixels."
   folder_path: packages/melonjs/skills/melonjs-camera-and-drawing
   extra_files: []
@@ -221,13 +221,32 @@ returns it), found with `getCameraEffect(Class)` and taken off with
 |---|---|---|
 | `ShakeEffect` | `intensity`, `duration`, `axis`, `onComplete` | jitters `offset`; what `shake()` adds. Several can run at once this way |
 | `FadeEffect` | `color`, `duration` (1000), `direction: "in" \| "out"`, `onComplete` | what `fadeIn()` / `fadeOut()` add |
-| `MaskEffect` | `shape`, `color`, `duration` (500), `direction: "hide" \| "reveal"`, `onComplete` | an iris or a wipe through a unit-sized `Ellipse` or `Polygon` centred on the origin |
+| `MaskEffect` | `shape`, `color`, `duration` (500), `direction: "hide" \| "reveal"`, `center`, `invert`, `onComplete` | an iris (the default) or a wipe through a unit-sized `Ellipse` or `Polygon`, an image's silhouette (the image, or a preloaded one's name) or a `Sprite`'s current frame (a `NineSliceSprite` at its full size), closing on `center` (a renderable or a screen point; the screen's centre by default). `invert` fills the shape instead and grows it to cover. Plain images and fills: the same on Canvas, WebGL and WebGPU |
 | `PixelateTransitionEffect` | `renderer`, `size` (32), `duration` (500), `direction: "hide" \| "reveal"`, `onComplete` | the view breaks into blocks up to `size` screen pixels, or comes back from them. A shader: on Canvas it keeps its timing and draws nothing |
+
+```js
+// the player's own silhouette closing on the player, then a heart image
+// growing out of it until it covers the screen
+camera.addCameraEffect(new MaskEffect(camera, {
+    shape: player, center: player, color: "#000", duration: 500,
+}));
+camera.addCameraEffect(new MaskEffect(camera, {
+    shape: "heart_mask", center: player, invert: true, color: "#000", duration: 400,
+}));
+```
+
+A sprite or renderable is read once, when the effect is made: its frame, its
+facing and its place on screen (not its scale or rotation: the shape is grown
+to the screen's size anyway). The shape grows about its thickest part, which
+sits on `center`. An image is read through a canvas, so a compressed texture
+or a cross-origin image without CORS cannot shape a mask (it warns and uses an
+iris).
 
 `state.transition("fade" | "mask" | "pixelate", …)` drives the last three
 for a state change (see `melonjs-scenes-and-state`). A `Trigger` that loads a
 level transitions only with both a `color` and a `duration`, and takes only
-`transition: "fade"` (the default) or `"mask"` with a `shape`: anything else,
+`transition: "fade"` (the default) or `"mask"` with a `shape` (and `center`,
+`invert`; `"touching"` for either is whoever walked in): anything else,
 `"pixelate"` included, is a fade.
 
 For an effect of your own, extend `CameraEffect`: `update(dt)` runs every
@@ -324,7 +343,14 @@ camera.lookAt(target);                  // pitch and yaw; roll untouched
 camera.lookAt(target, up);              // and bank, where `up` is what should
                                         // appear UP ON SCREEN
 camera.setBasis(right, up, forward);    // or pose it from a basis outright
+camera.orbit(target, yaw, pitch, distance); // or circle the target, looking
+                                        // at it: a model viewer, an overview
 ```
+
+`orbit` is `lookAt` the other way round: it keeps the angles you give it and
+works out the position, so a drag or the wheel turns and zooms by changing the
+three numbers. A negative `pitch` looks down, from above. `melonjs-3d` covers
+it, with a drag-and-wheel sample.
 
 `up` has no default, so the one-argument form behaves exactly as it always
 did. Because this engine renders Y-down, a level horizon is `(0, -1, 0)`.
@@ -600,11 +626,14 @@ const data = await rt.toImageData(0, 0, w, h);
 | a second `shake()` does nothing | one is still running: pass `force` (the fifth argument) to replace it |
 | a `Trigger` with `transition: "pixelate"` fades instead | a trigger takes only `"fade"` or `"mask"`; add a `PixelateTransitionEffect` yourself |
 | a `Trigger` loads its level with no transition | it needs both `color` and `duration` |
+| an image or sprite `MaskEffect` is a plain circle, with a console warning | the shape could not be used: an unknown image name, a compressed texture, a cross-origin image without CORS, a fully transparent image or frame, a destroyed sprite, a renderable that is not a `Sprite`, or a value that is not a shape at all |
+| a `MaskEffect` closes on the middle of the screen | it closes on `center`, the screen's centre by default: pass the renderable or point |
 | a `rotate()` or `scale()` on the camera is lost | `roll` owns the camera's `currentTransform` and rebuilds it; use `roll` and `zoom` |
 | an SVG path from an editor comes out scrambled | `parseSVGPath` reads absolute commands only, and `H` / `V` as offsets |
 | a hole in a path fills in, on Canvas only | it is wound the same way as the outline; wind it the opposite way |
 | `fill(new Path2D(...))` throws `Invalid geometry for fill/stroke` | that is the browser's `Path2D`; build on `renderer.path2D` and call `fill()` |
 | a repainted `CanvasRenderTarget` still shows the old pixels | call `rt.invalidate(renderer)` after painting |
+| a 3D camera should circle a point at a distance, turned by a drag or zoomed by the wheel | `camera.orbit(target, yaw, pitch, distance)` with the three numbers in your own state; see `melonjs-3d` |
 | a 3D camera cannot be given an arbitrary up | `Camera3d#lookAt(target, up)` or `setBasis(right, up, forward)`; see `melonjs-3d` |
 | particles or effects clutter a minimap | every camera draws everything: put them on their own `visibilityLayer` and leave it out of the minimap's `cullMask` |
 | something is missing from one camera only | its `visibilityLayer`, or a container's above it, shares no bit with that camera's `cullMask` |

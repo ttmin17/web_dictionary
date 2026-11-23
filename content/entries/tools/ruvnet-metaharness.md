@@ -15,26 +15,26 @@ status: active
 quality_percentile: 49
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: ruvnet/metaharness
   official_vendor: false
   license: MIT
 signals:
-  stars: 748
-  last_commit: 2026-11-16T08:33:19Z
-  stars_delta_7d: 6
-  stars_growth_pct: 0.8
-  trending_score: 6.05
-  rank_current: 124
-  rank_delta: -7
+  stars: 759
+  last_commit: 2026-11-23T09:27:19Z
+  stars_delta_7d: 11
+  stars_growth_pct: 1.5
+  trending_score: 11.16
+  rank_current: 113
+  rank_delta: 11
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 716
     - 738
     - 742
     - 748
+    - 759
 language: en
 needs_keys: false
 prerequisites:
@@ -43,7 +43,7 @@ readme_source:
   repo: ruvnet/metaharness
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:17:02.668Z
+  fetched_at: 2026-11-23T10:34:23.397Z
   truncated: false
 type: agent_tool
 tool:
@@ -183,6 +183,12 @@ Output is an npm-publishable `.zip` with **your name on it, your branding, your 
   single-process-by-default packed-attractor layer with verified outcome caps,
   support quarantine, decay, cost-aware choice, and no raw-episode API. Its
   RuVector adapter fails closed unless a corrected flat-index wrapper is used.
+- **Experiment with bounded constraint planning.**
+  [`@metaharness/energy`](https://github.com/ruvnet/metaharness/blob/main/packages/energy/) provides certified integer task
+  assignment through exact matching. Its generic `searchEnergy` API optimizes
+  pairwise models using exact tree or bounded cyclic search and a seeded local
+  fallback. The package also supports local pseudolikelihood learning. See
+  [ADR 324](https://github.com/ruvnet/metaharness/blob/main/docs/adrs/ADR-324-energy-constraint-module.md).
 - **Let your harness improve itself.** Every scaffold now ships with **Darwin Mode**
   ([`@metaharness/darwin`](https://www.npmjs.com/package/@metaharness/darwin)) wired in —
   run `npm run evolve` and the harness mutates its own config, tests each change in a

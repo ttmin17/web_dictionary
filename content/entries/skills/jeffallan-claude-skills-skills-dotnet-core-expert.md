@@ -15,10 +15,10 @@ tags:
   - claude-code
   - claude-marketplace
 status: active
-quality_percentile: 70
+quality_percentile: 68
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: Jeffallan/claude-skills
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 12383
-  last_commit: 2026-11-15T12:48:35Z
-  stars_delta_7d: 100
-  stars_growth_pct: 0.8
-  trending_score: 100.81
+  stars: 12495
+  last_commit: 2026-11-23T06:42:16Z
+  stars_delta_7d: 112
+  stars_growth_pct: 0.9
+  trending_score: 113.01
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 12062
     - 12229
     - 12283
     - 12383
+    - 12495
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: Jeffallan/claude-skills
   path: skills/dotnet-core-expert/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:16:11.601Z
+  fetched_at: 2026-11-23T10:32:55.955Z
   truncated: false
 type: agent_skill
 skill:

@@ -13,29 +13,29 @@ tags:
   - ai-agents
   - autogen-alternative
 status: active
-quality_percentile: 52
+quality_percentile: 58
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: jnMetaCode/agency-orchestrator
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 2470
-  last_commit: 2026-11-11T08:54:30Z
-  stars_delta_7d: 12
-  stars_growth_pct: 0.5
-  trending_score: 12.06
-  rank_current: 88
-  rank_delta: -23
+  stars: 2491
+  last_commit: 2026-11-23T10:18:21Z
+  stars_delta_7d: 21
+  stars_growth_pct: 0.9
+  trending_score: 21.18
+  rank_current: 65
+  rank_delta: 23
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 2405
     - 2447
     - 2458
     - 2470
+    - 2491
 language: zh
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: jnMetaCode/agency-orchestrator
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:15:16.630Z
+  fetched_at: 2026-11-23T10:32:00.926Z
   truncated: false
 type: mcp_server
 launch:
@@ -84,9 +84,7 @@ launch:
 
 ## ❤️ 赞助商 &nbsp;<sub>🙏 想出现在这里？联系 **jnMetaCode@qq.com** 赞助</sub>
 
-<table>
-
-</table>
+[APINEBULA](https://apinebula.ai/V6ekjG) · [Cubence](https://cubence.com/signup?code=SCW29JP9&source=agency) · [胜算云](https://www.shengsuanyun.com/?from=CH_QKH696UI) · [星图 AstraFlow](https://www.ucloud.cn/site/active/astraflow-credit?ytag=geo_waituo_agencyagentszh) · [APIXO AI](https://apixo.ai/models/seedream-5-5?utm_source=github&utm_medium=sponsorship&utm_campaign=github_readme&utm_content=jnmetacode_agency-agents-zh) · [北辰 API](https://beichenapi.com/register?aff=RM34GKKSY7EC)
 
 ---
 
@@ -385,7 +383,7 @@ analyze ──→ tech_review  ──→ summary
 | 提供商 | 配置 | 环境变量 |
 |--------|------|---------|
 | DeepSeek | `provider: "deepseek"` | `DEEPSEEK_API_KEY` |
-| 火山引擎（豆包 / Kimi / GLM，赞助商） | `provider: "volcengine"` | `ARK_API_KEY` |
+| 火山引擎（豆包 / Kimi / GLM） | `provider: "volcengine"` | `ARK_API_KEY` |
 | Claude API | `provider: "claude"` | `ANTHROPIC_API_KEY` |
 | OpenAI | `provider: "openai"` | `OPENAI_API_KEY` |
 | Gemini（Google 官方 OpenAI 兼容层） | `provider: "gemini"` | `GOOGLE_GENAI_API_KEY` |

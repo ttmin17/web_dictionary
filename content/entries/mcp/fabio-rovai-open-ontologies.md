@@ -14,28 +14,29 @@ tags:
   - formal-verification
   - infrastructure-as-code
 status: active
-quality_percentile: 77
+quality_percentile: 76
 selection_reason: quality_percentile
 first_seen: 2026-11-02
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: fabio-rovai/open-ontologies
   official_vendor: false
   license: MIT
 signals:
-  stars: 2909
-  last_commit: 2026-11-16T02:09:45Z
-  stars_delta_7d: 53
-  stars_growth_pct: 1.9
-  trending_score: 53.98
-  rank_current: 41
-  rank_delta: -14
+  stars: 2946
+  last_commit: 2026-11-23T02:23:08Z
+  stars_delta_7d: 37
+  stars_growth_pct: 1.3
+  trending_score: 37.47
+  rank_current: 53
+  rank_delta: -12
   velocity_source: snapshot_delta
   sparkline_4w:
     - 2819
     - 2856
     - 2909
+    - 2946
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +44,7 @@ readme_source:
   repo: fabio-rovai/open-ontologies
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:15:16.451Z
+  fetched_at: 2026-11-23T10:32:00.727Z
   truncated: false
 type: mcp_server
 launch:
@@ -110,14 +111,18 @@ launch:
 ---
 
 <p align="center">
-  <a href="https://github.com/fabio-rovai/open-ontologies/blob/main/docs/assets/knowledge-graph.svg"><img src="https://raw.githubusercontent.com/fabio-rovai/open-ontologies/main/docs/assets/knowledge-graph.webp" alt="A hand-drawn animation of ies-core.ttl. A person asserts the grey edges. The engine derives the green edges, and Lean 4 checks the one certificate that holds them. Four provers read the clauses and give opinions. A forged red line is refused, and a question the file cannot be asked comes back unasked." width="100%"></a>
+  <a href="https://github.com/fabio-rovai/open-ontologies/blob/main/docs/assets/knowledge-graph.svg"><img src="https://raw.githubusercontent.com/fabio-rovai/open-ontologies/main/docs/assets/knowledge-graph.svg" alt="An animation of ies-core.ttl. A person asserts the grey edges. The engine derives the green edges, and Lean 4 checks the one certificate that holds them. Four provers read the clauses and give opinions. A forged red line is refused, and a question the file cannot be asked comes back unasked." width="100%"></a>
 </p>
 
 <p align="center">
-  <sub><b>426 asserted, 259 certified, 1 rejected.</b> The engine derived the green edges. A Lean 4
-  checker then <i>proved</i> them. One certificate holds all 259, and one run of the checker accepts it.
-  The red edge is a forged line. The same checker refused that line, gave exit 1, and named the rule.
+  <sub><b>420 asserted, 257 certified, 1 rejected.</b> The engine derived the green edges. A Lean 4
+  checker then <i>proved</i> them. One certificate holds all 257, and one run of the checker accepts it.
+  The red edge is a forged line. The same checker refused that line, gave exit 1, and named the rule (rdfs11).
   The run supplies each count. Nobody writes a count into the caption.</sub>
+</p>
+
+<p align="center">
+  <sub>The same run also draws <a href="https://github.com/fabio-rovai/open-ontologies/blob/main/docs/assets/knowledge-graph.webp">a hand-drawn version</a> of this figure.</sub>
 </p>
 
 <p align="center">

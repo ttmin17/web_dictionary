@@ -16,28 +16,29 @@ tags:
   - appium-alternative
   - claude-code
 status: active
-quality_percentile: 85
+quality_percentile: 88
 selection_reason: quality_percentile
 first_seen: 2026-11-02
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: mobile-next/mobile-mcp
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 10610
-  last_commit: 2026-11-11T14:34:17Z
-  stars_delta_7d: 185
-  stars_growth_pct: 1.8
-  trending_score: 188.28
-  rank_current: 16
-  rank_delta: -4
+  stars: 10819
+  last_commit: 2026-11-22T21:29:06Z
+  stars_delta_7d: 209
+  stars_growth_pct: 2
+  trending_score: 213.12
+  rank_current: 15
+  rank_delta: 1
   velocity_source: snapshot_delta
   sparkline_4w:
     - 10314
     - 10425
     - 10610
+    - 10819
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +47,7 @@ readme_source:
   repo: mobile-next/mobile-mcp
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:15:06.193Z
+  fetched_at: 2026-11-23T10:31:51.294Z
   truncated: false
 type: mcp_server
 launch:
@@ -174,19 +175,20 @@ How we help to scale mobile automation:
 ### App Management
 - **`mobile_list_apps`** - List all installed apps on the device
 - **`mobile_get_foreground_app`** - Get the app currently in the foreground
-- **`mobile_launch_app`** - Launch an app using its package name
+- **`mobile_launch_app`** - Launch an app using its package name, optionally with a locale, launch arguments (intent extras on Android) and environment variables (iOS)
 - **`mobile_terminate_app`** - Stop and terminate a running app
 - **`mobile_install_app`** - Install an app from file (.apk, .ipa, .app, .zip)
 - **`mobile_uninstall_app`** - Uninstall an app by its package name or bundle ID
 - **`mobile_clear_app_data`** - Clear an app's data so it starts fresh (Android and iOS Simulator)
 
 ### Screen Interaction
-- **`mobile_take_screenshot`** - Take a screenshot to understand what's on screen
+- **`mobile_take_screenshot`** - Take a screenshot to understand what's on screen, optionally clipped to a region
 - **`mobile_save_screenshot`** - Save a screenshot to a file
 - **`mobile_list_elements_on_screen`** - List UI elements with their coordinates and properties
 - **`mobile_click_on_screen_at_coordinates`** - Click at specific x,y coordinates or on an element by its ref
 - **`mobile_double_tap_on_screen`** - Double-tap at specific coordinates or on an element by its ref
 - **`mobile_long_press_on_screen_at_coordinates`** - Long press at specific coordinates or on an element by its ref
+- **`mobile_drag_on_screen`** - Drag from one point or element ref to another, with an optional hold before moving
 - **`mobile_swipe_on_screen`** - Swipe in any direction (up, down, left, right)
 - **`mobile_start_screen_recording`** - Start recording the device screen to a video file
 - **`mobile_stop_screen_recording`** - Stop the active screen recording and save the video
@@ -200,7 +202,7 @@ How we help to scale mobile automation:
 - **`mobile_get_device_logs`** - Collect live device logs (logcat on Android, unified log on iOS), optionally saved to a file
 - **`mobile_list_crashes`** - List crash reports available on the device
 - **`mobile_get_crash`** - Get the full content of a crash report by its ID
-- **`mobile_batch_commands`** - Run multiple tools in sequence in a single call (e.g. click, type, click), optionally listing screen elements at the end
+- **`mobile_batch_commands`** - Run multiple tools in sequence in a single call (e.g. click, type, click), with optional `delay` steps in between, optionally listing screen elements at the end
 
 ## 🏗️ Mobile MCP Architecture
 
@@ -438,13 +440,15 @@ Follow the MCP Servers documentation. For example in `~/.config/opencode/opencod
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
-    "mobile-mcp": {
-      "type": "local",
-      "command": [
-        "npx",
-        "@mobilenext/mobile-mcp@latest"
-      ],
-      "enabled": true
+    "servers": {
+      "mobile-mcp": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "@mobilenext/mobile-mcp@latest"
+        ]
+      }
     }
   }
 }

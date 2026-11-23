@@ -16,10 +16,10 @@ tags:
   - claude-code
   - codex
 status: active
-quality_percentile: 75
+quality_percentile: 67
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: Oldcircle/geo-sleuth
@@ -27,19 +27,19 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 7095
-  last_commit: 2026-11-16T07:05:14Z
-  stars_delta_7d: 456
-  stars_growth_pct: 6.9
-  trending_score: 487.32
-  rank_current: 43
-  rank_delta: -15
+  stars: 7436
+  last_commit: 2026-11-19T17:48:38Z
+  stars_delta_7d: 341
+  stars_growth_pct: 4.8
+  trending_score: 357.39
+  rank_current: 52
+  rank_delta: -9
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 4209
     - 6061
     - 6639
     - 7095
+    - 7436
 language: en
 needs_keys: false
 prerequisites: []
@@ -47,7 +47,7 @@ readme_source:
   repo: Oldcircle/geo-sleuth
   path: skills/geo-sleuth/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:16:29.195Z
+  fetched_at: 2026-11-23T10:33:11.461Z
   truncated: false
 type: agent_skill
 skill:

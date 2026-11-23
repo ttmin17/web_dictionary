@@ -14,10 +14,10 @@ tags:
   - agent-orchestration
   - agent-swarm
 status: active
-quality_percentile: 79
+quality_percentile: 80
 selection_reason: quality_percentile
 first_seen: 2026-11-16
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: OrchestratorInc/agent-orchestrator
@@ -25,19 +25,19 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 14784
-  last_commit: 2026-11-16T09:03:35Z
-  stars_delta_7d: 470
-  stars_growth_pct: 3.3
-  trending_score: 485.43
-  rank_current: 44
-  rank_delta: 7
+  stars: 15040
+  last_commit: 2026-11-23T10:23:44Z
+  stars_delta_7d: 256
+  stars_growth_pct: 1.7
+  trending_score: 260.43
+  rank_current: 57
+  rank_delta: -13
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 13656
     - 14127
     - 14314
     - 14784
+    - 15040
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: OrchestratorInc/agent-orchestrator
   path: backend/internal/skillassets/bug-triage/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:16:04.584Z
+  fetched_at: 2026-11-23T10:32:48.901Z
   truncated: false
 type: agent_skill
 skill:

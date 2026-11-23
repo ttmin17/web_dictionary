@@ -13,29 +13,29 @@ tags:
   - claude-code-plugin
   - cli
 status: active
-quality_percentile: 53
+quality_percentile: 48
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: Manavarya09/design-extract
   official_vendor: false
   license: MIT
 signals:
-  stars: 5109
-  last_commit: 2026-11-13T00:59:00Z
-  stars_delta_7d: 142
-  stars_growth_pct: 2.9
-  trending_score: 146.06
-  rank_current: 20
-  rank_delta: -14
+  stars: 5193
+  last_commit: 2026-11-18T06:41:01Z
+  stars_delta_7d: 84
+  stars_growth_pct: 1.6
+  trending_score: 85.38
+  rank_current: 27
+  rank_delta: -7
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 4377
     - 4739
     - 4967
     - 5109
+    - 5193
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: Manavarya09/design-extract
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:15:08.305Z
+  fetched_at: 2026-11-23T10:31:54.885Z
   truncated: false
 type: mcp_server
 launch:
@@ -88,11 +88,17 @@ launch:
 
 <p align="center">
   <a href="https://www.atlascloud.ai/?utm_source=github&utm_medium=referral&utm_campaign=design-extract">
-    <img src="https://raw.githubusercontent.com/Manavarya09/design-extract/main/assets/atlas-cloud-logo.svg" alt="Atlas Cloud" width="220">
+    <img src="https://raw.githubusercontent.com/Manavarya09/design-extract/main/assets/atlas-cloud-logo-on-white.svg" alt="Atlas Cloud" width="300">
   </a>
   &nbsp;&nbsp;&nbsp;&nbsp;
   <a href="https://bloome.im/agent/join/XP8NQwFj?ref=9ZZRRy82">
     <img src="https://raw.githubusercontent.com/Manavarya09/design-extract/main/assets/bloome.png" alt="Bloome" width="360">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://www.infistar.cc/register?aff=K75QCZ2F&ref_source=link">
+    <img src="https://raw.githubusercontent.com/Manavarya09/design-extract/main/assets/infistar-banner.png" alt="design-extract × Infistar.cc: Claude, GPT, Gemini, Grok, DeepSeek and more with one key, up to 99% off official prices" width="720">
   </a>
 </p>
 
@@ -102,6 +108,8 @@ launch:
   <strong><a href="https://bloome.im/agent/join/XP8NQwFj?ref=9ZZRRy82">Bloome</a></strong> — deploys your AI clone to handle every audience conversation, running in the cloud, 24/7.
   <br>
   Try designlang on <a href="https://bloome.im/agent/join/XP8NQwFj?ref=9ZZRRy82">Bloome</a>.
+  <br>
+  <strong><a href="https://www.infistar.cc/register?aff=K75QCZ2F&ref_source=link">Infistar.cc</a></strong> — Claude, GPT, Gemini, Grok, DeepSeek and more with one key, from 0.1× official pricing (up to 99% off). Official upstreams and genuine, verifiable models; 1,000+ redundant routes with automatic failover; 200+ text, image and video models from 16 brands. Use one key for <code>--smart</code> classification and AI coding workflows. design-extract users get CNY 5 free when they <a href="https://www.infistar.cc/register?aff=K75QCZ2F&ref_source=link">sign up through this link</a>.
 </p>
 
 ---

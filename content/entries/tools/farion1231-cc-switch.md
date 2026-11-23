@@ -16,26 +16,26 @@ status: active
 quality_percentile: 84
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: farion1231/cc-switch
   official_vendor: false
   license: MIT
 signals:
-  stars: 154813
-  last_commit: 2026-11-16T09:05:25Z
-  stars_delta_7d: 1862
-  stars_growth_pct: 1.2
-  trending_score: 1884.67
-  rank_current: 8
+  stars: 156557
+  last_commit: 2026-11-23T09:55:32Z
+  stars_delta_7d: 1744
+  stars_growth_pct: 1.1
+  trending_score: 1763.65
+  rank_current: 7
   rank_delta: 1
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 148755
     - 152047
     - 152951
     - 154813
+    - 156557
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: farion1231/cc-switch
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:15:35.150Z
+  fetched_at: 2026-11-23T10:32:22.133Z
   truncated: true
 type: agent_tool
 tool:
@@ -122,6 +122,13 @@ Claude Code / Codex / Gemini official channels at 38% / 2% / 9% of original pric
 <td>Thanks to PatewayAI for sponsoring this project! PatewayAI is an API relay service provider for experienced AI developers, with full support for Claude, the GPT series, and a wide range of mainstream Chinese models. All models come from official high-quality channels — never diluted, never faked — with transparent, verifiable billing details.
 The economy mode goes as low as 5% of the original price. Register via <a href="https://pateway.ai/?ch=etzpm8&aff=WB6M6F67#/">this link</a> to get a free $1 trial credit, and join occasional promotions for more free credit.
 The platform also supports enterprise-grade concurrency, a dedicated admin console, formal contracts and invoices, and offers a two-way referral top-up bonus of up to $150.</td>
+</tr>
+
+<tr>
+<td width="180"><a href="https://modelflare.dev/sign-up?utm_source=github&utm_campaign=ccswitch"><img src="https://raw.githubusercontent.com/farion1231/cc-switch/main/assets/partners/logos/modelflare-banner.png" alt="Modelflare" width="150"></a></td>
+<td>Thanks to Modelflare for sponsoring this project! Modelflare: full-strength, stable, never watered down, with the world's SOTA models at low cost. The site is operated by Havenbyte LLC, a US limited liability company, and supports GPT, Claude, Gemini, Grok, and other leading models over common compatible protocols, plus 40+ image and video models. Formal business partnerships in mainland China are supported.
+<b>Cache compensation is a highlight:</b> some of the OpenAI price-first, stable, and premium groups guarantee a daily cache hit rate of 65%, 75%, and 85% respectively. When eligible requests fall short of the target, the platform compensates the difference, which you can see on the usage dashboard after settlement.
+<b>Special offer:</b> a single top-up of US$20 unlocks the GPT discount group at a 0.015× price multiplier, and a single top-up of US$50 unlocks the Claude discount group at a 0.03× price multiplier. <a href="https://modelflare.dev/sign-up?utm_source=github&utm_campaign=ccswitch">Sign up via the exclusive link</a> to take part.</td>
 </tr>
 
 <tr>
@@ -489,18 +496,5 @@ CC Switch supports twelve tools: **Claude Code**, **Claude Desktop**, **Codex**,
 <summary><strong>Do I need to restart the terminal after switching providers?</strong></summary>
 
 It depends on the tool:
-
-- **Claude Code**: supports hot-switching of provider data — no restart needed.
-- **Codex, Gemini CLI, Grok Build**: restart your terminal or the CLI tool for changes to take effect (CC Switch reminds you after switching). In Routing mode, requests go to the new provider immediately, but all three tools may still need a restart if the switch changes the model.
-- **Aggregation mode**: changes to Claude Code's aggregated models take effect immediately; for Codex, entering or leaving Aggregation and changing the aggregated model list all require a full restart — see the next entry.
-- **Claude Desktop**: fully quit and reopen Claude Desktop; when using "Model Mapping", also keep CC Switch running.
-- **OpenCode, OpenClaw, Hermes, Pi, MiniMax Code, Kimi Code, Oh My Pi**: these are coexist-mode tools — clicking "Add" ("Enable" for Pi and Oh My Pi) writes the provider into the tool's own config alongside the others; you then pick the model you want inside the tool. Kimi Code also provides a "Switch" button to select a provider's model; models still referenced as primary or secondary models cannot be removed. See the [Kimi Code integration guide](https://github.com/farion1231/cc-switch/blob/main/docs/kimi-code-integration-zh.md) (Chinese) for configuration and account details.
-
-</details>
-
-<details>
-<summary><strong>In Aggregation mode, why don't the aggregated models show up in Codex's /model?</strong></summary>
-
-Codex reads its model list only at startup. After entering or leaving Aggregation mode, adding or removing an aggregated provider, or changing a provider's aggregated models, fully restart Codex to see the new list:
 
 *(README truncated for display. [Read the full README on GitHub](https://github.com/farion1231/cc-switch)).*

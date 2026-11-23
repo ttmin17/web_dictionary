@@ -15,29 +15,29 @@ tags:
   - hvac-maintenance
   - iot
 status: active
-quality_percentile: 59
+quality_percentile: 58
 selection_reason: quality_percentile
 first_seen: 2025-05-01T20:48:50
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: IBM/AssetOpsBench
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 2425
-  last_commit: 2026-11-16T03:54:20Z
-  stars_delta_7d: 9
-  stars_growth_pct: 0.4
-  trending_score: 9.03
-  rank_current: 120
-  rank_delta: -9
+  stars: 2480
+  last_commit: 2026-11-21T00:03:57Z
+  stars_delta_7d: 55
+  stars_growth_pct: 2.3
+  trending_score: 56.25
+  rank_current: 75
+  rank_delta: 45
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 2397
     - 2410
     - 2416
     - 2425
+    - 2480
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: IBM/AssetOpsBench
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:15:24.752Z
+  fetched_at: 2026-11-23T10:32:10.698Z
   truncated: false
 type: agent_tool
 tool:

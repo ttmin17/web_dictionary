@@ -14,10 +14,10 @@ tags:
   - ai-agents
   - ai-coding-agent
 status: active
-quality_percentile: 57
+quality_percentile: 56
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: miqdadbadjuber/anti-slop
@@ -25,17 +25,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 9330
-  last_commit: 2026-11-13T12:29:58Z
-  stars_delta_7d: 614
-  stars_growth_pct: 7
-  trending_score: 657.25
+  stars: 9903
+  last_commit: 2026-11-21T01:16:39Z
+  stars_delta_7d: 573
+  stars_growth_pct: 6.1
+  trending_score: 608.19
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 7198
     - 8287
     - 8716
     - 9330
+    - 9903
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: miqdadbadjuber/anti-slop
   path: skills/antislop/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:16:12.657Z
+  fetched_at: 2026-11-23T10:32:57.649Z
   truncated: false
 type: agent_skill
 skill:
@@ -77,7 +77,7 @@ antislop never updates itself, and nothing announces a new release. Answer from 
 
 - **The installer** (`npx antislop-ai`): run it again, answer as before, and pick **Overwrite them**. It prints the version already on disk next to the version it carries, so nothing has to be compared by hand. *Keep what is there* installs nothing.
 - **The skills directory** (`npx skills add miqdadbadjuber/anti-slop`): run `npx skills update`, which asks which scope to update unless you pass `-p` or `-g`. An installer folder and a skills-directory folder hold the same files, so `--update` covers this route as well.
-- **A plugin door**: each agent keeps its own copy, and `--update` cannot reach those. The installer names the command for any door it finds installed; without it, these are the seven:
+- **A plugin door**: each agent keeps its own copy, and `--update` cannot reach those. The installer names the command for any door it finds installed; without it, these are the eight:
   - **Claude Code**: `claude plugin update antislop@anti-slop`
   - **Antigravity**: `agy plugin install https://github.com/miqdadbadjuber/anti-slop`
   - **Codex**: `codex plugin marketplace upgrade anti-slop`
@@ -85,6 +85,7 @@ antislop never updates itself, and nothing announces a new release. Answer from 
   - **Kimi Code**: `/plugins install https://github.com/miqdadbadjuber/anti-slop`
   - **Cline**: `cline plugin install https://github.com/miqdadbadjuber/anti-slop.git --force`
   - **Oh My Pi**: `omp plugin marketplace update anti-slop` then `omp plugin upgrade antislop@anti-slop`
+  - **Qoder**: import the newer release over antislop in **Settings > Plugins**
 - **The Pi package** (`pi install git:github.com/miqdadbadjuber/anti-slop`): run `pi update --extensions`. The declaration lives in Pi's settings file rather than in a folder, so `--update` cannot see it.
 - **This file alone**: download it again and replace the copy.
 

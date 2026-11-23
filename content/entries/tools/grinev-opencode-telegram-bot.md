@@ -17,26 +17,26 @@ status: active
 quality_percentile: 54
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: grinev/opencode-telegram-bot
   official_vendor: false
   license: MIT
 signals:
-  stars: 1360
-  last_commit: 2026-11-15T12:30:30Z
-  stars_delta_7d: 16
-  stars_growth_pct: 1.2
-  trending_score: 16.19
-  rank_current: 107
-  rank_delta: 12
+  stars: 1372
+  last_commit: 2026-11-21T14:33:54Z
+  stars_delta_7d: 12
+  stars_growth_pct: 0.9
+  trending_score: 12.11
+  rank_current: 111
+  rank_delta: -4
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1286
     - 1340
     - 1344
     - 1360
+    - 1372
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: grinev/opencode-telegram-bot
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:16:54.088Z
+  fetched_at: 2026-11-23T10:34:03.889Z
   truncated: false
 type: agent_tool
 tool:
@@ -105,13 +105,16 @@ No open ports, no exposed APIs. The bot communicates with your local OpenCode se
 
 Platforms: macOS, Windows, Linux
 
-Languages: English (`en`), العربية (`ar`), Deutsch (`de`), Español (`es`), Français (`fr`), Bahasa Indonesia (`id`), Italiano (`it`), 한국어 (`ko`), Português (Brasil) (`pt`), Русский (`ru`), Türkçe (`tr`), 简体中文 (`zh`)
+Languages: English (`en`), العربية (`ar`), Deutsch (`de`), Español (`es`), Français (`fr`), Bahasa Indonesia (`id`), Italiano (`it`), 한국어 (`ko`), Polski (`pl`), Português (Brasil) (`pt`), Русский (`ru`), Türkçe (`tr`), 简体中文 (`zh`)
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/grinev/opencode-telegram-bot/main/assets/screencast.gif" width="45%" alt="OpenCode Telegram Bot screencast" />
 </p>
 
-> I use [boardown](https://github.com/grinev/boardown), my open-source Markdown-based task board, to plan and track this project. It stores tasks in plain `.md` files and can be used as a VS Code extension or a desktop app.
+> Two tools I built help me keep this project moving:
+>
+> - [Boardown](https://github.com/grinev/boardown) — a task board for planning work and tracking tasks in plain Markdown files.
+> - [Stepan](https://github.com/grinev/stepan) — a tool for defining and running repeatable, step-by-step development workflows.
 
 ## Features
 
@@ -324,7 +327,7 @@ Set `OPENCODE_API_URL` (host and port, no `/api` suffix) if the server runs else
 
 ### Localization
 
-- Supported locales: `en`, `ar`, `de`, `es`, `fr`, `id`, `it`, `ko`, `pt`, `ru`, `tr`, `zh`
+- Supported locales: `en`, `ar`, `de`, `es`, `fr`, `id`, `it`, `ko`, `pl`, `pt`, `ru`, `tr`, `zh`
 - The setup wizard asks for language first
 - You can change locale later with `BOT_LOCALE`
 
@@ -368,7 +371,7 @@ Configuration can be provided through process environment variables or an `.env`
 | `OPENCODE_SERVER_PASSWORD`                 | Server auth password (needed for V2, see [Old and New OpenCode Versions](#old-and-new-opencode-versions))                                   |    No    | —                        |
 | `OPENCODE_MODEL_PROVIDER`                  | Default model provider                                                                                                |   Yes    | `opencode`               |
 | `OPENCODE_MODEL_ID`                        | Default model ID                                                                                                      |   Yes    | `big-pickle`             |
-| `BOT_LOCALE`                               | Bot UI language (supported locale code, e.g. `en`, `ar`, `de`, `es`, `fr`, `id`, `it`, `ko`, `pt`, `ru`, `tr`, `zh`)  |    No    | `en`                     |
+| `BOT_LOCALE`                               | Bot UI language (supported locale code, e.g. `en`, `ar`, `de`, `es`, `fr`, `id`, `it`, `ko`, `pl`, `pt`, `ru`, `tr`, `zh`)  |    No    | `en`                     |
 | `SESSIONS_LIST_LIMIT`                      | Sessions per page in `/sessions` and maximum sessions in `/recent`                                                    |    No    | `10`                     |
 | `MESSAGES_LIST_LIMIT`                      | User messages per page in `/messages`                                                                                 |    No    | `10`                     |
 | `PROJECTS_LIST_LIMIT`                      | Projects per page in `/projects`                                                                                      |    No    | `10`                     |

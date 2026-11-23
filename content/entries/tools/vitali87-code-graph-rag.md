@@ -15,29 +15,29 @@ tags:
   - code-analysis
   - code-understanding
 status: active
-quality_percentile: 89
+quality_percentile: 88
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: vitali87/code-graph-rag
   official_vendor: false
   license: MIT
 signals:
-  stars: 5355
-  last_commit: 2026-11-16T09:02:51Z
-  stars_delta_7d: 8
-  stars_growth_pct: 0.1
-  trending_score: 8.01
-  rank_current: 123
-  rank_delta: -55
+  stars: 5399
+  last_commit: 2026-11-23T04:41:21Z
+  stars_delta_7d: 44
+  stars_growth_pct: 0.8
+  trending_score: 44.36
+  rank_current: 87
+  rank_delta: 36
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 5284
     - 5314
     - 5347
     - 5355
+    - 5399
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: vitali87/code-graph-rag
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:15:08.296Z
+  fetched_at: 2026-11-23T10:31:54.857Z
   truncated: false
 type: agent_tool
 tool:
@@ -127,11 +127,8 @@ Code-Graph-RAG parses a multi-language codebase with Tree-sitter, sharpened by c
 ## Latest News 🔥
 
 <!-- SECTION:latest_news -->
-- **Import Resolution**: Enhanced resolution of imports, particularly for CommonJS renamed properties and path-qualified functions.
-- **Incremental Builds**: Ensured unchanged classes retain their field types across incremental syncs.
-- **Python Property Access**: Scoped Python property reads to their respective receivers.
-- **Cross-Language Imports**: Rejected cross-language internal import targets to improve clarity.
-- **Constructor Initialisation**: Correctly handled attribute field initializers in TS/JS, Java and C# constructors.
+- **Improved Code Analysis**: Refined how query captures are read, how calls are judged, and how dead code is identified and handled.
+- **Surface Definition**: Introduced a mechanism to record and enforce the public surface of code, with CI failures for deviations.
 <!-- /SECTION:latest_news -->
 
 See [NEWS.md](https://github.com/vitali87/code-graph-rag/blob/main/NEWS.md) for the full history.

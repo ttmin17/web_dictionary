@@ -15,10 +15,10 @@ tags:
   - chatgpt
   - claude
 status: active
-quality_percentile: 69
+quality_percentile: 68
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: guillaumemeyer/watermarks-remover
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 27552
-  last_commit: 2026-11-09T20:25:47Z
-  stars_delta_7d: 773
-  stars_growth_pct: 2.9
-  trending_score: 795.31
+  stars: 28204
+  last_commit: 2026-11-16T20:26:11Z
+  stars_delta_7d: 652
+  stars_growth_pct: 2.4
+  trending_score: 667.43
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 24919
     - 26358
     - 26779
     - 27552
+    - 28204
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: guillaumemeyer/watermarks-remover
   path: skills/remove-ai-marks/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:16:11.847Z
+  fetched_at: 2026-11-23T10:32:57.033Z
   truncated: false
 type: agent_skill
 skill:

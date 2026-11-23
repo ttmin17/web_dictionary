@@ -15,10 +15,10 @@ tags:
   - claude
   - claude-code
 status: active
-quality_percentile: 62
+quality_percentile: 67
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: epoko77-ai/im-not-ai
@@ -26,15 +26,15 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 6592
-  last_commit: 2026-11-16T08:04:11Z
-  stars_delta_7d: 224
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 6731
+  last_commit: 2026-11-23T06:25:03Z
+  stars_delta_7d: 139
+  stars_growth_pct: 2.1
+  trending_score: 141.93
+  velocity_source: snapshot_delta
   sparkline_4w:
-    - 6256
     - 6592
+    - 6731
 language: en
 needs_keys: false
 prerequisites: []
@@ -42,7 +42,7 @@ readme_source:
   repo: epoko77-ai/im-not-ai
   path: skills/humanize/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:16:34.696Z
+  fetched_at: 2026-11-23T10:33:12.726Z
   truncated: false
 type: agent_skill
 skill:

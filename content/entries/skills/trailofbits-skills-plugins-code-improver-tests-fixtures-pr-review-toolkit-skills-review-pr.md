@@ -14,10 +14,10 @@ tags:
   - research
   - security
 status: active
-quality_percentile: 62
+quality_percentile: 61
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: trailofbits/skills
@@ -25,17 +25,17 @@ source:
   official_vendor: false
   license: CC-BY-SA-4.0
 signals:
-  stars: 8221
-  last_commit: 2026-11-12T17:48:51Z
-  stars_delta_7d: 137
+  stars: 8362
+  last_commit: 2026-11-21T07:06:22Z
+  stars_delta_7d: 141
   stars_growth_pct: 1.7
-  trending_score: 139.32
+  trending_score: 143.42
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 7804
     - 8017
     - 8084
     - 8221
+    - 8362
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: trailofbits/skills
   path: plugins/code-improver/tests/fixtures/pr-review-toolkit/skills/review-pr/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:16:33.778Z
+  fetched_at: 2026-11-23T10:33:11.283Z
   truncated: false
 type: agent_skill
 skill:

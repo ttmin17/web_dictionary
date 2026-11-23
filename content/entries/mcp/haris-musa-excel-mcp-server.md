@@ -17,26 +17,26 @@ status: active
 quality_percentile: 81
 selection_reason: quality_percentile
 first_seen: 2025-02-12T06:39:48
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: haris-musa/excel-mcp-server
   official_vendor: false
   license: MIT
 signals:
-  stars: 4309
-  last_commit: 2026-11-15T19:18:12Z
-  stars_delta_7d: 25
-  stars_growth_pct: 0.6
-  trending_score: 25.15
-  rank_current: 62
-  rank_delta: 16
+  stars: 4322
+  last_commit: 2026-11-20T09:48:18Z
+  stars_delta_7d: 13
+  stars_growth_pct: 0.3
+  trending_score: 13.04
+  rank_current: 76
+  rank_delta: -14
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 4264
     - 4278
     - 4284
     - 4309
+    - 4322
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: haris-musa/excel-mcp-server
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:15:12.214Z
+  fetched_at: 2026-11-23T10:31:55.101Z
   truncated: false
 type: mcp_server
 launch:

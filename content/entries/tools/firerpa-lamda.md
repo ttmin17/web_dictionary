@@ -17,26 +17,26 @@ status: active
 quality_percentile: 95
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: firerpa/lamda
   official_vendor: false
   license: MIT
 signals:
-  stars: 8745
-  last_commit: 2026-11-15T11:32:41Z
-  stars_delta_7d: 27
-  stars_growth_pct: 0.3
-  trending_score: 27.08
-  rank_current: 98
-  rank_delta: 23
+  stars: 8764
+  last_commit: 2026-11-22T03:19:34Z
+  stars_delta_7d: 19
+  stars_growth_pct: 0.2
+  trending_score: 19.04
+  rank_current: 104
+  rank_delta: -6
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 8662
     - 8715
     - 8718
     - 8745
+    - 8764
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: firerpa/lamda
   path: README.md
   branch: "10"
-  fetched_at: 2026-11-16T09:15:08.012Z
+  fetched_at: 2026-11-23T10:31:51.462Z
   truncated: false
 type: agent_tool
 tool:

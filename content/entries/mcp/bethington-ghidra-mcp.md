@@ -15,29 +15,29 @@ tags:
   - ghidra-extension
   - java
 status: active
-quality_percentile: 72
+quality_percentile: 71
 selection_reason: quality_percentile
 first_seen: 2025-08-30T06:40:03
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: bethington/ghidra-mcp
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 6244
-  last_commit: 2026-11-13T01:14:12Z
-  stars_delta_7d: 71
-  stars_growth_pct: 1.2
-  trending_score: 71.82
-  rank_current: 30
-  rank_delta: -10
+  stars: 6327
+  last_commit: 2026-11-20T08:57:02Z
+  stars_delta_7d: 83
+  stars_growth_pct: 1.3
+  trending_score: 84.1
+  rank_current: 28
+  rank_delta: 2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 5910
     - 6126
     - 6173
     - 6244
+    - 6327
 language: en
 needs_keys: false
 prerequisites:
@@ -47,7 +47,7 @@ readme_source:
   repo: bethington/ghidra-mcp
   path: README.md
   branch: dev
-  fetched_at: 2026-11-16T09:15:07.830Z
+  fetched_at: 2026-11-23T10:31:52.689Z
   truncated: true
 type: mcp_server
 launch:
@@ -1088,7 +1088,7 @@ write the path with forward slashes.
 Available on the standalone headless server (`GhidraMCPHeadlessServer`).
 
 - `close_project` - Close the currently open project **(headless only)**
-- `create_project` - Create a new Ghidra project **(headless only)**
+- `create_project` - Create a new Ghidra project and make it the open project **(headless only)**
 - `open_project` - Open an existing Ghidra project (.gpr file or directory)
 
 ### Listing & Enumeration

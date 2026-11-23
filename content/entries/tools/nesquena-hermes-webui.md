@@ -17,26 +17,26 @@ status: active
 quality_percentile: 83
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: nesquena/hermes-webui
   official_vendor: false
   license: MIT
 signals:
-  stars: 19541
-  last_commit: 2026-11-16T08:39:07Z
-  stars_delta_7d: 86
+  stars: 19612
+  last_commit: 2026-11-23T10:00:40Z
+  stars_delta_7d: 71
   stars_growth_pct: 0.4
-  trending_score: 86.38
-  rank_current: 64
-  rank_delta: -10
+  trending_score: 71.26
+  rank_current: 67
+  rank_delta: -3
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 19190
     - 19404
     - 19455
     - 19541
+    - 19612
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: nesquena/hermes-webui
   path: README.md
   branch: master
-  fetched_at: 2026-11-16T09:16:45.079Z
+  fetched_at: 2026-11-23T10:33:43.948Z
   truncated: true
 type: agent_tool
 tool:
@@ -277,6 +277,7 @@ If an AI assistant is helping with install, reinstall, bootstrap, provider setup
 
 ### Sessions
 - Create, rename, duplicate, delete, search by title and message content
+- Middle-click (or Ctrl/Cmd+click) a sidebar session row to open that session's deep link (`/session/<id>`) in a new browser tab; the new tab boots directly on the session while the current tab keeps its place. Rows owned by a profile other than the active one are refused, because a new tab would switch the shared `hermes_profile` cookie and break the issuing tab's next chat/approval calls
 - Session actions via `⋯` dropdown per session — pin, move to project, archive, duplicate, delete
 - Pin/star sessions to the top of the sidebar (gold indicator)
 - Pinned-conversation limits apply separately to each session's owning profile; root/default aliases share a limit. Unpin an empty session before switching its profile through chat or `/goal`.

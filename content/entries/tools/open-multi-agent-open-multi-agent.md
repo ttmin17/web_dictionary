@@ -17,26 +17,26 @@ status: active
 quality_percentile: 100
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: open-multi-agent/open-multi-agent
   official_vendor: false
   license: MIT
 signals:
-  stars: 7060
-  last_commit: 2026-11-13T16:46:59Z
-  stars_delta_7d: 8
-  stars_growth_pct: 0.1
-  trending_score: 8.01
-  rank_current: 122
-  rank_delta: -17
+  stars: 7071
+  last_commit: 2026-11-22T13:51:16Z
+  stars_delta_7d: 11
+  stars_growth_pct: 0.2
+  trending_score: 11.02
+  rank_current: 115
+  rank_delta: 7
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 7024
     - 7046
     - 7052
     - 7060
+    - 7071
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: open-multi-agent/open-multi-agent
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:17:04.397Z
+  fetched_at: 2026-11-23T10:34:30.999Z
   truncated: false
 type: agent_tool
 tool:
@@ -160,7 +160,7 @@ Declare required roles and their execution order, then check whether the actual 
 ## Runs where you run
 
 - **No telemetry, no hosted control plane.** A library with no OMA backend or account, and none planned. It makes no analytics, license, update, or phone-home request. [Self-hosting](https://github.com/open-multi-agent/open-multi-agent/blob/main/docs/self-hosting.md)
-- **Your keys, your models.** Built-in adapters for Anthropic, OpenAI, Azure OpenAI, Bedrock, Gemini, Grok, NVIDIA, and Copilot, and for DeepSeek, Doubao, Hunyuan, MiniMax, MiMo, and Qiniu; Ollama, vLLM, and llama-server through `baseURL`; any OpenAI-compatible endpoint and Vercel AI SDK providers. [Providers](https://github.com/open-multi-agent/open-multi-agent/blob/main/docs/providers.md)
+- **Your keys, your models.** Built-in adapters for Anthropic, OpenAI, Azure OpenAI, Bedrock, Gemini, Grok, NVIDIA, Venice, and Copilot, and for DeepSeek, Doubao, Hunyuan, MiniMax, MiMo, and Qiniu; Ollama, vLLM, and llama-server through `baseURL`; any OpenAI-compatible endpoint and Vercel AI SDK providers. [Providers](https://github.com/open-multi-agent/open-multi-agent/blob/main/docs/providers.md)
 - **Egress policy.** `offline` or `allowlist`, checked before a built-in adapter connects. A child policy can only tighten its parent, an unenforceable transport fails closed, and process and ACP backends sit outside it. [LLM egress policy](https://github.com/open-multi-agent/open-multi-agent/blob/main/docs/egress-policy.md)
 
 ## Built with OMA

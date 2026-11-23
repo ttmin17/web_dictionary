@@ -15,29 +15,29 @@ tags:
   - agent-to-agent
   - ai-agents
 status: active
-quality_percentile: 65
+quality_percentile: 64
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: 777genius/agent-teams-ai
   official_vendor: false
   license: AGPL-3.0
 signals:
-  stars: 2495
-  last_commit: 2026-11-16T09:08:31Z
-  stars_delta_7d: 46
-  stars_growth_pct: 1.9
-  trending_score: 46.86
-  rank_current: 85
-  rank_delta: -26
+  stars: 2535
+  last_commit: 2026-11-23T09:31:05Z
+  stars_delta_7d: 40
+  stars_growth_pct: 1.6
+  trending_score: 40.64
+  rank_current: 88
+  rank_delta: -3
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 2332
     - 2406
     - 2449
     - 2495
+    - 2535
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: 777genius/agent-teams-ai
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:15:16.654Z
+  fetched_at: 2026-11-23T10:32:00.981Z
   truncated: false
 type: agent_tool
 tool:
@@ -78,7 +78,7 @@ tool:
 
   <sub>Check also:
   - [universal-agent-plugins](https://universal-agent-plugins.com) - Multi-agent CLI to install, update, repair, and remove Agent Plugins 1.0 and Agent Skills across Codex/ChatGPT, Claude, Cursor, Gemini, Copilot, Qoder, Pi, OpenCode, and more. 1,500+ plugins. SDK for universal plugins (hooks, detect, install/manage) 
-  - [review-router-ai](https://github.com/777genius/review-router-ai) - Free, open source CodeRabbit. Powerfull AI code review that runs inside your CI/CD (privacy) using your Claude/Codex/other subscription accounts (pool)/API. Free/self-hosted deployment. Ready github integration. Built using OpenCodeReview. Claude/Codex/OpenRouter/Grok/Kimi/Glm/MiniMax/MiMo...
+  - [review-router-ai](https://github.com/777genius/review-router-ai) - Fast, cost-effective, secure code review that runs inside your CI/CD using your Claude/Codex/other subscription accounts (pool)/API. Free/self-hosted deployment. Ready github integration. Built using OpenCodeReview. Claude/Codex/OpenRouter/Grok/Kimi/Glm/MiniMax/MiMo...
   - [agent-notifications](https://agent-notifications.com) - 🔔 Cross-platform smart notifications for Claude/Codex/OpenCode/Cursor/Gemini/Qoder/Pi. Desktop alerts, sounds, click-to-focus, and webhooks. macOS, Linux, and Windows.
   </sub>
 </p>

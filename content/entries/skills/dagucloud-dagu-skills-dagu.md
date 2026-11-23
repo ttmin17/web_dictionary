@@ -15,10 +15,10 @@ tags:
   - ai-workflows
   - airflow-alternative
 status: active
-quality_percentile: 77
+quality_percentile: 76
 selection_reason: quality_percentile
 first_seen: 2022-04-22T13:00:42
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: dagucloud/dagu
@@ -26,19 +26,19 @@ source:
   official_vendor: false
   license: GPL-3.0
 signals:
-  stars: 4615
-  last_commit: 2026-11-16T09:07:17Z
-  stars_delta_7d: 47
-  stars_growth_pct: 1
-  trending_score: 47.48
-  rank_current: 104
-  rank_delta: 5
+  stars: 4648
+  last_commit: 2026-11-23T10:28:10Z
+  stars_delta_7d: 33
+  stars_growth_pct: 0.7
+  trending_score: 33.24
+  rank_current: 105
+  rank_delta: -1
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 4445
     - 4549
     - 4568
     - 4615
+    - 4648
 language: en
 needs_keys: false
 prerequisites: []
@@ -46,7 +46,7 @@ readme_source:
   repo: dagucloud/dagu
   path: skills/dagu/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:15:10.467Z
+  fetched_at: 2026-11-23T10:31:55.103Z
   truncated: false
 type: agent_skill
 skill:

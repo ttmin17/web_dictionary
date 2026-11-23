@@ -15,10 +15,10 @@ tags:
   - claude-code
   - computer-graphics
 status: active
-quality_percentile: 57
+quality_percentile: 69
 selection_reason: quality_percentile
 first_seen: 2026-07-15T02:58:39
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: img2threejs/img2threejs
@@ -26,19 +26,19 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 21438
-  last_commit: 2026-11-05T08:38:00Z
-  stars_delta_7d: 433
-  stars_growth_pct: 2.1
-  trending_score: 441.93
-  rank_current: 47
-  rank_delta: -22
+  stars: 21801
+  last_commit: 2026-11-23T08:20:14Z
+  stars_delta_7d: 363
+  stars_growth_pct: 1.7
+  trending_score: 369.15
+  rank_current: 51
+  rank_delta: -4
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 19278
     - 20326
     - 21005
     - 21438
+    - 21801
 language: en
 needs_keys: false
 prerequisites: []
@@ -46,7 +46,7 @@ readme_source:
   repo: img2threejs/img2threejs
   path: SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:16:01.486Z
+  fetched_at: 2026-11-23T10:32:46.144Z
   truncated: false
 type: agent_skill
 skill:

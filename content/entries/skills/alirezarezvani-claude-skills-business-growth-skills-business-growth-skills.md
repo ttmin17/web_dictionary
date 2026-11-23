@@ -2,8 +2,8 @@
 slug: alirezarezvani-claude-skills-business-growth-skills-business-growth-skills
 name: business-growth-skills
 tagline: Use when a growth request needs routing between
-  customer-success-manager, sales-engineer, revenue-operations and
-  contract-and-proposal-writer.
+  customer-success-manager, sales-engineer, revenue-operations,
+  contract-and-proposal-writer and support
 summary: Match the request, then load business-growth/skills//SKILL.md. If
   multiple rows match, ask one clarifying question first.
 categories:
@@ -17,7 +17,7 @@ status: active
 quality_percentile: 80
 selection_reason: quality_percentile
 first_seen: 2026-10-26
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: alirezarezvani/claude-skills
@@ -25,17 +25,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 29872
-  last_commit: 2026-11-16T08:02:52Z
-  stars_delta_7d: 370
-  stars_growth_pct: 1.3
-  trending_score: 374.64
+  stars: 30317
+  last_commit: 2026-11-23T05:14:24Z
+  stars_delta_7d: 445
+  stars_growth_pct: 1.5
+  trending_score: 451.63
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 28730
     - 29337
     - 29502
     - 29872
+    - 30317
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,17 +43,17 @@ readme_source:
   repo: alirezarezvani/claude-skills
   path: business-growth/skills/business-growth-skills/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:16:00.362Z
+  fetched_at: 2026-11-23T10:32:45.861Z
   truncated: false
 type: agent_skill
 skill:
   skill_name: business-growth-skills
   description: Use when a growth request needs routing between
-    customer-success-manager, sales-engineer, revenue-operations and
-    contract-and-proposal-writer.
+    customer-success-manager, sales-engineer, revenue-operations,
+    contract-and-proposal-writer and support-ops.
   folder_path: business-growth/skills/business-growth-skills
   extra_files: []
-  pack_total_skills: 25
+  pack_total_skills: 24
   is_pack_primary: false
   clients:
     - claude-code
@@ -63,7 +63,7 @@ skill:
 ---
 
 # Business & Growth Skills — Router
-This plugin bundles **4 skills** (this router is the 5th folder under `business-growth/skills/`). Each skill is self-contained.
+This plugin bundles **5 skills** (this router is the 6th folder under `business-growth/skills/`). Each skill is self-contained.
 
 ## Routing table
 
@@ -75,6 +75,7 @@ Match the request, then load `business-growth/skills/<skill>/SKILL.md`. If multi
 | RFP/RFI coverage, competitive positioning, PoC plans | sales-engineer | `skills/sales-engineer/` |
 | Pipeline coverage, forecast accuracy (MAPE), GTM efficiency | revenue-operations | `skills/revenue-operations/` |
 | Proposals, contracts, statements of work, DPAs | contract-and-proposal-writer | `skills/contract-and-proposal-writer/` |
+| Support SLAs, agent staffing (Erlang C), ticket deflection | support-ops | `skills/support-ops/` |
 
 ## Quick start
 

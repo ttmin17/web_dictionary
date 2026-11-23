@@ -18,22 +18,23 @@ status: active
 quality_percentile: 96
 selection_reason: official_vendor
 first_seen: 2026-11-16
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: microsoft/TokenEconomizer
   subpath: plugin/codex-skills/toolprune
   official_vendor: true
-  license: Apache-2.0
+  license: MIT
 signals:
-  stars: 6819
-  last_commit: 2026-11-16T05:32:03Z
-  stars_delta_7d: 1393
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 7990
+  last_commit: 2026-11-20T02:36:48Z
+  stars_delta_7d: 1171
+  stars_growth_pct: 17.2
+  trending_score: 1372.09
+  velocity_source: snapshot_delta
   sparkline_4w:
     - 6819
+    - 7990
 language: en
 needs_keys: false
 prerequisites: []
@@ -41,7 +42,7 @@ readme_source:
   repo: microsoft/TokenEconomizer
   path: plugin/codex-skills/toolprune/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:16:47.427Z
+  fetched_at: 2026-11-23T10:33:56.042Z
   truncated: false
 type: agent_skill
 skill:

@@ -1,12 +1,11 @@
 ---
 slug: zenstory-ai-drama-skills-skills-short-drama-storyboard
 name: short-drama-storyboard
-tagline: 把短剧剧本和视觉设定写成切镜有据、前后接戏清晰并带首帧提示词的分镜
-  Markdown。用户提出“拆分镜/设计镜头/做镜头表”“重头戏分镜构思/场面调度”“比选分镜拍法”“写首帧/尾帧提示词”或检查轴线、站位、视线、持物连戏时使用；不生成媒体。
-summary: "- 有定稿剧本与必要视觉设定即可直接动笔（先读磁盘最新
-  剧集//剧本.md，与早期对话草稿有出入时以文件为准）。美术设定图提示词与分镜可并行推进，仅当创作者明确要求比选重头戏拍法时才先给备选方案等拍板，常规整集\
-  或单场拆镜直接一气呵成。 - 创作者可读说明跟随项目语言；首尾帧的可复制提示词正文跟随
-  short-drama.json#/format/promptlanguage（没有 short-drama.json 时按已有提示词或..."
+tagline: 把短剧剧本和视觉设定拆成切镜有据、调度清晰并带首尾帧提示词的分镜，或快速草拟单场镜头与首帧提示词。用于拆分镜、设计镜头表、重头戏场面调度、比选分镜拍法、编写首帧或尾帧提示词；不生成媒体，不做独立连戏审查。
+summary: "- 轻量 /
+  草稿模式：用户仅要求快速试拆单场分镜、构思调度、起草首尾帧提示词，或顺手衔接单场视频提示词（无完整短剧项目目录）时，直接输出清晰易读的镜头表（镜号、景别/\
+  机位、运镜、画面起止、声音）与可直接复制的首尾帧提示词，不强制套用完整项目全部机读字段与 REF-/PLAN- 槽位语法。 -
+  正式项目模式：仅当需要落盘完整项目 剧集//分镜.md、接入创作台（Dashboard）、跑跨文档自动校验或衔接内置批量生产时，才完整遵循..."
 categories:
   - media-creative
 tags:
@@ -15,10 +14,10 @@ tags:
   - ai-video
   - aigc
 status: active
-quality_percentile: 75
+quality_percentile: 79
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: zenstory-ai/drama-skills
@@ -26,17 +25,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 4327
-  last_commit: 2026-11-16T07:17:05Z
-  stars_delta_7d: 347
-  stars_growth_pct: 8.7
-  trending_score: 377.25
+  stars: 4816
+  last_commit: 2026-11-22T07:28:17Z
+  stars_delta_7d: 489
+  stars_growth_pct: 11.3
+  trending_score: 544.26
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3360
     - 3812
     - 3980
     - 4327
+    - 4816
 language: zh
 needs_keys: false
 prerequisites: []
@@ -44,18 +43,18 @@ readme_source:
   repo: zenstory-ai/drama-skills
   path: skills/short-drama-storyboard/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:16:35.675Z
+  fetched_at: 2026-11-23T10:33:31.057Z
   truncated: false
 type: agent_skill
 skill:
   skill_name: short-drama-storyboard
-  description: 把短剧剧本和视觉设定写成切镜有据、前后接戏清晰并带首帧提示词的分镜
-    Markdown。用户提出“拆分镜/设计镜头/做镜头表”“重头戏分镜构思/场面调度”“比选分镜拍法”“写首帧/尾帧提示词”或检查轴线、站位、视线、持物连戏时使用；不生成媒体。
+  description: 把短剧剧本和视觉设定拆成切镜有据、调度清晰并带首尾帧提示词的分镜，或快速草拟单场镜头与首帧提示词。用于拆分镜、设计镜头表、重头戏场面调度、比选分镜拍法、编写首帧或尾帧提示词；不生成媒体，不做独立连戏审查。
   folder_path: skills/short-drama-storyboard
   extra_files:
     - agents/openai.yaml
     - references/blocking-playbooks.md
     - references/fight-craft.md
+    - references/format-spec.md
     - references/keyframe-craft.md
     - references/screenplay-to-keyframe-example.md
     - references/shot-craft.md
@@ -70,52 +69,55 @@ skill:
 ---
 
 # 短剧分镜与首尾帧提示词
-把定稿剧本和视觉设定拆成切镜有据、空间连戏、起止画面清楚的 `剧集/<EP>/分镜.md`。
-每镜使用二级标题 `## SHOT-... · <名称>`（`SHOT-` 编号后缀仅使用大写字母、数字与连字符 `A-Z0-9-`；依次列出「来源、时长、目的、景别/机位、运镜、起点、动作、终点、画面文字（可选）、图片提示词项（可选）、输入参考图、出场设定、声音」，其中 `- 来源：` 直接以 `<场景 ID>` 开头，如 `EP001-SC001「…」`），同镜下用 `### 首帧提示词` 写起始帧画面（小节内只放顶格以 `>` 开头的引用块，不夹普通列表或 `---` 分隔线；确需锁定收尾构图时另加 `### 尾帧提示词` 写终点画面）。
+把定稿剧本和视觉设定拆成切镜有据、空间连戏、起止画面清楚的 `剧集/<EP>/分镜.md`，并逐镜编写首帧（按需含尾帧）提示词。
 
 ## 快速开始
 
 ```text
-用 $short-drama-storyboard 完成 EP001 的正式分镜和每镜首帧提示词
+用 short-drama-storyboard 技能完成 EP001 的正式分镜和每镜首帧提示词
 ```
+
+## 模式选择（正式项目 vs 轻量起草）
+
+- **轻量 / 草稿模式**：用户仅要求快速试拆单场分镜、构思调度、起草首尾帧提示词，或顺手衔接单场视频提示词（无完整短剧项目目录）时，直接输出清晰易读的镜头表（镜号、景别/机位、运镜、画面起止、声音）与可直接复制的首尾帧提示词，**不强制套用完整项目全部机读字段与 `REF-`/`PLAN-` 槽位语法**。
+- **正式项目模式**：仅当需要落盘完整项目 `剧集/<EP>/分镜.md`、接入创作台（Dashboard）、跑跨文档自动校验或衔接内置批量生产时，才完整遵循 [分镜文档格式规范](https://github.com/zenstory-ai/drama-skills/blob/main/skills/short-drama-storyboard/references/format-spec.md)（含 `SHOT-...` 标题、脚本必需字段、出场设定与参考图槽位语法）。
 
 ## 入口与语言配置
 
-- 有定稿剧本与必要视觉设定即可直接动笔（先读磁盘最新 `剧集/<EP>/剧本.md`，与早期对话草稿有出入时以文件为准）。美术设定图提示词与分镜可并行推进，仅当创作者明确要求比选重头戏拍法时才先给备选方案等拍板，常规整集或单场拆镜直接一气呵成。
-- 创作者可读说明跟随项目语言；首尾帧的可复制提示词正文跟随 `short-drama.json#/format/prompt_language`（没有 `short-drama.json` 时按已有提示词或项目文档语种推断，未指定时可用用户当前语言）。
-- 分配镜长前参考 `short-drama.json#/creator_authority/production_profile/choices/native_duration_seconds` 与 `rhythm_profile`：已确认模型秒数区间时贴合单镜上下限（短于下限的快切可提议多镜合生或演完稳住终点画面）；未填写秒数或未定模型时，直接按对白与动作体量给常规秒数（如 2–6s），**不因此停工追问**。`target_avg_shot_seconds` 与 `close_shot_share_min` 作为全集节奏与近景占比的参考区间弹性把握。
+- **直接动笔**：有定稿剧本与必要视觉设定即可直接开拆（正式项目先读磁盘最新 `剧集/<EP>/剧本.md`，与早期对话草稿有出入时以文件为准）。美术设定图提示词与分镜可并行推进；仅当创作者明确要求比选重头戏拍法时才先给备选方案等拍板，常规拆镜一气呵成。
+- **双语分工**：创作者可读说明跟随项目语言；首尾帧可复制提示词正文跟随 `short-drama.json#/format/prompt_language`（无配置文件时按已有提示词或项目文档语种推断，未指定时使用用户当前语言）。
+- **镜长与节奏**：参考 `short-drama.json` 中的 `native_duration_seconds` 与 `rhythm_profile`（如已确认模型秒数区间，贴合单镜上下限；短于下限的快切可提议多镜合生或演完稳住终点）。未定模型或未填秒数时按对白与动作体量给常规秒数（如 2–6s），**不因此停工追问**。
 
 ## 工作流
 
 1. **排定戏剧落点与悬念时机**：顺场理清动作、对白、音效、画面文字与转折落点（若立项或剧本限定了“后半段 / 最后 N 秒首次露面”，按全集目标时长换算到具体秒数位置再排镜）。
 2. **逐镜写清起止、运镜与声音**：顺着 `起点 → 动作 → 终点` 交代人物站位、姿态与持物交接，单镜动作量贴合秒数（见 [镜头设计方法](https://github.com/zenstory-ai/drama-skills/blob/main/skills/short-drama-storyboard/references/shot-craft.md)）：
-   - `运镜`：运动镜头写清动法与起止落点（开场强钩子或高潮反转可用急推），固定镜头直接写 `固定` 即可，无需强凑不动理由；
+   - `运镜`：运动镜头写清动法与起止落点（开场强钩子或高潮反转可用急推）；固定镜头直接写 `固定`，无需强凑不动理由。
    - `声音`：排镜时按台词与停顿估准秒数，文档「声音」行清爽写明对白/VO/OS、关键音效与留白即可，免写读秒算术账。
-3. **按需标注空间站位与轴线**：三人以上群戏、复杂空间换位或跨轴调度时，按需在该场开头写一段 `场景站位` 标尺（简单双人场直接在各镜起止点写清即可），见 [场面调度手册](https://github.com/zenstory-ai/drama-skills/blob/main/skills/short-drama-storyboard/references/blocking-playbooks.md)；动作打斗戏拆法见 [打戏与动作分镜](https://github.com/zenstory-ai/drama-skills/blob/main/skills/short-drama-storyboard/references/fight-craft.md)。
-4. **编写首尾帧提示词**：`### 首帧提示词` 只定格镜头 `起点` 瞬间画面（带 `连戏锁` 的条目在生效范围内原字保留 `锁定词`），需要锁收尾构图时另补 `### 尾帧提示词`。全集保持统一画风与同场主光方向——**明确标出的回忆闪回、梦境幻觉或主观视角镜头可按剧情意图切换色调质感或画风表现**。同机位切景或微调表情动作时，允许基于已确认的上一镜首帧配合指令改图模型派生下一镜首帧以锁死连戏（见 [首尾帧构图与写法](https://github.com/zenstory-ai/drama-skills/blob/main/skills/short-drama-storyboard/references/keyframe-craft.md)）。
-5. **核对关联字段并收束整集**：确认 `- 来源：` 直接以 `<场景 ID>` 开头（如 `EP001-SC001「…」`），含 `[画面文字]` 的镜头填写可选 `- 画面文字：`；首尾帧写定后，按画面实际入画主体填好必填的 `出场设定`、`输入参考图` 及可选的 `图片提示词项`（语法见下节）。剧本每个场次都须有镜头覆盖，确需整场略过时在文档开头（首个 `## SHOT-...` 之前）写 `- 未拍场次：<场景 ID>（理由：……）`，多个未拍场次之间用全角分号 `；` 分隔；全集总时长与待拍板事项在回复中说明，或放在文档末尾独立的 `## 整集汇总` 二级标题下（切勿不加 `## ` 标题直接附在最后一镜 `### 首帧提示词` 引用块下方）。
+3. **按需标注空间站位与轴线**：三人以上群戏、复杂空间换位或跨轴调度时，在场头写一段 `场景站位` 标尺；简单双人场直接在各镜起止点写清即可（见 [场面调度手册](https://github.com/zenstory-ai/drama-skills/blob/main/skills/short-drama-storyboard/references/blocking-playbooks.md)）。动作打斗戏拆法见 [打戏与动作分镜](https://github.com/zenstory-ai/drama-skills/blob/main/skills/short-drama-storyboard/references/fight-craft.md)。
+4. **编写首尾帧提示词**：`### 首帧提示词` 只定格镜头 `起点` 瞬间画面（带 `连戏锁` 的条目在生效范围内原字保留 `锁定词`），确需锁定收尾构图时另加 `### 尾帧提示词`。全集保持统一画风与同场主光方向，明确标出的闪回、梦境或主观镜头可按剧情意图切换质感或画风；同机位切景或微调表情动作时，允许基于已确认的上一镜首帧配合指令改图派生下一镜首帧（见 [首尾帧构图与写法](https://github.com/zenstory-ai/drama-skills/blob/main/skills/short-drama-storyboard/references/keyframe-craft.md)）。
+5. **核对关联字段并收束整集**：正式项目按 [分镜文档格式规范](https://github.com/zenstory-ai/drama-skills/blob/main/skills/short-drama-storyboard/references/format-spec.md) 补齐 `来源`、`出场设定`、`输入参考图` 及可选的 `画面文字` / `图片提示词项`。剧本每个场次均须有镜头覆盖（确需整场略过时在首个 `SHOT-...` 前注明 `- 未拍场次：`）；全集总时长与待拍板事项放在回复或文末独立 `## 整集汇总` 下。
 
-## 出场设定与参考图写法
+## 出场设定与参考图原则
 
-用户没有手工点名参考图，不等于选择文生视频。首尾帧成稿后，对照提示词正文里**实际入画**的人物、造型、场景与道具核对填写关联字段（每项 `控制：` 只写本镜景别实际可见的部位，不照搬上一镜全身范围）：
+用户没有手工点名参考图，不等于选择文生视频。正式项目在首尾帧成稿后，对照正文**实际入画**内容核对关联字段（精确标点与完整语法见 [分镜文档格式规范](https://github.com/zenstory-ai/drama-skills/blob/main/skills/short-drama-storyboard/references/format-spec.md)）：
 
-- **出场设定**（必填）：写成 `《视觉设定.md》·<人物|造型|地点|道具>「<名称>」（控制：<范围>）`，多项用 `；` 连接，名称与《视觉设定.md》条目标题完全一致。**当入画人物身着《视觉设定.md》单独建档的 `## 造型 · <名称>` 且该套服装在本镜画面可见时，须同时列出 `造型「<名称>」`（以触发挂在 `造型` 条目下 `镜头：入画` 的服装连戏锁；手部或眼部特写看不到服装时不列 `造型「…」`）**。校验仅核对首尾帧入画主体，不扫 `- 来源：` 引文里的未入画名称；首尾帧正文因归属物或字样点到但本镜未入画的条目，在末尾加 `；画外：<人物|造型|地点|道具>「<名称>」`，多项用 `；` 连接；远景需认出身份的角色照常列入，完全无设定条目入画时写 `无`；尚未建档的连戏物件先在提示词稳住描写并在汇总里请 `$short-drama-assets` 补建。
-- **图片提示词项**（可选）：有对应设定图条目时填写《图片提示词.md》已有的 `IMG-...《<名称>》（控制：…）`（`《…》` 内名称须与标题一致）；尚无对应条目时可写 `无` 或省略该行。
-- **输入参考图**（必填）：自动在用户提供的输入、`剧集/<EP>/制作成果/` 和文档已指向的可见媒体中核对真实图片——
-  - 已有真实可读图片（支持 `.png` / `.jpg` / `.jpeg` / `.webp`）绑定 `REF-...`，外部工具自挂图片预留 `PLAN-...`（`REF-` 与 `PLAN-` 槽位后缀仅使用大写字母、数字与连字符 `A-Z0-9-`；`PLAN-...` 将路径位置换为 `IMG-...` 或 `SHOT-...`，指向 `IMG-...` 时 `《…》` 内名称须与《图片提示词.md》标题一致，支持正反打等跨镜复用已有镜头首帧），两者可混排并从 `1` 连续编号：`REF-<slot>（顺序：<n>）· <项目相对路径>《<名称>》（用途：<用途>；控制：<范围>；不得控制：<范围>）`。注意全角冒号与路径前的中点 `·`，不得用 `/` 代替字段分隔符，多图之间只用中文分号 `；` 连接。
-  - `用途` 从 `外貌`、`主体`、`造型状态`、`空间布局`、`构图`、`尺度`、`效果`、`起始帧`、`结束帧`、`风格` 十项选填唯一主作用（一图兼顾两事时次要作用写进 `控制：`；每镜最多一张 `起始帧` 和一张 `结束帧`，挂 `结束帧` 必同时挂 `起始帧`；参考图位超模型上限时按「起始帧 → 核心动作/开口角色 → 关键道具 → 场景 → 其余角色 → 风格」取舍）。
-  - 创作者要求等实图到位时写 `无（待补参考图：<缺项>）` 或在已有图位后接 `；待补参考图：<缺项>`（缺项用 `、` 分隔）；确认不垫参考图时写 `无（文生视频）。` 或简写 `无`（只有真实 `REF-...` 可直接交 `$short-drama-produce` 图生投产）。
+- **出场设定**：只列本镜画面实际可见的人物、造型、地点与道具，`控制：` 不超出本镜景别可见范围；入画人物身着独立建档的 `造型` 且服装入画可见时须一并列出。正文提及但未入画的条目列在 `画外`，尚未建档的连戏物件在汇总中请 `short-drama-assets` 技能补建。
+- **输入参考图**：先在用户输入、`剧集/<EP>/制作成果/` 与文档已指向的可见媒体中核对真实图片——已有真实图片绑定 `REF-...`，外部工具自挂图片预留 `PLAN-...`，需等实图到位标明 `待补参考图`，确认不垫参考图再写 `无（文生视频）` 或 `无`（只有真实 `REF-...` 可直接交由 `short-drama-produce` 技能图生投产）。
+- **用途配额**：每张参考图只选一项主 `用途`，每镜最多一张 `起始帧` 与一张 `结束帧`，挂 `结束帧` 时必须同时挂 `起始帧`。
 
 ## 修订原则
 
 返修分镜时按戏剧职责维护 `SHOT-...` 镜号稳定：
-- **调顺序或同镜微调**（改景别、走位或起止细节）→ 保留原 `SHOT-...` 镜号，同步修好相邻镜衔接；
-- **新插独立镜头**（补反应特写或道具插入镜）→ 新开 `SHOT-...` 镜号，后续老镜号不顺延改号；
-- **一镜拆多镜** → 承接原起点与已生成首帧的主半镜可保留原 `SHOT-...` 镜号，仅给新拆出的子镜开新号；
+
+- **调顺序或同镜微调**（改景别、走位或起止细节）→ 保留原 `SHOT-...` 镜号，同步修好相邻镜衔接。
+- **新插独立镜头**（补反应特写或道具插入镜）→ 新开 `SHOT-...` 镜号，后续老镜号不顺延改号。
+- **一镜拆多镜** → 承接原起点与已生成首帧的主半镜可保留原 `SHOT-...` 镜号，仅给新拆出的子镜开新号。
 - **多镜并一镜或整镜推翻重拍** → 停用旧号换新号，已停用废号绝不重用，并在回复中点明需同步更新的下游 `MOTION-...` / `GROUP-...`。
 
 ## 按需查阅
 
+- 完整项目文档的机读字段与标点语法：[分镜文档格式规范](https://github.com/zenstory-ai/drama-skills/blob/main/skills/short-drama-storyboard/references/format-spec.md)
 - 阶段边界与规则分级：[阶段规则](https://github.com/zenstory-ai/drama-skills/blob/main/skills/short-drama-storyboard/references/stage-contract.md)
 - 节拍拆镜、机位焦段、运镜、时长推算、首尾成对与重头戏构思比选：[镜头设计方法](https://github.com/zenstory-ai/drama-skills/blob/main/skills/short-drama-storyboard/references/shot-craft.md)
 - 竖屏多人纵深、按需站位块、正反打与画外视线例外：[场面调度手册](https://github.com/zenstory-ai/drama-skills/blob/main/skills/short-drama-storyboard/references/blocking-playbooks.md)
@@ -125,4 +127,4 @@ skill:
 
 ## 完成标准
 
-同轮同时修改《图片提示词.md》与《分镜.md》时当场同步引用，不另建场次核对表文件。单场试拆或上下游其余文档尚未齐备时，可用 `$short-drama` 的 `creator_markdown_check.py 剧集/<EP> --project-root . --partial` 做局部校验；整集齐备后可跑完整校验。视频提示词、生成投产与独立审查只在创作者点名时启动。
+同轮同时修改《图片提示词.md》与《分镜.md》时当场同步引用，不另建场次核对表文件。需要跨文档结构与连戏自动校验时，如已安装 `short-drama` 技能可交由其按局部或整集模式核对；独立使用本技能时，对照 [分镜文档格式规范](https://github.com/zenstory-ai/drama-skills/blob/main/skills/short-drama-storyboard/references/format-spec.md) 与 [阶段规则](https://github.com/zenstory-ai/drama-skills/blob/main/skills/short-drama-storyboard/references/stage-contract.md) 人工自检即可。视频提示词、生成投产与独立连戏审查只在创作者点名时启动。

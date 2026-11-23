@@ -13,29 +13,29 @@ tags:
   - blender-addon
   - blender-mcp
 status: active
-quality_percentile: 89
+quality_percentile: 84
 selection_reason: quality_percentile
 first_seen: 2025-03-07T09:58:58
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: ahujasid/mcp-for-blender
   official_vendor: false
   license: MIT
 signals:
-  stars: 34589
-  last_commit: 2026-11-15T13:56:17Z
-  stars_delta_7d: 873
-  stars_growth_pct: 2.6
-  trending_score: 895.6
-  rank_current: 7
-  rank_delta: -3
+  stars: 35453
+  last_commit: 2026-11-18T10:27:07Z
+  stars_delta_7d: 864
+  stars_growth_pct: 2.5
+  trending_score: 885.58
+  rank_current: 4
+  rank_delta: 3
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 32370
     - 33364
     - 33716
     - 34589
+    - 35453
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: ahujasid/mcp-for-blender
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:15:20.894Z
+  fetched_at: 2026-11-23T10:32:01.036Z
   truncated: false
 type: mcp_server
 launch:

@@ -14,10 +14,10 @@ tags:
   - ai-agents
   - ai-art
 status: active
-quality_percentile: 72
+quality_percentile: 75
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: scenario-labs/skills
@@ -25,17 +25,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 3826
-  last_commit: 2026-11-16T08:23:53Z
-  stars_delta_7d: 258
-  stars_growth_pct: 7.2
-  trending_score: 276.66
+  stars: 3987
+  last_commit: 2026-11-23T08:18:15Z
+  stars_delta_7d: 161
+  stars_growth_pct: 4.2
+  trending_score: 167.77
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1139
     - 2778
     - 3568
     - 3826
+    - 3987
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: scenario-labs/skills
   path: skills/dcc/blender/scenario-blender-uv-baking/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:15:28.167Z
+  fetched_at: 2026-11-23T10:32:15.322Z
   truncated: false
 type: agent_skill
 skill:

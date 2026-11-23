@@ -16,26 +16,26 @@ status: active
 quality_percentile: 43
 selection_reason: quality_percentile
 first_seen: 2026-10-26
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: alisaitteke/photoshop-mcp
   official_vendor: false
   license: MIT
 signals:
-  stars: 892
+  stars: 942
   last_commit: 2026-11-14T00:31:27Z
-  stars_delta_7d: 67
-  stars_growth_pct: 8.1
-  trending_score: 72.44
-  rank_current: 28
-  rank_delta: 21
+  stars_delta_7d: 50
+  stars_growth_pct: 5.6
+  trending_score: 52.8
+  rank_current: 42
+  rank_delta: -14
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 737
     - 808
     - 825
     - 892
+    - 942
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: alisaitteke/photoshop-mcp
   path: README.md
   branch: master
-  fetched_at: 2026-11-16T09:15:34.539Z
+  fetched_at: 2026-11-23T10:32:21.399Z
   truncated: false
 type: mcp_server
 launch:

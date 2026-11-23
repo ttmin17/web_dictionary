@@ -12,29 +12,29 @@ tags:
   - monitoring
   - monitoring-as-code
 status: active
-quality_percentile: 85
+quality_percentile: 88
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: openstatusHQ/openstatus
   official_vendor: false
   license: AGPL-3.0
 signals:
-  stars: 9270
-  last_commit: 2026-11-16T07:59:14Z
-  stars_delta_7d: 16
-  stars_growth_pct: 0.2
-  trending_score: 16.03
-  rank_current: 73
-  rank_delta: 8
+  stars: 9279
+  last_commit: 2026-11-23T10:24:48Z
+  stars_delta_7d: 9
+  stars_growth_pct: 0.1
+  trending_score: 9.01
+  rank_current: 87
+  rank_delta: -14
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 9232
     - 9248
     - 9254
     - 9270
+    - 9279
 language: en
 needs_keys: false
 prerequisites:
@@ -43,7 +43,7 @@ readme_source:
   repo: openstatusHQ/openstatus
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:15:06.172Z
+  fetched_at: 2026-11-23T10:31:51.295Z
   truncated: false
 type: mcp_server
 launch:

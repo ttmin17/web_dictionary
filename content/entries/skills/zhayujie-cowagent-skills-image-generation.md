@@ -6,8 +6,8 @@ tagline: Generate or edit images from text prompts. Use when the user asks to
   any
 summary: "- OpenAI — gpt-image-2.5-flare (recommended default: best
   quality/latency trade-off), gpt-image-2.5-sunburst (highest editing
-  precision), gpt-image-2, gpt-image-1 - Gemini Nano Banana — nano-banana-2,
-  nano-banana-pro,..."
+  precision), gpt-image-2.6-flare, gpt-image-2.6-sunburst, gpt-image-2,
+  gpt-image-1 - Gemini..."
 categories:
   - agent-frameworks
 tags:
@@ -19,7 +19,7 @@ status: active
 quality_percentile: 98
 selection_reason: quality_percentile
 first_seen: 2022-08-07T08:33:41
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: zhayujie/CowAgent
@@ -27,19 +27,19 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 47948
-  last_commit: 2026-11-16T09:05:26Z
-  stars_delta_7d: 99
+  stars: 48046
+  last_commit: 2026-11-23T10:22:27Z
+  stars_delta_7d: 98
   stars_growth_pct: 0.2
-  trending_score: 99.2
+  trending_score: 98.2
   rank_current: 86
-  rank_delta: 4
+  rank_delta: 0
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 47600
     - 47802
     - 47849
     - 47948
+    - 48046
 language: en
 needs_keys: false
 prerequisites: []
@@ -47,7 +47,7 @@ readme_source:
   repo: zhayujie/CowAgent
   path: skills/image-generation/SKILL.md
   branch: master
-  fetched_at: 2026-11-16T09:15:50.883Z
+  fetched_at: 2026-11-23T10:32:36.693Z
   truncated: false
 type: agent_skill
 skill:
@@ -72,12 +72,12 @@ Generate and edit images using AI models. The script automatically picks a backe
 
 Supported models (passed via `model` only when the user asks for a specific one):
 
-- **OpenAI** — `gpt-image-2.5-flare` (recommended default: best quality/latency trade-off), `gpt-image-2.5-sunburst` (highest editing precision), `gpt-image-2`, `gpt-image-1`
+- **OpenAI** — `gpt-image-2.5-flare` (recommended default: best quality/latency trade-off), `gpt-image-2.5-sunburst` (highest editing precision), `gpt-image-2.6-flare`, `gpt-image-2.6-sunburst`, `gpt-image-2`, `gpt-image-1`
 - **Gemini Nano Banana** — `nano-banana-2`, `nano-banana-pro`, `nano-banana`
 - **Seedream (Volcengine Ark)** — `seedream-5.0-lite`, `seedream-4.5`
 - **Qwen (DashScope)** — `qwen-image-2.0`, `qwen-image-2.0-pro`
 - **MiniMax** — `image-01`
-- **CowAgent** — `gpt-image-2.5-flare`, `gpt-image-2.5-sunburst`, `gemini-3.1-flash-image`, `gemini-3-pro-image`, `seedream-5.0-pro`, `seedream-5.0-lite`
+- **CowAgent** — `gpt-image-2.5-flare`, `gpt-image-2.5-sunburst`, `gpt-image-2.6-flare`, `gpt-image-2.6-sunburst`, `gemini-nano-banana-2.1`, `gemini-3.1-flash-image`, `gemini-3-pro-image`, `seedream-5.0-pro`, `seedream-5.0-lite`
 
 ## Usage
 
@@ -97,11 +97,11 @@ Images are saved to the workspace (or the open project dir) under `images/`, so 
 |-----------|------|----------|---------|-------------|
 | `prompt` | string | yes | — | Image description |
 | `image_url` | string / list | no | null | Input image(s) for editing: local file path or URL. Multi-image fusion is supported (pass a list) |
-| `quality` | string | no | auto | `low` / `medium` / `high` (only some backends honour this) |
+| `quality` | string | no | auto (`high` for `gpt-image-2.6-*`) | `low` / `medium` / `high` (only some backends honour this) |
 | `size` | string | no | auto | `512` / `1K` / `2K` / `3K` / `4K`, or pixel value (`1024x1024`) |
 | `aspect_ratio` | string | no | null | `1:1` / `3:2` / `2:3` / `16:9` / `9:16` / `21:9` (some backends also support extreme ratios like `1:4` / `8:1`) |
 
-**Higher `quality` and larger `size` cost more and run slower.** In normal cases, when the user does not explicitly specify, `low` or `medium` is sufficient. Only use `high` when the user asks for it.
+**Higher `quality` and larger `size` cost more and run slower.** Omit `quality` unless the user explicitly asks for a level; the script then applies the model's default. Pass `low` / `medium` only when the user asks for a faster or cheaper result.
 
 ### Example — generate
 
@@ -169,5 +169,5 @@ If the script returns an error after trying all configured backends, **do NOT re
 ### Notes
 
 - HTTP timeout is 300s — high-resolution generation can take over 200s.
-- Omit `quality` / `size` to let the model pick automatically (`auto`).
+- Omit `quality` / `size` to use the defaults (`gpt-image-2.6-*` uses `high` quality, other models pick automatically).
 - Input images for editing are auto-compressed to ≤ 4MB / longest edge ≤ 4096px.

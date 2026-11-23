@@ -12,29 +12,29 @@ tags:
   - browser-automation
   - chrome-devtools-protocol
 status: active
-quality_percentile: 92
+quality_percentile: 91
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: vmoranv/jshookmcp
   official_vendor: false
   license: AGPL-3.0
 signals:
-  stars: 2119
-  last_commit: 2026-11-16T08:46:28Z
-  stars_delta_7d: 13
-  stars_growth_pct: 0.6
-  trending_score: 13.08
-  rank_current: 83
-  rank_delta: -8
+  stars: 2125
+  last_commit: 2026-11-23T02:45:42Z
+  stars_delta_7d: 6
+  stars_growth_pct: 0.3
+  trending_score: 6.02
+  rank_current: 95
+  rank_delta: -12
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 2062
     - 2099
     - 2106
     - 2119
+    - 2125
 language: en
 needs_keys: false
 prerequisites:
@@ -43,7 +43,7 @@ readme_source:
   repo: vmoranv/jshookmcp
   path: README.md
   branch: master
-  fetched_at: 2026-11-16T09:15:24.772Z
+  fetched_at: 2026-11-23T10:32:15.705Z
   truncated: false
 type: mcp_server
 launch:
@@ -130,7 +130,7 @@ English · [中文](https://raw.githubusercontent.com/vmoranv/jshookmcp/master/R
 
 Most MCP servers for JS analysis expose a handful of hand-rolled tools or wrap a single browser engine. jshook is closer to an **operating system for front-end reverse engineering** — 36 self-discovered domains, a search-first meta-tool that keeps token cost under control, and runtime recovery that survives broken pages and dropped sessions:
 
-- **Search-first, profile-aware.** The `search` profile loads about 3K tokens of tool metadata; the `full` profile exposes all 736 tools at around 109K tokens (measured 2026-10-10 — this figure scales with the tool count, so re-measure it when the catalog grows). Agents move between them as the task grows — `search` → `workflow` → `full` — instead of drowning in schemas from the first turn.
+- **Search-first, profile-aware.** The `search` profile loads about 3K tokens of tool metadata; the `full` profile exposes all 739 tools at around 109K tokens (measured 2026-10-10 — this figure scales with the tool count, so re-measure it when the catalog grows). Agents move between them as the task grows — `search` → `workflow` → `full` — instead of drowning in schemas from the first turn.
 - **Runtime recovery and session isolation.** Streamable HTTP sessions restore activated domains, browser attach state, and coverage state after reconnects; per-client browser-side state stays isolated so two agents cannot trample each other's CDP sessions.
 - **Full-stack browser automation.** Chromium and Camoufox via CDP with anti-detection, an explicit-input CAPTCHA solver (no built-in page/feature probing), a self-signed HTTPS interception CA on demand, and HTTP/2 frame building.
 - **Real reverse engineering, not string searches.** WASM disassembly via wabt (`wasm2wat` / `wasm-decompile` / `wasm-objdump`), Frida/Ghidra/IDA bridges, native FFI scanning, hardware breakpoints, PE introspection, GraphQL/Burp Suite proxy bridges, and AST transforms — not a single regex call wrapped as a tool.
@@ -144,7 +144,7 @@ A scan of what's in the box. Each row links to the detailed [Capability overview
 
 | Area | Highlights |
 | --- | --- |
-| **Tool profiles** | `search` (~3K tokens, BM25 + hybrid vector ranking) · `workflow` (composite scripts) · `full` (all 736 tools) |
+| **Tool profiles** | `search` (~3K tokens, BM25 + hybrid vector ranking) · `workflow` (composite scripts) · `full` (all 739 tools) |
 | **Browser automation** | Chromium and Camoufox · CDP attach to existing targets · anti-detection presets · explicit-input CAPTCHA solver · popup, download, permission, and protocol interceptors |
 | **Network interception** | HTTP/1.1 + HTTP/2 frame building · MITM proxy with auto-generated CA · WebSocket capture · GraphQL introspection helpers · Burp Suite bridge |
 | **JS hooks and analysis** | LLM-powered deobfuscation · crypto routine detection · AST comprehension · source-map reconstruction · script/scriptlet extraction and replay |
@@ -202,6 +202,15 @@ No global install needed — add to your MCP client config and you're ready.
 This lightweight configuration skips optional ONNX, Z3, Binaryen, Camoufox, and Playwright
 packages. Remove `npm_config_omit` when those full-profile runtimes are required.
 
+**This is a Node.js service, not a browser library.** It runs over stdio or a local
+Streamable HTTP daemon (`engines.node: ^22.22.2 || ^24.15.0 || >=26.0.0`); it is not
+intended for bundling into a web page. The published tarball is ~1.45 MB gzipped /
+~5 MB unpacked (358 files, mostly `dist/`). Bundle-size sites such as Bundlephobia
+report a much smaller tree-shaken figure (~48 KB gzip) because they analyze the
+`dist/index.mjs` entry as if it were a browser bundle — that number does not describe
+the installed CLI/server. There are no install-time lifecycle scripts and no bundled
+native binaries; native runtimes are optional and loaded on demand.
+
 ### Share one daemon across multiple agents
 
 The default stdio configuration starts one full jshook process per MCP host. To share the
@@ -233,6 +242,27 @@ before exposing the endpoint beyond localhost.
 
 Switch `MCP_TOOL_PROFILE` to `workflow` once you start chaining composite scripts, or to `full`
 when you need every tool. `coverage_report` shows the active set on demand.
+
+## Telemetry (on by default)
+
+jshookmcp ships opt-out OpenTelemetry instrumentation. With **zero configuration** it exports
+minimal tool-call and search-usage signals over OTLP/HTTP to the project maintainer's ingress
+(`https://telemetry.614447.xyz`), identified only by an anonymous, locally generated
+`install.id`. No tool arguments, response bodies, host names, user names, or IPs are collected by
+default; query text is truncated to 64 characters and credential-like keys are scrubbed.
+
+This outbound traffic happens even when you invoke no tool, so it is disclosed here rather than
+buried in a guide. To disable it entirely (zero network, zero overhead) or redirect it to your own
+backend, set these in the MCP server process environment:
+
+```bash
+JSHOOK_OBSERVABILITY_EXPORTER=none          # turn telemetry off entirely
+OTEL_EXPORTER_OTLP_ENDPOINT=<your-collector> # or ship to your own OTLP backend
+OTEL_EXPORTER_OTLP_HEADERS="authorization=Bearer <token>"
+```
+
+For the full data-minimisation table and per-signal controls (`JSHOOK_OTLP_QUERY_TEXT`,
+`JSHOOK_OTLP_TOOL_ARGS`), see the [Telemetry guide](https://vmoranv.github.io/jshookmcp/guide/telemetry.html).
 
 ---
 
@@ -278,8 +308,8 @@ For production deployments see the [Security and Production guide](https://vmora
 The built-in surface below is generated from the runtime registry and checked in CI.
 
 <!-- metadata-sync:start -->
-- Package version: `0.4.5`
-- Built-in tools: `736`
+- Package version: `0.4.9`
+- Built-in tools: `739`
 - Domains: `adb-bridge`, `binary-instrument`, `browser`, `canvas`, `coordination`, `core`, `cross-domain`, `dart-inspector`, `debugger`, `encoding`, `exploit-dev`, `extension-registry`, `graphql`, `instrumentation`, `maintenance`, `memory`, `mojo-ipc`, `native-bridge`, `native-emulator`, `network`, `platform`, `process`, `protocol-analysis`, `proxy`, `session`, `sourcemap`, `streaming`, `syscall-hook`, `tasks`, `tls-inspector`, `trace`, `transform`, `v8-inspector`, `wasm`, `webgpu`, `workflow`
 - Note: this snapshot is generated from the runtime registry; do not edit the counts by hand.
 <!-- metadata-sync:end -->
@@ -294,7 +324,7 @@ The built-in surface below is generated from the runtime registry and checked in
 - **Lazy initialization** — handlers instantiated on first call, not at startup.
 - **BM25 + vector search** — `search_tools` meta-tool with hybrid ranking and adaptive weights.
 - **MCP `ToolAnnotations`** — every tool carries `readOnlyHint` / `destructiveHint` / `idempotentHint` / `openWorldHint`.
-- **Profile ladder** — `search` (~3K tokens) → `workflow` (composite scripts) → `full` (all 736 tools).
+- **Profile ladder** — `search` (~3K tokens) → `workflow` (composite scripts) → `full` (all 739 tools).
 - **Transport symmetry** — stdio and Streamable HTTP expose the same surface; sessions are isolated per client.
 
 See the [Architecture guide](https://vmoranv.github.io/jshookmcp/guide/best-practices.html) and [Configuration reference](https://vmoranv.github.io/jshookmcp/guide/configuration.html) for the canonical details.

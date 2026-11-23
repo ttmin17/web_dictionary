@@ -16,10 +16,10 @@ tags:
   - claude-code-skill
   - marketing-automation
 status: active
-quality_percentile: 80
+quality_percentile: 74
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: AgriciDaniel/claude-seo
@@ -27,17 +27,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 29837
+  stars: 31750
   last_commit: 2026-11-16T06:16:01Z
-  stars_delta_7d: 2290
-  stars_growth_pct: 8.3
-  trending_score: 2480.37
+  stars_delta_7d: 1913
+  stars_growth_pct: 6.4
+  trending_score: 2035.65
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 21373
     - 26860
     - 27547
     - 29837
+    - 31750
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: AgriciDaniel/claude-seo
   path: extensions/seranking/skills/seo-seranking/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:16:01.339Z
+  fetched_at: 2026-11-23T10:32:45.747Z
   truncated: false
 type: agent_skill
 skill:

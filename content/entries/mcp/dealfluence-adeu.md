@@ -15,28 +15,29 @@ tags:
   - docx-converter
   - gemini-cli-extension
 status: active
-quality_percentile: 21
+quality_percentile: 20
 selection_reason: quality_percentile
 first_seen: 2026-11-02
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: dealfluence/adeu
   official_vendor: false
   license: MIT
 signals:
-  stars: 170
-  last_commit: 2026-11-13T12:03:37Z
-  stars_delta_7d: 0
-  stars_growth_pct: 0
-  trending_score: 0
-  rank_current: 120
-  rank_delta: 1
+  stars: 174
+  last_commit: 2026-11-22T14:11:58Z
+  stars_delta_7d: 4
+  stars_growth_pct: 2.4
+  trending_score: 4.06
+  rank_current: 99
+  rank_delta: 21
   velocity_source: snapshot_delta
   sparkline_4w:
     - 170
     - 170
     - 170
+    - 174
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +46,7 @@ readme_source:
   repo: dealfluence/adeu
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:17:11.379Z
+  fetched_at: 2026-11-23T10:34:44.414Z
   truncated: false
 type: mcp_server
 launch:
@@ -140,6 +141,12 @@ For IDEs or clients that configure MCP servers via JSON, you can use either the 
 
 ---
 
+## File access
+
+By default, the MCP servers and LangChain tools can work in any folder their process can access. To keep the original, choose a new `.docx` filename. An existing output must be an empty regular file or a Word package, with an exception for interrupted Word saves beside the input. Python’s desktop openers also check the package before launching it. [File types and overwrite rules](https://github.com/dealfluence/adeu/blob/main/docs/spec.md#25-tool-file-access)
+
+To limit reads and writes to particular folders, set `ADEU_ALLOWED_DIRS` to existing absolute directory paths before starting the server or constructing LangChain tools. Separate folders with `;` on Windows or `:` on macOS and Linux. [Python MCP configuration](https://github.com/dealfluence/adeu/blob/main/python/README.md#file-access) · [Node MCP configuration](https://github.com/dealfluence/adeu/blob/main/node/packages/mcp-server/README.md#file-access) · [LangChain configuration](https://github.com/dealfluence/adeu/blob/main/langchain/README.md#file-access)
+
 ## Agent Workflows
 
 Adeu provides agents with specific tools to read, review, and edit documents safely.
@@ -153,7 +160,7 @@ You can guarantee the best behavioral results by adding this context to your age
 > **Tools:**
 >
 > - `read_docx`: Start with `mode="changes"` to triage existing tracked changes (`Chg:N`) and comments (`Com:N`), `search_query` (with optional `page="4-5"` range) to locate specific clauses, `mode="fields"` to inspect form fields (`CC:<N>`), or `mode="outline"` followed by bounded page ranges (`page="1-8"`) to read sections without loading the whole file.
-> - `process_document_batch`: **Commit & Negotiate Mode.** Apply a unified, sequentially evaluated list of changes in one call: `type: "modify"` for search-and-replace text edits (supports Markdown headings/bold/italic/pipe tables, `{#cell:<id>}` empty-cell anchors, `match_mode="all"`, `regex=True`, and single or `[{"text": ..., "author": ...}]` comments), `type: "set_field"` for form fields, `type: "accept"`, `"reject"` (with optional `part`), or `"reply"` for existing markup, and `type: "insert_row"` / `"delete_row"` for table rows. Pass `markup_mode="manual"` when inline strikethrough/underline formatting is requested instead of Track Changes.
+> - `process_document_batch`: **Commit & Negotiate Mode.** Apply a unified, sequentially evaluated list of changes in one call: `type: "modify"` for search-and-replace text edits (supports Markdown headings/bold/italic/pipe tables, `{#cell:<id>}` empty-cell anchors, `match_mode="all"`, `regex=True`, and single or `[{"text": ..., "author": ...}]` comments), `type: "set_field"` for form fields, `type: "accept"`, `"reject"` (with optional `part`), or `"reply"` for existing markup, and `type: "insert_row"` / `"delete_row"` for table rows. Pass `markup_mode="manual"` when inline strikethrough/underline formatting is requested instead of Track Changes, or `commented_change_granularity="word"` for minimal word-level redlines on commented edits.
 > - `diff_docx_files`: Compare two `.docx` files; pass `output_path` and `author_name` to write the comparison as a tracked-changes `.docx` in one step.
 > - `finalize_document`: **Pre-Send Scrub.** Strip metadata, author names, and internal tracking IDs, lock the document (`protection_mode="read_only"`), and prepare it for distribution.
 
@@ -216,6 +223,8 @@ engine.apply_edits([edit])
 with open("MSA_Redlined.docx", "wb") as f:
     f.write(engine.save_to_stream().getvalue())
 ```
+
+A commented edit lands by default as one tracked change wrapped by its comment, so rejecting it reverts the whole edit. Pass `commented_change_granularity="word"` to get the same word-level redline an uncommented edit gets (`New York` → `Delaware` rather than the whole changed span), with the comment spanning the first changed word to the last; rejecting any single word keeps the comment. The TypeScript engine takes the same option: `new RedlineEngine(doc, "AI Copilot", { commented_change_granularity: "word" })`.
 
 ### The TypeScript SDK
 The entire core parsing and diffing engine is also available in pure TypeScript.

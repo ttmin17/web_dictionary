@@ -13,10 +13,10 @@ tags:
   - claude
   - claude-code
 status: active
-quality_percentile: 58
+quality_percentile: 57
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-05T13:14:07.410Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: DietrichGebert/ponytail
@@ -24,17 +24,15 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 184913
-  last_commit: 2026-10-29T11:59:31Z
-  stars_delta_7d: 8509
-  stars_growth_pct: 4.8
-  trending_score: 8919.44
-  velocity_source: snapshot_delta
+  stars: 197181
+  last_commit: 2026-11-22T02:31:58Z
+  stars_delta_7d: 8271
+  stars_growth_pct: 0
+  trending_score: 0
+  velocity_source: age_velocity
   sparkline_4w:
-    - 162479
-    - 167294
-    - 176404
     - 184913
+    - 197181
 language: en
 needs_keys: false
 prerequisites: []
@@ -42,7 +40,7 @@ readme_source:
   repo: DietrichGebert/ponytail
   path: skills/ponytail-help/SKILL.md
   branch: main
-  fetched_at: 2026-11-05T13:12:15.993Z
+  fetched_at: 2026-11-23T10:32:22.993Z
   truncated: false
 type: agent_skill
 skill:

@@ -17,7 +17,7 @@ status: active
 quality_percentile: 79
 selection_reason: quality_percentile
 first_seen: 2026-04-22T16:35:39
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: zenstory-ai/oh-story-claudecode
@@ -25,19 +25,19 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 8649
-  last_commit: 2026-11-13T06:27:00Z
-  stars_delta_7d: 201
-  stars_growth_pct: 2.4
-  trending_score: 205.78
-  rank_current: 63
-  rank_delta: -4
+  stars: 8845
+  last_commit: 2026-11-22T17:16:23Z
+  stars_delta_7d: 196
+  stars_growth_pct: 2.3
+  trending_score: 200.44
+  rank_current: 64
+  rank_delta: -1
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 8006
     - 8324
     - 8448
     - 8649
+    - 8845
 language: zh
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: zenstory-ai/oh-story-claudecode
   path: skills/browser-cdp/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:16:33.367Z
+  fetched_at: 2026-11-23T10:33:08.986Z
   truncated: false
 type: agent_skill
 skill:

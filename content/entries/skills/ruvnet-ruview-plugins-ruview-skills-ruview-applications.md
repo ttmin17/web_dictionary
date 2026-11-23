@@ -17,7 +17,7 @@ status: active
 quality_percentile: 94
 selection_reason: quality_percentile
 first_seen: 2026-11-09
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: ruvnet/RuView
@@ -25,15 +25,16 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 104414
-  last_commit: 2026-11-16T06:24:21Z
-  stars_delta_7d: 1295
-  stars_growth_pct: 1.3
-  trending_score: 1311.26
+  stars: 104896
+  last_commit: 2026-11-23T06:23:09Z
+  stars_delta_7d: 482
+  stars_growth_pct: 0.5
+  trending_score: 484.23
   velocity_source: snapshot_delta
   sparkline_4w:
     - 103119
     - 104414
+    - 104896
 language: en
 needs_keys: false
 prerequisites: []
@@ -41,7 +42,7 @@ readme_source:
   repo: ruvnet/RuView
   path: plugins/ruview/skills/ruview-applications/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:15:41.294Z
+  fetched_at: 2026-11-23T10:32:28.250Z
   truncated: false
 type: agent_skill
 skill:

@@ -10,29 +10,32 @@ summary: State-of-the-art financial intelligence platform with
 categories:
   - domain-research
 tags:
+  - agents
   - ai-agents
   - algorithmic-trading
   - bloomberg-terminal
-  - cpp
 status: active
 quality_percentile: 78
 selection_reason: quality_percentile
 first_seen: 2026-11-16
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: Fincept-Corporation/FinceptTerminal
   official_vendor: false
   license: AGPL-3.0
 signals:
-  stars: 33874
-  last_commit: 2026-11-13T04:42:41Z
-  stars_delta_7d: 283
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 34110
+  last_commit: 2026-11-19T10:39:29Z
+  stars_delta_7d: 236
+  stars_growth_pct: 0.7
+  trending_score: 237.64
+  rank_current: 25
+  rank_delta: null
+  velocity_source: snapshot_delta
   sparkline_4w:
     - 33874
+    - 34110
 language: en
 needs_keys: false
 prerequisites:
@@ -41,7 +44,7 @@ readme_source:
   repo: Fincept-Corporation/FinceptTerminal
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:16:42.940Z
+  fetched_at: 2026-11-23T10:33:39.989Z
   truncated: false
 type: agent_tool
 tool:
@@ -111,14 +114,38 @@ State-of-the-art financial intelligence platform with institutional-grade financ
 
 <sub>English · [Deutsch](https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/docs/translations/README.de.md) · [Español](https://github.com/Fincept-Corporation/FinceptTerminal/blob/main/docs/translations/README.es.md) · [Français](https://github.com/Fincept-Corporation/FinceptTerminal/blob/main/docs/translations/README.fr.md) · [हिन्दी](https://github.com/Fincept-Corporation/FinceptTerminal/blob/main/docs/translations/README.hi.md) · [日本語](https://github.com/Fincept-Corporation/FinceptTerminal/blob/main/docs/translations/README.ja.md) · [한국어](https://github.com/Fincept-Corporation/FinceptTerminal/blob/main/docs/translations/README.ko.md) · [简体中文](https://github.com/Fincept-Corporation/FinceptTerminal/blob/main/docs/translations/README.zh-CN.md) · [繁體中文](https://github.com/Fincept-Corporation/FinceptTerminal/blob/main/docs/translations/README.zh-TW.md)</sub>
 
-![Fincept Terminal](https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/FinceptBanner.png)
+https://github.com/user-attachments/assets/f8fbabf2-400b-4d66-9e9c-565c8bda5a50
 
 <table>
   <tr>
-    <td align="center" width="25%"><a href="https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/EquityResearch.png"><img src="https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/EquityResearch.png" width="100%"/></a><br/><sub><b>Equity Research</b></sub></td>
-    <td align="center" width="25%"><a href="https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/Portfolio.png"><img src="https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/Portfolio.png" width="100%"/></a><br/><sub><b>Portfolio</b></sub></td>
-    <td align="center" width="25%"><a href="https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/News.png"><img src="https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/News.png" width="100%"/></a><br/><sub><b>News</b></sub></td>
-    <td align="center" width="25%"><a href="https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/NodeEditor.png"><img src="https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/NodeEditor.png" width="100%"/></a><br/><sub><b>Node Editor</b></sub></td>
+    <td align="center" width="25%"><a href="https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/Dashboard.png"><img src="https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/Dashboard.png" alt="Dashboard" width="100%"/></a><br/><sub><b>Dashboard</b></sub></td>
+    <td align="center" width="25%"><a href="https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/Markets.png"><img src="https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/Markets.png" alt="Markets" width="100%"/></a><br/><sub><b>Markets</b></sub></td>
+    <td align="center" width="25%"><a href="https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/EquityResearch.png"><img src="https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/EquityResearch.png" alt="Equity Research" width="100%"/></a><br/><sub><b>Equity Research</b></sub></td>
+    <td align="center" width="25%"><a href="https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/EquityTrading.png"><img src="https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/EquityTrading.png" alt="Equity Trading" width="100%"/></a><br/><sub><b>Equity Trading</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><a href="https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/Portfolio.png"><img src="https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/Portfolio.png" alt="Portfolio" width="100%"/></a><br/><sub><b>Portfolio</b></sub></td>
+    <td align="center" width="25%"><a href="https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/News.png"><img src="https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/News.png" alt="News" width="100%"/></a><br/><sub><b>News</b></sub></td>
+    <td align="center" width="25%"><a href="https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/AIChat.png"><img src="https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/AIChat.png" alt="AI Chat" width="100%"/></a><br/><sub><b>AI Chat</b></sub></td>
+    <td align="center" width="25%"><a href="https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/Economics.png"><img src="https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/Economics.png" alt="Economics" width="100%"/></a><br/><sub><b>Economics</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><a href="https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/Backtesting.png"><img src="https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/Backtesting.png" alt="Backtesting" width="100%"/></a><br/><sub><b>Backtesting</b></sub></td>
+    <td align="center" width="25%"><a href="https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/AlgoTrading.png"><img src="https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/AlgoTrading.png" alt="Algo Trading" width="100%"/></a><br/><sub><b>Algo Trading</b></sub></td>
+    <td align="center" width="25%"><a href="https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/NodeEditor.png"><img src="https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/NodeEditor.png" alt="Node Editor" width="100%"/></a><br/><sub><b>Node Editor</b></sub></td>
+    <td align="center" width="25%"><a href="https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/CodeEditor.png"><img src="https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/CodeEditor.png" alt="Code Editor" width="100%"/></a><br/><sub><b>Code Editor</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><a href="https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/QuantLab.png"><img src="https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/QuantLab.png" alt="AI Quant Lab" width="100%"/></a><br/><sub><b>AI Quant Lab</b></sub></td>
+    <td align="center" width="25%"><a href="https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/QuantLib.png"><img src="https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/QuantLib.png" alt="QuantLib Suite" width="100%"/></a><br/><sub><b>QuantLib Suite</b></sub></td>
+    <td align="center" width="25%"><a href="https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/Screener.png"><img src="https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/Screener.png" alt="Equity Screener" width="100%"/></a><br/><sub><b>Equity Screener</b></sub></td>
+    <td align="center" width="25%"><a href="https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/RelationshipMap.png"><img src="https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/RelationshipMap.png" alt="Relationship Map" width="100%"/></a><br/><sub><b>Relationship Map</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><a href="https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/Derivatives.png"><img src="https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/Derivatives.png" alt="Derivatives" width="100%"/></a><br/><sub><b>Derivatives</b></sub></td>
+    <td align="center" width="25%"><a href="https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/SurfaceAnalytics.png"><img src="https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/SurfaceAnalytics.png" alt="Surface Analytics" width="100%"/></a><br/><sub><b>Surface Analytics</b></sub></td>
+    <td align="center" width="25%"><a href="https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/Geopolitics.png"><img src="https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/Geopolitics.png" alt="Geopolitics" width="100%"/></a><br/><sub><b>Geopolitics</b></sub></td>
+    <td align="center" width="25%"><a href="https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/MAAnalytics.png"><img src="https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/images/MAAnalytics.png" alt="M&amp;A Analytics" width="100%"/></a><br/><sub><b>M&amp;A Analytics</b></sub></td>
   </tr>
 </table>
 
@@ -171,18 +198,17 @@ Enterprise needs its own account — free Fincept logins don't sign in to it.
 ## Install
 
 <!-- DOWNLOAD-TABLE-START -->
-Latest release: **v4.5.2** — [View all releases](https://github.com/Fincept-Corporation/FinceptTerminal/releases/tag/v4.5.2)
+Latest release: **v4.5.3** — [View all releases](https://github.com/Fincept-Corporation/FinceptTerminal/releases/tag/v4.5.3)
 
 | Platform | Download | Run |
 |----------|----------|-----|
-| **Windows x64** | [FinceptTerminal-Windows-x64-setup.exe](https://github.com/Fincept-Corporation/FinceptTerminal/releases/download/v4.5.2/FinceptTerminal-4.5.2-windows-x64-setup.exe) | Run installer → launch `FinceptTerminal.exe` |
-| **Linux x64 (AppImage)** | [FinceptTerminal-Linux-x64.run](https://github.com/Fincept-Corporation/FinceptTerminal/releases/download/v4.5.2/FinceptTerminal-4.5.2-linux-x64-setup.run) | `chmod +x` → run installer |
-| **Linux x64 (Debian/Ubuntu)** | [FinceptTerminal-Linux-x64.deb](https://github.com/Fincept-Corporation/FinceptTerminal/releases/download/v4.5.2/FinceptTerminal-4.5.2-linux-x64.deb) | `sudo apt install ./FinceptTerminal-*.deb` |
-| **Linux x64 (Fedora/RHEL)** | [FinceptTerminal-Linux-x64.rpm](https://github.com/Fincept-Corporation/FinceptTerminal/releases/download/v4.5.2/FinceptTerminal-4.5.2-linux-x64.rpm) | `sudo dnf install ./FinceptTerminal-*.rpm` |
-| **macOS Apple Silicon** | [FinceptTerminal-macOS-arm64.dmg](https://github.com/Fincept-Corporation/FinceptTerminal/releases/download/v4.5.2/FinceptTerminal-4.5.2-macos-arm64-setup.dmg) | Open DMG → drag to Applications |
+| **Windows x64** | [FinceptTerminal-Windows-x64-setup.exe](https://github.com/Fincept-Corporation/FinceptTerminal/releases/download/v4.5.3/FinceptTerminal-4.5.3-windows-x64-setup.exe) | Run installer → launch `FinceptTerminal.exe` |
+| **Linux x64 (Flatpak, any distribution)** | [FinceptTerminal-Linux-x86_64.flatpak](https://github.com/Fincept-Corporation/FinceptTerminal/releases/download/v4.5.3/FinceptTerminal-4.5.3-linux-x86_64.flatpak) | `flatpak install --user ./FinceptTerminal-*.flatpak` |
+| **Linux x64 (Ubuntu 22.04+ / Debian 12+)** | [FinceptTerminal-Linux-x64.deb](https://github.com/Fincept-Corporation/FinceptTerminal/releases/download/v4.5.3/FinceptTerminal-4.5.3-linux-x64.deb) | `sudo apt install ./FinceptTerminal-*.deb` |
+| **macOS Apple Silicon** | [FinceptTerminal-macOS-arm64.dmg](https://github.com/Fincept-Corporation/FinceptTerminal/releases/download/v4.5.3/FinceptTerminal-4.5.3-macos-arm64-setup.dmg) | Open DMG → drag to Applications |
 <!-- DOWNLOAD-TABLE-END -->
 
-**Build from source** — Linux/macOS: `git clone … && ./setup.sh`. Windows and manual builds, the pinned toolchain (**CMake 3.27.7 · Ninja 1.11.1 · Qt 6.8.3 · Python 3.11.9**) and troubleshooting live in **[docs/GETTING_STARTED.md](https://raw.githubusercontent.com/Fincept-Corporation/FinceptTerminal/main/docs/GETTING_STARTED.md)**. Versions are pinned — newer or older ones are unsupported.
+**Build from source** — Linux/macOS: `git clone … && ./setup.sh`. Windows and manual builds, the pinned toolchain (**CMake 3.27.7 · Ninja 1.11.1 · Qt 6.8.3 · Python 3.11.9**) and troubleshooting live in **[docs/GETTING_STARTED.md](https://github.com/Fincept-Corporation/FinceptTerminal/blob/main/docs/GETTING_STARTED.md)**. Versions are pinned — newer or older ones are unsupported.
 
 > Looking for the Enterprise build? It has its own signed installers for Windows, macOS and Linux, behind an Enterprise login — [get them here](https://fincept.in/enterprise).
 

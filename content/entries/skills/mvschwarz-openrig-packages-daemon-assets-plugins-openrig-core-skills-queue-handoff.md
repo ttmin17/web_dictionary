@@ -15,10 +15,10 @@ tags:
   - agent-skills
   - ai-coding
 status: active
-quality_percentile: 62
+quality_percentile: 61
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: mvschwarz/openrig
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 8867
-  last_commit: 2026-11-16T09:10:00Z
-  stars_delta_7d: 93
-  stars_growth_pct: 1.1
-  trending_score: 93.99
+  stars: 8953
+  last_commit: 2026-11-23T09:59:08Z
+  stars_delta_7d: 86
+  stars_growth_pct: 1
+  trending_score: 86.83
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 8198
     - 8648
     - 8774
     - 8867
+    - 8953
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: mvschwarz/openrig
   path: packages/daemon/assets/plugins/openrig-core/skills/queue-handoff/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:16:32.401Z
+  fetched_at: 2026-11-23T10:33:11.054Z
   truncated: false
 type: agent_skill
 skill:
@@ -176,7 +176,7 @@ inverted the default-nudge polarity.
 ## Every queue row
 
 - **`--summary "<what it is and why this seat>"`** on every `create`, `handoff` and `handoff-and-complete`: one or two plain sentences. It is the row's subject in RECENT, the story and the needs-you view, and a handoff does not inherit it from the source row.
-- **Scope tags `project:<id>`, `mission:<id>`, `slice:<id>`** on project work, set when you create the row (`--tags`; `create` also takes `--mission` and `--slice`). Tags can't be edited afterwards. A handoff keeps the source row's tags unless you pass `--tags` or `--gate`, either of which replaces them; repeat the scope tags in `--tags` when you use `--gate`.
+- **Scope tags `project:<id>`, `mission:<id>`, `slice:<id>`** say which frame a row belongs to, so refocus and Studio can find it. Set them when you create the row if you know them (`--tags`; `create` also takes `--mission` and `--slice`). A handoff keeps the source row's tags unless you pass `--tags` or `--gate`, either of which replaces them; repeat the scope tags in `--tags` when you use `--gate`. **Tags can be added later but never removed:** `rig queue tag <id> --add <tag>` works in any state, closed rows included, and the row's history records who added it. **The receiver tags:** senders often don't know the receiving team's missions or services, so when a row reaches you for work you own and it lacks those tags, add them. A row can have two homes: the requester's mission, and the service that carries it out. Don't tag OpenRig's own system rows yourself (sweep findings, custody checks, wake escalations): they're about another row, and a sweep finding already carries that row's scope tags.
 - **Pass work on with `handoff-and-complete`.** It closes your row as done and records the next row as its successor in one step. A `create` followed by `update --state done --closure-reason handed_off_to` records no successor, and the stuck sweep raises a recovery item for it.
 - **Close what you hold.** A row you claimed ends in a handoff or an `update --state done --closure-reason …`; `rig queue overdue` lists claimed rows past their deadline.
 - **Use the write's response.** Read the row back only when the response doesn't show what you need (an indeterminate outcome, a field the compact output left out, downstream wake or pickup, a team custody rule): openrig-user, "After a queue write".

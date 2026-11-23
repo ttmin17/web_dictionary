@@ -16,26 +16,26 @@ status: active
 quality_percentile: 49
 selection_reason: quality_percentile
 first_seen: 2019-04-08T11:44:25
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: JerBouma/FinanceToolkit
   official_vendor: false
   license: MIT
 signals:
-  stars: 5523
-  last_commit: 2026-11-16T07:10:17Z
-  stars_delta_7d: 11
-  stars_growth_pct: 0.2
-  trending_score: 11.02
-  rank_current: 90
-  rank_delta: -38
+  stars: 5560
+  last_commit: 2026-11-23T10:24:43Z
+  stars_delta_7d: 37
+  stars_growth_pct: 0.7
+  trending_score: 37.25
+  rank_current: 54
+  rank_delta: 36
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 5462
     - 5496
     - 5512
     - 5523
+    - 5560
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: JerBouma/FinanceToolkit
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:15:08.286Z
+  fetched_at: 2026-11-23T10:31:54.840Z
   truncated: true
 type: mcp_server
 launch:
@@ -83,7 +83,7 @@ Complementing this is the [Finance Database 🌎](https://github.com/JerBouma/Fi
 ___
 **🔌 The Finance Toolkit is also available as an [MCP Server](https://www.jeroenbouma.com/projects/financetoolkit/mcp)**
 
-Query 500+ methods from Claude, Copilot, Cursor, Windsurf or any MCP-compatible client without writing code.
+Query 500+ methods from Claude, Copilot, Cursor, Devin Desktop (Windsurf) or any MCP-compatible client without writing code.
 
 - **Hosted:** connect to `https://financetoolkit.jeroenbouma.com/mcp` — OAuth handles the rest on first use.
 - **Local:** `uvx --from "financetoolkit[mcp]" financetoolkit-mcp-setup` — sets up your client config and API key automatically. See [MCP Server Documentation](https://www.jeroenbouma.com/projects/financetoolkit/mcp#local-clients) for manual setup.
@@ -346,7 +346,7 @@ Together the two modules cover 70+ metrics, such as [Value at Risk](https://www.
 
 ## What the Option Market Expects
 
-The past shows how much risk came with the returns; the option market puts a price on the risk ahead. The [options](https://www.jeroenbouma.com/projects/financetoolkit/docs/options) module prices options with Black-Scholes, the Binomial Model and others, calculates the Greeks up to the third order and reads the live option chains: the put-call ratio, max pain, dealer gamma exposure, the volatility skew and term structure and the implied move. As the chains are those of today, the Toolkit below runs up to today, and the numbers are those of the day this README was last updated:
+The past shows how much risk came with the returns; the option market puts a price on the risk ahead. The [options](https://www.jeroenbouma.com/projects/financetoolkit/docs/options) module prices options with Black-Scholes, the Binomial Model and others, calculates the Greeks up to the third order and reads the live option chains: the put-call ratio, max pain, dealer gamma exposure, the volatility skew and term structure, the implied move and the risk-neutral skewness and kurtosis, also as a SKEW index for any ticker. As the chains are those of today, the Toolkit below runs up to today, and the numbers are those of the day this README was last updated:
 
 ```python
 # Initialize the Toolkit up to today, as the option chains are live
@@ -606,7 +606,7 @@ Connect directly to the hosted server at `https://financetoolkit.jeroenbouma.com
 | **Claude Code** | `claude mcp add --transport http finance-toolkit https://financetoolkit.jeroenbouma.com/mcp` |
 | **VS Code** | Command Palette → MCP: Add Server → HTTP → paste the URL |
 | **Cursor** | Cursor Settings → Tools & MCP → New MCP Server → add `"finance-toolkit": { "url": "<URL>" }` |
-| **Windsurf** | Cascade panel → MCPs → Configure → add `"finance-toolkit": { "serverUrl": "<URL>" }` and refresh |
+| **Devin Desktop (Windsurf)** | Cascade panel → MCPs → Configure → add `"finance-toolkit": { "serverUrl": "<URL>" }` and refresh |
 
 ### Local installation
 
@@ -642,7 +642,7 @@ For any financial statement, I make sure to line it up with the corresponding *c
 
 > **Why do the numbers in the financial statements sometimes deviate from the data from FinancialModelingPrep?**
 
-When looking at a company such as Hyundai Motor Company (ticker: 005380.KS), you will notice that the financial statements are reported in KRW (South Korean won). As this specific ticker is listed on the Korean Exchange, the historical market data will also be reported in KRW. However, if you use the ticker HYMTF, which is listed on the American OTC market, the historical market data will be reported in USD. To deal with this discrepancy, the end of year or end of quarter exchange rate is retrieved which is used to convert the financial statements to USD. This is done to prevent ratio calculations such as the Free Cash Flow Yield (which is based on the market capitalization) or Price Earnings Ratio (which is based on the stock price) from being incorrect. This can be disabled by setting `convert_currency=False` in the Toolkit initialization. It is recommended to always use the ticker that is listed on the exchange where the company is based.
+When looking at a company such as Hyundai Motor Company (ticker: 005380.KS), you will notice that the financial statements are reported in KRW (South Korean won). As this specific ticker is listed on the Korean Exchange, the historical market data will also be reported in KRW. However, if you use the ticker HYMTF, which is listed on the American OTC market, the historical market data will be reported in USD. To deal with this discrepancy, the financial statements are converted to USD as accounting standards (IAS 21) prescribe: the balance sheet at the exchange rate of the fiscal period end, the income and cash flow statements at the average rate over the fiscal period, and the cash at the beginning of the period at the opening rate, with the difference shown as Forex Changes on Cash. When a company changes its reporting currency, each period is converted from the currency it was reported in. This is done to prevent ratio calculations such as the Free Cash Flow Yield (which is based on the market capitalization) or Price Earnings Ratio (which is based on the stock price) from being incorrect. This can be disabled by setting `convert_currency=False` in the Toolkit initialization. It is recommended to always use the ticker that is listed on the exchange where the company is based.
 
 > **How can I get TTM (Trailing Twelve Months) and Growth metrics?**
 
@@ -786,14 +786,5 @@ The Finance Toolkit has been mentioned in various blogposts, research papers, ne
 **Research**
 - [AI, Help Me Think, but for Myself: Assisting People in Complex Decision-Making by Providing Different Kinds of Cognitive Support](https://www.microsoft.com/en-us/research/wp-content/uploads/2025/03/AI-Help-Me-Think-CHI-2025.pdf)
 - [Fundamental Analysis using Muli-Agent System and Agentic RAG](https://connect.cfauk.org/HigherLogic/System/DownloadDocumentFile.ashx?DocumentFileKey=3ae6f3fc-593a-04ec-c3b8-be5643cab479&forceDialog=0)
-
-**Newsletters & Social Media**
-- [Stack to Street podcast: Your AI Shouldn't Guess the Formula](https://www.stacktostreet.com/episodes/financetoolkit/)
-- [LinkedIn #1](https://www.linkedin.com/posts/jerry-liu-64390071_this-is-an-extremely-comprehensive-100-activity-7340897396471623681-plI4?utm_source=share&utm_medium=member_desktop&rcm=ACoAABhYAQUBkaNnlBjz_IYBRfaurU68rfoZPE8) and [Linkedin #2](https://www.linkedin.com/posts/pyquant-news_getting-clean-fundamental-data-used-to-be-activity-7314273012927651841-KXP3?utm_source=share&utm_medium=member_desktop&rcm=ACoAABhYAQUBkaNnlBjz_IYBRfaurU68rfoZPE8)
-- [Facebook](https://www.facebook.com/groups/techtitansgroup/posts/1515790739748239/)
-- [Quant Seeker](https://www.quantseeker.com/p/weekly-research-recap)
-- [Python Hub](https://pythonhub.dev/digest/2023-08-13/)
-- [Python Weekly](https://www.pythonweekly.com/p/python-weekly-issue-611-august-3-2023)
-- [Quant Science](https://www.threads.com/@quantscience_/post/DH1FDTGI7oi/the-project-is-finance-toolkit-its-available-on-github-here-httpsgithubcomjerbou?hl=zh-hk)
 
 *(README truncated for display. [Read the full README on GitHub](https://github.com/JerBouma/FinanceToolkit)).*

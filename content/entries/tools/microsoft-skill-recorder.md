@@ -15,29 +15,29 @@ tags:
   - automation
   - copilot
 status: active
-quality_percentile: 98
+quality_percentile: 97
 selection_reason: official_vendor
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: microsoft/skill-recorder
   official_vendor: true
   license: MIT
 signals:
-  stars: 5829
-  last_commit: 2026-11-12T17:57:22Z
-  stars_delta_7d: 106
-  stars_growth_pct: 1.9
-  trending_score: 107.96
-  rank_current: 60
-  rank_delta: 12
+  stars: 5899
+  last_commit: 2026-11-23T08:34:07Z
+  stars_delta_7d: 70
+  stars_growth_pct: 1.2
+  trending_score: 70.84
+  rank_current: 68
+  rank_delta: -8
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 5121
     - 5692
     - 5723
     - 5829
+    - 5899
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: microsoft/skill-recorder
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:16:33.925Z
+  fetched_at: 2026-11-23T10:33:16.548Z
   truncated: false
 type: agent_tool
 tool:
@@ -322,6 +322,10 @@ previews, and terminal commands), extracted screen images, narration text, and b
 terminal-output excerpts requested during analysis to your selected AI provider for processing.
 When protection is enabled, terminal commands and the complete local terminal transcript
 participate in the same on-device secret/PII scan before any requested excerpt is returned.
+The transcript scan uses bounded, overlapping multiline windows and carries terminal-control
+state across output chunks. Detected spans are masked even when an excerpt contains only part
+of a secret; text fields are masked before truncation and JSON escaping. This affects only
+protected analysis output, not the saved recording or the protection opt-out.
 
 The in-app "Records your screen and activity" panel spells out exactly what's collected:
 

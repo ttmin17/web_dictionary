@@ -16,26 +16,26 @@ status: active
 quality_percentile: 77
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: 54yyyu/zotero-mcp
   official_vendor: false
   license: MIT
 signals:
-  stars: 5931
-  last_commit: 2026-11-15T00:32:16Z
-  stars_delta_7d: 115
-  stars_growth_pct: 2
-  trending_score: 117.27
-  rank_current: 23
-  rank_delta: -5
+  stars: 6033
+  last_commit: 2026-11-19T15:33:10Z
+  stars_delta_7d: 102
+  stars_growth_pct: 1.7
+  trending_score: 103.75
+  rank_current: 24
+  rank_delta: -1
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 5571
     - 5754
     - 5816
     - 5931
+    - 6033
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: 54yyyu/zotero-mcp
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:15:08.355Z
+  fetched_at: 2026-11-23T10:31:54.843Z
   truncated: false
 type: mcp_server
 launch:
@@ -217,11 +217,11 @@ An MCP server sends every tool's schema on every request, before you type anythi
 
 | Route | In context | Paid |
 |---|---:|---|
-| MCP server, default profile (38 tools) | **7,939** | every request |
-| MCP server, all tools (50) | 11,225 | every request |
+| MCP server, default profile (38 tools) | **7,752** | every request |
+| MCP server, all tools (51) | 10,971 | every request |
 | Agent skill, frontmatter only | **98** | always |
-| Agent skill, body loaded | 2,400 | when it fires |
-| Agent skill + full command reference | 6,582 | worst case |
+| Agent skill, body loaded | 2,755 | when it fires |
+| Agent skill + full command reference | 7,944 | only if the agent opens it |
 
 Use the MCP server when your client speaks MCP but has no shell (Claude Desktop, ChatGPT); use the skill when it has a shell. Both share one config. Details: [CLI and agent skill](https://github.com/54yyyu/zotero-mcp/blob/main/docs/cli.md).
 

@@ -1,9 +1,8 @@
 ---
 slug: asgeirtj-system_prompts_leaks-anthropic-claude-code-skills-design-sync
 name: design-sync
-tagline: Push a React design system to claude.ai/design. This runs a converter
-  that bundles the real component code (from Storybook or a bare package) and
-  uplo
+tagline: Sync a React design system to Claude Design. Bundles the real component
+  code (from Storybook or a bare package) and uploads it. Use when the user runs
 summary: 'Before anything else, tell the user this, as written: "Standalone
   Claude Design (claude.ai/design) closes by December 14, 2026. Claude Design
   now lives in Claude." Then carry on.'
@@ -15,10 +14,10 @@ tags:
   - anthropic
   - chatbot
 status: active
-quality_percentile: 84
+quality_percentile: 83
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: asgeirtj/system_prompts_leaks
@@ -26,17 +25,17 @@ source:
   official_vendor: false
   license: CC0-1.0
 signals:
-  stars: 71532
-  last_commit: 2026-11-15T15:07:06Z
-  stars_delta_7d: 469
-  stars_growth_pct: 0.7
-  trending_score: 472.1
+  stars: 72477
+  last_commit: 2026-11-20T23:41:22Z
+  stars_delta_7d: 945
+  stars_growth_pct: 1.3
+  trending_score: 957.48
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 70224
     - 70818
     - 71063
     - 71532
+    - 72477
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,15 +43,14 @@ readme_source:
   repo: asgeirtj/system_prompts_leaks
   path: Anthropic/claude-code/skills/design-sync/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:15:50.192Z
+  fetched_at: 2026-11-23T10:32:36.118Z
   truncated: false
 type: agent_skill
 skill:
   skill_name: design-sync
-  description: Push a React design system to claude.ai/design. This runs a
-    converter that bundles the real component code (from Storybook or a bare
-    package) and uploads it. Use when the user runs /design-sync or says "sync
-    my design system to Claude Design".
+  description: Sync a React design system to Claude Design. Bundles the real
+    component code (from Storybook or a bare package) and uploads it. Use when
+    the user runs /design-sync or says "sync my design system to Claude Design."
   folder_path: Anthropic/claude-code/skills/design-sync
   extra_files:
     - lib/bundle.mjs
@@ -181,7 +179,7 @@ Later batch pushes need no leading fence - they're short and always end re-armed
 ### Close out - after the sub-skill's final gate
 
 1. **Sentinel first, then full content writes.** Re-write `_ds_needs_recompile` before anything else - the app clears the sentinel whenever the user opens the project (which this path invites mid-run), and the close-out is the longest write+delete stretch, so re-fencing here is what keeps a half-applied state from ever being consumed. Then everything in the plan's writes EXCEPT `_ds_sync.json`, chunked. Re-uploading unchanged files is idempotent and cheap; this pass covers anything the batches missed and anything the final rebuild changed, so the project ends up exactly matching the final verified build no matter how the batches went.
-2. **Reconciliation deletes - mandatory, not conditional.** `DesignSync(list_files)` the project and `delete_files` every remote path under `components/`, `_preview/`, `tokens/`, `fonts/`, `_vendor/`, `guidelines/` that the final `ds-bundle/` does not contain (the plan's delete globs cover them - no new prompt). Why this pass exists: a component uploaded by an earlier batch and then dropped, renamed, or regrouped later in the run is invisible to every future re-sync diff - anchor-based diffs only see what the anchor records - so this is the only moment it can ever be cleaned up; skip it and the orphan is permanent. The deletes also retire the orphan's card: the app rebuilds its component index from the currently-uploaded files, so the card disappears once the sentinel is re-armed (next step) and the project is opened.
+2. **Reconciliation deletes - mandatory, not conditional.** `DesignSync(list_files)` the project and `delete_files` every remote path under `components/`, `_preview/`, `tokens/`, `fonts/`, `_vendor/`, `guidelines/` that the final `ds-bundle/` does not contain (the plan's delete globs cover them - no new prompt). Compare by stored name: claude.ai/design stores some files under a plainer name than they have on disk (the `DesignSync` tool's description gives the rule), so a listed `guidelines/c-guide.md` IS the bundle's `guidelines/c#-guide.md` - deleting it would remove what this run just uploaded. Why this pass exists: a component uploaded by an earlier batch and then dropped, renamed, or regrouped later in the run is invisible to every future re-sync diff - anchor-based diffs only see what the anchor records - so this is the only moment it can ever be cleaned up; skip it and the orphan is permanent. The deletes also retire the orphan's card: the app rebuilds its component index from the currently-uploaded files, so the card disappears once the sentinel is re-armed (next step) and the project is opened.
 3. **Sentinel re-arm, then `_ds_sync.json` absolutely last**, in its own `write_files` call - same rule, same reason as the atomic path: the anchor must only ever vouch for a fully-applied state, and it goes after the deletes so a failed delete can't leave remote files the anchor no longer sees. Then output the project URL - `https://claude.ai/design/p/<projectId>` - with the final summary.
 
 A mid-run abort anywhere on this path (user stops the run, session dies) leaves the project **un-anchored** - the documented safe state: the next sync re-verifies everything and re-uploads, nothing silently rots. And as in the sub-skill upload sections, any write/delete failure that retries don't clear means **STOP** - no sentinel re-arm, no `_ds_sync.json`.

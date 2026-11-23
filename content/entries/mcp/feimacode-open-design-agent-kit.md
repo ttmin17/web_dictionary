@@ -16,24 +16,25 @@ status: active
 quality_percentile: 48
 selection_reason: quality_percentile
 first_seen: 2026-11-09
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: feimacode/open-design-agent-kit
   official_vendor: false
   license: MIT
 signals:
-  stars: 1135
-  last_commit: 2026-11-14T09:32:48Z
-  stars_delta_7d: 64
-  stars_growth_pct: 6
-  trending_score: 67.82
-  rank_current: 36
-  rank_delta: null
+  stars: 1178
+  last_commit: 2026-11-22T09:57:58Z
+  stars_delta_7d: 43
+  stars_growth_pct: 3.8
+  trending_score: 44.63
+  rank_current: 46
+  rank_delta: -10
   velocity_source: snapshot_delta
   sparkline_4w:
     - 1071
     - 1135
+    - 1178
 language: en
 needs_keys: false
 prerequisites:
@@ -42,7 +43,7 @@ readme_source:
   repo: feimacode/open-design-agent-kit
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:15:33.750Z
+  fetched_at: 2026-11-23T10:32:21.103Z
   truncated: false
 type: mcp_server
 launch:
@@ -143,8 +144,8 @@ Every one of these started from `remix_open_design_example` (copy a real example
 ## Get started
 
 - **VS Code (GitHub Copilot Chat):** install "Open Design Agent Kit" from the [Marketplace](https://marketplace.visualstudio.com/items?itemName=feima.open-design-agent-kit). See the [getting-started guide](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/getting-started/vscode.md).
-- **Claude Code:** `/plugin marketplace add feimacode/open-design-agent-kit`, then `/plugin install open-design`. Or run `npx @feimacode/open-design-agent-kit init --tools claude` in your project. See the [getting-started guide](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/getting-started/claude-code.md).
-- **Claude Desktop:** install the same plugin from **Customize → Plugins**, then use it in the Code tab or in a Chat with a folder. Optionally add the desktop extension (`open-design-<version>.mcpb` from the [releases](https://github.com/feimacode/open-design-agent-kit/releases/latest)) for the tools without Node.js, a Figma token form, and Chat without a folder. See the [getting-started guide](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/getting-started/claude-desktop.md).
+- **Claude Code:** `/plugin marketplace add feimacode/open-design-agent-kit`, then `/plugin install open-design`. No Node.js, or Node blocked at work? Install `open-design-hosted` instead: the same skills, with the tools on our [hosted server](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/getting-started/claude-and-chatgpt-web.md) (designs live there and you get links, not files). Or run `npx @feimacode/open-design-agent-kit init --tools claude` in your project. See the [getting-started guide](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/getting-started/claude-code.md).
+- **Claude Desktop:** install the same plugin (**Open Design**, or **Open Design Hosted** without Node.js) from **Customize → Plugins**, then use it in the Code tab or in a Chat with a folder. Optionally add the desktop extension (`open-design-<version>.mcpb` from the [releases](https://github.com/feimacode/open-design-agent-kit/releases/latest)) for the tools without Node.js, a Figma token form, and Chat without a folder. See the [getting-started guide](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/getting-started/claude-desktop.md).
 - **ChatGPT desktop (macOS, Windows):** `npx @feimacode/open-design-agent-kit install chatgpt`, restart ChatGPT, and turn on Open Design under **Plugins → Personal**. Works in the Work and Codex tabs; needs Node.js. See the [getting-started guide](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/getting-started/chatgpt-desktop.md).
 - **Claude or ChatGPT on the web, or your phone:** add the hosted connector `https://open-design.feimacode.com/mcp`. See the [getting-started guide](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/getting-started/claude-and-chatgpt-web.md).
 - **Codex CLI:** `npx @feimacode/open-design-agent-kit init --tools codex`. See the [getting-started guide](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/getting-started/codex.md).
@@ -176,11 +177,11 @@ Everything lives in [`docs/`](https://github.com/feimacode/open-design-agent-kit
 
 - **Getting started:** [VS Code](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/getting-started/vscode.md), [Claude Code](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/getting-started/claude-code.md), [Claude Desktop](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/getting-started/claude-desktop.md), [ChatGPT desktop](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/getting-started/chatgpt-desktop.md), [Claude and ChatGPT on the web](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/getting-started/claude-and-chatgpt-web.md), [Codex](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/getting-started/codex.md), [command line](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/getting-started/cli.md).
 - **Guides:**
-  - [generate a design](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/guides/generate-a-design.md), [explore design directions](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/guides/explore-directions.md), [turn a document into a deck](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/guides/deck-from-a-document.md), [diagrams of your code](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/guides/diagrams.md), [3D objects](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/guides/3d-objects.md), [3D scenes](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/guides/3d-scenes.md), [engineering documents](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/guides/engineering-docs.md);
-  - [design systems](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/guides/design-systems.md), [remix and the gallery](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/guides/remix-and-gallery.md), [community designs](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/guides/community-designs.md);
+  - [generate a design](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/guides/generate-a-design.md), [app screens and flows](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/guides/app-screens.md), [explore design directions](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/guides/explore-directions.md), [audit a website](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/guides/site-audit.md), [redesign a website](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/guides/redesign-a-website.md), [steer one part of a design](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/guides/steer-a-design.md), [prompts to try](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/guides/prompts-to-try.md), [turn a document into a deck](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/guides/deck-from-a-document.md), [diagrams of your code](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/guides/diagrams.md), [3D objects](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/guides/3d-objects.md), [3D scenes](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/guides/3d-scenes.md), [engineering documents](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/guides/engineering-docs.md);
+  - [design systems](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/guides/design-systems.md), [design from your app](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/guides/design-from-your-app.md), [remix and the gallery](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/guides/remix-and-gallery.md), [community designs](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/guides/community-designs.md);
   - [preview, comment and edit](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/guides/preview-comments-edit.md) (VS Code), [browser preview](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/guides/browser-preview.md), [inline preview in Claude Desktop](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/guides/inline-preview.md), [Figma](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/guides/figma.md), [promote to app code](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/guides/promote-to-app-code.md), [build a component set](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/guides/component-library.md), [work with Impeccable](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/guides/impeccable.md), [connect other services](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/guides/integrations.md);
   - [social media posts](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/guides/social-posts.md), [HTML email](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/guides/html-email.md), [paste into WeChat, Notion and newsletters](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/guides/paste-html.md), [posters and print](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/guides/posters.md), [sell what you make](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/guides/sell-what-you-make.md), [run a campaign](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/guides/campaigns.md), [YouTube videos](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/guides/youtube-video.md);
-  - [export images](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/guides/export-images.md), [export decks and PDFs](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/guides/export-decks.md), [export animations](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/guides/export-animations.md), [share and publish](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/guides/share-and-publish.md), [recurring design jobs](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/guides/recurring-jobs.md).
+  - [export images](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/guides/export-images.md), [export decks and PDFs](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/guides/export-decks.md), [export animations](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/guides/export-animations.md), [share and publish](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/guides/share-and-publish.md), [portfolios](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/guides/portfolio.md), [recurring design jobs](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/guides/recurring-jobs.md).
 - **Reference:** [tools](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/reference/tools.md), [prompts and commands](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/reference/prompts-and-commands.md), [CLI](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/reference/cli.md), [settings and environment variables](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/reference/settings-and-env.md), [artifact manifest](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/reference/artifact-manifest.md), [hosted server](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/reference/remote-server.md).
 - **Help:** [troubleshooting](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/troubleshooting.md), [privacy policy](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/legal/privacy.md), [terms](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/legal/terms.md).
 - **Automation:** [social media pipeline](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/automation/social-pipeline.md).

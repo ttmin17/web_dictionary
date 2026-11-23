@@ -18,7 +18,7 @@ status: active
 quality_percentile: 61
 selection_reason: quality_percentile
 first_seen: 2026-02-25T21:54:05
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: NVIDIA/skills
@@ -26,19 +26,19 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 4012
-  last_commit: 2026-11-15T23:08:27Z
-  stars_delta_7d: 105
+  stars: 4119
+  last_commit: 2026-11-20T21:00:07Z
+  stars_delta_7d: 107
   stars_growth_pct: 2.7
-  trending_score: 107.82
-  rank_current: 82
-  rank_delta: 14
+  trending_score: 109.85
+  rank_current: 84
+  rank_delta: -2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3735
     - 3870
     - 3907
     - 4012
+    - 4119
 language: en
 needs_keys: false
 prerequisites: []
@@ -46,7 +46,7 @@ readme_source:
   repo: NVIDIA/skills
   path: plugins/nvidia-skills/skills/nvidia-skill-finder/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:16:36.873Z
+  fetched_at: 2026-11-23T10:33:21.679Z
   truncated: false
 type: agent_skill
 skill:

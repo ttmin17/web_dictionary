@@ -14,10 +14,10 @@ tags:
   - claude
   - claude-code
 status: active
-quality_percentile: 97
+quality_percentile: 96
 selection_reason: quality_percentile
 first_seen: 2026-11-02
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: affaan-m/ECC
@@ -25,17 +25,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 304047
-  last_commit: 2026-11-16T04:55:46Z
-  stars_delta_7d: 4190
-  stars_growth_pct: 1.4
-  trending_score: 4248.55
+  stars: 309233
+  last_commit: 2026-11-23T04:55:48Z
+  stars_delta_7d: 5186
+  stars_growth_pct: 1.7
+  trending_score: 5274.46
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 289072
     - 297571
     - 299857
     - 304047
+    - 309233
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: affaan-m/ECC
   path: pi/core/skills/agent-harness-construction/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:15:39.273Z
+  fetched_at: 2026-11-23T10:32:26.345Z
   truncated: false
 type: agent_skill
 skill:
@@ -121,6 +121,32 @@ Track:
 - retries per task
 - pass@1 and pass@3
 - cost per successful task
+
+## Verify The Work Product
+
+Define a narrow completion check before the worker starts. Keep queue selection,
+session hosting, action selection, and result validation separate so different
+tools and models can share the same contract.
+
+ECC's opt-in [verified work-item flow](https://github.com/affaan-m/ECC/blob/main/docs/architecture/verified-work-item-outcomes.md)
+registers a deterministic artifact check and records failed and successful
+attempts. Start with the `harness-adapter-documentation/v1` validator for adapter
+matrix documentation. Repair the artifact after a failed check, then verify it
+again. A manual `done` status is not evidence that a validator passed.
+
+From an ECC checkout, set `ECC_SESSION_ID` to an existing session ID in the same
+state database, then use a new work-item ID:
+
+```bash
+node scripts/work-items.js upsert adapter-docs --title 'Check adapter matrix' \
+  --repo-root "$PWD" --verify harness-adapter-documentation/v1 \
+  --artifact docs/architecture/harness-adapter-compliance.md
+node scripts/work-items.js claim adapter-docs --owner docs-worker --as agent --session-id "$ECC_SESSION_ID"
+node scripts/work-items.js verify adapter-docs --json
+```
+
+Compact models can eventually choose or repair tool calls through these same
+interfaces; the current flow does not train models or automate those repairs.
 
 ## Anti-Patterns
 

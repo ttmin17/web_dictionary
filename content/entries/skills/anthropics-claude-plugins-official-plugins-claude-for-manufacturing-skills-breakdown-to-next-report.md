@@ -16,7 +16,7 @@ status: active
 quality_percentile: 99
 selection_reason: official_vendor
 first_seen: 2026-11-16
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: anthropics/claude-plugins-official
@@ -24,17 +24,17 @@ source:
   official_vendor: true
   license: Apache-2.0
 signals:
-  stars: 47414
-  last_commit: 2026-11-16T07:42:22Z
-  stars_delta_7d: 892
-  stars_growth_pct: 1.9
-  trending_score: 909.1
+  stars: 48017
+  last_commit: 2026-11-23T07:31:38Z
+  stars_delta_7d: 603
+  stars_growth_pct: 1.3
+  trending_score: 610.67
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 44625
     - 46193
     - 46522
     - 47414
+    - 48017
 language: en
 needs_keys: false
 prerequisites: []
@@ -42,7 +42,7 @@ readme_source:
   repo: anthropics/claude-plugins-official
   path: plugins/claude-for-manufacturing/skills/breakdown-to-next-report/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:15:53.998Z
+  fetched_at: 2026-11-23T10:32:40.778Z
   truncated: false
 type: agent_skill
 skill:

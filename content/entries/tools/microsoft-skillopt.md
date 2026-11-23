@@ -16,26 +16,26 @@ status: active
 quality_percentile: 98
 selection_reason: official_vendor
 first_seen: 2026-10-26
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: microsoft/SkillOpt
   official_vendor: true
   license: MIT
 signals:
-  stars: 19096
-  last_commit: 2026-11-10T20:10:50Z
-  stars_delta_7d: 141
-  stars_growth_pct: 0.7
-  trending_score: 142.05
-  rank_current: 45
-  rank_delta: 11
+  stars: 19190
+  last_commit: 2026-11-21T09:25:30Z
+  stars_delta_7d: 94
+  stars_growth_pct: 0.5
+  trending_score: 94.46
+  rank_current: 56
+  rank_delta: -11
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 18681
     - 18906
     - 18955
     - 19096
+    - 19190
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: microsoft/SkillOpt
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:16:23.697Z
+  fetched_at: 2026-11-23T10:33:01.854Z
   truncated: false
 type: agent_tool
 tool:

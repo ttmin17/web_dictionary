@@ -14,10 +14,10 @@ tags:
   - computer-automation
   - computer-use
 status: active
-quality_percentile: 74
+quality_percentile: 72
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: simular-ai/Agent-S
@@ -25,19 +25,19 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 12982
-  last_commit: 2026-11-13T23:59:56Z
-  stars_delta_7d: 70
-  stars_growth_pct: 0.5
-  trending_score: 70.38
-  rank_current: 93
-  rank_delta: 9
+  stars: 13023
+  last_commit: 2026-11-23T09:15:08Z
+  stars_delta_7d: 41
+  stars_growth_pct: 0.3
+  trending_score: 41.13
+  rank_current: 99
+  rank_delta: -6
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 12742
     - 12880
     - 12912
     - 12982
+    - 13023
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: simular-ai/Agent-S
   path: integrations/openclaw/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:16:45.984Z
+  fetched_at: 2026-11-23T10:33:43.768Z
   truncated: false
 type: agent_skill
 skill:

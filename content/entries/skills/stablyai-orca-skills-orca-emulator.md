@@ -15,10 +15,10 @@ tags:
   - automation
   - bot
 status: active
-quality_percentile: 64
+quality_percentile: 63
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: stablyai/orca
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 126156
-  last_commit: 2026-11-16T09:11:48Z
-  stars_delta_7d: 6423
-  stars_growth_pct: 5.4
-  trending_score: 6767.56
+  stars: 133739
+  last_commit: 2026-11-23T10:28:17Z
+  stars_delta_7d: 7583
+  stars_growth_pct: 6
+  trending_score: 8038.8
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 106220
     - 116163
     - 119733
     - 126156
+    - 133739
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: stablyai/orca
   path: skills/orca-emulator/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:15:38.047Z
+  fetched_at: 2026-11-23T10:32:24.368Z
   truncated: false
 type: agent_skill
 skill:

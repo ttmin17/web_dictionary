@@ -16,10 +16,10 @@ tags:
   - claude
   - claude-code
 status: active
-quality_percentile: 97
+quality_percentile: 96
 selection_reason: quality_percentile
 first_seen: 2026-11-02
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: affaan-m/ECC
@@ -27,17 +27,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 304047
-  last_commit: 2026-11-16T04:55:46Z
-  stars_delta_7d: 4190
-  stars_growth_pct: 1.4
-  trending_score: 4248.55
+  stars: 309233
+  last_commit: 2026-11-23T04:55:48Z
+  stars_delta_7d: 5186
+  stars_growth_pct: 1.7
+  trending_score: 5274.46
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 289072
     - 297571
     - 299857
     - 304047
+    - 309233
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: affaan-m/ECC
   path: pi/core/skills/accessibility/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:15:39.273Z
+  fetched_at: 2026-11-23T10:32:26.345Z
   truncated: false
 type: agent_skill
 skill:
@@ -134,7 +134,7 @@ flowchart TD
 | **Primary Label**  | `aria-label` / `<label>` | `.accessibilityLabel()`              | `contentDescription`                                        |
 | **Secondary Hint** | `aria-describedby`       | `.accessibilityHint()`               | `Modifier.semantics { stateDescription = ... }`             |
 | **Action Role**    | `role="button"`          | `.accessibilityAddTraits(.isButton)` | `Modifier.semantics { role = Role.Button }`                 |
-| **Live Updates**   | `aria-live="polite"`     | `.accessibilityLiveRegion(.polite)`  | `Modifier.semantics { liveRegion = LiveRegionMode.Polite }` |
+| **Live Updates**   | `aria-live="polite"`     | `AccessibilityNotification.Announcement(...).post()` (iOS 17+, `.low` priority) | `Modifier.semantics { liveRegion = LiveRegionMode.Polite }` |
 
 ## Examples
 
@@ -159,6 +159,22 @@ Button(action: deleteItem) {
 .accessibilityLabel("Delete item")
 .accessibilityHint("Permanently removes this item from your list")
 .accessibilityAddTraits(.isButton)
+```
+
+### iOS 17+: Announce a Status Update
+
+Keep the status visible in the UI. After a save succeeds, post one low-priority announcement from the completion handler so VoiceOver can read it after its current speech without moving focus.
+
+```swift
+import Accessibility
+import Foundation
+
+@available(iOS 17.0, *)
+func announceSaveCompleted() {
+    var message = AttributedString("Changes saved.")
+    message.accessibilitySpeechAnnouncementPriority = .low
+    AccessibilityNotification.Announcement(message).post()
+}
 ```
 
 ### Android: Accessible Toggle

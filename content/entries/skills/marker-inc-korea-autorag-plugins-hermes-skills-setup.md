@@ -17,7 +17,7 @@ status: active
 quality_percentile: 81
 selection_reason: quality_percentile
 first_seen: 2026-11-16
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: Marker-Inc-Korea/AutoRAG
@@ -25,14 +25,15 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 5874
-  last_commit: 2026-11-14T16:48:55Z
-  stars_delta_7d: 39
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 6239
+  last_commit: 2026-11-23T09:54:37Z
+  stars_delta_7d: 365
+  stars_growth_pct: 6.2
+  trending_score: 387.68
+  velocity_source: snapshot_delta
   sparkline_4w:
     - 5874
+    - 6239
 language: en
 needs_keys: false
 prerequisites: []
@@ -40,7 +41,7 @@ readme_source:
   repo: Marker-Inc-Korea/AutoRAG
   path: plugins/hermes/skills/setup/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:15:10.332Z
+  fetched_at: 2026-11-23T10:31:54.638Z
   truncated: false
 type: agent_skill
 skill:
@@ -180,7 +181,7 @@ Probe each one (all read-only):
 | Slack | `slacrawl` | `~/.slacrawl/slacrawl.db`; id: `sqlite3 -readonly ~/.slacrawl/slacrawl.db "select id from workspaces"` | `"slack": {"instanceId": "default", "connector": {"syncSource": "wiretap", "workspace": "<id>"}}` |
 | Discord | `discrawl` | `discrawl status` shows `guilds` > 0; id: `discrawl --json sql "select id,name from guilds"` | `"discord": {"type": "discord", "instanceId": "<name>", "connector": {"guildId": "<id>"}}` |
 | WhatsApp | `wacrawl` | `~/.wacrawl/wacrawl.db` | `"whatsapp": {"instanceId": "default", "connector": {}}` |
-| KakaoTalk, email, others | `lazykatok`, `mailcrawl`, ... | run `CLI setup --format json`; connect only entries whose state is not `skipped` | entry shape in `docs/datasource-skills.md` |
+| KakaoTalk, email, others | `lazykatok`, `mailcrawl`, ... | run `CLI setup --format json`; connect only entries whose state is not `skipped` | entry shape in `docs/datasources/overview.md` |
 
 `CLI setup --format json` also reports `skipped` with a reason (`missing <cli>
 binary`, `native store is not present`); trust it over your own guess.

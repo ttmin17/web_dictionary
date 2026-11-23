@@ -16,26 +16,26 @@ status: active
 quality_percentile: 85
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: atilaahmettaner/tradingview-mcp
   official_vendor: false
   license: MIT
 signals:
-  stars: 5295
-  last_commit: 2026-11-15T13:20:34Z
-  stars_delta_7d: 51
-  stars_growth_pct: 1
-  trending_score: 51.5
-  rank_current: 44
-  rank_delta: -8
+  stars: 5329
+  last_commit: 2026-11-20T19:05:01Z
+  stars_delta_7d: 34
+  stars_growth_pct: 0.6
+  trending_score: 34.22
+  rank_current: 57
+  rank_delta: -13
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 5138
     - 5215
     - 5244
     - 5295
+    - 5329
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: atilaahmettaner/tradingview-mcp
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:15:08.261Z
+  fetched_at: 2026-11-23T10:31:54.810Z
   truncated: false
 type: mcp_server
 launch:
@@ -75,6 +75,8 @@ Backtesting + live sentiment + Yahoo Finance + 39 technical-analysis tools — t
   <a href="https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=TradingMCP&connectorUrl=https%3A%2F%2Fmcp.tradingmcp.ai%2Fmcp"><img src="https://img.shields.io/badge/Add_to-Claude-D97757?style=for-the-badge&logo=claude&logoColor=white" alt="Add TradingMCP to Claude" height="32"></a>
   &nbsp;
   <a href="https://tradingmcp.ai/connect?utm_source=github&utm_medium=readme&utm_content=add_to_cursor#cursor"><img src="https://img.shields.io/badge/Add_to-Cursor-1d1e1b?style=for-the-badge&logo=cursor&logoColor=white" alt="Add TradingMCP to Cursor" height="32"></a>
+  <br>
+  <b>Starts at $9/month, 14-day money-back guarantee.</b>
   <br>
   <sub>One click opens Claude's connector dialog with TradingMCP filled in; sign in with the email you subscribe with. Other apps: <a href="https://tradingmcp.ai/connect?utm_source=github&utm_medium=readme&utm_content=connect_other">tradingmcp.ai/connect</a></sub>
 </p>

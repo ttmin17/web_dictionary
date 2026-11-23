@@ -1,8 +1,8 @@
 ---
 slug: johannesjo-parallel-code
 name: parallel-code
-tagline: Run Claude Code, Codex, and Gemini side by side — each in      its own
-  git worktree
+tagline: Run Claude Code, Codex, Copilot and other agent CLIs in parallel
+  worktrees, then check what each one did before you merge.
 summary: Ten agents. Ten branches. One afternoon.
 categories:
   - coding-agents
@@ -12,24 +12,27 @@ tags:
   - ai-tools
   - claude-code
 status: active
-quality_percentile: 41
+quality_percentile: 42
 selection_reason: quality_percentile
 first_seen: 2026-11-16
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: johannesjo/parallel-code
   official_vendor: false
   license: MIT
 signals:
-  stars: 1091
-  last_commit: 2026-11-16T09:09:27Z
-  stars_delta_7d: 28
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 1105
+  last_commit: 2026-11-21T15:36:21Z
+  stars_delta_7d: 14
+  stars_growth_pct: 1.3
+  trending_score: 14.18
+  rank_current: 107
+  rank_delta: null
+  velocity_source: snapshot_delta
   sparkline_4w:
     - 1091
+    - 1105
 language: en
 needs_keys: false
 prerequisites:
@@ -38,7 +41,7 @@ readme_source:
   repo: johannesjo/parallel-code
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:16:54.093Z
+  fetched_at: 2026-11-23T10:34:10.821Z
   truncated: false
 type: agent_tool
 tool:
@@ -68,8 +71,8 @@ tool:
 </p>
 
 <p align="center">
-  Dispatch AI coding agents in parallel, each in its own worktree.<br>
-  Review the diffs, merge the wins, toss the rest.
+  Run coding agents from any vendor in their own worktrees.<br>
+  See what each one changed and what was checked, then choose what ships.
 </p>
 
 <p align="center">
@@ -178,7 +181,7 @@ Phone access uses port `8777` in development (`npm run dev`) and `7777` in the i
 Each feature is described in [docs/features.md](https://github.com/johannesjo/parallel-code/blob/main/docs/features.md).
 
 - **Review** — inline review comments, a guided tour of the changes, confidence ratings from a separate reviewer model, per-file test coverage, before-and-after screenshots of UI changes, and tours that explain a plan or a file
-- **Planning** — a Kanban project plan kept in `KANBAN.md`, agents that start and manage their own subtasks, an arena that runs one prompt with two to four agents to compare, a mind map and the agent's live reasoning graph, a live Markdown canvas, notes, and short task briefs
+- **Planning** — a Kanban project plan kept in `KANBAN.md`, agents that start and manage their own subtasks, an arena that runs one prompt with two to four agents to compare, a mind map and the agent's live reasoning graph, a live Markdown canvas, and notes
 - **Running code** — shell terminals per task, a browser preview of your local app, per-project Docker sandboxes (not for Antigravity), direct mode without a worktree, folders without git, and importing existing worktrees
 - **Phone** — a phone UI in any mobile browser, an Android app, and notifications when a task needs you. See [docs/phone.md](https://github.com/johannesjo/parallel-code/blob/main/docs/phone.md)
 - **Integrations** — PR CI status notifications, [Super Productivity](https://super-productivity.com) time tracking (an open-source to-do list and time tracker by the same developer), and a choice of model for code Q&A

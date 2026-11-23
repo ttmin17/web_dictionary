@@ -13,29 +13,29 @@ tags:
   - ai-development
   - ai-development-tools
 status: active
-quality_percentile: 57
+quality_percentile: 51
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: frankbria/ralph-claude-code
   official_vendor: false
   license: MIT
 signals:
-  stars: 9733
+  stars: 9739
   last_commit: 2026-11-14T02:33:08Z
-  stars_delta_7d: 12
+  stars_delta_7d: 6
   stars_growth_pct: 0.1
-  trending_score: 12.01
-  rank_current: 115
-  rank_delta: 14
+  trending_score: 6
+  rank_current: 128
+  rank_delta: -13
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 9715
     - 9720
     - 9721
     - 9733
+    - 9739
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: frankbria/ralph-claude-code
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:16:11.751Z
+  fetched_at: 2026-11-23T10:32:57.160Z
   truncated: false
 type: agent_tool
 tool:

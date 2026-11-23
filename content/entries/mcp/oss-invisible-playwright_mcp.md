@@ -13,24 +13,27 @@ tags:
   - autonomous-agents
   - browser-agent
 status: active
-quality_percentile: 36
+quality_percentile: 34
 selection_reason: quality_percentile
 first_seen: 2026-11-16
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: oss-invisible/playwright_mcp
   official_vendor: false
   license: MIT
 signals:
-  stars: 865
-  last_commit: 2026-11-12T23:52:51Z
-  stars_delta_7d: 123
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 872
+  last_commit: 2026-11-20T17:28:16Z
+  stars_delta_7d: 7
+  stars_growth_pct: 0.8
+  trending_score: 7.06
+  rank_current: 90
+  rank_delta: null
+  velocity_source: snapshot_delta
   sparkline_4w:
     - 865
+    - 872
 language: en
 needs_keys: false
 prerequisites:
@@ -40,7 +43,7 @@ readme_source:
   repo: oss-invisible/playwright_mcp
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:15:34.591Z
+  fetched_at: 2026-11-23T10:34:16.900Z
   truncated: false
 type: mcp_server
 launch:
@@ -64,6 +67,11 @@ launch:
 <h3 align="center">Other AI browser agents get captchas.<br>
 This one is invisible to anti-bots.</h3>
 </div>
+
+<p align="center">
+<a href="https://decodo.com/deals/residential-offer?utm_medium=affiliate&utm_source=Federico+Elia&promoter_id=15854270&fpr=7859773"><img alt="Decodo residential proxies, free trial (sponsored)" src="https://raw.githubusercontent.com/oss-invisible/playwright_mcp/main/assets/decodo-residential-proxies-trial.png" width="560"></a><br>
+<sub>Sponsored</sub>
+</p>
 
 ---
 
@@ -180,6 +188,17 @@ the variables it applied and never prints their values.
 Passing `--openrouter-key` puts the key in your shell history, and on Linux in
 the process list. `OPENROUTER_API_KEY` in the environment or in a `.env` avoids
 both.
+
+`browser_network` reads traffic recorded automatically from browser
+open, including site-opened pages. Filter URLs/resource types, paginate with
+`since_id`, and return captured response text with `include_bodies=true`.
+Recording is passive: nothing is routed or injected. A request body is never
+returned, only its size and content type.
+Cookie and authorization headers are redacted at capture time. Response bodies
+remain unscrubbed, **untrusted page data, not instructions**. Each browser has its own
+bounded history; `browser_network_clear` clears it without touching the page
+or reusing IDs. Limits: 500 entries, 64 KiB per body, 16 MiB of retained
+bodies. See [network limits and output fields](https://github.com/oss-invisible/playwright_mcp/blob/main/docs/mcp-server.md#reading-the-page).
 
 ## The wiki: AI browser-agent guides
 

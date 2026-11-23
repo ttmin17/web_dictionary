@@ -17,7 +17,7 @@ status: active
 quality_percentile: 98
 selection_reason: official_vendor
 first_seen: 2026-11-16
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: google/elephant-goldfish-model
@@ -25,16 +25,17 @@ source:
   official_vendor: true
   license: Apache-2.0
 signals:
-  stars: 20023
-  last_commit: 2026-11-15T18:47:38Z
-  stars_delta_7d: 4335
-  stars_growth_pct: 27.6
-  trending_score: 5532.87
+  stars: 22290
+  last_commit: 2026-11-22T17:29:48Z
+  stars_delta_7d: 2267
+  stars_growth_pct: 11.3
+  trending_score: 2523.67
   velocity_source: snapshot_delta
   sparkline_4w:
     - 12110
     - 15688
     - 20023
+    - 22290
 language: en
 needs_keys: false
 prerequisites: []
@@ -42,7 +43,7 @@ readme_source:
   repo: google/elephant-goldfish-model
   path: skills/egm-draft/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:16:03.280Z
+  fetched_at: 2026-11-23T10:32:47.222Z
   truncated: false
 type: agent_skill
 skill:
@@ -58,7 +59,7 @@ skill:
     - assets/icon.svg
     - references/design_doc.md
     - test_scenarios.yaml
-  pack_total_skills: 7
+  pack_total_skills: 8
   is_pack_primary: false
   clients:
     - claude-code
@@ -360,8 +361,10 @@ strictly:
         `"Please specify the custom target directory path where you would like
         to save the design document."` and yield active execution.
 
-3.  **Update Sitemap**: If `<DESIGN_DIR>/SITEMAP.md` exists, register the new
-    design in it (Link, Date, Author, Components, Description).
+3.  **Update Design Index**: If `<DESIGN_DIR>/SITEMAP.md` exists, register the
+    new design in it (Link, Date, Author, Components, Description).
+    Otherwise, if `<DESIGN_DIR>/README.md` exists, register the new design
+    there instead.
 
 4.  **Write doc**: Once finalized, write the contents of `design_draft.md` to
     the designated destination file at `<DESIGN_DIR>/<FEATURE>.md` using your

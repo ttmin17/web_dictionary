@@ -15,25 +15,26 @@ status: active
 quality_percentile: 34
 selection_reason: quality_percentile
 first_seen: 2026-11-02
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: desplega-ai/agent-swarm
   official_vendor: false
   license: MIT
 signals:
-  stars: 1059
-  last_commit: 2026-11-16T07:15:58Z
-  stars_delta_7d: 29
-  stars_growth_pct: 2.8
-  trending_score: 29.82
-  rank_current: 57
-  rank_delta: -15
+  stars: 1105
+  last_commit: 2026-11-23T10:24:46Z
+  stars_delta_7d: 46
+  stars_growth_pct: 4.3
+  trending_score: 48
+  rank_current: 44
+  rank_delta: 13
   velocity_source: snapshot_delta
   sparkline_4w:
     - 1008
     - 1030
     - 1059
+    - 1105
 language: en
 needs_keys: false
 prerequisites:
@@ -42,7 +43,7 @@ readme_source:
   repo: desplega-ai/agent-swarm
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:16:54.112Z
+  fetched_at: 2026-11-23T10:34:10.908Z
   truncated: false
 type: mcp_server
 launch:
@@ -182,9 +183,26 @@ AgentMail archives verified inbound deliveries before acknowledging them and ret
 
 - [Getting started](https://docs.agent-swarm.dev/docs/getting-started) · [Architecture](https://docs.agent-swarm.dev/docs/architecture/overview) · [Playbooks](https://docs.agent-swarm.dev/docs/playbooks) · [CLI](https://docs.agent-swarm.dev/docs/reference/cli) · [API reference](https://docs.agent-swarm.dev/docs/api-reference)
 - [Orchestration patterns](https://github.com/desplega-ai/agent-swarm/blob/main/docs/orchestration-patterns.md) — Five patterns for delegating, fanning out, gating on humans, retrying, and persisting multi-step agent work
+- [TypeScript SDK](https://github.com/desplega-ai/agent-swarm/blob/main/packages/agent-swarm-sdk/README.md): `npm i @desplega.ai/agent-swarm-sdk`, a typed client that sends a task and waits for its result
 - [Agent templates](https://templates.agent-swarm.dev)
 - [Public ranking](https://docs.agent-swarm.dev/docs/reference/telemetry#public-ranking): opt in with **Get ranked** (Settings → Configuration → Branding) to rank your install by tokens used on [agent-swarm.dev/ranking](https://agent-swarm.dev/ranking). It shows at the next hourly refresh. Token totals are public and exact; telemetry, the organization name and website must be set.
 - Help: [contact@desplega.sh](mailto:contact@desplega.sh) · [Discord](https://discord.gg/KZgfyyDVZa)
+
+## Slack theme
+
+These Slack custom themes come from the Hive design tokens in [`apps/ui/src/styles/globals.css`](https://github.com/desplega-ai/agent-swarm/blob/main/apps/ui/src/styles/globals.css). Paste one via Slack **Preferences → Themes → Custom theme**.
+
+Hive dark:
+
+```
+#18181B,#27272A,#FE9A00,#09090B,#27272A,#FAFAFA,#00C951,#FF6467
+```
+
+Hive light:
+
+```
+#FAFAFA,#F4F4F5,#BB4D00,#FAFAFA,#F4F4F5,#09090B,#00BC7D,#E7000B
+```
 
 ## Contributing
 

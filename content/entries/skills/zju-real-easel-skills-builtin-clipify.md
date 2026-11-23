@@ -19,7 +19,7 @@ status: active
 quality_percentile: 91
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: ZJU-REAL/Easel
@@ -27,17 +27,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 4719
-  last_commit: 2026-11-15T18:07:22Z
-  stars_delta_7d: 190
-  stars_growth_pct: 4.2
-  trending_score: 197.97
+  stars: 4857
+  last_commit: 2026-11-17T12:23:00Z
+  stars_delta_7d: 138
+  stars_growth_pct: 2.9
+  trending_score: 142.04
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 4090
     - 4437
     - 4529
     - 4719
+    - 4857
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: ZJU-REAL/Easel
   path: skills/builtin/clipify/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:16:18.534Z
+  fetched_at: 2026-11-23T10:33:01.476Z
   truncated: false
 type: agent_skill
 skill:

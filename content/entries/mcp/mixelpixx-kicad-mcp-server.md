@@ -13,24 +13,27 @@ tags:
   - electronics
   - hardware
 status: active
-quality_percentile: 81
+quality_percentile: 84
 selection_reason: quality_percentile
 first_seen: 2026-11-16
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: mixelpixx/KiCAD-MCP-Server
   official_vendor: false
   license: MIT
 signals:
-  stars: 3374
-  last_commit: 2026-11-16T03:08:27Z
-  stars_delta_7d: 41
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 3502
+  last_commit: 2026-11-22T15:25:30Z
+  stars_delta_7d: 128
+  stars_growth_pct: 3.8
+  trending_score: 132.86
+  rank_current: 23
+  rank_delta: null
+  velocity_source: snapshot_delta
   sparkline_4w:
     - 3374
+    - 3502
 language: en
 needs_keys: false
 prerequisites:
@@ -39,7 +42,7 @@ readme_source:
   repo: mixelpixx/KiCAD-MCP-Server
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:15:12.389Z
+  fetched_at: 2026-11-23T10:31:56.016Z
   truncated: true
 type: mcp_server
 launch:
@@ -96,8 +99,8 @@ The [Model Context Protocol](https://modelcontextprotocol.io/) is an open standa
 
 **Key Capabilities:**
 
-- 257 tools registered, every one of them indexed for keyword discovery
-- 257 tools across 20 categories with JSON Schema validation
+- 261 tools registered, every one of them indexed for keyword discovery
+- 261 tools across 21 categories with JSON Schema validation
 - Keyword tool discovery via `search_tools` / `get_category_tools`
 - Optional toolboxes: start with a 37-tool core and open the rest by category,
   to save context and stay under client tool limits
@@ -798,10 +801,10 @@ instead of guessing:
 
 - **33 core tools** that `search_tools` surfaces first, covering the
   operations nearly every session needs
-- **20 categories** (board, component, export, drc, schematic, library,
+- **21 categories** (board, component, export, drc, schematic, library,
   symbol_library, symbol_pins, schematic_hierarchy, schematic_layout,
   schematic_batch, routing, autoroute, validation, parts-registry, digikey,
-  gui-driver, footprint, import, jlcpcb)
+  gui-driver, footprint, import, jlcpcb, variants)
 - **Discovery tools**:
   - `list_tool_categories` - Browse all available categories
   - `get_category_tools` - View tools in a specific category
@@ -929,11 +932,13 @@ Access project state without executing tools:
 
 ## Available Tools
 
-The server exposes every tool directly, so your assistant can call any of them without a discovery step -- just ask for what you want to accomplish. All **257 tools** are also indexed into 20 functional categories, so `search_tools` and `get_category_tools` can find one by keyword, and each category doubles as a [toolbox](#toolboxes).
+The server exposes every tool directly, so your assistant can call any of them without a discovery step -- just ask for what you want to accomplish. All **261 tools** are also indexed into 21 functional categories, so `search_tools` and `get_category_tools` can find one by keyword, and each category doubles as a [toolbox](#toolboxes).
 
 The lists below are a curated tour of the most useful tools, not the full set.
-For the complete, generated reference of all 257 tools -- including how each one
+For the complete, generated reference of all 261 tools -- including how each one
 is discovered -- see [Tool Inventory](https://github.com/mixelpixx/KiCAD-MCP-Server/blob/main/docs/TOOL_INVENTORY.md).
+For a worked example of per-variant DNP, field overrides and BOM export, see
+[KiCad 10 design variants](https://github.com/mixelpixx/KiCAD-MCP-Server/blob/main/docs/DESIGN_VARIANTS.md).
 
 ### Project Management (12 tools)
 
@@ -964,7 +969,7 @@ is discovered -- see [Tool Inventory](https://github.com/mixelpixx/KiCAD-MCP-Ser
 - `list_graphics` / `update_graphic` / `delete_graphic` - Inspect and edit drawing items
 - `import_svg_logo` - Import SVG file as PCB silkscreen polygons
 
-### Component Management (28 tools)
+### Component Management (27 tools)
 
 - `place_component` - Place single component with footprint
 - `move_component` - Reposition existing component
@@ -973,9 +978,8 @@ is discovered -- see [Tool Inventory](https://github.com/mixelpixx/KiCAD-MCP-Ser
 - `edit_component` - Modify component properties
 - `find_component` - Search by reference or value
 - `get_component_properties` - Query component details
-- `add_component_annotation` - Add annotation/comment
 - `group_components` - Group multiple components
-- `replace_component` - Replace with different footprint
+- `replace_component` - Swap a footprint and value (alias of `edit_component`)
 - `get_component_pads` - Get all pad information
 - `get_component_list` - List all placed components
 - `get_pad_position` - Get precise pad position

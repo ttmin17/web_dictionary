@@ -16,10 +16,10 @@ tags:
   - claude-code-commands
   - claude-skills
 status: active
-quality_percentile: 95
+quality_percentile: 94
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: davepoon/buildwithclaude
@@ -27,17 +27,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 3752
-  last_commit: 2026-11-16T03:44:41Z
-  stars_delta_7d: 19
-  stars_growth_pct: 0.5
-  trending_score: 19.1
+  stars: 3790
+  last_commit: 2026-11-23T00:06:46Z
+  stars_delta_7d: 38
+  stars_growth_pct: 1
+  trending_score: 38.38
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3678
     - 3725
     - 3733
     - 3752
+    - 3790
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: davepoon/buildwithclaude
   path: plugins/all-skills/skills/apify-product-lookup/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:15:16.252Z
+  fetched_at: 2026-11-23T10:32:00.323Z
   truncated: false
 type: agent_skill
 skill:

@@ -15,10 +15,10 @@ tags:
   - claude-code
   - codex
 status: active
-quality_percentile: 71
+quality_percentile: 70
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: addyosmani/agent-skills
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 118091
-  last_commit: 2026-11-14T04:33:56Z
-  stars_delta_7d: 3804
-  stars_growth_pct: 3.3
-  trending_score: 3930.61
+  stars: 119887
+  last_commit: 2026-11-18T20:06:38Z
+  stars_delta_7d: 1796
+  stars_growth_pct: 1.5
+  trending_score: 1823.31
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 110580
     - 113397
     - 114287
     - 118091
+    - 119887
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: addyosmani/agent-skills
   path: skills/code-review-and-quality/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:15:42.863Z
+  fetched_at: 2026-11-23T10:32:30.620Z
   truncated: false
 type: agent_skill
 skill:
@@ -267,6 +267,8 @@ Check the author's verification story:
 - Are there screenshots for UI changes?
 - Is there a before/after comparison?
 ```
+
+Before you run tests or probes yourself, confirm the checkout is clean and on the reviewed ref (`git status --short` is empty and `git rev-parse HEAD` matches the PR head), and name that ref in the review. A working copy can hold uncommitted edits from another session, so evidence from it may describe code that is not in the change.
 
 ## Multi-Model Review Pattern
 

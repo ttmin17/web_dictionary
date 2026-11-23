@@ -14,10 +14,10 @@ tags:
   - claude-code
   - claude-skills
 status: active
-quality_percentile: 71
+quality_percentile: 70
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: Egonex-AI/Understand-Anything
@@ -25,17 +25,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 92775
-  last_commit: 2026-11-15T12:10:30Z
-  stars_delta_7d: 1117
-  stars_growth_pct: 1.2
-  trending_score: 1130.61
+  stars: 93735
+  last_commit: 2026-11-23T07:16:05Z
+  stars_delta_7d: 960
+  stars_growth_pct: 1
+  trending_score: 969.93
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 88302
     - 90862
     - 91658
     - 92775
+    - 93735
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: Egonex-AI/Understand-Anything
   path: understand-anything-plugin/skills/understand/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:15:41.194Z
+  fetched_at: 2026-11-23T10:32:28.015Z
   truncated: true
 type: agent_skill
 skill:
@@ -621,6 +621,35 @@ All four fields (`id`, `name`, `description`, `nodeIds`) are required.
 >
 > Maintain the same layer names and IDs where possible. Only add/remove layers if the file structure has materially changed.
 
+### Phase 4.5 — NAME CONTAINERS
+
+Run this step right after Phase 4, only when Phase 4 ran. Skip it when no layer has at least 8 file-level nodes.
+
+The dashboard groups the files of a layer into boxes. When folders give no useful grouping, it labels the boxes "Cluster A", "Cluster B". This step lets an agent name those groups.
+
+1. Use the `container-namer` agent definition (at `agents/container-namer.md`). Append `$LANGUAGE_DIRECTIVE` to its prompt.
+2. Dispatch it with the layers that have at least 8 file-level nodes:
+
+> Name the file groups of these layers.
+> Write output to: `$UA_DIR/intermediate/container-labels.json`
+>
+> Layers:
+> ```json
+> [list of {id, name, description, nodes: [{id, name, filePath, summary, tags}]} — file-level nodes only]
+> ```
+>
+> Edges between the nodes of the same layer:
+> ```json
+> [list of {source, target, type} — both ends in the same layer]
+> ```
+
+3. Read `$UA_DIR/intermediate/container-labels.json`. For each entry, find the layer with the same `layerId` and set `layer.containerLabels` to its `labels` array. Drop labels whose `nodeIds` are not in the merged node set. Drop labels with an empty name or fewer than two remaining `nodeIds`.
+4. If the file is missing or is not valid JSON, continue without labels. The dashboard then keeps its default "Cluster X" names. This step must never stop the analysis.
+
+`containerLabels` is optional. Each label is `{ "name": string, "nodeIds": string[] }`. The dashboard matches a label to a derived box by member overlap, not by ID, so a label still applies when a few files move.
+
+For incremental updates, existing `containerLabels` stay on their layer. Re-run this step only when Phase 4 re-ran.
+
 ---
 
 ## Phase 5 — TOUR
@@ -894,41 +923,5 @@ If the script exits non-zero, read stderr, fix the script, and retry once.
 If `--review` IS in `$ARGUMENTS`, dispatch the LLM graph-reviewer subagent as follows:
 
 Dispatch a subagent using the `graph-reviewer` agent definition (at `agents/graph-reviewer.md`). Append the following additional context:
-
-> **Additional context from main session:**
->
-> Phase 1 scan results (file inventory):
-> ```json
-> [list of {path, sizeLines} from scan-result.json]
-> ```
->
-> Phase warnings/errors accumulated during analysis:
-> - [list any batch failures, skipped files, or warnings from Phases 2-5]
->
-> Cross-validate: every file in the scan inventory should have a corresponding node in the graph (node types may vary: `file:`, `config:`, `document:`, `service:`, `pipeline:`, `table:`, `schema:`, `resource:`, `endpoint:`). Flag any missing files. Also flag any graph nodes whose `filePath` doesn't appear in the scan inventory.
-
-Pass these parameters in the dispatch prompt:
-
-> Validate the knowledge graph at `$UA_DIR/intermediate/assembled-graph.json`.
-> Project root: `$PROJECT_ROOT`
-> Read the file and validate it for completeness and correctness.
-> Write output to: `$UA_DIR/intermediate/review.json`
-
----
-
-4. Read `$UA_DIR/intermediate/review.json`.
-
-5. **If `issues` array is non-empty:**
-   - Review the `issues` list
-   - Apply automated fixes where possible:
-     - Remove edges with dangling references
-     - Fill missing required fields with sensible defaults (e.g., empty `tags` -> `["untagged"]`, empty `summary` -> `"No summary available"`)
-     - Remove nodes with invalid types
-   - Re-run the final graph validation after automated fixes
-   - If critical issues remain after one fix attempt, save the graph anyway but include the warnings in the final report and mark dashboard auto-launch as skipped
-
-6. **If `issues` array is empty:** Proceed to Phase 7.
-
----
 
 *(README truncated for display. [Read the full README on GitHub](https://github.com/Egonex-AI/Understand-Anything)).*

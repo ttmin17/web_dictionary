@@ -14,10 +14,10 @@ tags:
   - agent-skills
   - ai-coding
 status: active
-quality_percentile: 62
+quality_percentile: 61
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: mvschwarz/openrig
@@ -25,17 +25,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 8867
-  last_commit: 2026-11-16T09:10:00Z
-  stars_delta_7d: 93
-  stars_growth_pct: 1.1
-  trending_score: 93.99
+  stars: 8953
+  last_commit: 2026-11-23T09:59:08Z
+  stars_delta_7d: 86
+  stars_growth_pct: 1
+  trending_score: 86.83
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 8198
     - 8648
     - 8774
     - 8867
+    - 8953
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: mvschwarz/openrig
   path: packages/daemon/assets/plugins/openrig-core/skills/mission-slice-sop/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:16:32.394Z
+  fetched_at: 2026-11-23T10:33:11.045Z
   truncated: false
 type: agent_skill
 skill:
@@ -166,6 +166,6 @@ is likely a harness suggestion or typed, from where the cursor is and whether th
 ## Moment-of-truth checklist
 
 - **Starting a slice?** → do you know what it's for and what done looks like? mockups attached (UI slices)? **Are you on the light path?** (You are, unless the mission owner assigned the overlay.)
-- **Finishing a slice?** → does `PROOF.md` say what you actually verified, by effect, including what is NOT covered? `PROGRESS.md` updated? mission `NOTES.md` refreshed? handed off via `rig queue handoff`?
+- **Finishing a slice?** → does `PROOF.md` say what you actually verified, by effect, including what is NOT covered? `PROGRESS.md` updated? mission `NOTES.md` refreshed? To close a delivered slice in place without moving the slice or its `proof/` directory (accepted judgments still require unchanged item text, policy, and cited evidence bytes), run `rig scope slice close <slice> --in-place --reason delivered` (moving to `closed/` remains the default when `--in-place` is omitted). Handed off via `rig queue handoff`?
 - **Compacting?** → file your state in mission `NOTES.md`; on restore, read it plus the active slice's `SPEC.md`, `PROGRESS.md`, and `PROOF.md`.
 - **Starting on a mission?** → read mission `SPEC.md`, `NOTES.md`, and the conventions SSOT.

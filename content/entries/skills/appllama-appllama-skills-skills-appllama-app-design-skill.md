@@ -9,11 +9,16 @@ summary: Never design a screen from imagination when you can study how top apps
   of hours of design iteration and A/B testing. Your first move on any...
 categories:
   - media-creative
+tags:
+  - agent-skills
+  - ai-agents
+  - claude
+  - claude-code
 status: active
-quality_percentile: 33
+quality_percentile: 64
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-10-14T14:55:21.336Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: Appllama/appllama-skills
@@ -21,15 +26,14 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 2796
-  last_commit: 2026-09-06T09:01:39Z
-  stars_delta_7d: 49
+  stars: 5639
+  last_commit: 2026-11-21T04:50:38Z
+  stars_delta_7d: 377
   stars_growth_pct: 0
   trending_score: 0
   velocity_source: age_velocity
   sparkline_4w:
-    - 2796
-    - 2796
+    - 5639
 language: en
 needs_keys: false
 prerequisites: []
@@ -37,7 +41,7 @@ readme_source:
   repo: Appllama/appllama-skills
   path: skills/appllama-app-design-skill/SKILL.md
   branch: main
-  fetched_at: 2026-10-14T14:55:05.698Z
+  fetched_at: 2026-11-23T10:32:06.028Z
   truncated: false
 type: agent_skill
 skill:
@@ -61,7 +65,13 @@ skill:
     - references/native-controls.md
     - references/performance.md
     - references/simulator-loop.md
-tags: []
+  pack_total_skills: 2
+  is_pack_primary: true
+  clients:
+    - claude-code
+    - codex
+    - antigravity
+  pack_slug: appllama-appllama-skills
 ---
 
 # Appllama App Design Skill

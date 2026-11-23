@@ -16,7 +16,7 @@ status: active
 quality_percentile: 80
 selection_reason: quality_percentile
 first_seen: 2026-11-16
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: milind-soni/OpenMausBot
@@ -24,16 +24,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 23784
-  last_commit: 2026-11-16T09:07:36Z
-  stars_delta_7d: 4789
-  stars_growth_pct: 25.2
-  trending_score: 5996.4
+  stars: 27013
+  last_commit: 2026-11-23T10:28:08Z
+  stars_delta_7d: 3229
+  stars_growth_pct: 13.6
+  trending_score: 3667.38
   velocity_source: snapshot_delta
   sparkline_4w:
     - 12583
     - 18995
     - 23784
+    - 27013
 language: en
 needs_keys: false
 prerequisites: []
@@ -41,7 +42,7 @@ readme_source:
   repo: milind-soni/OpenMausBot
   path: skills/publish-to-netlify/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:16:03.198Z
+  fetched_at: 2026-11-23T10:32:42.696Z
   truncated: false
 type: agent_skill
 skill:
@@ -56,7 +57,7 @@ skill:
     - deploy.mjs
     - manifest.json
     - site-record.md
-  pack_total_skills: 6
+  pack_total_skills: 7
   is_pack_primary: false
   clients:
     - claude-code
@@ -82,8 +83,8 @@ Publish only when the person asks. If they only asked you to build something, sh
 
 ## Before anything goes out
 
-- A published link is public: anyone who has it can open it, and there is no sign-in for visitors. Say so the first
-  time you publish for a person.
+- A published link is public: anyone who has it can open it, with no sign-in. Say so the first time you publish for a
+  person. A site is private only when they ask for that, or when their Netlify team won't let it be opened.
 - Never publish secrets, keys, private files, memory or notes, anything from another person's chat, or a team's
   private data. A page's code is readable by every visitor, so nothing secret goes in it either.
 - If the content looks personal or internal (names with contact details, customer lists, money, health, staff or
@@ -189,6 +190,9 @@ Give the call an 8-minute `timeout`: a new site's first deploy can take Netlify 
   Netlify, so it may be taken. Without it Netlify picks a name.
 - `--project <folder>` when the project folder is not the current one. `--draft` publishes a preview at its own
   address and leaves the live site as it is.
+- Sites are public by default: once a deploy is ready, the site is opened to anyone with the link, even where their
+  Netlify team keeps new sites private (a draft never changes it). Pass `--keep-private` only when the person asks for
+  a private site: it is remembered for later runs, and `--make-public` alone undoes it when they ask.
 - It never uploads dotfiles and dot folders (`.env`, `.git`, `.openmausbot-secrets`, the site record),
   `node_modules`, env files, keys or certificates, or links to files elsewhere, and it stops if any file contains the
   token. The answer lists what it left out under `skipped`.
@@ -199,11 +203,9 @@ It prints one line of JSON:
 
 - `"ok": true`, `"state": "ready"`, `"live": true`: Netlify processed the deploy and the link answered. Reply with the
   link (`url`), what you published in one or two lines, and that the link is public.
-- `"access": "private"`: the site is deployed, but the link asks for a Netlify login. New Netlify accounts keep every
-  site visible to the account's own team only. This is not a failure. Give the link, say that right now only people
-  signed in to their Netlify team can open it, and ask whether to open it to anyone with the link. Run
-  `node "<root>/deploy.mjs" --make-public --token-file <the secret file's path>` only after they say yes; it changes
-  that one site and checks the link again.
+- `"access": "private"`: deployed, not a failure; only people signed in to their Netlify team can open it.
+  `privateReason` `person`: as they asked. Otherwise pass on the `message` (`team`: their team's setting keeps it
+  private; `protected`: it may have a password) and where it says the setting is. Change nothing else on their account.
 - `live` false with `"liveStatus": 200`: the link answers, but not as a web page (`contentType` is not `text/html`),
   so a browser would show the page's source. Say so; don't call it published.
 - `"pending": true` (`state` is `processing` or similar): Netlify is still working on it. It is not live yet and it

@@ -16,26 +16,26 @@ status: active
 quality_percentile: 53
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: vibheksoni/stealth-browser-mcp
   official_vendor: false
   license: MIT
 signals:
-  stars: 3366
-  last_commit: 2026-11-09T14:04:20Z
-  stars_delta_7d: 14
-  stars_growth_pct: 0.4
-  trending_score: 14.06
-  rank_current: 79
-  rank_delta: -29
+  stars: 3387
+  last_commit: 2026-11-20T05:36:46Z
+  stars_delta_7d: 21
+  stars_growth_pct: 0.6
+  trending_score: 21.13
+  rank_current: 66
+  rank_delta: 13
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3281
     - 3335
     - 3352
     - 3366
+    - 3387
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: vibheksoni/stealth-browser-mcp
   path: README.md
   branch: master
-  fetched_at: 2026-11-16T09:15:16.378Z
+  fetched_at: 2026-11-23T10:31:56.052Z
   truncated: false
 type: mcp_server
 launch:
@@ -153,6 +153,8 @@ Navigate Cloudflare challenges, anti-bot checks, and login walls with real Chrom
 - **Cross-platform** - Windows, macOS, Linux, Docker, and CI environments with automatic browser/platform detection.
 - **Browser support** - Chrome, Chromium, and Microsoft Edge with automatic executable discovery.
 - **Clean MCP integration** - Works through standard MCP clients without custom brokers.
+
+Want the story behind it? Read [How I built stealth-browser-mcp](https://opendoors.wtf/blog/stealth-browser-mcp/) on my blog.
 
 ---
 

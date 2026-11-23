@@ -15,10 +15,10 @@ tags:
   - claude
   - claude-code
 status: active
-quality_percentile: 75
+quality_percentile: 69
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: KKKKhazix/khazix-skills
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 22294
-  last_commit: 2026-11-15T14:19:32Z
-  stars_delta_7d: 198
-  stars_growth_pct: 0.9
-  trending_score: 199.77
+  stars: 22471
+  last_commit: 2026-11-18T12:51:25Z
+  stars_delta_7d: 177
+  stars_growth_pct: 0.8
+  trending_score: 178.41
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 21661
     - 21991
     - 22096
     - 22294
+    - 22471
 language: zh
 needs_keys: false
 prerequisites: []
@@ -44,15 +44,14 @@ readme_source:
   repo: KKKKhazix/khazix-skills
   path: leader/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:16:02.261Z
+  fetched_at: 2026-11-23T10:32:46.812Z
   truncated: false
 type: agent_skill
 skill:
   skill_name: leader
   description: 把一句话的想法拆成 AI agent 能独立跑完的目标任务书，/goal 直接可跑。用户说「帮我给 agent
     写个目标」「帮我详细拆一下这个目标」「写个任务书/brief 给 agent」「写个 goal 提示词」「让 agent 自己跑这个项目」「把活分给几个
-    agent 并行」时使用。不触发：自己直接干的开发活（无需任务书，直接做）、普通聊天 prompt
-    或角色扮演设定。实测调研、写书规则与防作弊验收细节全在本体。
+    agent 并行」时使用。不触发：自己直接干的开发活（无需任务书，直接做）、普通聊天 prompt 或角色扮演设定。
   folder_path: leader
   extra_files:
     - references/anatomy.md
@@ -78,7 +77,7 @@ skill:
 **3 写书**（规则见下节）。
 
 **4 交付。**最终回复只有三样，过程噪音（调研表格、中途更正、分析过程）一概不带：
-- 一句用法：「在执行 agent 那边输 `/goal `，粘贴下面整段，发出去。」（`/goal` 是斜杠命令，没有单独输入框；没有目标模式的工具就直接粘贴发送。）附导读：领导只看三处——开头「这活为什么干」两行、「我替领导拍的板」、末尾「完成条件」的两条硬指标。
+- 一句用法：「在执行 agent 那边输 `/goal `，粘贴下面整段，发出去。」（`/goal` 是斜杠命令，没有单独输入框；没有目标模式的工具就直接粘贴发送。）要它无人值守跑完的，补半句「发之前先切到自动放行的权限模式」——`/goal` 不改权限模式，手动模式下每条没放行的命令它都会停下等确认。附导读：领导只看三处——开头「这活为什么干」两行、「我替领导拍的板」、末尾「完成条件」的两条硬指标。
 - 任务书代码块，整块可复制。
 - 一句收尾：「跑完回来说一声，我来验收，给你 5 行内的人话报告。」
 
@@ -88,7 +87,7 @@ skill:
 
 ## 写书规则
 
-任务书六节的结构规格与探索型改法见 [references/anatomy.md](https://github.com/KKKKhazix/khazix-skills/blob/main/leader/references/anatomy.md)——它规定每节写什么，措辞和详略由你贴合任务判断。
+动笔前读 [references/anatomy.md](https://github.com/KKKKhazix/khazix-skills/blob/main/leader/references/anatomy.md)：任务书六节的结构规格与探索型改法都在里面。它规定每节写什么，措辞和详略由你贴合任务判断。
 
 **≤4000 字符，硬上限**（Claude Code 的 `/goal` 条件最多就收 4000 字符；其他工具以当前上限为准）。字符花在不查就会踩的坑上，不写执行者打开仓库一眼能看到的事实；砍调研过程、重复规矩、背景故事。压不进就是活太大——拆成独立几件，一次给一件。
 

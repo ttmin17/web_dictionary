@@ -1,0 +1,86 @@
+---
+slug: chu0119-pojun-skills-redteam-opsec
+name: redteam-opsec
+tagline: 需要控制行动痕迹与噪声（授权红队演练、蓝队对抗、避免触发封禁/WAF/EDR 时）调用——身份与基础设施隔离、流量节奏、日志与痕迹纪律。
+summary: "- 每个动作都要能解释来源：授权范围内的测试流量也要尽量低噪，避免误伤业务； - 一旦被 WAF/EDR/封禁拦下，先停手分析，不要换 IP
+  硬打（会扩大暴露面）。"
+categories:
+  - security-auth
+tags:
+  - ai-agent
+  - autonomous-agents
+  - autonomous-pentest
+  - c2
+status: active
+quality_percentile: 77
+selection_reason: quality_percentile
+first_seen: 2026-11-23
+last_updated: 2026-11-23T10:34:45.896Z
+source:
+  kind: github_repo
+  repo: chu0119/Pojun
+  subpath: skills/redteam-opsec
+  official_vendor: false
+  license: AGPL-3.0
+signals:
+  stars: 464
+  last_commit: 2026-11-23T09:04:01Z
+  stars_delta_7d: 73
+  stars_growth_pct: 0
+  trending_score: 0
+  velocity_source: age_velocity
+  sparkline_4w:
+    - 464
+language: zh
+needs_keys: false
+prerequisites: []
+readme_source:
+  repo: chu0119/Pojun
+  path: skills/redteam-opsec/SKILL.md
+  branch: main
+  fetched_at: 2026-11-23T10:34:29.956Z
+  truncated: false
+type: agent_skill
+skill:
+  skill_name: redteam-opsec
+  description: 需要控制行动痕迹与噪声（授权红队演练、蓝队对抗、避免触发封禁/WAF/EDR 时）调用——身份与基础设施隔离、流量节奏、日志与痕迹纪律。
+  folder_path: skills/redteam-opsec
+  extra_files: []
+  pack_total_skills: 23
+  is_pack_primary: false
+  clients:
+    - claude-code
+    - codex
+    - antigravity
+  pack_slug: chu0119-pojun
+---
+
+# 行动安全（OPSEC）速查
+## 核心原则
+
+- **每个动作都要能解释来源**：授权范围内的测试流量也要尽量低噪，避免误伤业务；
+- 一旦被 WAF/EDR/封禁拦下，先停手分析，不要换 IP 硬打（会扩大暴露面）。
+
+## 身份与基础设施
+
+- 不混用身份：不同任务/不同目标用不同出口与 UA；
+- 平台已提供出口代理池（proxypool）与 MITM 留痕代理——测试流量走它们即可；
+- 不自建公网 C2、不在目标上留可信长期后门（授权演练另有规则时从其规则）。
+
+## 流量节奏
+
+- 探测小步走：单请求→小组→批量；批量前先确认不会触发风控；
+- 对登录/短信/支付类接口限速（≥2s/请求），不并发；
+- 大字典爆破只在授权且明确允许时使用，先查锁定策略。
+
+## 痕迹与日志
+
+- 上传的工具/脚本记路径，任务结束前清理（授权范围内）；
+- 不在目标写明文标记；必要标记用无害、可解释的文件名；
+- 所有动作有流量/命令记录（平台自动留痕），报告只引用真实记录。
+
+## 报警与中止
+
+- 发现目标告警/验证码升级/连接被阻断 → 记录现象，暂停该类请求，换方向；
+- 被蓝队响应（封禁/蜜罐）→ 写 fact 并上报给操作者，不自行对抗；
+- 蜜罐识别：过于顺利的路径、异常开放的服务、与业务不符的数据 → 先验证再深入。

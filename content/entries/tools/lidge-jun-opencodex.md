@@ -15,29 +15,29 @@ tags:
   - anthropic
   - chatgpt
 status: active
-quality_percentile: 70
+quality_percentile: 69
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: lidge-jun/opencodex
   official_vendor: false
   license: MIT
 signals:
-  stars: 18588
-  last_commit: 2026-11-16T09:05:03Z
-  stars_delta_7d: 277
-  stars_growth_pct: 1.5
-  trending_score: 281.19
-  rank_current: 26
-  rank_delta: 18
+  stars: 18721
+  last_commit: 2026-11-22T11:17:47Z
+  stars_delta_7d: 133
+  stars_growth_pct: 0.7
+  trending_score: 133.95
+  rank_current: 43
+  rank_delta: -17
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 17906
     - 18228
     - 18311
     - 18588
+    - 18721
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: lidge-jun/opencodex
   path: README.md
   branch: dev
-  fetched_at: 2026-11-16T09:16:03.507Z
+  fetched_at: 2026-11-23T10:32:47.428Z
   truncated: false
 type: agent_tool
 tool:
@@ -374,7 +374,7 @@ see the [installation docs](https://opencodex.me/getting-started/installation/).
 
 OpenCodex tracks process-retained state in the categories below. Each has a documented bound:
 
-- **14 retained stores** (request log, debug rings, image cache, model cache, vision
+- **15 retained stores** (request log, debug rings, image cache, model cache, vision
   descriptions, cursor blobs, responses continuation, etc.) are byte-accounted and
   evicted by the app-owned memory budget (default 256 MiB), except the native control replay
   store, which is pinned and never evicted.

@@ -16,29 +16,29 @@ tags:
   - anthropic
   - claude
 status: active
-quality_percentile: 48
+quality_percentile: 44
 selection_reason: quality_percentile
 first_seen: 2025-11-29T16:49:53
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: marc-shade/world-intel-mcp
   official_vendor: false
   license: MIT
 signals:
-  stars: 1079
+  stars: 1086
   last_commit: 2026-10-18T19:44:29Z
-  stars_delta_7d: 13
-  stars_growth_pct: 1.2
-  trending_score: 13.16
-  rank_current: 80
-  rank_delta: 8
+  stars_delta_7d: 7
+  stars_growth_pct: 0.6
+  trending_score: 7.05
+  rank_current: 91
+  rank_delta: -11
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1035
     - 1062
     - 1066
     - 1079
+    - 1086
 language: en
 needs_keys: false
 prerequisites:
@@ -48,7 +48,7 @@ readme_source:
   repo: marc-shade/world-intel-mcp
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:15:34.356Z
+  fetched_at: 2026-11-23T10:32:21.233Z
   truncated: true
 type: mcp_server
 launch:

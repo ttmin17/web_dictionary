@@ -17,26 +17,26 @@ status: active
 quality_percentile: 33
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: autonomous-ai/openharness
   official_vendor: false
   license: MIT
 signals:
-  stars: 1496
-  last_commit: 2026-11-16T08:58:47Z
-  stars_delta_7d: 49
-  stars_growth_pct: 3.4
-  trending_score: 50.66
-  rank_current: 46
-  rank_delta: 1
+  stars: 1528
+  last_commit: 2026-11-23T10:25:17Z
+  stars_delta_7d: 32
+  stars_growth_pct: 2.1
+  trending_score: 32.68
+  rank_current: 59
+  rank_delta: -13
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1369
     - 1428
     - 1447
     - 1496
+    - 1528
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: autonomous-ai/openharness
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:17:08.253Z
+  fetched_at: 2026-11-23T10:34:30.928Z
   truncated: false
 type: mcp_server
 launch:
@@ -71,7 +71,7 @@ launch:
 </p>
 
 <p align="center">
-  <a href="https://harness.autonomous.ai/desktop?utm_source=github&utm_medium=readme"><b>Download</b></a> ·
+  <a href="https://harness.autonomous.ai/download?utm_source=github&utm_medium=readme"><b>Download</b></a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="#beyond-code">Beyond code</a> ·
   <a href="#domain-specific-harnesses-dsh">Harnesses</a> ·
@@ -179,7 +179,7 @@ The [architecture guide](https://github.com/autonomous-ai/openharness/blob/main/
 
 ## Get started
 
-**[Download the app](https://harness.autonomous.ai/desktop?utm_source=github&utm_medium=readme)** for macOS or Linux.
+**[Download the app](https://harness.autonomous.ai/download?utm_source=github&utm_medium=readme)** for macOS or Linux.
 
 Add a machine. Run this on it, then **Machines → Link Machine** in the app:
 

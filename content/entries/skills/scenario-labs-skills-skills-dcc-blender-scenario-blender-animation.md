@@ -15,10 +15,10 @@ tags:
   - ai-agents
   - ai-art
 status: active
-quality_percentile: 72
+quality_percentile: 75
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: scenario-labs/skills
@@ -26,19 +26,19 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 3826
-  last_commit: 2026-11-16T08:23:53Z
-  stars_delta_7d: 258
-  stars_growth_pct: 7.2
-  trending_score: 276.66
-  rank_current: 56
-  rank_delta: -40
+  stars: 3987
+  last_commit: 2026-11-23T08:18:15Z
+  stars_delta_7d: 161
+  stars_growth_pct: 4.2
+  trending_score: 167.77
+  rank_current: 68
+  rank_delta: -12
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1139
     - 2778
     - 3568
     - 3826
+    - 3987
 language: en
 needs_keys: false
 prerequisites: []
@@ -46,7 +46,7 @@ readme_source:
   repo: scenario-labs/skills
   path: skills/dcc/blender/scenario-blender-animation/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:15:28.161Z
+  fetched_at: 2026-11-23T10:32:15.314Z
   truncated: false
 type: agent_skill
 skill:
@@ -179,10 +179,10 @@ images, one-object `bouncing_ball`; API in procedures.md, tested on 5.2.1) and
    Keys an engine or capture app reads by name (ARKit, visemes): scenario-blender-rigging's
    `shape_report` before keying. GATE: `transitions` meets those counts; accents clearly fewer than
    syllables.
-8. **Polish.** `foot_slip` under 1 mm, `lowest_point` for penetration, `rotation_flips` empty
-   (`fix_rotation_flips`), `limb_extension` under 0.99 wherever the leg should stay bent, smears 1
-   frame (Pablo), burst spacing only now (Raymond), subdivision on. GATE: critique.md rubric passes
-   on the final playblast, onion skin and graph image.
+8. **Polish.** `foot_slip` under 1 mm (dense keys: `foot_contacts`, P19), `lowest_point` for
+   penetration, `rotation_flips` empty (`fix_rotation_flips`), `limb_extension` under 0.99 wherever
+   the leg should stay bent, smears 1 frame (Pablo), burst spacing only now (Raymond), subdivision
+   on. GATE: critique.md rubric passes on the final playblast, onion skin and graph image.
 
 **Variants.** Bouncing ball (P16, P18):
 `bouncing_ball(obj=ANIM_ball, first_apex=-3, fit=False, ...)` keys ONE object: exact parabolas under

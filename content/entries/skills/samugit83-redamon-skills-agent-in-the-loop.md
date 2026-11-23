@@ -16,10 +16,10 @@ tags:
   - ai-pentesting
   - autonomous-agents
 status: active
-quality_percentile: 94
+quality_percentile: 93
 selection_reason: quality_percentile
 first_seen: 2026-11-05
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: samugit83/redamon
@@ -27,17 +27,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 3411
-  last_commit: 2026-11-14T15:34:14Z
-  stars_delta_7d: 71
-  stars_growth_pct: 2.1
-  trending_score: 72.51
+  stars: 3473
+  last_commit: 2026-11-19T19:03:15Z
+  stars_delta_7d: 62
+  stars_growth_pct: 1.8
+  trending_score: 63.13
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3214
     - 3298
     - 3340
     - 3411
+    - 3473
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: samugit83/redamon
   path: skills/agent-in-the-loop/SKILL.md
   branch: master
-  fetched_at: 2026-11-16T09:17:02.508Z
+  fetched_at: 2026-11-23T10:34:22.961Z
   truncated: false
 type: agent_skill
 skill:
@@ -62,7 +62,7 @@ skill:
     LOOP_STATUS handling in the chat drawer.
   folder_path: skills/agent-in-the-loop
   extra_files: []
-  pack_total_skills: 18
+  pack_total_skills: 20
   is_pack_primary: false
   clients:
     - claude-code

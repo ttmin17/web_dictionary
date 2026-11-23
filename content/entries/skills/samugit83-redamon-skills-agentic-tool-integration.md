@@ -14,10 +14,10 @@ tags:
   - ai-pentesting
   - autonomous-agents
 status: active
-quality_percentile: 94
+quality_percentile: 93
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: samugit83/redamon
@@ -25,17 +25,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 3411
-  last_commit: 2026-11-14T15:34:14Z
-  stars_delta_7d: 71
-  stars_growth_pct: 2.1
-  trending_score: 72.51
+  stars: 3473
+  last_commit: 2026-11-19T19:03:15Z
+  stars_delta_7d: 62
+  stars_growth_pct: 1.8
+  trending_score: 63.13
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3214
     - 3298
     - 3340
     - 3411
+    - 3473
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: samugit83/redamon
   path: skills/agentic-tool-integration/SKILL.md
   branch: master
-  fetched_at: 2026-11-16T09:17:02.508Z
+  fetched_at: 2026-11-23T10:34:22.961Z
   truncated: false
 type: agent_skill
 skill:
@@ -59,7 +59,7 @@ skill:
     agentic/project_settings.py, or a new MCP server in mcp/servers/.
   folder_path: skills/agentic-tool-integration
   extra_files: []
-  pack_total_skills: 18
+  pack_total_skills: 20
   is_pack_primary: false
   clients:
     - claude-code
@@ -98,6 +98,13 @@ new attack *skill* (not a tool), use `builtin-agent-skill`.
   has hardcoded `if`/`elif` dispatch. A Type D (API) tool or an MCP tool needing
   key injection MUST add an `elif`; without it the tool is registered but never
   dispatched. MCP tools with no key injection go through the `else` branch automatically.
+- **NEVER store a tool's API key on a manager or on `PhaseAwareToolExecutor`.** Both
+  are built once and shared by every run of every owner, so a stored key is spent by
+  the next run of anyone (RBAC T17). Read it per call from the run's own settings:
+  `_call_key('<tool>')` / `run_key_rotator()` over `run_user_settings()` in
+  [agentic/tools.py](https://github.com/samugit83/redamon/blob/master/skills/agentic-tool-integration/../../agentic/tools.py); `_apply_project_settings()` writes no
+  credential. [test_run_credentials_isolation.py](https://github.com/samugit83/redamon/blob/master/skills/agentic-tool-integration/../../agentic/tests/test_run_credentials_isolation.py)
+  fails a manager that takes or holds a key.
 - **NEVER edit `execute_tool_node.py` without mirroring it in `execute_plan_node.py`.**
   [execute_tool_node.py](https://github.com/samugit83/redamon/blob/master/skills/agentic-tool-integration/../../agentic/orchestrator_helpers/nodes/execute_tool_node.py)
   (single tool) and [execute_plan_node.py](https://github.com/samugit83/redamon/blob/master/skills/agentic-tool-integration/../../agentic/orchestrator_helpers/nodes/execute_plan_node.py)
@@ -131,9 +138,9 @@ new attack *skill* (not a tool), use `builtin-agent-skill`.
 | Type | Use when | Core files beyond the registry |
 | --- | --- | --- |
 | **A** kali_shell | tool is in Kali, 300s timeout OK, no parsing | Dockerfile + `kali_shell` description only (no registry entry) |
-| **B** MCP tool on existing server | CLI tool, custom timeout/parsing, fire-and-forget | `@mcp.tool()` in an existing `mcp/servers/*.py` (auto-discovered) |
-| **C** new MCP server | stateful/interactive, own port | new `mcp/servers/*_server.py` + `SERVERS` in [run_servers.py](https://github.com/samugit83/redamon/blob/master/skills/agentic-tool-integration/../../mcp/servers/run_servers.py) + URL in `MCPToolsManager` |
-| **D** API/HTTP tool | external API, key-gated | `ToolManager` class + `elif` dispatch in `tools.py` + orchestrator key hot-reload |
+| **B** MCP tool on existing server | CLI tool, custom timeout/parsing, fire-and-forget | `@mcp.tool()` in an existing `mcp/servers/*.py` (auto-discovered) + its name in `SYSTEM_MCP_TOOL_NAMES` in `tools.py` |
+| **C** new MCP server | stateful/interactive, own port | new `mcp/servers/*_server.py` + `SERVERS` in [run_servers.py](https://github.com/samugit83/redamon/blob/master/skills/agentic-tool-integration/../../mcp/servers/run_servers.py) + an `MCPServer` entry in `_build_system_mcp_servers()` in [tools.py](https://github.com/samugit83/redamon/blob/master/skills/agentic-tool-integration/../../agentic/tools.py) |
+| **D** API/HTTP tool | external API, key-gated | keyless `ToolManager` class built in `_setup_tools()` ([orchestrator.py](https://github.com/samugit83/redamon/blob/master/skills/agentic-tool-integration/../../agentic/orchestrator.py)) + `_SEARCH_KEY_FIELDS` entry + `elif` dispatch in `tools.py`; the key is read per call |
 
 Naming is uniform across every layer: MCP fn / registry key / phase-map key =
 `execute_<tool>`; Prisma field `camelCase`; Python setting `SCREAMING_SNAKE`; DB

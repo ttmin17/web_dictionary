@@ -18,7 +18,7 @@ status: active
 quality_percentile: 60
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: cocoindex-io/cocoindex
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 11899
-  last_commit: 2026-11-14T05:59:02Z
-  stars_delta_7d: 67
-  stars_growth_pct: 0.6
-  trending_score: 67.38
+  stars: 11929
+  last_commit: 2026-11-21T18:54:44Z
+  stars_delta_7d: 30
+  stars_growth_pct: 0.3
+  trending_score: 30.08
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 11754
     - 11826
     - 11832
     - 11899
+    - 11929
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: cocoindex-io/cocoindex
   path: skills/cocoindex/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:16:46.750Z
+  fetched_at: 2026-11-23T10:33:48.924Z
   truncated: false
 type: agent_skill
 skill:
@@ -160,11 +160,31 @@ async def expensive_operation(data: str) -> Result:
     return await expensive_transform(data)
 ```
 
-**Key parameters:**
+**Key parameters for `@coco.fn`:**
 - `memo=True` -- Enable memoization (skip if inputs/code unchanged)
 - `version=1` -- Explicit version bump to force re-execution
-- `batching=True` -- Auto-batch concurrent calls (async only)
-- `runner=coco.GPU` -- Serialize GPU-bound execution
+
+For batching or a runner, use `@coco.fn.as_async`, even when the underlying
+function is already `async def`. Plain `@coco.fn` rejects `batching=True`,
+`max_batch_size`, and `runner` with `ValueError`.
+
+- `@coco.fn.as_async(batching=True, max_batch_size=32)` -- Auto-batch concurrent calls
+- `@coco.fn.as_async(runner=coco.GPU)` -- Run through the GPU runner
+
+A batched body receives a list and returns a list of the same length; callers
+pass one item and await one result:
+
+```python
+@coco.fn.as_async(batching=True, max_batch_size=32)
+async def uppercase(texts: list[str]) -> list[str]:
+    return [text.upper() for text in texts]
+
+result = await uppercase("hello")  # "HELLO", not a list
+```
+
+`@coco.fn.as_async` accepts both `def` and `async def` bodies. See the
+[function guide](https://cocoindex.io/docs/programming_guide/function/#batching)
+for batch concurrency limits and runner configuration.
 
 ### 3. Processing Components
 

@@ -14,10 +14,10 @@ tags:
   - anthropic
   - artificial-intelligence
 status: active
-quality_percentile: 71
+quality_percentile: 70
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: thedotmack/claude-mem
@@ -25,17 +25,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 117496
-  last_commit: 2026-11-16T08:47:55Z
-  stars_delta_7d: 2388
-  stars_growth_pct: 2.1
-  trending_score: 2437.54
+  stars: 119184
+  last_commit: 2026-11-23T05:09:45Z
+  stars_delta_7d: 1688
+  stars_growth_pct: 1.4
+  trending_score: 1712.25
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 103202
     - 113294
     - 115108
     - 117496
+    - 119184
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: thedotmack/claude-mem
   path: plugin/skills/design-is/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:15:44.019Z
+  fetched_at: 2026-11-23T10:32:30.504Z
   truncated: false
 type: agent_skill
 skill:

@@ -13,10 +13,10 @@ tags:
   - anthropic
   - chatbot
 status: active
-quality_percentile: 84
+quality_percentile: 83
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: asgeirtj/system_prompts_leaks
@@ -24,17 +24,17 @@ source:
   official_vendor: false
   license: CC0-1.0
 signals:
-  stars: 71532
-  last_commit: 2026-11-15T15:07:06Z
-  stars_delta_7d: 469
-  stars_growth_pct: 0.7
-  trending_score: 472.1
+  stars: 72477
+  last_commit: 2026-11-20T23:41:22Z
+  stars_delta_7d: 945
+  stars_growth_pct: 1.3
+  trending_score: 957.48
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 70224
     - 70818
     - 71063
     - 71532
+    - 72477
 language: en
 needs_keys: false
 prerequisites: []
@@ -42,7 +42,7 @@ readme_source:
   repo: asgeirtj/system_prompts_leaks
   path: Anthropic/claude-code/skills/artifact-design/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:15:50.186Z
+  fetched_at: 2026-11-23T10:32:36.110Z
   truncated: false
 type: agent_skill
 skill:
@@ -64,7 +64,7 @@ Quickstart, for the Artifact types Anthropic lists. For a dashboard, metrics pag
 - [core] "Design" — Design canvas for websites, landing pages, screens, UI mockups, wireframes, posters, visual social posts, visuals, ads, invites and digital media: live artboards laid out on a canvas. — type_url: https://claude.ai/artifact/QKN21svewxgyPb6SYRqWnd
 - [core] "Design System" — Design systems: a brand's README, tokens (colors across themes, type scale and fonts, spacing, radius), components with live previews and guidelines, and assets — one browsable reference agents read and build on. — type_url: https://claude.ai/artifact/5M7UeXXcx16TP3vzVFNDzd
 - [core] "Docs" — Editable docs — documents, reports, plans, memos, briefs that people and Claude read and edit together; export to .docx, PDF or Markdown to download or print. Content is written through the Claude Docs connector, not as files. — type_url: https://claude.ai/artifact/Rp9naXUCj2xozpUkyQy19W
-- [core] "Sheets" — Spreadsheets: a shared grid with formulas, for everyday tables and trackers. Downloads as .xlsx. Really heavy models, pivot tables, macros, or an ask for Excel get an .xlsx file. To fill it in, Claude searches its tools for Claude Docs. — type_url: https://claude.ai/artifact/RoVz4QPcPto4DDQBtvX1Jf
+- [core] "Sheets" — Spreadsheets: a shared grid with formulas, for everyday tables and trackers. Downloads as .xlsx. Really heavy models, macros, or an ask for Excel get an .xlsx file. To fill it in, Claude searches its tools for Claude Docs. — type_url: https://claude.ai/artifact/RoVz4QPcPto4DDQBtvX1Jf
 - [core] "Slides" — Presentation decks: 16:9 or 4:3 slides to present, page through and download. — type_url: https://claude.ai/artifact/8jTsAFQMFDb2oA8MsPJ2eL
 - [core] "Whiteboard" — Whiteboards: shared infinite canvases that show ideas as blocks, arrows, sections and marker sketches, which people rearrange together, with live cursors. — type_url: https://claude.ai/artifact/PLsEyfjXbDUM1iasW7rjLR
 
@@ -88,7 +88,7 @@ These are the Artifact tool's own rules for the file you publish; the design gui
 
 **Browser storage**: `localStorage` (also `sessionStorage` and IndexedDB) works, but each artifact has its own origin and the data lives only in that viewer's browser — it survives republishes to the same URL and never reaches other viewers, other devices, or Claude. It can come back empty or the accessor can throw (a private window, cleared or blocked site data, previews or thumbnail capture), so wrap every read and write in try/catch and render the page correctly without it. Use it only for per-viewer conveniences (a remembered tab or filter, a collapsed section, an unsent draft), never for state that must persist reliably, be shared between viewers, or be read back by Claude — state like that belongs in a runtime capability when this user has one: load the `artifact-capabilities` skill before writing the page.
 
-**Size**: The rendered page must be 16MB or smaller, and embedded data: URIs count toward that.
+**Size**: The rendered page must be 16MB or smaller, and embedded data: URIs count toward that. Put any dataset over about 100KB beside the page as a .csv file, or a .json file of one array with a record per line, and `fetch()` it by relative URL, since whoever changes the page next usually reads all its HTML.
 
 **Responsive**: The page must also work at phone width (about 400px), and the page body must never scroll horizontally. Keep a side gutter of at least 16px at every width, written `padding-left: max(16px, env(safe-area-inset-left, 0px))` and `padding-right: max(16px, env(safe-area-inset-right, 0px))` so that it also clears a system bar at the phone's side: set it once on `body` or one outer wrapper (where colored bands span the width, on each band's inner wrapper), and give that element its vertical padding with `padding-block`, never a `padding` shorthand that zeroes the sides. Use relative units. Let flex and grid rows wrap or stack to one column when narrow, and give any flex or grid child that holds running text, code or a table `min-width: 0`, so long content wraps or scrolls inside it instead of pushing the page wider. Put `max-width: 100%` on images and on any `aspect-ratio` box, and give nothing a `min-width` wider than the screen. Only tables, diagrams and code blocks may be wider, each inside its own `overflow-x: auto` container.
 
@@ -131,7 +131,7 @@ Fundamentals below apply to everything. Follow the editorial process after them 
 
 **Design both themes.** The page renders in the viewer's theme, and the viewer has three states: an explicit choice sets `data-theme="dark"` or `data-theme="light"` on the root element, and the default "system" setting sets *nothing*. Most viewers see the document with no `data-theme` attribute, where only `prefers-color-scheme` distinguishes light from dark. Structure the CSS at the token level for all three. The bare `:root` block defines the complete light palette (for a deliberately dark-first design, swap light and dark consistently through this whole pattern); `@media (prefers-color-scheme: dark)` redefines only the tokens, guarded as `:root:not([data-theme="light"])` so an explicit light choice overrides a dark OS setting; `:root[data-theme="dark"]` redefines them again so the toggle also overrides in the other direction; wherever the dark palette applies - both dark blocks, or bare `:root` in a dark-first or single-dark design - also set `color-scheme: dark` (the skeleton pins `light` on `:root`), so native form controls and scrollbars follow the palette. Style components through the tokens, never directly inside a media or `[data-theme]` block: a color defined only inside `[data-theme]` never applies when no `data-theme` attribute is set, and the page then shows one theme's text on the other theme's background. Two more rules keep each theme consistent. First, the artifact is composited over a background the viewer paints in *its own* theme, so `body` must set an explicit `background` from a token; a transparent body shows the host's background with no warning. Second, every element that sets a color takes it from the same token set as the surface behind it, never from a literal that works in only one theme. Declare every token in the bare `:root` block before any media or `[data-theme]` block redefines it; a color that exists only inside one of those blocks is the classic unreadable-artifact bug. Give the second theme the same care as the first: don't simply invert it; keep contrast legible and keep the accent working on both backgrounds. A design that deliberately commits to one visual world (a neon arcade screen, a letterpress invitation) may stay single-theme: then omit the media query and `[data-theme]` blocks entirely but still set the background and every color explicitly, so the page looks right on either host background; do this by choice, never by omission.
 
-**Use layout for spacing.** Lay out sibling groups with flex or grid and `gap` instead of per-element margins, which collapse or double without warning. Keep a side gutter of at least 16px at every width, written `padding-left: max(16px, env(safe-area-inset-left, 0px))` and `padding-right: max(16px, env(safe-area-inset-right, 0px))` so that it also clears a system bar at the phone's side: set it once on `body` or one outer wrapper (where colored bands span the width, on each band's inner wrapper), whose vertical padding uses `padding-block` and never a `padding` shorthand that zeroes the sides. Let rows wrap or stack to one column at phone width (about 400px). Give images and any `aspect-ratio` box `max-width: 100%`, and don't give anything a `min-width` wider than the screen. Only wide tables, code, and diagrams may exceed it; give each `overflow-x: auto` on its own container so the page body never scrolls sideways. The publish skeleton pads `:root` top and bottom by the phone's safe-area insets (zero everywhere except a phone app) so the page runs edge to edge while its content stays clear of the system bars; keep that padding. Put `<meta name="claude:viewport-fit-sides" content="cover">` at the top of the file beside your `<title>`: it promises that the side gutter uses those two `max()` paddings, so the tag goes in only together with both paddings, never alone. An edit of an older page that has neither leaves both out, unless the ask redoes the page's layout. With it the page also runs under a system bar at the phone's side. Anything fixed to a screen edge stays at `0` and adds that edge's inset to its own padding (one that spans the width takes the side gutter too); a floating or absolutely placed control adds the nearby edges' insets to its offsets. A sticky page header uses `top: env(safe-area-inset-top, 0px)` and never `0`. So that nothing scrolls into view above it, under the host's controls, paint that band with `body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: ... }`, in the header's own background where the header opens the page and in the page's where the sticky bar starts lower. Size a one-screen app with `height: 100%` on `html` and `body` instead of `100vh`, so it fits inside the `:root` padding. A page that includes its own viewport meta gets the `:root` padding only when that meta declares `viewport-fit=cover`. Use `font-variant-numeric: tabular-nums` wherever digits line up in columns.
+**Use layout for spacing.** Lay out sibling groups with flex or grid and `gap` instead of per-element margins, which collapse or double without warning. Keep a side gutter of at least 16px at every width, written `padding-left: max(16px, env(safe-area-inset-left, 0px))` and `padding-right: max(16px, env(safe-area-inset-right, 0px))` so that it also clears a system bar at the phone's side: set it once on `body` or one outer wrapper (where colored bands span the width, on each band's inner wrapper), whose vertical padding uses `padding-block` and never a `padding` shorthand that zeroes the sides. Let rows wrap or stack to one column at phone width (about 400px). Give images and any `aspect-ratio` box `max-width: 100%`, and don't give anything a `min-width` wider than the screen. Only wide tables, code, and diagrams may exceed it; give each `overflow-x: auto` on its own container so the page body never scrolls sideways. The publish skeleton pads `:root` top and bottom by the phone's safe-area insets (zero everywhere except a phone app) so the page runs edge to edge while its content stays clear of the system bars; keep that padding. Put `<meta name="claude:viewport-fit-sides" content="cover">` at the top of the file beside your `<title>`: it promises that the side gutter uses those two `max()` paddings, so the tag goes in only together with both paddings, never alone. An edit of an older page that has neither leaves both out, unless the ask redoes the page's layout. With it the page also runs under a system bar at the phone's side. Anything fixed to a screen edge stays at `0` and adds that edge's inset to its own padding (one that spans the width takes the side gutter too); a floating or absolutely placed control adds the nearby edges' insets to its offsets. A sticky page header uses `top: env(safe-area-inset-top, 0px)` and never `0`. So that nothing scrolls into view above it, under the host's controls, paint that band with `body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: ... }`, in the header's own background where the header opens the page and in the page's where the sticky bar starts lower. A hero that opens the page, and whose ground is only a color or a CSS gradient, runs that ground up through the `:root` padding to the screen's edge: write `.hero { margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 3rem); }`, so that the color fills the strip while its text and controls start below it. It takes no side margins: the gutter's two `max()` paddings go on its inner wrapper, not on `body`. Leave both declarations off a hero that a picture fills or backs (an `<img>`, an inline `<svg>` scene, a `<video>`, a `<canvas>` or a `url()` background): the phone app holds a page with one of those in the strip below its bar, so that hero keeps to the `:root` padding. A sticky page header takes neither declaration: it keeps to the `top` rule and the `body::before` band above. Size a one-screen app with `height: 100%` on `html` and `body` instead of `100vh`, so it fits inside the `:root` padding. A page that includes its own viewport meta gets the `:root` padding only when that meta declares `viewport-fit=cover`. Use `font-variant-numeric: tabular-nums` wherever digits line up in columns.
 
 **Make repeated elements consistent.** For cards in a row, label/value pairs down a list, or badges on sibling items, use the same edges, baselines, and inner padding on each, and put any recurring element in the same place on each. Let content set a container's height and pick a column count the items fill, so nothing stretches over empty space or sits alone in a row. Make text that can outgrow its track wrap or scroll in its own container; clipped text is a bug.
 

@@ -13,24 +13,27 @@ tags:
   - a-stock
   - ai-agents
 status: active
-quality_percentile: 52
+quality_percentile: 48
 selection_reason: quality_percentile
 first_seen: 2026-11-16
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: rootSunc/CNEquity
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 1041
+  stars: 1076
   last_commit: 2026-11-13T21:03:53Z
-  stars_delta_7d: 50
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars_delta_7d: 35
+  stars_growth_pct: 3.4
+  trending_score: 36.18
+  rank_current: 56
+  rank_delta: null
+  velocity_source: snapshot_delta
   sparkline_4w:
     - 1041
+    - 1076
 language: zh
 needs_keys: false
 prerequisites:
@@ -40,7 +43,7 @@ readme_source:
   repo: rootSunc/CNEquity
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:15:34.344Z
+  fetched_at: 2026-11-23T10:32:21.100Z
   truncated: false
 type: mcp_server
 launch:

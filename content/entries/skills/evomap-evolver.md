@@ -15,10 +15,10 @@ tags:
   - agent-framework
   - agent-protocol
 status: active
-quality_percentile: 82
+quality_percentile: 85
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: EvoMap/evolver
@@ -26,19 +26,19 @@ source:
   official_vendor: false
   license: GPL-3.0
 signals:
-  stars: 8745
-  last_commit: 2026-11-12T06:39:05Z
-  stars_delta_7d: 11
-  stars_growth_pct: 0.1
-  trending_score: 11.01
-  rank_current: 129
-  rank_delta: -13
+  stars: 8749
+  last_commit: 2026-11-21T16:26:22Z
+  stars_delta_7d: 4
+  stars_growth_pct: 0
+  trending_score: 4
+  rank_current: 132
+  rank_delta: -3
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 8702
     - 8722
     - 8734
     - 8745
+    - 8749
 language: en
 needs_keys: false
 prerequisites: []
@@ -46,7 +46,7 @@ readme_source:
   repo: EvoMap/evolver
   path: SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:17:04.131Z
+  fetched_at: 2026-11-23T10:34:23.299Z
   truncated: false
 type: agent_skill
 skill:

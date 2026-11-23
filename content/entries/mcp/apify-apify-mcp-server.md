@@ -9,29 +9,29 @@ categories:
 tags:
   - agents
 status: active
-quality_percentile: 73
+quality_percentile: 71
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: apify/apify-mcp-server
   official_vendor: false
   license: MIT
 signals:
-  stars: 16451
-  last_commit: 2026-11-13T22:31:34Z
-  stars_delta_7d: 1094
-  stars_growth_pct: 7.1
-  trending_score: 1171.93
-  rank_current: 5
-  rank_delta: -3
+  stars: 17503
+  last_commit: 2026-11-23T10:23:49Z
+  stars_delta_7d: 1052
+  stars_growth_pct: 6.4
+  trending_score: 1119.27
+  rank_current: 3
+  rank_delta: 2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 13196
     - 14866
     - 15357
     - 16451
+    - 17503
 language: en
 needs_keys: false
 prerequisites:
@@ -40,7 +40,7 @@ readme_source:
   repo: apify/apify-mcp-server
   path: README.md
   branch: master
-  fetched_at: 2026-11-16T09:15:01.920Z
+  fetched_at: 2026-11-23T10:31:46.504Z
   truncated: false
 type: mcp_server
 launch:
@@ -109,7 +109,7 @@ Your agent searches Apify Store, checks an Actor's input and pricing, runs it, a
 2. Copy the generated configuration, deeplink, or command into your client.
 3. Sign in to Apify in the browser window that opens. If you don't have an account, you can create a free one there.
 
-The hosted endpoint is `https://mcp.apify.com`. If your client can't use OAuth, send your [Apify API token](https://docs.apify.com/integrations/api#api-token) in an `Authorization: Bearer <APIFY_TOKEN>` header instead. Treat the token like a password and keep it out of repositories.
+The hosted endpoint is `https://mcp.apify.com`. If your client can't use OAuth, send your [Apify API token](https://docs.apify.com/integrations/api#api-token) in an `Authorization: Bearer <APIFY_TOKEN>` header instead. Treat the token like a password and keep it out of repositories. [Create a token in Apify Console](https://console.apify.com/settings/integrations) and copy it right after creating it. It is shown only once.
 
 Using a coding agent such as Claude Code, Codex, Cursor, or GitHub Copilot? An [official Apify plugin](https://docs.apify.com/agents/plugins) installs this MCP server together with [Apify agent skills](https://docs.apify.com/agents/skills) in one step.
 
@@ -133,9 +133,14 @@ Claude Code opens the Apify sign-in page the first time it uses the server. To i
 <details>
 <summary><b>ChatGPT</b></summary>
 
-1. Open [ChatGPT Plugins](https://chatgpt.com/plugins), select **+**, then **Add custom MCP server**.
-2. Name it `Apify`, enter `https://mcp.apify.com` as the server URL, and choose **OAuth** authentication.
-3. Review the risk warning, select **I understand and want to continue**, then **Create as a plugin**.
+1. Open [ChatGPT Plugins](https://chatgpt.com/plugins), select **Add** in the top-right corner, then **Add custom MCP server**.
+2. Fill in the form:
+    - **Icon**: upload the [Apify icon](https://mcp.apify.com/images/apify-icon.png).
+    - **Name**: `Apify`
+    - **Description**: `Extract data from any website with thousands of scrapers, crawlers, and automations on Apify Store`
+    - **Connection**: **Server URL**, the URL with your settings from the [configurator](https://mcp.apify.com), for example with [`?tools=`](#choose-which-tools-load). Without custom settings, use `https://mcp.apify.com`.
+    - **Authentication**: **OAuth**
+3. Check **I understand and want to continue**, then select **Create as a plugin**.
 4. Sign in with Apify, review the tools, and install the plugin. No API token is needed.
 5. Start a new conversation, type `@`, and select **Apify**.
 
@@ -148,7 +153,7 @@ The ChatGPT desktop app uses local MCP configuration shared with Codex instead: 
 <details>
 <summary><b>Cursor</b></summary>
 
-Use the one-click install link from the [configurator](https://mcp.apify.com), or let the [Apify CLI](https://docs.apify.com/cli) write the configuration, including your API token:
+[Add Apify to Cursor](https://cursor.com/install-mcp?name=apify&config=eyJ0eXBlIjoiaHR0cCIsInVybCI6Imh0dHBzOi8vbWNwLmFwaWZ5LmNvbS8%2FY2xpZW50PWN1cnNvciJ9), or let the [Apify CLI](https://docs.apify.com/cli) write the configuration, including your API token:
 
 ```bash
 apify mcp install cursor
@@ -179,7 +184,9 @@ Use the one-click install link from the [configurator](https://mcp.apify.com), r
 <details>
 <summary><b>Claude</b></summary>
 
-Apify is available as a Claude connector. Open **Settings** > **Connectors**, find **Apify** in the connector directory, and connect it. You can also select **Add custom connector**, name it `Apify`, and enter `https://mcp.apify.com` as the remote MCP server URL. Sign in with Apify when prompted. The same connector works on Claude.ai and in Claude Desktop. See the [Claude guide](https://docs.apify.com/integrations/claude-desktop).
+[Add Apify to Claude](https://claude.ai/new?modal=add-custom-connector&connectorName=Apify&connectorUrl=https%3A%2F%2Fmcp.apify.com%2F%3Fclient%3Dclaude#customize/connectors): the link opens the custom connector dialog with the name and URL filled in. Sign in with Apify when prompted.
+
+To set it up by hand, open **Settings** > **Connectors**, select **Add custom connector**, name it `Apify`, and enter `https://mcp.apify.com` as the remote MCP server URL. The same connector works on Claude.ai and in Claude Desktop. See the [Claude guide](https://docs.apify.com/integrations/claude-desktop).
 
 </details>
 
@@ -218,6 +225,8 @@ Requires Node.js 22 or later.
   }
 }
 ```
+
+[Create an API token in Apify Console](https://console.apify.com/settings/integrations) and copy it right after creating it. It is shown only once.
 
 If you've run `apify login`, the server can also read the token saved by the Apify CLI. Run `npx @apify/actors-mcp-server --help` for all options.
 

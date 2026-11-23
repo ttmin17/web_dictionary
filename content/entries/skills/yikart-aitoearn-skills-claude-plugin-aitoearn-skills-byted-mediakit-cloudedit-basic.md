@@ -15,10 +15,10 @@ tags:
   - codex-skills
   - douyin
 status: active
-quality_percentile: 93
+quality_percentile: 89
 selection_reason: quality_percentile
 first_seen: 2026-11-05
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: yikart/AiToEarn
@@ -26,16 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 28050
-  last_commit: 2026-11-16T06:12:41Z
-  stars_delta_7d: 533
-  stars_growth_pct: 1.9
-  trending_score: 543.32
+  stars: 28619
+  last_commit: 2026-11-16T10:34:40Z
+  stars_delta_7d: 569
+  stars_growth_pct: 2
+  trending_score: 580.54
   velocity_source: snapshot_delta
   sparkline_4w:
     - 27298
     - 27517
     - 28050
+    - 28619
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +44,7 @@ readme_source:
   repo: yikart/AiToEarn
   path: skills/claude-plugin-aitoearn/skills/byted-mediakit-cloudedit-basic/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:15:00.403Z
+  fetched_at: 2026-11-23T10:31:46.119Z
   truncated: false
 type: agent_skill
 skill:

@@ -15,10 +15,10 @@ tags:
   - alertmanager
   - clickhouse
 status: active
-quality_percentile: 82
+quality_percentile: 81
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: ccfos/nightingale
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 13492
-  last_commit: 2026-11-16T09:07:07Z
-  stars_delta_7d: 24
+  stars: 13513
+  last_commit: 2026-11-23T09:36:12Z
+  stars_delta_7d: 21
   stars_growth_pct: 0.2
-  trending_score: 24.04
+  trending_score: 21.03
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 13390
     - 13451
     - 13468
     - 13492
+    - 13513
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: ccfos/nightingale
   path: aiagent/skill/embedded/builtin/modify-dashboard/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:15:06.001Z
+  fetched_at: 2026-11-23T10:31:50.944Z
   truncated: false
 type: agent_skill
 skill:

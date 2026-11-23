@@ -3,8 +3,8 @@ slug: zeronsh-zeron
 name: zeron
 tagline: A native control plane for Claude Code, Codex, Cursor, Devin and other
   coding agents.
-summary: "- macOS — zeron--macos-arm64.dmg - Windows —
-  zeron--windows-x8664-setup.exe - Linux — zeron--linux-.tar.gz, then run its
+summary: "- macOS (Apple silicon, macOS 13+) — zeron--macos-arm64.dmg - Windows
+  — zeron--windows-x8664-setup.exe - Linux — zeron--linux-.tar.gz, then run its
   install.sh"
 categories:
   - coding-agents
@@ -17,26 +17,26 @@ status: active
 quality_percentile: 50
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: zeronsh/zeron
   official_vendor: false
   license: MIT
 signals:
-  stars: 3689
-  last_commit: 2026-11-16T06:51:37Z
-  stars_delta_7d: 207
-  stars_growth_pct: 5.9
-  trending_score: 219.31
-  rank_current: 32
-  rank_delta: 42
+  stars: 3736
+  last_commit: 2026-11-23T08:00:24Z
+  stars_delta_7d: 47
+  stars_growth_pct: 1.3
+  trending_score: 47.6
+  rank_current: 82
+  rank_delta: -50
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3362
     - 3454
     - 3482
     - 3689
+    - 3736
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: zeronsh/zeron
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:16:50.307Z
+  fetched_at: 2026-11-23T10:33:54.850Z
   truncated: false
 type: agent_tool
 tool:
@@ -57,7 +57,7 @@ tool:
 ---
 
 # Zeron
-Control your coding agents (Claude Code, Codex, Cursor, Devin, Grok, Hermes, Pi, Antigravity) locally by default, with optional multi-device sync.
+Control your coding agents (Claude Code, Codex, Cursor, OpenCode, Devin, Grok, Hermes, Pi, Antigravity, Muse Code, fx) locally by default, with optional multi-device sync.
 
 *English | [简体中文](https://github.com/zeronsh/zeron/blob/main/README.zh-CN.md) | [한국어](https://github.com/zeronsh/zeron/blob/main/README.ko.md) | [日本語](https://github.com/zeronsh/zeron/blob/main/README.ja.md) | [Español](https://github.com/zeronsh/zeron/blob/main/README.es.md)*
 
@@ -67,11 +67,11 @@ Control your coding agents (Claude Code, Codex, Cursor, Devin, Grok, Hermes, Pi,
 
 Download the latest release for your platform from [GitHub Releases](https://github.com/zeronsh/zeron/releases/latest):
 
-- **macOS** — `zeron-<version>-macos-arm64.dmg`
+- **macOS** (Apple silicon, macOS 13+) — `zeron-<version>-macos-arm64.dmg`
 - **Windows** — `zeron-<version>-windows-x86_64-setup.exe`
 - **Linux** — `zeron-<version>-linux-<arch>.tar.gz`, then run its `install.sh`
 
-No account or network connection is needed; sessions stay on your device. The app updates itself.
+No account or network connection is needed; sessions stay on your device. The desktop app is built on [zgx](https://zgx.zeron.sh) (native Rust with a hot-reloading Luau UI supporting plugins, templates, and themes) and updates itself.
 
 ## Headless (CLI)
 
@@ -108,6 +108,6 @@ Thank you to [The Context Company](https://www.thecontextcompany.com/) for spons
 
 ---
 
-Developing or curious how it works? [Ask DeepWiki](https://deepwiki.com/zeronsh/zeron) or check out [ARCHITECTURE.md](https://github.com/zeronsh/zeron/blob/main/ARCHITECTURE.md).
+Developing or curious how it works? [Ask DeepWiki](https://deepwiki.com/zeronsh/zeron), read [ARCHITECTURE.md](https://github.com/zeronsh/zeron/blob/main/ARCHITECTURE.md), or see [CONTRIBUTORS.md](https://github.com/zeronsh/zeron/blob/main/CONTRIBUTORS.md) and [apps/zgx/README.md](https://github.com/zeronsh/zeron/blob/main/apps/zgx/README.md).
 
 Licensed under the [MIT License](https://github.com/zeronsh/zeron/blob/main/LICENSE).

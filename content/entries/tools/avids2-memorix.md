@@ -19,23 +19,22 @@ status: active
 quality_percentile: 44
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-05T13:14:07.410Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: AVIDS2/memorix
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 900
-  last_commit: 2026-11-05T11:36:59Z
-  stars_delta_7d: 24
+  stars: 945
+  last_commit: 2026-11-19T14:12:36Z
+  stars_delta_7d: 22
   stars_growth_pct: 0
   trending_score: 0
   velocity_source: age_velocity
   sparkline_4w:
-    - 836
-    - 846
     - 900
+    - 945
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +43,7 @@ readme_source:
   repo: AVIDS2/memorix
   path: README.md
   branch: main
-  fetched_at: 2026-11-05T13:12:09.675Z
+  fetched_at: 2026-11-23T10:32:21.492Z
   truncated: false
 type: agent_tool
 tool:

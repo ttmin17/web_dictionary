@@ -15,7 +15,7 @@ status: active
 quality_percentile: 79
 selection_reason: quality_percentile
 first_seen: 2026-11-02
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: makecindy/cindy
@@ -23,18 +23,19 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 10204
-  last_commit: 2026-11-16T09:09:33Z
-  stars_delta_7d: 627
-  stars_growth_pct: 6.5
-  trending_score: 668.05
-  rank_current: 36
-  rank_delta: 3
+  stars: 10460
+  last_commit: 2026-11-23T10:26:17Z
+  stars_delta_7d: 256
+  stars_growth_pct: 2.5
+  trending_score: 262.42
+  rank_current: 56
+  rank_delta: -20
   velocity_source: snapshot_delta
   sparkline_4w:
     - 9318
     - 9577
     - 10204
+    - 10460
 language: zh
 needs_keys: false
 prerequisites: []
@@ -42,7 +43,7 @@ readme_source:
   repo: makecindy/cindy
   path: apps/desktop/resources/bot-packages/ad-spend-watch/0.5.2/skills/ad-spend-watch-evidence/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:16:11.529Z
+  fetched_at: 2026-11-23T10:32:56.716Z
   truncated: false
 type: agent_skill
 skill:

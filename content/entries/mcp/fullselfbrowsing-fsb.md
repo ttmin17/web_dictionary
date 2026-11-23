@@ -12,10 +12,10 @@ tags:
   - browser-agent
   - chrome-extension
 status: active
-quality_percentile: 21
+quality_percentile: 20
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: fullselfbrowsing/FSB
@@ -23,17 +23,17 @@ source:
   license: MIT
 signals:
   stars: 204
-  last_commit: 2026-11-16T09:01:33Z
+  last_commit: 2026-11-23T05:42:23Z
   stars_delta_7d: 0
   stars_growth_pct: 0
   trending_score: 0
   rank_current: 119
-  rank_delta: -9
+  rank_delta: 0
   velocity_source: snapshot_delta
   sparkline_4w:
     - 204
-    - 204
     - 205
+    - 204
     - 204
 language: en
 needs_keys: false
@@ -43,7 +43,7 @@ readme_source:
   repo: fullselfbrowsing/FSB
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:17:11.320Z
+  fetched_at: 2026-11-23T10:34:44.473Z
   truncated: false
 type: mcp_server
 launch:

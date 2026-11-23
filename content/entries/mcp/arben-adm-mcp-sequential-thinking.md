@@ -15,29 +15,29 @@ tags:
   - sqlite
   - working-notes
 status: active
-quality_percentile: 39
+quality_percentile: 36
 selection_reason: quality_percentile
 first_seen: 2025-01-09T22:47:33
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: arben-adm/mcp-sequential-thinking
   official_vendor: false
   license: MIT
 signals:
-  stars: 963
+  stars: 962
   last_commit: 2026-10-23T22:41:55Z
-  stars_delta_7d: 3
-  stars_growth_pct: 0.3
-  trending_score: 3.01
-  rank_current: 105
-  rank_delta: -1
+  stars_delta_7d: 0
+  stars_growth_pct: 0
+  trending_score: 0
+  rank_current: 113
+  rank_delta: -8
   velocity_source: snapshot_delta
   sparkline_4w:
     - 959
-    - 959
     - 960
     - 963
+    - 962
 language: en
 needs_keys: false
 prerequisites:
@@ -47,7 +47,7 @@ readme_source:
   repo: arben-adm/mcp-sequential-thinking
   path: README.md
   branch: master
-  fetched_at: 2026-11-16T09:15:34.401Z
+  fetched_at: 2026-11-23T10:32:21.108Z
   truncated: false
 type: mcp_server
 launch:

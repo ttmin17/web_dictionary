@@ -18,7 +18,7 @@ status: active
 quality_percentile: 80
 selection_reason: quality_percentile
 first_seen: 2026-11-16
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: milind-soni/OpenMausBot
@@ -26,16 +26,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 23784
-  last_commit: 2026-11-16T09:07:36Z
-  stars_delta_7d: 4789
-  stars_growth_pct: 25.2
-  trending_score: 5996.4
+  stars: 27013
+  last_commit: 2026-11-23T10:28:08Z
+  stars_delta_7d: 3229
+  stars_growth_pct: 13.6
+  trending_score: 3667.38
   velocity_source: snapshot_delta
   sparkline_4w:
     - 12583
     - 18995
     - 23784
+    - 27013
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +44,7 @@ readme_source:
   repo: milind-soni/OpenMausBot
   path: skills/phone-connection/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:16:03.198Z
+  fetched_at: 2026-11-23T10:32:42.696Z
   truncated: false
 type: agent_skill
 skill:
@@ -54,7 +55,7 @@ skill:
   folder_path: skills/phone-connection
   extra_files:
     - manifest.json
-  pack_total_skills: 6
+  pack_total_skills: 7
   is_pack_primary: false
   clients:
     - claude-code

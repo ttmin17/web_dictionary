@@ -18,26 +18,23 @@ status: active
 quality_percentile: 41
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-09T09:28:46.976Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: Intrect-io/OpenSwarm
   official_vendor: false
   license: MIT
 signals:
-  stars: 872
-  last_commit: 2026-11-04T02:41:13Z
-  stars_delta_7d: 1
-  stars_growth_pct: 0.1
-  trending_score: 1
-  rank_current: 133
-  rank_delta: 3
-  velocity_source: snapshot_delta
+  stars: 869
+  last_commit: 2026-11-21T20:45:48Z
+  stars_delta_7d: 22
+  stars_growth_pct: 0
+  trending_score: 0
+  velocity_source: age_velocity
   sparkline_4w:
-    - 867
-    - 868
     - 871
     - 872
+    - 869
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +43,7 @@ readme_source:
   repo: Intrect-io/OpenSwarm
   path: README.md
   branch: main
-  fetched_at: 2026-11-09T09:28:31.440Z
+  fetched_at: 2026-11-23T10:34:16.966Z
   truncated: true
 type: agent_tool
 tool:
@@ -147,6 +144,9 @@ openswarm start                  # Start full daemon (requires config.yaml)
 openswarm run "Fix the bug" -p ~/my-project   # Run a single task
 openswarm exec "Run tests" --local --pipeline # Execute via daemon
 openswarm exec --issue INT-123    # Deploy one Linear issue's pipeline async; await/answer elevate
+openswarm pause [--project <path>] [--now] [--reason "..."]  # Kill switch: stop claiming new work, no restart
+openswarm pause --list           # Show current pauses (global and per repository)
+openswarm unpause [--project <path>]  # Lift a pause (also: openswarm resume --factory / --project <path>)
 openswarm init                   # Interactive setup wizard (provider auth, Linear OAuth, config)
 openswarm provider               # Show/switch the active provider (interactive picker)
 openswarm provider claude        # Switch straight to a provider — a running daemon switches in place
@@ -306,6 +306,12 @@ On Linux, verification runs each command inside bubblewrap and **fails closed
 when it cannot** — running a worker's code unsandboxed to decide whether to
 trust it defeats the point. On macOS it uses the platform sandbox and needs no
 setup.
+
+Worktrees can share repository paths through `openswarm.json`'s
+`sandbox.sharedPaths`. Do not list `.env*`, `*.pem`, `*.key`, or
+`credentials*` paths there. OpenSwarm warns when a shared path matches one of
+these names. To keep a path out of worker worktrees, remove it from
+`sandbox.sharedPaths` and make sure it is not an auto-detected dependency path.
 
 Installing the package is not always enough, and CI is where that bites:
 
@@ -755,6 +761,62 @@ served at `GET /api/usage?since=24h&by=model`.
 
 > **From source / development** (contributors): clone the repo and use the `npm run …` scripts (`npm run dev`, `npm start`, `npm run service:install` for a macOS launchd service, `docker compose up -d`). See [CONTRIBUTING.md](https://github.com/Intrect-io/OpenSwarm/blob/main/CONTRIBUTING.md).
 
+The daemon serves its dashboard and API on port 3847. Set `OPENSWARM_WEB_PORT` to move it. The
+daemon, its duplicate-instance check, and every CLI command that talks to it (`status`, `stop`,
+`board`, `threads`, `dash`, `exec`, `provider`) read the same variable.
+
+### Standalone bundle
+
+A standalone bundle is OpenSwarm with its own Node.js runtime. It runs on a machine with no
+Node.js, npm or Docker. Each bundle targets one platform. Bundles exist for `linux-x64` and
+`darwin-arm64`.
+
+| Path | Contents |
+|------|----------|
+| `bin/openswarm` | The launcher. It runs only the bundled Node.js, never a `node` found on `PATH`. |
+| `node/` | The official Node.js 22 runtime, checked against a pinned SHA-256. |
+| `app/` | The npm package and its production dependencies, with native modules built for that runtime. |
+| `VERSION`, `COMMIT`, `BUILD-INFO.json` | What the bundle was built from. |
+
+To build one for the platform you are on, from a checkout:
+
+```bash
+bash scripts/build-standalone.sh             # dist-standalone/openswarm-<version>-<os>-<arch>/
+bash scripts/build-standalone.sh --tarball   # also a .tar.gz and its .sha256
+```
+
+To check a bundle, use `scripts/smoke-standalone.sh <bundle-dir>`. It checks three things:
+
+1. The launcher prints the version while a decoy `node` sits first on `PATH`.
+2. `better-sqlite3` and `@lancedb/lancedb` load in the bundled runtime.
+3. A daemon started from the bundle answers `/api/health` with that version.
+
+The check isolates the daemon from the operator's setup:
+
+- an empty environment;
+- a temporary `HOME` and working directory;
+- a generated config with no tracker, chat or autonomous section;
+- telemetry off;
+- a free port that is not 3847.
+
+The [Standalone bundles](https://github.com/Intrect-io/OpenSwarm/blob/main/.github/workflows/standalone.yml) workflow builds and checks both
+platforms on CI. It keeps the tarballs as workflow artifacts and publishes nothing.
+
+To install a bundle on the current machine, run `scripts/deploy-standalone.sh`:
+
+- It builds the bundle, installs it under
+  `~/.local/share/openswarm-standalone/releases/<version>-<commit>`, and points the `current`
+  symlink at it in one atomic step.
+- `OPENSWARM_STANDALONE_HOME` changes the install root.
+- It keeps the three newest releases.
+- It leaves the existing `openswarm` on `PATH` and any running daemon alone.
+
+Inside a bundle, the npm self-update is off. To update, install a newer bundle.
+
+```bash
+~/.local/share/openswarm-standalone/current/bin/openswarm --version
+```
+
 ### Run with Docker
 
 The repository ships a production image for the headless daemon (web dashboard on `:3847`, `openswarm` CLI on `PATH`). Published images live at `ghcr.io/unohee/openswarm` (tagged per release); building locally works the same way:
@@ -794,6 +856,8 @@ same `OPENSWARM_IMAGE` image ID; keep the prior immutable image tag for
 rollback. Do not rely on a pre-existing mutable `openswarm:latest` image.
 
 Without `OPENSWARM_WEB_TOKEN` the dashboard binds only inside the container — an unauthenticated all-interfaces bind is refused by design — so the published port answers nothing while the daemon itself keeps running. With the token set, browser/API access from the host sends it as the `X-OpenSwarm-Token` header (`/api/health` stays token-less).
+
+**Web terminal (opt-in).** `OPENSWARM_WEB_TERMINAL=1` adds a `/terminal` page: a `bash -l` shell inside the daemon's container (same uid, cwd `OPENSWARM_WORKSPACE_ROOT`, default `/work`). Unset, neither the page nor its WebSocket exists. It also stays off, with one log line saying why, when the daemon runs as root (override: `OPENSWARM_WEB_TERMINAL_ALLOW_ROOT=1`) or outside a container (detected by `/.dockerenv`, `/run/.containerenv` or the image's `OPENSWARM_CONTAINER=1`; override: `OPENSWARM_WEB_TERMINAL_ALLOW_HOST=1`, which makes it a host shell that can read `~/.ssh` and the daemon token file). Every upgrade needs the daemon web token, from every address: loopback and trusted Tailscale peers get no shell without it, and a browser upgrade must also carry a same-host `Origin`. The browser sends the token as a `Sec-WebSocket-Protocol` entry, never in the URL; the page asks for it when none is stored. At most 4 sessions, each closed after 15 minutes without input; output pauses the shell while more than 1 MiB is unsent; closing a session kills the shell's whole process group; starts and stops are logged with the peer address. **Terminal access is access to the container's environment, including every token the daemon holds** — enable it only where the web gate already limits access to the operator.
 
 The compose file wires the persistent and local-data mounts that matter:
 
@@ -859,51 +923,6 @@ Agent-oriented module map, admission gates, and landmines: **[ARCHITECTURE.md](h
                                            │  (SQLite + FTS5) │
                                            │  + BS Detector   │
                                            └──────────────────┘
-```
-
-## Features
-
-- **Multi-Provider Adapters** — Pluggable adapter system: **OpenAI Codex/GPT**, **OpenRouter** (any model, native agentic loop), **local models** (Ollama, LM Studio), and **Claude Code** (`claude -p`, opt-in) with runtime provider switching
-- **Code Registry** — SQLite-backed entity registry tracking every function/class/type across 8 languages, with complexity scoring, test mapping, and risk assessment
-- **BS Detector** — Built-in static analysis engine that detects bad code patterns (empty catch, hardcoded secrets, `as any`, etc.) with pipeline guard integration
-- **Autonomous Pipeline** — Cron-driven heartbeat fetches Linear issues, runs Worker/Reviewer pair loops, and updates issue state automatically
-- **Worker/Reviewer Pairs** — Multi-iteration code generation with automated review, testing, and documentation stages
-- **Codebase Audit (`review --max`)** — fans reviewer subagents out over directory-shaped areas (partitioned by `--max-files-per-area`; `--concurrency` only sets how many run at once, so one file set gets one verdict), aggregates a deduped verdict into a markdown report, and synthesizes ≤10 cohesive Linear issues via a PM agent. Both `review` modes consult repository-local prior review logs; resolved/stale findings are not repeated, and byte-identical duplicate follow-ups are suppressed while unresolved issues remain visible. A review of content this deployment already reviewed is replayed from a durable `(kind, base, content digest)` store instead of re-paying for the reviewer, and that store survives a daemon restart. `--fix` groups findings by repository dependency closure, injects the package manager/manifests/verification contract and repo knowledge, runs only independent fix units concurrently in isolated sandboxes, and promotes disjoint in-scope diffs into an audit worktree. It publishes the PR only when every area re-approves and trusted deterministic verification passes; unavailable dependencies/checks fail closed. `--in-place` keeps edits in the current working tree but uses the same gates. Language-agnostic; codex usage-limit aware with automatic `claude` fallback
-- **CI / test gate auto-fix (`openswarm fix`)** — runs the project's objective checks (lint / typecheck / build / test), groups the failures by file into areas, fans a fix-worker out over each, then **re-runs the checks and repeats until green** (or the round budget). Deterministic convergence — unlike the review fix pass, it verifies its own work. Multi-language: auto-detects npm scripts, `Cargo.toml` (`cargo check`/`test`, clippy on request), and Python tooling (`ruff`/`mypy`/`pytest`, gated on the repo's config); any other toolchain via a `"checks"` map in `openswarm.json`
-- **PR autopilot (`openswarm pr`)** — on-demand surface over the daemon's PRProcessor + `commitAndCreatePR`. `status` reports conflicts / review feedback / CI; `fix` runs one autopilot pass (conflict → comments → CI); `review` re-applies reviewer feedback only, skipping conflict/CI work — recognizes Claude, Codex, and any formal `CHANGES_REQUESTED` review; `review --fresh` instead runs a brand-new code review of the PR's current diff (the same reviewer `openswarm review` uses) and posts the verdict as a PR comment, independent of any existing feedback; `review --all` reviews every open PR in the repo sequentially (combine with `--fresh`) instead of just the current branch's PR or `--number`; `watch` loops until merge-ready; `create` publishes the current feature branch (local fix → commit → push → `gh pr create`). Never merges or enables auto-merge.
-- **Decision Engine** — Scope validation, priority-based task selection, and workflow mapping
-- **Cognitive Memory** — LanceDB vector store with Xenova/multilingual-e5-base embeddings for long-term recall across sessions
-- **Repo Knowledge Loop** — workers learn each repository over time: task outcomes (success patterns, review-rejection pitfalls) are stored per-repo and recalled into the next worker prompt
-- **SWE-bench Verified** — the agentic harness solves real SWE-bench Lite issues, graded by the official harness; hybrid mode (frontier diagnosis + lightweight implementer) resolved 3/3 attempted instances ([benchmarks/RUBRIC.md](https://github.com/Intrect-io/OpenSwarm/blob/main/benchmarks/RUBRIC.md))
-- **Knowledge Graph** — Static code analysis, dependency mapping, impact analysis, and file-level conflict detection across concurrent tasks
-- **Discord Control** — Full command interface for monitoring, task dispatch, scheduling, provider switching, and pair session management
-- **Rich TUI Chat** — Claude Code inspired terminal interface with tabs, streaming responses, and geek-themed loading messages
-- **Dynamic Scheduling** — Cron-based job scheduler with Discord management commands
-- **PR Auto-Improvement** — Monitors open PRs, auto-fixes CI failures, auto-resolves merge conflicts, and retries until all checks pass
-- **Long-Running Monitors** — Track external processes (training jobs, batch tasks) and report completion
-- **Web Dashboard** — Real-time pipeline stages, cost tracking, worktree status, and live logs on port 3847
-- **Failure Safety** — Provider quota holds, bounded retry backoff, durable leases, and repository conflict fencing without artificial throughput caps
-- **i18n** — English and Korean locale support
-
----
-
-## How It Works
-
-```
-Linear (Todo / In Progress / In Review / Backlog)
-  → Fetch assigned issues
-  → filterAlreadyProcessed (idle_fill parks/backoff when slots are free)
-  → DecisionEngine filters & prioritizes (still skips Done/Canceled, parent/EPIC, unresolved deps)
-  → detectSafeCandidateIds (`admit` does not defer on predicted file overlap)
-  → Resolve project path via projectMapper
-  → PairPipeline.run()
-    → Worker generates code (via the configured adapter)
-    → Reviewer evaluates (APPROVE/REVISE/REJECT)
-    → Loop up to N iterations
-    → Optional: Tester → Documenter stages
-  → Update Linear issue state (Done/Blocked)
-  → Report to Discord
-  → Save to cognitive memory
 ```
 
 *(README truncated for display. [Read the full README on GitHub](https://github.com/Intrect-io/OpenSwarm)).*

@@ -2,7 +2,7 @@
 slug: stablyai-orca-skills-orchestration
 name: orchestration
 tagline: Run work in separate Orca worker agents and get their results back. Use
-  when the user asks for Orca workers or supervision (monitor, task DAGs, ask/re
+  when the user invokes /orchestration, asks for Orca workers or supervision (mo
 summary: Never substitute a non-Orca subagent tool when the user asked for Orca
   orchestration.
 categories:
@@ -13,10 +13,10 @@ tags:
   - automation
   - bot
 status: active
-quality_percentile: 64
+quality_percentile: 63
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: stablyai/orca
@@ -24,17 +24,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 126156
-  last_commit: 2026-11-16T09:11:48Z
-  stars_delta_7d: 6423
-  stars_growth_pct: 5.4
-  trending_score: 6767.56
+  stars: 133739
+  last_commit: 2026-11-23T10:28:17Z
+  stars_delta_7d: 7583
+  stars_growth_pct: 6
+  trending_score: 8038.8
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 106220
     - 116163
     - 119733
     - 126156
+    - 133739
 language: en
 needs_keys: false
 prerequisites: []
@@ -42,20 +42,22 @@ readme_source:
   repo: stablyai/orca
   path: skills/orchestration/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:15:38.047Z
+  fetched_at: 2026-11-23T10:32:24.369Z
   truncated: false
 type: agent_skill
 skill:
   skill_name: orchestration
   description: 'Run work in separate Orca worker agents and get their results
-    back. Use when the user asks for Orca workers or supervision (monitor, task
-    DAGs, ask/reply, decision gates), or when the work needs something your own
-    subagents cannot give: a different agent (such as Codex from Claude) or its
-    own Orca workspace. "Have Codex (or Claude) review this and report back"
-    means an Orca worker of that agent, even when you have your own model
-    subagents. Also use when you are a dispatched worker (a prompt with Task and
-    Dispatch IDs: ask, worker_done). Otherwise prefer your own subagents,
-    including for long or parallel work. Use `orca-cli` to hand work off with
+    back. Use when the user invokes /orchestration, asks for Orca workers or
+    supervision (monitor, task DAGs, ask/reply, decision gates), or asks to
+    split, parallelize or fan out code changes across agents, worktrees or
+    branches; use Orca workers for those. Also use when the work needs a
+    different agent (such as Codex from Claude) or its own Orca workspace: "Have
+    Codex (or Claude) review this and report back" means an Orca worker of that
+    agent. Also use when you are a dispatched worker (a prompt with Task and
+    Dispatch IDs: ask, worker_done). Unless the user asks for Orca workers or a
+    named agent, searches, reads and research in your workspace stay with your
+    own subagents, even in parallel. Use `orca-cli` to hand work off with
     nothing expected back ("hand off", "handover", "give this to another agent",
     "another worktree"), and for terminal control, shell commands, worktree
     management, and reading or waiting on terminals.'

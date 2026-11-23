@@ -13,29 +13,29 @@ tags:
   - google
   - test-automation
 status: active
-quality_percentile: 91
+quality_percentile: 85
 selection_reason: official_vendor
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: google/artemis
   official_vendor: true
   license: Apache-2.0
 signals:
-  stars: 17501
+  stars: 17933
   last_commit: 2026-10-01T21:37:15Z
-  stars_delta_7d: 443
-  stars_growth_pct: 2.6
-  trending_score: 454.5
-  rank_current: 18
-  rank_delta: -7
+  stars_delta_7d: 432
+  stars_growth_pct: 2.5
+  trending_score: 442.66
+  rank_current: 16
+  rank_delta: 2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 14863
     - 16662
     - 17058
     - 17501
+    - 17933
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: google/artemis
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:16:44.645Z
+  fetched_at: 2026-11-23T10:33:43.823Z
   truncated: false
 type: agent_tool
 tool:

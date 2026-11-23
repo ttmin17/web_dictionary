@@ -15,10 +15,10 @@ tags:
   - claude-code
   - codex
 status: active
-quality_percentile: 71
+quality_percentile: 70
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: addyosmani/agent-skills
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 118091
-  last_commit: 2026-11-14T04:33:56Z
-  stars_delta_7d: 3804
-  stars_growth_pct: 3.3
-  trending_score: 3930.61
+  stars: 119887
+  last_commit: 2026-11-18T20:06:38Z
+  stars_delta_7d: 1796
+  stars_growth_pct: 1.5
+  trending_score: 1823.31
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 110580
     - 113397
     - 114287
     - 118091
+    - 119887
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: addyosmani/agent-skills
   path: skills/spec-driven-development/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:15:42.868Z
+  fetched_at: 2026-11-23T10:32:30.627Z
   truncated: false
 type: agent_skill
 skill:
@@ -126,7 +126,7 @@ Build order: identity → billing, notifications → reporting
 
 **The map is gated like every phase.** The human reviews module boundaries, dependency direction, and build order before any module spec is written. Getting the map wrong is expensive; reviewing ten lines is not.
 
-**Then recurse per module.** Run Specify → Plan → Tasks → Implement for each module in dependency order. Each module gets its own spec, scoped to that module's objective, boundaries, and success criteria. Save the approved map at the project root and each module's spec alongside it, named by module id (`SPEC-identity.md`, `SPEC-billing.md`) — the map, not filename guessing, is the index of what exists.
+**Then recurse per module.** Run Specify → Plan → Tasks → Implement for each module in dependency order. Each module gets its own spec, scoped to that module's objective, boundaries, and success criteria. Save the approved map as `spec/capability-map.md` and each module's spec alongside it in `spec/`, named by module id (`spec/SPEC-identity.md`, `spec/SPEC-billing.md`) — `/build` already accepts specs under `spec/`, and the root stays uncluttered — the map, not filename guessing, is the index of what exists.
 
 ### Phase 1: Specify
 

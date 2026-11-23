@@ -18,26 +18,26 @@ status: active
 quality_percentile: 97
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: koala73/worldmonitor
   official_vendor: false
   license: AGPL-3.0
 signals:
-  stars: 90730
-  last_commit: 2026-11-16T09:08:24Z
-  stars_delta_7d: 329
+  stars: 91090
+  last_commit: 2026-11-23T10:24:40Z
+  stars_delta_7d: 360
   stars_growth_pct: 0.4
-  trending_score: 330.2
-  rank_current: 20
-  rank_delta: 0
+  trending_score: 361.43
+  rank_current: 17
+  rank_delta: 3
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 89544
     - 90185
     - 90401
     - 90730
+    - 91090
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: koala73/worldmonitor
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:14:55.560Z
+  fetched_at: 2026-11-23T10:31:40.663Z
   truncated: false
 type: agent_tool
 tool:

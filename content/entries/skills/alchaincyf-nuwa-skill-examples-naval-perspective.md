@@ -15,10 +15,10 @@ tags:
   - claude-code
   - claude-code-skills
 status: active
-quality_percentile: 76
+quality_percentile: 74
 selection_reason: quality_percentile
 first_seen: 2026-11-09
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: alchaincyf/nuwa-skill
@@ -26,15 +26,16 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 38389
-  last_commit: 2026-11-15T05:31:03Z
-  stars_delta_7d: 536
-  stars_growth_pct: 1.4
-  trending_score: 543.59
+  stars: 38863
+  last_commit: 2026-11-21T09:57:56Z
+  stars_delta_7d: 474
+  stars_growth_pct: 1.2
+  trending_score: 479.85
   velocity_source: snapshot_delta
   sparkline_4w:
     - 37853
     - 38389
+    - 38863
 language: zh
 needs_keys: false
 prerequisites: []
@@ -42,7 +43,7 @@ readme_source:
   repo: alchaincyf/nuwa-skill
   path: examples/naval-perspective/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:15:52.452Z
+  fetched_at: 2026-11-23T10:32:38.989Z
   truncated: false
 type: agent_skill
 skill:

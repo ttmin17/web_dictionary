@@ -17,26 +17,26 @@ status: active
 quality_percentile: 97
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: open-metadata/OpenMetadata
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 15785
-  last_commit: 2026-11-16T09:10:39Z
-  stars_delta_7d: 65
+  stars: 15844
+  last_commit: 2026-11-23T10:25:53Z
+  stars_delta_7d: 59
   stars_growth_pct: 0.4
-  trending_score: 65.27
-  rank_current: 37
-  rank_delta: -5
+  trending_score: 59.22
+  rank_current: 39
+  rank_delta: -2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 15581
     - 15687
     - 15720
     - 15785
+    - 15844
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: open-metadata/OpenMetadata
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:15:01.897Z
+  fetched_at: 2026-11-23T10:31:46.530Z
   truncated: false
 type: mcp_server
 launch:
@@ -376,6 +376,8 @@ These standards make OpenMetadata a foundation for interoperable semantic metada
 ---
 
 ## Quickstart
+
+For MySQL deployments, read the [supported version and 8.0 upgrade steps](https://github.com/open-metadata/OpenMetadata/blob/main/docs/mysql-deployment.md) before upgrading an existing database volume.
 
 1. **Try OpenMetadata**: [OpenMetadata Sandbox](https://sandbox.open-metadata.org)
 2. **Install OpenMetadata**: [Quickstart Guide](https://docs.open-metadata.org/latest/quick-start)

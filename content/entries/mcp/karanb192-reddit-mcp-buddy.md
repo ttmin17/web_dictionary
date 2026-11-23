@@ -14,29 +14,29 @@ tags:
   - model-context-protocol
   - reddit
 status: active
-quality_percentile: 52
+quality_percentile: 47
 selection_reason: quality_percentile
 first_seen: 2025-09-14T05:52:29
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: karanb192/reddit-mcp-buddy
   official_vendor: false
   license: MIT
 signals:
-  stars: 898
+  stars: 910
   last_commit: 2026-11-14T15:41:28Z
-  stars_delta_7d: 9
-  stars_growth_pct: 1
-  trending_score: 9.09
-  rank_current: 92
-  rank_delta: -21
+  stars_delta_7d: 12
+  stars_growth_pct: 1.3
+  trending_score: 12.16
+  rank_current: 77
+  rank_delta: 15
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 865
     - 880
     - 889
     - 898
+    - 910
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: karanb192/reddit-mcp-buddy
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:15:34.345Z
+  fetched_at: 2026-11-23T10:32:21.468Z
   truncated: false
 type: mcp_server
 launch:

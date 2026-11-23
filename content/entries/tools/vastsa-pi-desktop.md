@@ -13,29 +13,29 @@ tags:
   - desktop-app
   - electron
 status: active
-quality_percentile: 83
+quality_percentile: 85
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: vastsa/PI-Desktop
   official_vendor: false
   license: LGPL-3.0
 signals:
-  stars: 8011
-  last_commit: 2026-11-16T05:23:33Z
-  stars_delta_7d: 196
-  stars_growth_pct: 2.5
-  trending_score: 200.92
-  rank_current: 34
-  rank_delta: 0
+  stars: 8161
+  last_commit: 2026-11-23T07:14:00Z
+  stars_delta_7d: 150
+  stars_growth_pct: 1.9
+  trending_score: 152.81
+  rank_current: 39
+  rank_delta: -5
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 7289
     - 7707
     - 7815
     - 8011
+    - 8161
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: vastsa/PI-Desktop
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:16:46.891Z
+  fetched_at: 2026-11-23T10:33:47.394Z
   truncated: false
 type: agent_tool
 tool:
@@ -94,7 +94,7 @@ Local-first · Model-agnostic · Plugin-powered · macOS / Windows / Linux
 
 </div>
 
-> **Current release line: 0.23.x.**
+> **Current release line: 0.24.x.**
 
 ---
 

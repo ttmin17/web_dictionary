@@ -17,26 +17,26 @@ status: active
 quality_percentile: 87
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: NVIDIA/SkillSpector
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 26309
-  last_commit: 2026-11-14T04:49:48Z
-  stars_delta_7d: 1343
-  stars_growth_pct: 5.4
-  trending_score: 1415.24
-  rank_current: 11
-  rank_delta: -1
+  stars: 27351
+  last_commit: 2026-11-22T18:53:50Z
+  stars_delta_7d: 1042
+  stars_growth_pct: 4
+  trending_score: 1083.27
+  rank_current: 10
+  rank_delta: 1
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 21647
     - 24436
     - 24966
     - 26309
+    - 27351
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: NVIDIA/SkillSpector
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:15:55.474Z
+  fetched_at: 2026-11-23T10:32:41.824Z
   truncated: true
 type: agent_tool
 tool:
@@ -85,6 +85,11 @@ SkillSpector is part of the [NVIDIA Verified Skills pipeline](https://docs.nvidi
 - **[Analysis resource bounds](https://github.com/NVIDIA/SkillSpector/blob/main/docs/ANALYSIS_RESOURCE_BOUNDS.md)** — Fail-closed bundle, parser, nested-artifact, ledger, and finding ceilings.
 - **[Pi extension](https://github.com/NVIDIA/SkillSpector/blob/main/docs/PI_EXTENSION.md)** — Install SkillSpector as a Pi tool for scanning skills from inside agent sessions.
 - **[OpenCode extension](https://github.com/NVIDIA/SkillSpector/blob/main/docs/OPENCODE_EXTENSION.md)** — Install SkillSpector as an OpenCode tool and `/skillspector` command for scanning skills from inside agent sessions.
+- **[LLM analyzer base guide](https://github.com/NVIDIA/SkillSpector/blob/main/docs/LLM_ANALYZER_BASE_GUIDE.md)** — How to build LLM-powered analyzer nodes on top of `LLMAnalyzerBase`.
+- **[Dependency source redirection](https://github.com/NVIDIA/SkillSpector/blob/main/docs/DEPENDENCY_SOURCE_REDIRECTION.md)** — How SC10 findings flag a skill that changes where its packages are fetched from.
+- **[Live vulnerability lookups (SC4)](https://github.com/NVIDIA/SkillSpector/blob/main/docs/SC4-osv-live-vulnerability-lookups.md)** — How SC4 checks dependencies against OSV.dev.
+- **[Eval dataset scanning](https://github.com/NVIDIA/SkillSpector/blob/main/docs/EVAL_DATASETS.md)** — Which eval dataset files the static pattern analyzers skip.
+- **[MCP least-privilege analysis (LP1–LP4)](https://github.com/NVIDIA/SkillSpector/blob/main/docs/B.3.1-mcp-least-privilege.md)** and **[MCP tool-poisoning detection (TP1–TP4)](https://github.com/NVIDIA/SkillSpector/blob/main/docs/B.3.2-mcp-tool-poisoning.md)** — Design notes for the MCP analyzers.
 
 ## Features
 
@@ -102,19 +107,24 @@ SkillSpector is part of the [NVIDIA Verified Skills pipeline](https://docs.nvidi
 
 > **Open-source software notice:** This project will download and install additional third-party open source software projects. Review the license terms of these open source projects before use.
 
-Create and activate a virtual environment first (all `make` targets assume the venv is active). Use **uv** or **pip**; the Makefile uses `uv` if available, otherwise `pip`.
+Use **Python 3.12 or 3.13** for installation with prebuilt YARA wheels on supported
+platforms. The examples below select 3.13 explicitly; see the
+[Python installation notes](#python-installation-notes) for newer interpreters.
+For source installs, create and activate a virtual environment first (all `make`
+targets assume the venv is active). Use **uv** or **pip**; the Makefile uses `uv`
+if available, otherwise `pip`.
 
 **Quick install with uv (CLI-only):**
 
 ```bash
-uv tool install git+https://github.com/NVIDIA/skillspector.git
+uv tool install --python 3.13 git+https://github.com/NVIDIA/skillspector.git
 # Update later: uv tool update skillspector
 ```
 
 If you plan to run `skillspector mcp`, install the MCP extra at install time:
 
 ```bash
-uv tool install 'skillspector[mcp] @ git+https://github.com/NVIDIA/skillspector.git'
+uv tool install --python 3.13 'skillspector[mcp] @ git+https://github.com/NVIDIA/skillspector.git'
 ```
 
 **From source:**
@@ -125,8 +135,8 @@ git clone https://github.com/NVIDIA/skillspector.git
 cd skillspector
 
 # Create and activate virtual environment
-uv venv .venv && source .venv/bin/activate
-# or: python3 -m venv .venv && source .venv/bin/activate
+uv venv --python 3.13 .venv && source .venv/bin/activate
+# or: python3.13 -m venv .venv && source .venv/bin/activate
 
 # Install for production use
 make install
@@ -134,6 +144,29 @@ make install
 
 To contribute, follow the [Development setup](#setup) for a supported Python
 interpreter and development dependencies.
+
+### Python installation notes
+
+The package declares Python `>=3.12,<3.16` in [pyproject.toml](https://github.com/NVIDIA/SkillSpector/blob/main/pyproject.toml).
+That range does not guarantee prebuilt wheels for every dependency and platform.
+[yara-python 4.5.4 on PyPI](https://pypi.org/project/yara-python/4.5.4/#files)
+provides CPython 3.12/3.13 wheels, but no CPython 3.14/3.15 wheels. Installing it
+on those newer interpreters requires a native source build with a C toolchain
+and Python development headers. Such builds can fail with OpenSSL 4 headers;
+[issue #1008](https://github.com/NVIDIA/SkillSpector/issues/1008) tracks that
+installation problem and upstream wheel availability.
+
+If installation fails while compiling YARA, select Python 3.12 or 3.13 explicitly
+using the commands above. For a new CLI-only installation with `pipx`, first
+install Python 3.13 and make `python3.13` available on PATH, then run:
+
+```bash
+pipx install --python python3.13 git+https://github.com/NVIDIA/skillspector.git
+```
+
+The upstream [wheel-build update](https://github.com/VirusTotal/yara-python/pull/281)
+is separate from publishing a new release to PyPI. Check the published files
+before choosing a newer interpreter; a source build may still be required.
 
 ### Docker (no Python required)
 
@@ -288,8 +321,13 @@ all matching versions are assessed. The server name remains the report source:
 skillspector scan 'ac.inference.sh/mcp' --mcp-registry --format json --output current.json
 ```
 
-Use `https://registry.modelcontextprotocol.io/v0/servers` as the input to scan
-the full catalog. Local registry captures are also supported.
+Use `https://registry.modelcontextprotocol.io/v0.1/servers` as the input to scan
+the full catalog. Named lookups also use this stable API. The exact legacy URL
+`https://registry.modelcontextprotocol.io/v0/servers` remains supported. Other
+URLs, including URLs with queries or fragments, are rejected. Local registry
+captures are supported as UTF-8 JSON, with or without a leading UTF-8 byte-order
+mark (BOM). The same encoding is accepted for saved Registry reports used with
+`--mcp-registry-compare`.
 
 Start with raw registry payload captures (`registry-before.json` and
 `registry-after.json`). Save a scan report as `previous.json`, then compare a
@@ -573,7 +611,7 @@ out-of-band audit step.
 
 ```bash
 # Install, or reinstall if you already used the CLI-only path
-uv tool install --force 'skillspector[mcp] @ git+https://github.com/NVIDIA/skillspector.git'
+uv tool install --python 3.13 --force 'skillspector[mcp] @ git+https://github.com/NVIDIA/skillspector.git'
 
 # FastMCP stdio transport for local CLI agents
 skillspector mcp
@@ -929,7 +967,7 @@ Options:
   --help                                       Show this message and exit
 
 # Generate a baseline of all current findings (see docs/SUPPRESSION.md)
-skillspector baseline <path> [-o FILE] [--no-llm] [--reason TEXT]
+skillspector baseline <path> [-o FILE] [--no-llm] [--yara-rules-dir PATH] [--reason TEXT]
 ```
 
 Report files and new baselines use private permissions (0600). Existing baselines
@@ -998,58 +1036,5 @@ The top-level shape is (this example shows a full LLM-backed scan; with `--no-ll
   }
 }
 ```
-
-- `risk_assessment.severity` ∈ `LOW | MEDIUM | HIGH | CRITICAL`.
-- `risk_assessment.recommendation` ∈ `SAFE | CAUTION | DO_NOT_INSTALL`, mapped from severity: `LOW → SAFE`, `MEDIUM → CAUTION`, `HIGH`/`CRITICAL → DO_NOT_INSTALL`.
-- `issues[].surface` and `suppressed[].surface` are advisory, heuristic labels for where a finding landed:
-  `code | instructions | docs | tests | comments | config`. JSON expands compacted groups into one `issues[]` entry
-  per occurrence, each with its own `surface`; SARIF emits `properties.surface` on each result. The label is
-  path/line-based and the scanned author can influence it, so do not use it as the sole suppression or security signal.
-- `metadata.llm_error` appears only when LLM analysis was requested but unavailable.
-- Archive-member components retain their virtual `path` and include `outer_path`, `nested_path`,
-  and container provenance. Virtual paths identify in-memory members, not on-disk files; see
-  [JSON component locations](https://github.com/NVIDIA/SkillSpector/blob/main/docs/NESTED_ARTIFACT_INSPECTION.md#json-component-locations).
-- AE1 findings use **Incomplete referenced artifact analysis**. Their source
-  location identifies the reference; `evidence` identifies the affected target,
-  analyzer reasons, and available bounds. Review the target's completeness
-  ledger when `reasons_truncated` is true. See
-  [referenced-artifact diagnostics and Perl help text](https://github.com/NVIDIA/SkillSpector/blob/main/docs/ANALYSIS_RESOURCE_BOUNDS.md#diagnosing-incomplete-referenced-artifacts)
-  for interpretation and corrective actions.
-- `metadata.inference_usage` contains one sanitized record per LLM response when the
-  provider exposes token counters. It is an empty list when usage is unavailable;
-  SkillSpector never estimates missing tokens. Prompt totals are inclusive of cache
-  reads and writes so downstream pricing can separate those partitions safely.
-  `model_source` distinguishes an independently identified provider model from
-  the exact requested model used when response identity is absent or ambiguous.
-  SkillSpector does not currently send Anthropic prompt-cache controls, so its
-  scan requests cannot select the separate 5-minute or 1-hour cache-write tiers;
-  TTL-specific response fields are normalized defensively into the aggregate
-  cache-write counter.
-- See [Inference usage telemetry](https://github.com/NVIDIA/SkillSpector/blob/main/docs/INFERENCE_USAGE.md) for the complete
-  provenance, cache-accounting, privacy, fail-closed ingestion, and downstream
-  pricing contract.
-- The full per-issue shape is defined by `Finding.to_dict()` in [models.py](https://github.com/NVIDIA/SkillSpector/blob/main/src/skillspector/models.py); rely on the fields above and treat any additional fields as best-effort.
-
-For CI/IDE tooling, `--format sarif` emits SARIF 2.1.0. Each result carries its
-security severity; rule descriptors carry a score only when all of their results
-share that severity. Mixed-severity rules remain unannotated, so consumers that
-read only rule-level severity cannot distinguish their result severities.
-Recursive scans chain each percent-encoded skill-directory URI through an
-absolute scan-root file URI. External dependency locations retain their source
-provenance instead of being rebased into the local skill directory.
-
-### Recommended gate mapping
-
-When using SkillSpector as an install gate, map the recommendation to an action:
-
-| `recommendation` | Suggested action |
-|------------------|------------------|
-| `SAFE` | allow |
-| `CAUTION` | prompt / warn the user |
-| `DO_NOT_INSTALL` | block |
-
-SkillSpector computes the score band and recommendation; how strict the gate is (e.g. whether `CAUTION` blocks in CI) is a policy decision for the integrating tool.
-
-## Development
 
 *(README truncated for display. [Read the full README on GitHub](https://github.com/NVIDIA/SkillSpector)).*

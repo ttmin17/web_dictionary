@@ -13,27 +13,28 @@ tags:
   - ai-automation
   - aihawk
 status: active
-quality_percentile: 82
+quality_percentile: 77
 selection_reason: quality_percentile
 first_seen: 2026-11-09
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: feder-cr/Jobs_Applier_AI_Agent
   official_vendor: false
   license: MIT
 signals:
-  stars: 32550
-  last_commit: 2026-11-15T20:26:33Z
-  stars_delta_7d: 133
-  stars_growth_pct: 0.4
-  trending_score: 133.55
-  rank_current: 48
-  rank_delta: null
+  stars: 32614
+  last_commit: 2026-11-22T07:51:35Z
+  stars_delta_7d: 64
+  stars_growth_pct: 0.2
+  trending_score: 64.13
+  rank_current: 72
+  rank_delta: -24
   velocity_source: snapshot_delta
   sparkline_4w:
     - 32417
     - 32550
+    - 32614
 language: en
 needs_keys: false
 prerequisites:
@@ -42,7 +43,7 @@ readme_source:
   repo: feder-cr/Jobs_Applier_AI_Agent
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:16:56.883Z
+  fetched_at: 2026-11-23T10:34:10.791Z
   truncated: false
 type: agent_tool
 tool:
@@ -70,6 +71,9 @@ tool:
   <img alt="AIHawk. An animation: the app starts from a terminal and narrows 10 million job postings to the 25 that fit a resume; you pick three and say yes once; a Firefox window fills each form and submits it; the app shows them sent. An illustration, with invented companies and an invented person." src="https://raw.githubusercontent.com/feder-cr/Jobs_Applier_AI_Agent/main/assets/banner-light.gif" width="100%">
 </picture>
 <h3 align="center">An AI job application bot: automated job search, then it auto-applies to the jobs that match your resume, while you sleep.</h3>
+
+<a href="https://decodo.com/deals/residential-offer?utm_medium=affiliate&utm_source=Federico+Elia&promoter_id=15854270&fpr=7859773"><img alt="Decodo residential proxies, free trial (sponsored)" src="https://raw.githubusercontent.com/feder-cr/Jobs_Applier_AI_Agent/main/assets/decodo-residential-proxies-trial.png" width="560"></a><br>
+<sub>Sponsored</sub>
 
 <sub>FEATURED IN</sub><br>
 <a href="https://www.businessinsider.com/aihawk-applies-jobs-for-you-linkedin-risks-inaccuracies-mistakes-2024-11"><b>Business Insider</b></a> ·
@@ -100,6 +104,8 @@ Give it your resume. The job search finds the postings that fit, you pick, and i
 
 ## Install
 
+**What you need:** an OrcaRouter key ([free sign-up](https://www.orcarouter.ai/ref/ref_accd17afb78fc95ac4d7); add about $5 there, and each application costs a few cents). It pays the AI that reads your resume and fills the forms.
+
 Windows, in PowerShell:
 
 ```powershell
@@ -111,8 +117,6 @@ Linux, and macOS (on a Mac AIHawk finds and scores the jobs, but cannot send app
 ```bash
 curl -LsSf https://raw.githubusercontent.com/feder-cr/Jobs_Applier_AI_Agent/main/run.sh | sh
 ```
-
-You need a key: [get one from OrcaRouter](https://www.orcarouter.ai/ref/ref_accd17afb78fc95ac4d7). Signing up is free, and a new account starts with no credit: add a few dollars there before the first start, or AIHawk cannot read your resume. An application costs a few cents.
 
 The first start downloads about 250 MB and takes a minute or two; after that it opens in seconds, also without a connection. Nothing else needs installing first (on Linux, `curl`). The first application brings the browser, about 430 MB more, and opens it in a window: on Linux that needs a desktop.
 

@@ -11,10 +11,10 @@ tags:
   - ai-agents
   - ai-memory
 status: active
-quality_percentile: 75
+quality_percentile: 73
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: topoteretes/cognee
@@ -22,19 +22,19 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 33343
-  last_commit: 2026-11-16T08:51:19Z
-  stars_delta_7d: 182
+  stars: 33499
+  last_commit: 2026-11-23T10:02:14Z
+  stars_delta_7d: 156
   stars_growth_pct: 0.5
-  trending_score: 183
-  rank_current: 67
-  rank_delta: 9
+  trending_score: 156.73
+  rank_current: 70
+  rank_delta: -3
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 32759
     - 33091
     - 33161
     - 33343
+    - 33499
 language: en
 needs_keys: false
 prerequisites: []
@@ -42,7 +42,7 @@ readme_source:
   repo: topoteretes/cognee
   path: examples/demos/feedback/skill_feedback_loop/skills/diff-risk-explainer/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:16:24.048Z
+  fetched_at: 2026-11-23T10:33:02.177Z
   truncated: false
 type: agent_skill
 skill:

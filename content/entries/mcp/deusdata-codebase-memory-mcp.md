@@ -16,29 +16,29 @@ tags:
   - claude-code
   - code-analysis
 status: active
-quality_percentile: 90
+quality_percentile: 89
 selection_reason: quality_percentile
 first_seen: 2026-02-24T22:01:00
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: DeusData/codebase-memory-mcp
   official_vendor: false
   license: MIT
 signals:
-  stars: 48712
-  last_commit: 2026-11-14T22:03:40Z
-  stars_delta_7d: 329
+  stars: 49058
+  last_commit: 2026-11-21T05:43:43Z
+  stars_delta_7d: 346
   stars_growth_pct: 0.7
-  trending_score: 331.24
-  rank_current: 14
-  rank_delta: -7
+  trending_score: 348.46
+  rank_current: 11
+  rank_delta: 3
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 47498
     - 48153
     - 48383
     - 48712
+    - 49058
 language: en
 needs_keys: false
 prerequisites:
@@ -47,7 +47,7 @@ readme_source:
   repo: DeusData/codebase-memory-mcp
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:14:55.577Z
+  fetched_at: 2026-11-23T10:31:40.718Z
   truncated: true
 type: mcp_server
 launch:

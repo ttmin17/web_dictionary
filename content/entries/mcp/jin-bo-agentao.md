@@ -14,29 +14,29 @@ tags:
   - ai-agent
   - cli
 status: active
-quality_percentile: 21
+quality_percentile: 20
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: jin-bo/agentao
   official_vendor: false
   license: MIT
 signals:
-  stars: 313
-  last_commit: 2026-11-16T05:37:34Z
-  stars_delta_7d: 3
-  stars_growth_pct: 1
-  trending_score: 3.03
-  rank_current: 104
-  rank_delta: 15
+  stars: 314
+  last_commit: 2026-11-23T06:43:23Z
+  stars_delta_7d: 1
+  stars_growth_pct: 0.3
+  trending_score: 1
+  rank_current: 112
+  rank_delta: -8
   velocity_source: snapshot_delta
   sparkline_4w:
     - 310
     - 310
-    - 310
     - 313
+    - 314
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: jin-bo/agentao
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:17:11.314Z
+  fetched_at: 2026-11-23T10:34:38.915Z
   truncated: false
 type: mcp_server
 launch:

@@ -15,29 +15,29 @@ tags:
   - content-extraction
   - data-collection
 status: active
-quality_percentile: 93
+quality_percentile: 92
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: firecrawl/firecrawl-mcp-server
   official_vendor: false
   license: MIT
 signals:
-  stars: 7836
-  last_commit: 2026-11-16T06:01:12Z
-  stars_delta_7d: 51
-  stars_growth_pct: 0.7
-  trending_score: 51.33
-  rank_current: 45
-  rank_delta: 1
+  stars: 7886
+  last_commit: 2026-11-22T18:44:17Z
+  stars_delta_7d: 50
+  stars_growth_pct: 0.6
+  trending_score: 50.32
+  rank_current: 43
+  rank_delta: 2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 7686
     - 7765
     - 7785
     - 7836
+    - 7886
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: firecrawl/firecrawl-mcp-server
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:15:07.818Z
+  fetched_at: 2026-11-23T10:31:52.585Z
   truncated: true
 type: mcp_server
 launch:
@@ -75,6 +75,7 @@ A Model Context Protocol (MCP) server that brings [Firecrawl](https://github.com
 
 - Search the web, optionally with full page content for each result
 - Search indexes for developer sources (GitHub issues, merged pull requests, READMEs, and docs), US government sources, and scientific papers (PubMed, bioRxiv, medRxiv, arXiv)
+- Look up a protein's curated subcellular location and function in UniProtKB/Swiss-Prot, with the evidence and papers behind each statement
 - Scrape any URL into clean Markdown
 - Parse PDFs and documents
 - Crawl a site for content from many pages, or map it to discover its URLs
@@ -99,7 +100,7 @@ A Model Context Protocol (MCP) server that brings [Firecrawl](https://github.com
 - Use `firecrawl_credit_usage` to check credits left or what credits were spent on, by month or day, optionally broken down by endpoint or API key.
 - Consider something else when you need to hold a browser session open across many of your own steps with your own retry and termination logic: each `firecrawl_interact` call runs one `prompt` or `code` turn to completion and returns control. The session can persist across calls via `scrapeId` and ends with `firecrawl_interact_stop`, but you cannot drive it interactively step-by-step from the client side within a single call.
 
-This server lists 33 tools when the full profile registers with default settings (feedback tools included, not running in local-keyless mode). Setting `FIRECRAWL_NO_SEARCH_FEEDBACK=1` and/or `FIRECRAWL_NO_ENDPOINT_FEEDBACK=1` removes the corresponding feedback tools and reduces this count, as does local keyless startup. For clients with a tool-slot limit: the hosted keyless endpoint (`https://mcp.firecrawl.dev/v2/mcp`, no API key) exposes only 3 (`firecrawl_scrape`, `firecrawl_search`, `firecrawl_parse`), and the dedicated [search-only endpoint](#search-only-endpoint) (`https://mcp.firecrawl.dev/v2/mcp-search`) exposes a fixed set of 12 tools (search, developer, government, and research search, Alexandria catalogue lookup and execution, people and company search and enrichment, and job postings).
+This server lists 34 tools when the full profile registers with default settings (feedback tools included, not running in local-keyless mode). Setting `FIRECRAWL_NO_SEARCH_FEEDBACK=1` and/or `FIRECRAWL_NO_ENDPOINT_FEEDBACK=1` removes the corresponding feedback tools and reduces this count, as does local keyless startup. For clients with a tool-slot limit: the hosted keyless endpoint (`https://mcp.firecrawl.dev/v2/mcp`, no API key) exposes only 3 (`firecrawl_scrape`, `firecrawl_search`, `firecrawl_parse`), and the dedicated [search-only endpoint](#search-only-endpoint) (`https://mcp.firecrawl.dev/v2/mcp-search`) exposes a fixed set of 12 tools (search, developer, government, and research search, Alexandria catalogue lookup and execution, people and company search and enrichment, and job postings).
 
 ## Installation
 
@@ -147,7 +148,7 @@ A fixed-scope search surface is also hosted at:
 https://mcp.firecrawl.dev/v2/mcp-search
 ```
 
-It exposes a fixed set of twelve tools: `firecrawl_search`, `firecrawl_developer_search`, `firecrawl_gov_search`, the four `firecrawl_research_*` tools, the two Alexandria tools `firecrawl_find_tools` and `firecrawl_scrape`, and the [enrich tools](#15b-enrich-tools) `people_company_search` and `people_company_enrich`, and the [jobs tool](#15c-jobs-tool-jobs_search) `jobs_search`. Its `firecrawl_search` fetches no page content.
+It exposes a fixed set of twelve tools: `firecrawl_search`, `firecrawl_developer_search`, `firecrawl_gov_search`, the four `firecrawl_research_*` paper tools, the two Alexandria tools `firecrawl_find_tools` and `firecrawl_scrape`, and the [enrich tools](#15b-enrich-tools) `people_company_search` and `people_company_enrich`, and the [jobs tool](#15c-jobs-tool-jobs_search) `jobs_search`. Its `firecrawl_search` fetches no page content.
 
 ### Running with npx
 
@@ -357,6 +358,8 @@ Optionally, you can add it to a file called `.vscode/mcp.json` in your workspace
 - `FIRECRAWL_INTEGRATION` (Optional): Integration tag for apps that launch this server, such as an editor extension
   - Sent as the `integration` field of scrape, batch scrape, crawl, map, search, extract, agent, parse, interact and feedback requests
   - Use a value that starts with `_`, for example `_zed`
+- `FIRECRAWL_MCP_LIBRARY_SKILLS` (Optional): Set to `false` to serve the Alexandria library without skills
+  - Every `firecrawl/library` call carries `skills: false` (through `alexandria_library_search`, `alexandria_library_read` or a `firecrawl_scrape` alexandria body), the library description and the server instructions leave out the skills folder, no skills are listed under its results, and `firecrawl_save_skill` is not registered
 
 #### Local HTTP mode
 
@@ -427,6 +430,7 @@ Use this guide to select the right tool for your task:
 - **If you have a programming question** (a library, an API contract, an error message, a known bug): use **developer search**
 - **If you have a legal or regulatory question** (a statute, regulation, code, court opinion, or other US government publication): use the **Firecrawl Government Index**
 - **If you need scientific papers** (biomedical, life-science, clinical, or arXiv literature): use **research tools**, which search paper abstracts and full text. `search` with `categories: ["research"]` is a different thing: a website filter over ordinary web results.
+- **If you need what is known about one protein** (where it is located in the cell, what it does): use the **protein lookup**, which returns UniProt's curated statements with the evidence and papers behind each
 - **If you need multi-source research that returns structured data, do not know the URLs, or the answer spans several sites** (an entity plus its fields, a list, a dataset): use **agent**
 - **If you want to analyze a whole site or section:** use **crawl** (with limits!)
 - **If you need interactive browser automation** (click, type, navigate): use **interact** with a URL for a fresh page, or **scrape** + **interact** when you already scraped the page or need tighter scrape control
@@ -449,6 +453,7 @@ Use this guide to select the right tool for your task:
 | agent     | Multi-source research, unknown or many sites   | JSON (structured data)                           |
 | monitor   | Recurring page checks                          | monitor/check metadata and diffs                 |
 | research  | Paper research (developer for repositories)    | research results                                 |
+| protein   | One protein's curated UniProt annotation       | location, function, and GO terms with evidence   |
 
 ### Format Selection Guide
 
@@ -1003,10 +1008,56 @@ Search and inspect papers through the research MCP tools. For GitHub repositorie
 - `firecrawl_research_inspect_paper`: retrieve canonical metadata for one paper ID (arXiv, PMC, PMID, or DOI).
 - `firecrawl_research_related_papers`: expand from one or more anchor papers through the citation graph.
 - `firecrawl_research_read_paper`: read full-text passages from a specific paper.
+- `firecrawl_research_lookup_protein`: look up one protein in UniProtKB/Swiss-Prot and return its curated subcellular location, function, and GO cellular-component terms, each with its evidence and cited papers.
 
 **Best for:** Literature review, paper lookup, and repository discovery workflows where the agent needs a focused research surface instead of general web search.
 
-`firecrawl_search` with `categories: ["research"]` is a different surface: it filters ordinary web results to research-affiliated websites and returns page snippets, not paper records. Use these tools when the question is about the literature itself, and pass several distinct framings of the same question, since they surface different papers than a single query does.
+`firecrawl_search` with `categories: ["research"]` is a different surface: it filters ordinary web results to research-affiliated websites and returns page snippets, not paper records. Use the paper tools when the question is about the literature itself, and pass several distinct framings of the same question, since they surface different papers than a single query does.
+
+#### Protein lookup (`firecrawl_research_lookup_protein`)
+
+Look up one protein in UniProtKB/Swiss-Prot, the reviewed section of UniProt, and get what its curators state about it.
+
+**Best for:** A question about one named protein: where it is located in the cell, what it does, or which cellular-component terms it has. For a free-text question, a topic, or a list of proteins, use `firecrawl_research_search_papers`.
+
+**Arguments:**
+
+```json
+{
+  "name": "firecrawl_research_lookup_protein",
+  "arguments": {
+    "protein": "RPUSD3",
+    "organism": "9606"
+  }
+}
+```
+
+- `protein` (required): one identifier: a UniProt accession (`Q6P087`), an entry name (`RUSD3_HUMAN`), a gene symbol (`RPUSD3`), or the exact protein name.
+- `organism`: an NCBI taxon ID (`9606`), a scientific name (`Homo sapiens`), or a UniProt common name (`Human`). It scopes gene symbols and protein names, and the default is human. Accessions and entry names ignore it.
+
+**Returns:** The entry's subcellular location, GO cellular-component terms that have experimental evidence, and function. The response body is in `structuredContent`. An abridged result:
+
+```text
+# RPUSD3 (Q6P087, RUSD3_HUMAN), Homo sapiens
+Mitochondrial mRNA pseudouridine synthase RPUSD3. Matched by gene symbol.
+
+Subcellular location
+- Mitochondrion matrix. Experimental [pmid:27974379]
+GO cellular component (experimental)
+- mitochondrial matrix (GO:0005759), IDA, FlyBase [pmid:27974379]
+Function
+- Catalyzes uridine to pseudouridine isomerization (pseudouridylation) of specific mitochondrial mRNAs (mt-mRNAs) [...]. Experimental [pmid:27667664, pmid:27974379]
+Open a cited paper with firecrawl_research_inspect_paper or firecrawl_research_read_paper.
+Source: https://www.uniprot.org/uniprotkb/Q6P087/entry. Protein data from UniProtKB/Swiss-Prot release 2026_04. Copyright UniProt Consortium, https://www.uniprot.org. CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. No warranty, see https://www.uniprot.org/help/license. Selected fields, reformatted.
+```
+
+Every location and function statement carries an evidence label. Among these statements, only those whose label starts with `Experimental` (`Experimental` and `Experimental, large-scale`) are measurements. `Inferred from a related protein`, `Curator inference`, `Predicted from sequence`, `Author statement`, `Imported from another database`, and `No evidence tag` are not. A statement inferred from a related protein names that entry's accession when UniProt gives one, and the `pmid:` IDs open with `firecrawl_research_inspect_paper` and `firecrawl_research_read_paper`.
+
+The GO cellular-component terms carry no such label. Every GO term listed has experimental evidence, shown by its GO code (`IDA` and the like) and the group that assigned it. A location statement and a GO term can name the same compartment with different evidence, for example a location with no evidence tag beside a GO term with `IDA`, so an answer should say which of the two the compartment rests on.
+
+A gene symbol or name that matches several entries returns the candidates, each with its accession, entry name, gene, name, and organism. Call the tool again with one accession. An input that matches no reviewed entry returns a message that says what to pass.
+
+This tool is on the full tool set only, not on the search-only endpoint. Protein data is from UniProtKB/Swiss-Prot, copyright UniProt Consortium, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ### 13. Monitor Tools (`firecrawl_monitor_*`)
 
@@ -1137,129 +1188,5 @@ The filters are optional and combine: a result must match every filter set. Filt
 **Returns:** Ranked results. Each result carries a position, a title, a URL, and the matched snippet. The search-only endpoint exposes this tool too.
 
 `firecrawl_search` with `categories: ["gov"]` searches the same sources and returns the hits in `data.web` with `category: "gov"`. The `gov` category does not take these filters and cannot be combined with other categories.
-
-### 15. Alexandria Tools
-
-Firecrawl Alexandria is a catalogue of data providers reachable through the Firecrawl API with a Firecrawl API key on a team with Alexandria access. Keyless sessions (hosted or local) get `Alexandria requires an API key on a team with Alexandria access`; Alexandria discovery tools are not listed for hosted keyless sessions. A stdio server pointed at its own API with `FIRECRAWL_API_URL` is the exception: it sends Alexandria tools to that API, which answers for the account.
-
-**Semantic discovery (`firecrawl_search`):**
-
-```json
-{
-  "name": "firecrawl_search",
-  "arguments": {
-    "query": "podcast conversations about AI agents",
-    "sources": ["web", "alexandria"],
-    "domainTools": true,
-    "limit": 2
-  }
-}
-```
-
-`data.tools` defaults to compact suggestions with provider, capability, and
-description. Set `toolDetail: "summary"` for metadata and navigation, or
-`toolDetail: "full"` for contracts including inputs, response fields and examples. `domainTools: true` adds contextual matches to
-query mentions and result URLs in that same array. Check `warning` for unavailable
-discovery. Search requires a query and does not accept catalogue traversal filters.
-This discovery works on both the full and search-only MCP surfaces.
-
-**Explore the library (`alexandria_library_search`):** the catalogue is a read-only filesystem, and the tool runs one shell command over it.
-
-```json
-{
-  "name": "alexandria_library_search",
-  "arguments": { "command": "grep -ril \"podcast\" /library | head -20" }
-}
-```
-
-| Path | Holds |
-| --- | --- |
-| `/library/README.md` | Counts, the layout and every category |
-| `/library/<category>/README.md` | The category's providers |
-| `/library/<category>/<provider>/README.md` | The provider's capabilities |
-| `/library/<category>/<provider>/<capability>.md` | One contract: when to use it, inputs, outputs and the call that runs it |
-| `/examples/<provider>/<capability>.json` | A recorded response |
-
-A file path is the execute address: `/library/finance/fred/series/observations.md` is provider `fred`, capability `series/observations`. Typical commands:
-
-| Intent | Command |
-| --- | --- |
-| What is in the library | `cat /library/README.md` |
-| Which providers cover a topic | `grep -ril "mortgage" /library \| head -20` |
-| What a provider offers | `cat /library/finance/fred/README.md` |
-| One contract | `cat /library/finance/fred/series/observations.md` |
-| What a response looks like | `head -c 2000 /examples/fred/series/observations.json` |
-
-Commands are `ls`, `tree`, `cat`, `head`, `tail`, `grep`, `find`, `wc`, `sort`, `uniq`, `cut`, `tr`, `sed`, `jq` and `xargs`, with pipes. There is no network and the library cannot be written. The result is the command's output as text; `structuredContent` carries `stdout`, `stderr`, `exitCode`, and `truncated` when output was cut at 30,000 characters. A command that finds nothing is not an error: `grep` exits 1 and the text is `[no output; exit code 1]`. Library lookups cost zero credits and never run a provider. The files hold what the same account would see in discovery, without prices.
-
-This tool requires the Alexandria API deployment that serves `firecrawl/library`.
-
-**Execute (`alexandria_library_read`):** `calls` is an array of one to ten `{provider, capability, options}` entries, which may name different providers. `provider` and `capability` come from search results or a library path, and `options` follow the contract. `requestId` and `timeout` may also be supplied. Results come back in `data.alexandria` in the same order, and one call can fail while the others succeed.
-
-```json
-{
-  "name": "alexandria_library_read",
-  "arguments": {
-    "calls": [
-      { "provider": "fred", "capability": "series/observations", "options": { "series_id": "CPIAUCSL" } },
-      { "provider": "fred", "capability": "series/observations", "options": { "series_id": "MORTGAGE30US" } }
-    ]
-  }
-}
-```
-
-One call sent as the arguments themselves (`{provider, capability, options}`) is read as a `calls` array of one.
-
-**Earlier tools (`firecrawl_find_tools`, and `firecrawl_scrape` with `alexandria`):** this server still lists both beside the two new tools, with the definitions they had before them, for clients that take up a new or changed tool only after their own review. Both answer the calls they used to, so clients and prompts that learned them keep working; new ones should use `alexandria_library_search` and `alexandria_library_read`. `firecrawl_find_tools` browses the catalogue (`{}` for categories, then `categories`, `providers` and `capabilities` to narrow to one contract, or `query` and `urls` for lookup), and `firecrawl_scrape` takes `alexandria` in place of `url`, as one `{provider, capability, options}` call or an array of up to ten, with `requestId` and `timeout`.
-
-The search-only endpoint lists and documents the earlier tools, because its tool list is fixed by its connector listing. An embedder whose `toolFilter` leaves either new tool out gets the earlier tools too.
-
-**Returns:** `{ success, scrape_id, requestId, data: { alexandria: [...], creditsCost } }`. Each item is either a result (`provider`, `capability`, `data`, `records`, `upstreamStatus`) or an `error` with a `code`; a provider error is reported in its item, not as a failed call, and `data.creditsCost` is the total charged for the request. Alexandria error bodies (403 without Alexandria access, and 402/409 billing statuses) are relayed in-band with their `code`.
-
-Execution generates one `x-request-id` and returns it on success or failure. Retry
-the identical payload with that `requestId`; do not create a new ID after an
-uncertain outcome. Available credits are checked by the API.
-
-An Alexandria provider whose terms the team has not accepted fails before anything runs with
-HTTP 403 and this body:
-
-```json
-{
-  "success": false,
-  "code": "THIRD_PARTY_DATA_TERMS_REQUIRED",
-  "error": "An organization admin must accept the benzinga provider's terms (version 2026-09-12-placeholder) before this request can run. Accept them at https://www.firecrawl.dev/app/alexandria/benzinga",
-  "requiresAction": {
-    "type": "accept_terms",
-    "terms": "benzinga",
-    "version": "2026-09-12-placeholder",
-    "url": "https://www.firecrawl.dev/app/alexandria/benzinga"
-  }
-}
-```
-
-The tool result relays it as an error with `structuredContent` carrying `code`,
-`status: 403`, `requestId`, the `requiresAction` object unchanged, and
-`next_actions` (`human_action_required` then `retry_same_request`). Accepting
-terms is a legal act, so an organization admin accepts them in the Firecrawl dashboard, not
-through MCP. Use the returned `nextTool` call to read the agreement: `alexandria_library_read`
-with `calls: [{provider: "firecrawl", capability: "terms/show", options: {provider: "<provider>"}}]`
-(on the search-only endpoint, the same call through `firecrawl_scrape` with `alexandria`),
-sent separately from provider execution, and present it to the user. An organization admin then
-accepts it at `requiresAction.url`, or at https://www.firecrawl.dev/app/settings?tab=data-sources.
-Both tools refuse every other `terms/*` capability, so they make no account changes. A request
-for data is not consent, and no automatic acceptance or uncertain retries occur.
-No credits are charged for the blocked retrieval. After the admin confirms acceptance, call the same
-tool again with the identical payload and `requestId`.
-
-### 15b. Enrich Tools
-
-People and company search and enrichment over Alexandria's B2B data providers. Both tools are listed wherever the server has a credential: they are not listed in local keyless mode or to keyless sessions. The [search-only endpoint](#search-only-endpoint) includes them too. They need a Firecrawl credential (an API key or OAuth access) on a team with Alexandria access.
-
-| Tool | Use it for | Providers |
-| --- | --- | --- |
-| `people_company_search` | Finding people (`entity: "person"`) by title, seniority, function, employer and location, or companies (`entity: "company"`) by industry, headcount, location, technology, keywords or founding year | Firecrawl's search waterfall picks them |
-| `people_company_enrich` | Resolving known people to profiles, or known companies to firmographics. With `contact_fields`, finding work email, personal email or mobile for known people | chosen by Firecrawl's enrichment waterfall |
-
-#### people_company_search
 
 *(README truncated for display. [Read the full README on GitHub](https://github.com/firecrawl/firecrawl-mcp-server)).*

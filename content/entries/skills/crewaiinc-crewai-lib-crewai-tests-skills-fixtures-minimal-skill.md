@@ -14,7 +14,7 @@ status: active
 quality_percentile: 83
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: crewAIInc/crewAI
@@ -22,17 +22,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 60977
-  last_commit: 2026-11-16T04:41:06Z
-  stars_delta_7d: 298
-  stars_growth_pct: 0.5
-  trending_score: 299.46
+  stars: 61191
+  last_commit: 2026-11-23T10:20:08Z
+  stars_delta_7d: 214
+  stars_growth_pct: 0.4
+  trending_score: 214.75
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 60109
     - 60531
     - 60679
     - 60977
+    - 61191
 language: en
 needs_keys: false
 prerequisites: []
@@ -40,7 +40,7 @@ readme_source:
   repo: crewAIInc/crewAI
   path: lib/crewai/tests/skills/fixtures/minimal-skill/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:16:39.471Z
+  fetched_at: 2026-11-23T10:33:32.002Z
   truncated: false
 type: agent_skill
 skill:

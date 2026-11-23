@@ -14,29 +14,29 @@ tags:
   - notion-api
   - npm
 status: slowing
-quality_percentile: 17
+quality_percentile: 14
 selection_reason: quality_percentile
 first_seen: 2024-11-30T10:01:30
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: suekou/mcp-notion-server
   official_vendor: false
   license: MIT
 signals:
-  stars: 925
+  stars: 926
   last_commit: 2026-07-31T07:14:56Z
   stars_delta_7d: 1
   stars_growth_pct: 0.1
   trending_score: 1
-  rank_current: 115
-  rank_delta: -1
+  rank_current: 110
+  rank_delta: 5
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 925
     - 924
     - 924
     - 925
+    - 926
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: suekou/mcp-notion-server
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:15:34.422Z
+  fetched_at: 2026-11-23T10:32:21.413Z
   truncated: false
 type: mcp_server
 launch:

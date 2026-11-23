@@ -16,7 +16,7 @@ status: active
 quality_percentile: 96
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: ComposioHQ/composio
@@ -24,19 +24,19 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 31094
-  last_commit: 2026-11-16T09:12:02Z
-  stars_delta_7d: 101
-  stars_growth_pct: 0.3
-  trending_score: 101.33
-  rank_current: 84
-  rank_delta: 0
+  stars: 31251
+  last_commit: 2026-11-23T06:58:29Z
+  stars_delta_7d: 157
+  stars_growth_pct: 0.5
+  trending_score: 157.79
+  rank_current: 69
+  rank_delta: 15
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 30752
     - 30937
     - 30993
     - 31094
+    - 31251
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: ComposioHQ/composio
   path: skills/composio/SKILL.md
   branch: next
-  fetched_at: 2026-11-16T09:16:43.929Z
+  fetched_at: 2026-11-23T10:33:39.985Z
   truncated: false
 type: agent_skill
 skill:
@@ -122,12 +122,13 @@ Do not turn an explanation, documentation lookup, or narrow bug fix into onboard
 4. Reuse an existing Composio credential first: a `COMPOSIO_API_KEY`, a saved CLI login, or a saved agent identity. Only when the task needs Composio, no credential exists, and no human is available to log in, follow [Authenticate an unattended agent](https://docs.composio.dev/docs/agent-setup/unattended-authentication) and run `composio login --agent`. A mention of Composio is not a reason to create an account, and an agent account does not authorize anyone's apps.
 5. Never invent toolkit or tool slugs. Discover them at runtime or with the CLI.
 6. Do not build a provider OAuth flow. Composio returns a Connect Link when authentication is needed.
-7. Use sessions for new Platform integrations. Preserve the application's existing user identity and agent architecture.
+7. Use sessions for new Platform integrations. For auth-only use with tools the developer already owns, follow [managed authentication for your own tools](https://docs.composio.dev/docs/authentication/managed-auth-for-custom-tools.md): Connect Link + Proxy Execute, without fetching catalog tools. Preserve the application's existing user identity and agent architecture.
 8. Keep credentials out of source control, URLs, logs, chat, and command output.
 9. Get the log or request ID before diagnosing a failed tool call.
 10. Prefer the smallest configuration that completes the current job. Keep toolkit filters, tag policies, approvals, Firewall hooks, Custom MCP toolkits, sandbox controls, custom auth, provider-specific hardening, and other advanced options out of the first path unless the request or existing code requires them. When the request does ask for one, such as "ask before sending" or "block prompt injection", use the documented feature instead of building a substitute in prompts or application code.
 11. Do not invent repository facts. Never claim that a file, framework, environment loader, identity field, agent path, or dependency exists until it was provided or inspected. If codebase context is unavailable, state the unknown and ask for access or one necessary detail.
 12. In SDK or API examples, use exact identifiers and call shapes from a current public page or schema. Copy the documented shape for the requested language instead of translating names between TypeScript and Python; if a required detail is not documented, explain the behavior without inventing code.
+13. A product may ship both a Composio Built toolkit (`notion`) and a Provider MCP toolkit (`notion_mcp`) grouped as one App in the catalog. They are separate toolkits with separate connections. Use the slug the user or the code names; when the slug is unspecified, compare auth schemes, connected state, tool lists, and triggers, prefer the toolkit the user can authenticate, and state which one you chose. Never assume the `_mcp` toolkit is newer, larger, or shares a connection with its sibling.
 
 ## Canonical information
 

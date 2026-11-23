@@ -15,26 +15,26 @@ status: active
 quality_percentile: 95
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: strands-agents/harness-sdk
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 9223
-  last_commit: 2026-11-16T08:01:19Z
-  stars_delta_7d: 139
-  stars_growth_pct: 1.5
-  trending_score: 141.13
-  rank_current: 46
-  rank_delta: 27
+  stars: 9275
+  last_commit: 2026-11-23T08:01:48Z
+  stars_delta_7d: 52
+  stars_growth_pct: 0.6
+  trending_score: 52.29
+  rank_current: 78
+  rank_delta: -32
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 8950
     - 9054
     - 9084
     - 9223
+    - 9275
 language: en
 needs_keys: false
 prerequisites:
@@ -43,7 +43,7 @@ readme_source:
   repo: strands-agents/harness-sdk
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:16:59.386Z
+  fetched_at: 2026-11-23T10:34:11.399Z
   truncated: false
 type: agent_tool
 tool:

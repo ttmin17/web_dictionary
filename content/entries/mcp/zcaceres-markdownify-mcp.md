@@ -13,29 +13,29 @@ tags:
   - anthropic-claude
   - markdown
 status: active
-quality_percentile: 59
+quality_percentile: 52
 selection_reason: quality_percentile
 first_seen: 2024-12-18T21:14:52
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: zcaceres/markdownify-mcp
   official_vendor: false
   license: MIT
 signals:
-  stars: 3005
+  stars: 3006
   last_commit: 2026-11-05T16:38:25Z
-  stars_delta_7d: 2
-  stars_growth_pct: 0.1
-  trending_score: 2
-  rank_current: 112
-  rank_delta: -23
+  stars_delta_7d: 1
+  stars_growth_pct: 0
+  trending_score: 1
+  rank_current: 108
+  rank_delta: 4
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 2996
     - 2999
     - 3003
     - 3005
+    - 3006
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: zcaceres/markdownify-mcp
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:15:24.985Z
+  fetched_at: 2026-11-23T10:32:10.544Z
   truncated: false
 type: mcp_server
 launch:

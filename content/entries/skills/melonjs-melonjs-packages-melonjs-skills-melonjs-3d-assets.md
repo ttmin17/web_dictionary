@@ -15,10 +15,10 @@ tags:
   - agent-skills
   - canvas
 status: active
-quality_percentile: 62
+quality_percentile: 61
 selection_reason: quality_percentile
 first_seen: 2026-10-26
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: melonjs/melonJS
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 6506
-  last_commit: 2026-11-16T09:03:16Z
-  stars_delta_7d: 64
-  stars_growth_pct: 1
-  trending_score: 64.64
+  stars: 6517
+  last_commit: 2026-11-23T09:46:31Z
+  stars_delta_7d: 11
+  stars_growth_pct: 0.2
+  trending_score: 11.02
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 6419
     - 6442
     - 6442
     - 6506
+    - 6517
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: melonjs/melonJS
   path: packages/melonjs/skills/melonjs-3d-assets/SKILL.md
   branch: master
-  fetched_at: 2026-11-16T09:16:39.029Z
+  fetched_at: 2026-11-23T10:33:16.168Z
   truncated: false
 type: agent_skill
 skill:
@@ -228,9 +228,12 @@ arrives without them, which reads as "flatter than the preview in my authoring
 tool". Bake what you need into the base colour. (OBJ/MTL does carry a normal
 map, see below.)
 
-**Draco compression is the exception that does error.** Its geometry sits in
-accessors with no buffer view, which the parser rejects outright, so the whole
-asset fails to load. Export uncompressed.
+**Mesh compression is the exception that does error.** Draco
+(`KHR_draco_mesh_compression`) and meshopt (`EXT_meshopt_compression`,
+`KHR_meshopt_compression`) cannot be decoded. A file that requires one warns in
+the console, naming it, and fails to load; a file that only uses one (it also
+carries its meshes uncompressed) warns and loads the uncompressed copy. Export
+without mesh compression.
 
 `textureFilter` on the Application settings (`"auto"` / `"nearest"` /
 `"linear"` / `"linear-mipmap"`) drives sampling; glTF materials that declare
@@ -757,7 +760,7 @@ need a prefix.
 | model mirrored — text backwards, gear on the wrong side | `Mesh` defaults `rightHanded` to `false`; pass `true` |
 | model upside down | a manual axis flip on top of the loader's conversion |
 | scene is enormous or invisibly small | `scale` left at 1 against a metre-scale export |
-| the asset fails to load entirely | an external buffer/image `uri` that 404s, or Draco-compressed geometry |
+| the asset fails to load entirely | an external buffer/image `uri` that 404s, or mesh compression the loader cannot decode (Draco, meshopt): the console names it |
 | everything is blown out white | authored lux/candela intensities; use `lightIntensityScale` |
 | materials flatter than the authoring-tool preview | no normal or metallic/roughness *textures* are imported |
 | a glTF `alphaMode: "BLEND"` material draws opaque | the loader does not set `transparent`; set it on that part yourself |

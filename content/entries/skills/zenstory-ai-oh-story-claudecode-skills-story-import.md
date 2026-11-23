@@ -19,7 +19,7 @@ status: active
 quality_percentile: 79
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: zenstory-ai/oh-story-claudecode
@@ -27,17 +27,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 8649
-  last_commit: 2026-11-13T06:27:00Z
-  stars_delta_7d: 201
-  stars_growth_pct: 2.4
-  trending_score: 205.78
+  stars: 8845
+  last_commit: 2026-11-22T17:16:23Z
+  stars_delta_7d: 196
+  stars_growth_pct: 2.3
+  trending_score: 200.44
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 8006
     - 8324
     - 8448
     - 8649
+    - 8845
 language: zh
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: zenstory-ai/oh-story-claudecode
   path: skills/story-import/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:16:33.368Z
+  fetched_at: 2026-11-23T10:33:08.986Z
   truncated: false
 type: agent_skill
 skill:
@@ -79,7 +79,7 @@ skill:
 
 > Agent 兼容性：只检查当前宿主：Claude `.claude/agents/{agent}.md`（`subagent_type`）、OpenCode `.opencode/agents/{agent}.md`（`subagent` 的 `agent`）、Codex `.codex/agents/{agent}.toml`（`agent_type`）、Antigravity `.agents/agents/agent-name/agent.md`（`invoke_subagent` + `TypeName`）。ZCode 查插件注册的同名角色，用 `Agent` 按实际 schema 派发，不要求 `.zcode/agents`。仅角色/工具不可用或返回未知 agent 时降级 solo/direct，不因其他端目录存在或宿主名固定串行。
 >
-> Spawn 版本提示（不阻断 spawn）：先读取项目根 `.story-deployed` 的 `agents_version`。与本版 `agents_version: 44` 不一致时（标记缺失、字段缺失/非整数、小于或大于 44）**照常按当前宿主角色来源检查并 spawn**，同时用一句白话提示作者「分析助手是旧版，运行 /story-setup（ZCode 先更新插件）后新开会话」，`Notice: agents bundle 版本不匹配（项目 {N}，本版 44）` 原文写进汇报最后一行「技术备注：」；大于 44 时额外提示先更新 oh-story-claudecode，不要用本地旧版 setup 降级覆盖。只有当前宿主角色缺失或不暴露调用能力时才降级 solo/direct，`Fallback: project custom agents unavailable -> solo` 同样只进技术备注行。
+> 版本：先读取项目根 `.story-deployed` 的 `agents_version`。与本版 `agents_version: 45` 不一致时（标记缺失、字段缺失/非整数、小于或大于 45）**照常按当前宿主角色来源检查并 spawn**，只用一句白话提示作者「分析助手是旧版，运行 /story-setup（ZCode 先更新插件）后新开会话」；大于 45 时额外提示先更新 oh-story-claudecode，不要用本地旧版 setup 降级覆盖。只有当前宿主角色缺失或不暴露调用能力时才降级 solo/direct，用一句白话告知作者，不另加技术备注行。
 
 ## 名词与目录边界（全流程硬约束）
 
@@ -92,9 +92,9 @@ skill:
 
 ## 时刻表与交接
 
-导入按下表分时刻执行，各时刻通过落盘文件交接。
+导入按下表分时刻执行，各时刻通过已保存的文件交接。
 
-| 时刻 | 作者确认什么 | 读什么 | 落盘 |
+| 时刻 | 作者确认什么 | 读什么 | 写入文件 |
 |---|---|---|---|
 | Phase 1 确认来源与范围 | 书名、题材、平台、篇幅、残稿怎么处理、外部对标、先不先装环境 | 本文件 Phase 1；判篇幅读 [length-routing.md](https://github.com/zenstory-ai/oh-story-claudecode/blob/main/skills/story-import/references/length-routing.md) | 导入记录 |
 | Phase 2 深度分析 | 不打扰作者 | [deep-analysis.md](https://github.com/zenstory-ai/oh-story-claudecode/blob/main/skills/story-import/references/deep-analysis.md)，再照它进入拆书流程 | `拆文库/{导入书名}/` |
@@ -173,7 +173,7 @@ skill:
 
 ## Phase 4：追踪初始化（仅长篇）
 
-读 [import-tracking.md](https://github.com/zenstory-ai/oh-story-claudecode/blob/main/skills/story-import/references/import-tracking.md)，用本 skill 自带的 `scripts/tracking_commit.py init` 一次性生成 `追踪/`，`check` 通过后勾进度。
+读 [import-tracking.md](https://github.com/zenstory-ai/oh-story-claudecode/blob/main/skills/story-import/references/import-tracking.md)，用本 skill 自带的 `scripts/tracking_commit.js init` 一次性生成 `追踪/`，`check` 通过后勾进度。
 
 ## Phase 5：汇报与激活
 

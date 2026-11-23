@@ -11,29 +11,29 @@ tags:
   - cron
   - docker
 status: active
-quality_percentile: 72
+quality_percentile: 71
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: 0xJacky/nginx-ui
   official_vendor: false
   license: AGPL-3.0
 signals:
-  stars: 11790
-  last_commit: 2026-11-16T03:09:21Z
-  stars_delta_7d: 38
+  stars: 11824
+  last_commit: 2026-11-23T06:54:32Z
+  stars_delta_7d: 34
   stars_growth_pct: 0.3
-  trending_score: 38.12
-  rank_current: 90
-  rank_delta: 4
+  trending_score: 34.1
+  rank_current: 92
+  rank_delta: -2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 11667
     - 11735
     - 11752
     - 11790
+    - 11824
 language: en
 needs_keys: false
 prerequisites:
@@ -42,7 +42,7 @@ readme_source:
   repo: 0xJacky/nginx-ui
   path: README.md
   branch: dev
-  fetched_at: 2026-11-16T09:15:06.188Z
+  fetched_at: 2026-11-23T10:31:51.292Z
   truncated: false
 type: agent_tool
 tool:
@@ -86,6 +86,7 @@ Yet another Nginx Web UI, developed by [0xJacky](https://jackyu.cn/), [Hintay](h
 [![Featured｜HelloGitHub](https://abroad.hellogithub.com/v1/widgets/recommend.svg?rid=86f3a8f779934748a34fe6f1b5cd442f&claim_uid=MOFqadzAShCBeQj&theme=small)](https://hellogithub.com/repository/86f3a8f779934748a34fe6f1b5cd442f) [![Plumber Score](https://score.getplumber.io/github.com/0xJacky/nginx-ui.svg)](https://score.getplumber.io/github.com/0xJacky/nginx-ui)
 
 [![Deploy on RainYun](https://rainyun-apps.cn-nb1.rains3.com/materials/deploy-on-rainyun-en.svg)](https://app.rainyun.com/apps/rca/store/8035/nginxui_)
+[![Deploy to ZopDay](https://zop.dev/deploytozopday-inkhard.svg)](https://zop.dev/zopday/app/deploy?image=uozi/nginx-ui:latest&port=9000&name=nginx-ui&utm_source=github&utm_medium=one_click&utm_content=nginx-ui)
 
 </div>
 

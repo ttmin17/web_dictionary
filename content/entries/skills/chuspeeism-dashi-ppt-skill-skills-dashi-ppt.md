@@ -12,10 +12,10 @@ tags:
   - claude
   - claude-code
 status: active
-quality_percentile: 57
+quality_percentile: 56
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: chuspeeism/dashi-ppt-skill
@@ -23,17 +23,18 @@ source:
   official_vendor: false
   license: AGPL-3.0
 signals:
-  stars: 10737
+  stars: 11002
   last_commit: 2026-11-06T08:26:30Z
-  stars_delta_7d: 230
-  stars_growth_pct: 2.2
-  trending_score: 235.03
-  rank_current: 58
-  rank_delta: null
+  stars_delta_7d: 265
+  stars_growth_pct: 2.5
+  trending_score: 271.54
+  rank_current: 54
+  rank_delta: 4
   velocity_source: snapshot_delta
   sparkline_4w:
     - 10507
     - 10737
+    - 11002
 language: zh
 needs_keys: false
 prerequisites: []
@@ -41,7 +42,7 @@ readme_source:
   repo: chuspeeism/dashi-ppt-skill
   path: skills/dashi-ppt/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:16:07.801Z
+  fetched_at: 2026-11-23T10:32:51.927Z
   truncated: false
 type: agent_skill
 skill:

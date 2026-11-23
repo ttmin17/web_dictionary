@@ -14,10 +14,10 @@ tags:
   - agent-management
   - agent-platform
 status: active
-quality_percentile: 66
+quality_percentile: 65
 selection_reason: official_vendor
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: microsoft/Sico
@@ -26,15 +26,15 @@ source:
   license: MIT
 signals:
   stars: 284
-  last_commit: 2026-11-16T01:50:13Z
+  last_commit: 2026-11-22T22:22:01Z
   stars_delta_7d: 0
   stars_growth_pct: 0
   trending_score: 0
-  rank_current: 137
-  rank_delta: 4
+  rank_current: 138
+  rank_delta: -1
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 282
+    - 284
     - 284
     - 284
     - 284
@@ -45,7 +45,7 @@ readme_source:
   repo: microsoft/Sico
   path: backend/internal/embeddata/skills/android-tester/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:17:11.612Z
+  fetched_at: 2026-11-23T10:34:39.492Z
   truncated: false
 type: agent_skill
 skill:

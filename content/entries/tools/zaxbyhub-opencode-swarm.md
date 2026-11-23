@@ -16,25 +16,26 @@ status: active
 quality_percentile: 41
 selection_reason: quality_percentile
 first_seen: 2026-11-02
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: ZaxbyHub/opencode-swarm
   official_vendor: false
   license: MIT
 signals:
-  stars: 531
-  last_commit: 2026-11-16T08:48:50Z
-  stars_delta_7d: 11
-  stars_growth_pct: 2.1
-  trending_score: 11.23
+  stars: 541
+  last_commit: 2026-11-23T08:37:05Z
+  stars_delta_7d: 10
+  stars_growth_pct: 1.9
+  trending_score: 10.19
   rank_current: 116
-  rank_delta: 8
+  rank_delta: 0
   velocity_source: snapshot_delta
   sparkline_4w:
     - 518
     - 520
     - 531
+    - 541
 language: en
 needs_keys: false
 prerequisites:
@@ -43,7 +44,7 @@ readme_source:
   repo: ZaxbyHub/opencode-swarm
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:16:56.873Z
+  fetched_at: 2026-11-23T10:34:10.947Z
   truncated: true
 type: agent_tool
 tool:
@@ -656,7 +657,7 @@ Built-in tools verify every task before it ships:
 - **quality_budget** — Complexity, duplication, test ratio limits
 - **epic_phase_review** — Epic Mode only: an APPROVED phase reviewer, then an APPROVED phase critic, before `phase_complete`
 
-These quality gates run locally. No Docker is required. Config-gated features such as General Council web search can make external API calls only when you enable them and provide a Tavily or Brave Search key.
+These quality gates run locally. No Docker is required. Config-gated features such as General Council web search can make external API calls only when you enable them and provide a Tavily or Brave Search key (or select the keyless Keenable provider).
 
 ### Context Budget Guard
 

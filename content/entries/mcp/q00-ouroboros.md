@@ -13,29 +13,29 @@ tags:
   - ai-agent
   - ai-coding-agent
 status: active
-quality_percentile: 83
+quality_percentile: 82
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: Q00/ouroboros
   official_vendor: false
   license: MIT
 signals:
-  stars: 6371
-  last_commit: 2026-11-15T19:55:33Z
-  stars_delta_7d: 31
-  stars_growth_pct: 0.5
-  trending_score: 31.15
-  rank_current: 55
-  rank_delta: -1
+  stars: 6387
+  last_commit: 2026-11-23T06:14:40Z
+  stars_delta_7d: 16
+  stars_growth_pct: 0.3
+  trending_score: 16.04
+  rank_current: 73
+  rank_delta: -18
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 6275
     - 6325
     - 6340
     - 6371
+    - 6387
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: Q00/ouroboros
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:16:47.774Z
+  fetched_at: 2026-11-23T10:33:54.885Z
   truncated: false
 type: mcp_server
 launch:

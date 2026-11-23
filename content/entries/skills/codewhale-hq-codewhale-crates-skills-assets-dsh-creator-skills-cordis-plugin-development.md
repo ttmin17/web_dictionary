@@ -14,10 +14,10 @@ tags:
   - ai-agent
   - ai-coding
 status: active
-quality_percentile: 86
+quality_percentile: 85
 selection_reason: quality_percentile
 first_seen: 2026-11-16
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: codewhale-hq/Codewhale
@@ -25,17 +25,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 41180
-  last_commit: 2026-11-16T06:56:39Z
-  stars_delta_7d: 20
+  stars: 41194
+  last_commit: 2026-11-23T10:12:37Z
+  stars_delta_7d: 14
   stars_growth_pct: 0
-  trending_score: 20.01
+  trending_score: 14
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 41118
     - 41158
     - 41160
     - 41180
+    - 41194
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: codewhale-hq/Codewhale
   path: crates/skills/assets/dsh-creator/skills/cordis-plugin-development/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:16:50.143Z
+  fetched_at: 2026-11-23T10:33:54.541Z
   truncated: false
 type: agent_skill
 skill:

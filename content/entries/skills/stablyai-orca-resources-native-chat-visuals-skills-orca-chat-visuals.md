@@ -15,10 +15,10 @@ tags:
   - automation
   - bot
 status: active
-quality_percentile: 64
+quality_percentile: 63
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: stablyai/orca
@@ -26,19 +26,19 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 126156
-  last_commit: 2026-11-16T09:11:48Z
-  stars_delta_7d: 6423
-  stars_growth_pct: 5.4
-  trending_score: 6767.56
-  rank_current: 1
-  rank_delta: 3
+  stars: 133739
+  last_commit: 2026-11-23T10:28:17Z
+  stars_delta_7d: 7583
+  stars_growth_pct: 6
+  trending_score: 8038.8
+  rank_current: 3
+  rank_delta: -2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 106220
     - 116163
     - 119733
     - 126156
+    - 133739
 language: en
 needs_keys: false
 prerequisites: []
@@ -46,7 +46,7 @@ readme_source:
   repo: stablyai/orca
   path: resources/native-chat-visuals/skills/orca-chat-visuals/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:15:38.047Z
+  fetched_at: 2026-11-23T10:32:24.368Z
   truncated: false
 type: agent_skill
 skill:
@@ -81,6 +81,9 @@ clearer.
 - Inline your styles, scripts and data. Libraries and fonts may load only from cdn.jsdelivr.net,
   unpkg.com, cdnjs.cloudflare.com, esm.sh, fonts.googleapis.com and fonts.gstatic.com. The page
   can't make network requests; use inline SVG or `data:` URLs for images.
+- `<audio>` and `<video>` elements can't load media here, even from `data:` URLs. To share a
+  recording, save it as its own file in the `ORCA_CHAT_SCRATCH_DIR` folder (in the workspace only
+  if the user wants it in the project) and give its path in your reply instead.
 - Don't size anything to the viewport height (`100vh`); Orca fits the frame to your content.
 - Use Orca's theme variables for surfaces, text, and controls; pair hover `--accent` with
   `--accent-foreground`. Scope fixed-palette CSS to its mockup. Orca updates tokens and

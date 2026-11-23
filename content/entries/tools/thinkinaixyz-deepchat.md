@@ -14,26 +14,26 @@ status: active
 quality_percentile: 86
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: ThinkInAIXYZ/deepchat
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 6397
-  last_commit: 2026-11-16T07:12:16Z
-  stars_delta_7d: 10
+  stars: 6410
+  last_commit: 2026-11-23T10:01:27Z
+  stars_delta_7d: 13
   stars_growth_pct: 0.2
-  trending_score: 10.02
-  rank_current: 118
-  rank_delta: 7
+  trending_score: 13.03
+  rank_current: 109
+  rank_delta: 9
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 6371
     - 6385
     - 6387
     - 6397
+    - 6410
 language: en
 needs_keys: false
 prerequisites:
@@ -42,7 +42,7 @@ readme_source:
   repo: ThinkInAIXYZ/deepchat
   path: README.md
   branch: dev
-  fetched_at: 2026-11-16T09:16:33.927Z
+  fetched_at: 2026-11-23T10:33:11.716Z
   truncated: false
 type: agent_tool
 tool:
@@ -535,6 +535,14 @@ Common commands include `/start`, `/help`, `/pair`, `/new`, `/sessions`, `/use`,
       <img src="https://raw.githubusercontent.com/ThinkInAIXYZ/deepchat/dev/src/renderer/src/assets/llm-icons/wiro.svg" width="50" height="50" alt="Wiro AI Icon"><br/>
       <a href="https://wiro.ai/">Wiro AI</a>
     </td>
+    <td>
+      <img src="https://raw.githubusercontent.com/ThinkInAIXYZ/deepchat/dev/src/renderer/src/assets/llm-icons/worldrouter.svg" width="50" height="50" alt="WorldRouter Icon"><br/>
+      <a href="https://www.worldrouter.ai/">WorldRouter</a>
+    </td>
+    <td>
+      <img src="https://raw.githubusercontent.com/ThinkInAIXYZ/deepchat/dev/src/renderer/src/assets/llm-icons/aigrow.svg" width="50" height="50" alt="AIGROW Icon"><br/>
+      <a href="https://aigrow.gg/ai-api">AIGROW</a>
+    </td>
   </tr>
 
 </table>
@@ -576,6 +584,12 @@ $ pip install setuptools
 ```bash
 $ pnpm run dev
 ```
+
+Development requires Rust 1.98.1 (via rustup; Windows also needs the Visual Studio C++ Build Tools).
+`pnpm dev` prepares the pinned Node/dim release, plugin runtime and native host before starting
+Electron. The first run needs network access and builds the host; subsequent runs reuse verified
+local assets until runtime sources or locks change. See the [setup guide](https://github.com/ThinkInAIXYZ/deepchat/blob/dev/docs/guides/getting-started.md).
+Packaged applications include these runtimes; end users do not need Rust.
 
 ### Build
 

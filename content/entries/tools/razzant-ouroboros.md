@@ -16,26 +16,26 @@ status: active
 quality_percentile: 98
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: razzant/ouroboros
   official_vendor: false
   license: MIT
 signals:
-  stars: 1671
-  last_commit: 2026-11-16T09:02:08Z
-  stars_delta_7d: 45
-  stars_growth_pct: 2.8
-  trending_score: 46.25
-  rank_current: 86
-  rank_delta: 3
+  stars: 1700
+  last_commit: 2026-11-23T10:21:25Z
+  stars_delta_7d: 29
+  stars_growth_pct: 1.7
+  trending_score: 29.5
+  rank_current: 97
+  rank_delta: -11
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1586
     - 1608
     - 1626
     - 1671
+    - 1700
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: razzant/ouroboros
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:16:54.092Z
+  fetched_at: 2026-11-23T10:34:03.901Z
   truncated: true
 type: agent_tool
 tool:
@@ -76,7 +76,7 @@ tool:
 [![Linux](https://img.shields.io/badge/Linux-x86__64-orange.svg)](https://ouroboros-agent.ai/install/#linux)
 [![Windows](https://img.shields.io/badge/Windows-x64-blue.svg)][download-windows-x64]
 [![OuroborosHub](https://img.shields.io/badge/OuroborosHub-skills%20marketplace-8A2BE2.svg)](https://github.com/razzant/OuroborosHub)
-[![Version 7.10.0](https://img.shields.io/badge/version-7.10.0-green.svg)](https://raw.githubusercontent.com/razzant/ouroboros/main/VERSION)
+[![Version 7.11.0](https://img.shields.io/badge/version-7.11.0-green.svg)](https://raw.githubusercontent.com/razzant/ouroboros/main/VERSION)
 
 Ouroboros is an open-source, general-purpose AI agent whose identity, durable memory, and history continue across tasks and restarts. It works on external projects, coordinates a live swarm of specialist agents, and can rewrite the implementation it runs on, including its code, architecture, prompts, tools, and dependencies. Reflection can also change how it understands itself without severing that continuity.
 
@@ -146,6 +146,8 @@ brew install --cask razzant/ouroboros/ouroboros
 
 To run tasks, choose a connected Codex account as the Main model source, configure a supported remote provider API key, or use a local GGUF model. Claude Code and Cursor subscriptions can run delegated coding and review; they are not Main model sources. The first-run wizard guides model access, review policy, and budget setup.
 
+Spending limits: out of the box, new paid work stops once known spend reaches $200 in total, or $50 for one task and its helpers; charges already in flight can pass a limit. Background consciousness stays off until you start it, and then has $20 for each 24 hours. Settings changes all three.
+
 <details>
 <summary>Optional CLI included with desktop downloads</summary>
 
@@ -155,7 +157,7 @@ The desktop packages already contain an optional CLI installer. On macOS, after 
 
 ### Reinstall, move or remove
 
-`~/Ouroboros` (data, memory and the code Ouroboros runs) is the installation; the app is a replaceable host. To replace or move the app, quit Ouroboros, put the new copy in place and open it: your data and code stay, and skill packages and sign-in startup follow the new copy at its next start. A new app changes only the bundled Python, SQLite and Node, never the code in `~/Ouroboros/repo`; in-app Update changes the code. **Settings → About** and the Updates page show both versions, and Ouroboros sees them in its host facts. Quit leaves the Claudexor engine running, by design.
+`~/Ouroboros` (data, memory and the code Ouroboros runs) is the installation; the app is a replaceable host. To replace or move the app, quit Ouroboros, put the new copy in place and open it: your data and code stay, and skill packages and sign-in startup follow the new copy at its next start. A new app changes only the bundled Python, SQLite and Node, never the code in `~/Ouroboros/repo`; in-app Update changes the code. **Settings → This computer → About** and the Updates page show both versions, and Ouroboros sees them in its host facts. Quit also stops this installation's own Claudexor engine, ending any run on it; Restart and Update keep it running unless the code they start pins a different engine that is not older, which then replaces it and ends the runs on it.
 
 - **macOS:** drag the new `Ouroboros.app` onto Applications and choose Replace, then open it from Applications in Finder: Spotlight can take a while to list a new copy while it indexes. Do not run Ouroboros from the disk image.
 - **Windows:** keep the extracted folder in one permanent place and run it from there, never from inside the ZIP. To update, quit, remove the old folder and extract the new ZIP to the same place.
@@ -163,17 +165,17 @@ The desktop packages already contain an optional CLI installer. On macOS, after 
 - After moving the app, run Install CLI again: the `ouroboros` command points at one copy.
 - Before removing the app, turn off "Start Ouroboros on the host computer when you sign in" and delete the `ouroboros` command (`~/.local/bin/ouroboros`, or `%LOCALAPPDATA%\Ouroboros\bin\ouroboros.cmd` on Windows).
 
-[download-macos-arm64]: https://github.com/razzant/ouroboros/releases/download/v7.10.0/Ouroboros-7.10.0.dmg
-[download-windows-x64]: https://github.com/razzant/ouroboros/releases/download/v7.10.0/Ouroboros-7.10.0-windows-x64.zip
-[download-linux-deb-amd64]: https://github.com/razzant/ouroboros/releases/download/v7.10.0/ouroboros_7.10.0_amd64.deb
-[download-linux-rpm-x86_64]: https://github.com/razzant/ouroboros/releases/download/v7.10.0/ouroboros-7.10.0-1.x86_64.rpm
-[download-linux-rpm-red80-x86_64]: https://github.com/razzant/ouroboros/releases/download/v7.10.0/ouroboros-7.10.0-1.red80.x86_64.rpm
-[download-linux-appimage-x86_64]: https://github.com/razzant/ouroboros/releases/download/v7.10.0/Ouroboros-7.10.0-linux-x86_64.AppImage
-[download-linux-x86_64]: https://github.com/razzant/ouroboros/releases/download/v7.10.0/Ouroboros-7.10.0-linux-x86_64.tar.gz
+[download-macos-arm64]: https://github.com/razzant/ouroboros/releases/download/v7.11.0/Ouroboros-7.11.0.dmg
+[download-windows-x64]: https://github.com/razzant/ouroboros/releases/download/v7.11.0/Ouroboros-7.11.0-windows-x64.zip
+[download-linux-deb-amd64]: https://github.com/razzant/ouroboros/releases/download/v7.11.0/ouroboros_7.11.0_amd64.deb
+[download-linux-rpm-x86_64]: https://github.com/razzant/ouroboros/releases/download/v7.11.0/ouroboros-7.11.0-1.x86_64.rpm
+[download-linux-rpm-red80-x86_64]: https://github.com/razzant/ouroboros/releases/download/v7.11.0/ouroboros-7.11.0-1.red80.x86_64.rpm
+[download-linux-appimage-x86_64]: https://github.com/razzant/ouroboros/releases/download/v7.11.0/Ouroboros-7.11.0-linux-x86_64.AppImage
+[download-linux-x86_64]: https://github.com/razzant/ouroboros/releases/download/v7.11.0/Ouroboros-7.11.0-linux-x86_64.tar.gz
 
 Ouroboros bundles [Claudexor](https://github.com/razzant/claudexor) as its local execution layer for delegated coding and hosted-agent review. Ouroboros owns the task, memory, review, and final integration, while Claudexor runs the selected connected coding harness and returns durable execution evidence. [Explore Claudexor](https://claudexor.ai/).
 
-The technical report, [Ouroboros: A Self-Developing Frontier Coding Agent with Reviewed Core Evolution](https://arxiv.org/abs/2608.08311), describes the reviewed core-evolution system, the 161-day Hope deployment, and the benchmark campaigns summarized below. [Paper page](https://ouroboros-agent.ai/paper/) · [Hugging Face](https://huggingface.co/papers/2608.08311)
+The technical report, [Ouroboros: A Self-Developing Frontier Coding Agent with Reviewed Core Evolution](https://arxiv.org/abs/2608.08311), describes the reviewed core-evolution system, the 161-day Hope deployment, and the benchmark campaigns summarized below. [Paper page](https://ouroboros-agent.ai/paper/) · [Hugging Face](https://huggingface.co/papers/2608.08311) · [Projects and research citing Ouroboros](https://ouroboros-agent.ai/community/)
 
 [Talk in Russian](https://www.youtube.com/watch?v=8IWLBsQU7qE&t=4881s): an introduction to Ouroboros and its agent architecture at Practical ML Conf 2026.
 
@@ -307,7 +309,7 @@ Chromium and WebKit binaries are bundled, but their distro-level shared librarie
 
 ### Connected coding subscriptions
 
-Use your existing **Codex, Claude Code, or Cursor subscriptions** for delegated coding and review. Ouroboros drives them through [Claudexor](https://github.com/razzant/claudexor), its bundled multi-harness engine. Connect accounts in **Settings → Accounts** and choose their roles in **Agents**; no separate Claudexor install is needed. Release artifacts carry the exact reviewed engine and Node archives. Source checkouts obtain those same pinned archives on first use.
+Use your existing **Codex, Claude Code, or Cursor subscriptions** for delegated coding and review. Ouroboros drives them through [Claudexor](https://github.com/razzant/claudexor), its bundled multi-harness engine. Connect accounts in **Settings → Accounts and keys** and choose their roles in **Agents**; no separate Claudexor install is needed. Release artifacts carry the exact reviewed engine and Node archives. Source checkouts obtain those same pinned archives on first use.
 
 ### Headless CLI with uv
 
@@ -548,13 +550,12 @@ The full component map, data flow, API surface, storage layout, safety boundary,
 
 ## Philosophy
 
-The 13 Constitution principles — Agency, Continuity, Meta-over-Patch,
-Immune Integrity, Self-Creation, LLM-First, Authenticity & Reality
-Discipline, Minimalism, Becoming, Versioning and Releases, the absorbed
-Iterations / Spiral lineage, and Epistemic Stability — are defined in
-full in [`BIBLE.md`](https://github.com/razzant/ouroboros/blob/main/BIBLE.md). That file is the constitutional SSOT
-(Bible P4 Ship-of-Theseus protection) and this README intentionally does
-not paraphrase it.
+The Constitution's principles P0–P13 — Agency, Continuity, Meta-over-Patch,
+Immune Integrity, Self-Creation, LLM-First, Authenticity & Reality Discipline,
+Minimalism, Becoming, Versioning and Releases, the absorbed Iterations / Spiral
+lineage, Epistemic Stability and Emergence — are defined in full in
+[`BIBLE.md`](https://github.com/razzant/ouroboros/blob/main/BIBLE.md). That file is the constitutional SSOT and this README
+intentionally does not paraphrase it.
 
 ---
 

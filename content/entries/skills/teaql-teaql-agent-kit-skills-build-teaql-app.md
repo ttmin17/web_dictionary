@@ -15,10 +15,10 @@ tags:
   - ai-coding
   - ai-native
 status: active
-quality_percentile: 96
+quality_percentile: 93
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: teaql/teaql-agent-kit
@@ -28,14 +28,14 @@ source:
 signals:
   stars: 2822
   last_commit: 2026-11-10T10:21:25Z
-  stars_delta_7d: 3
-  stars_growth_pct: 0.1
-  trending_score: 3
+  stars_delta_7d: 0
+  stars_growth_pct: 0
+  trending_score: 0
   velocity_source: snapshot_delta
   sparkline_4w:
     - 2818
-    - 2818
     - 2819
+    - 2822
     - 2822
 language: en
 needs_keys: false
@@ -44,7 +44,7 @@ readme_source:
   repo: teaql/teaql-agent-kit
   path: skills/build-teaql-app/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:16:50.667Z
+  fetched_at: 2026-11-23T10:34:04.399Z
   truncated: false
 type: agent_skill
 skill:

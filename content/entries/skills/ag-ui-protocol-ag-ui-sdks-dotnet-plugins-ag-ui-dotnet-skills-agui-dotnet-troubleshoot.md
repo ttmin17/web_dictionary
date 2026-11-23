@@ -14,10 +14,10 @@ tags:
   - agent-ui
   - agentic-workflow
 status: active
-quality_percentile: 68
+quality_percentile: 72
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: ag-ui-protocol/ag-ui
@@ -25,17 +25,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 18235
-  last_commit: 2026-11-15T02:26:33Z
-  stars_delta_7d: 1161
-  stars_growth_pct: 6.8
-  trending_score: 1239.95
+  stars: 21284
+  last_commit: 2026-11-22T21:50:14Z
+  stars_delta_7d: 3049
+  stars_growth_pct: 16.7
+  trending_score: 3558.81
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 16819
     - 17031
     - 17074
     - 18235
+    - 21284
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: ag-ui-protocol/ag-ui
   path: sdks/dotnet/plugins/ag-ui-dotnet/skills/agui-dotnet-troubleshoot/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:16:45.859Z
+  fetched_at: 2026-11-23T10:33:43.456Z
   truncated: false
 type: agent_skill
 skill:

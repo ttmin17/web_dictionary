@@ -16,7 +16,7 @@ status: active
 quality_percentile: 94
 selection_reason: quality_percentile
 first_seen: 2025-12-18T02:26:18
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: Wei-Shaw/sub2api
@@ -24,19 +24,19 @@ source:
   official_vendor: false
   license: LGPL-3.0
 signals:
-  stars: 46092
-  last_commit: 2026-11-16T08:35:31Z
-  stars_delta_7d: 387
-  stars_growth_pct: 0.8
-  trending_score: 390.28
-  rank_current: 49
-  rank_delta: -1
+  stars: 46493
+  last_commit: 2026-11-23T10:25:02Z
+  stars_delta_7d: 401
+  stars_growth_pct: 0.9
+  trending_score: 404.49
+  rank_current: 47
+  rank_delta: 2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 44843
     - 45502
     - 45705
     - 46092
+    - 46493
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: Wei-Shaw/sub2api
   path: skills/sub2api-admin/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:15:50.562Z
+  fetched_at: 2026-11-23T10:32:36.321Z
   truncated: false
 type: agent_skill
 skill:

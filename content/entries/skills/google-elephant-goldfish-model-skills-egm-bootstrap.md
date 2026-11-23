@@ -17,7 +17,7 @@ status: active
 quality_percentile: 98
 selection_reason: official_vendor
 first_seen: 2026-11-16
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: google/elephant-goldfish-model
@@ -25,18 +25,19 @@ source:
   official_vendor: true
   license: Apache-2.0
 signals:
-  stars: 20023
-  last_commit: 2026-11-15T18:47:38Z
-  stars_delta_7d: 4335
-  stars_growth_pct: 27.6
-  trending_score: 5532.87
-  rank_current: 3
-  rank_delta: -1
+  stars: 22290
+  last_commit: 2026-11-22T17:29:48Z
+  stars_delta_7d: 2267
+  stars_growth_pct: 11.3
+  trending_score: 2523.67
+  rank_current: 16
+  rank_delta: -13
   velocity_source: snapshot_delta
   sparkline_4w:
     - 12110
     - 15688
     - 20023
+    - 22290
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +45,7 @@ readme_source:
   repo: google/elephant-goldfish-model
   path: skills/egm-bootstrap/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:16:03.280Z
+  fetched_at: 2026-11-23T10:32:47.221Z
   truncated: false
 type: agent_skill
 skill:
@@ -58,7 +59,7 @@ skill:
     - references/templates.md
     - references/worker-return.schema.json
     - test_scenarios.yaml
-  pack_total_skills: 7
+  pack_total_skills: 8
   is_pack_primary: true
   clients:
     - claude-code
@@ -126,7 +127,7 @@ If your harness has no subagent tool, run the scout steps inline.
 5.  **Subagent Delegation**: Spawn sub-orchestrator workers in parallel.
 6.  **Mandatory Safety Gate (CRITICAL)**: If you discover more than 15
     subdirectories, you MUST immediately request user approval (using a structured question tool, if your harness has one, or plain chat) before proceeding with full-tree execution
-    or unbounded subagent spawning.
+    or spawning workers.
 
 ---
 
@@ -171,14 +172,16 @@ If your harness has no subagent tool, run the scout steps inline.
         `go.mod`, `pyproject.toml`, `*.sln`, `*.csproj`, `Makefile`, `BUILD`) in
         the discovery map to extract verification targets later.
 
-2.  **Safety Gate & Unbounded Spawning Approval (CRITICAL)**: During the BFS
+2.  **Safety Gate & Spawning Approval (CRITICAL)**: During the BFS
     loop, if the total running count of discovered directories exceeds **15**,
     immediately pause discovery and request user approval (using a structured question tool, if your harness has one, or plain chat) to warn the user and request approval
     for full-tree execution:
 
     *   `question`: "The target directory tree contains more than 15
-        subdirectories. This is a large execution scope. Do you want to proceed
-        with full-tree bootstrapping?"
+        subdirectories. This is a large execution scope: up to 5 parallel
+        workers, and at least one scout per code directory (one per ~1,500
+        lines of source). Do you want to proceed with full-tree
+        bootstrapping?"
     *   `options`: `["Yes, proceed with full tree bootstrapping",
         "No, abort execution"]`
     *   (CRITICAL: After requesting approval, you MUST wait for the user's
@@ -228,7 +231,7 @@ If your harness has no subagent tool, run the scout steps inline.
         Orchestrator as the worker for the entire `path`), and then proceed to
         **Step 5: Root Compilation & Termination**.
 
-2.  **Unbounded Parallel Subagent Swarm Strategy (Directory Count > 5)**:
+2.  **Parallel Subagent Swarm Strategy (Directory Count > 5)**:
 
     *   (CRITICAL: If Directory Count > 15, you MUST verify that you have
         received explicit user approval before proceeding. If not yet approved,
@@ -250,15 +253,14 @@ If your harness has no subagent tool, run the scout steps inline.
         6.  Fallback: If `depth` reaches 3 and count is still < 3, select the
             immediate children of the root (or fall back to sequential
             execution).
-    *   **Spawn Unbounded Sub-Orchestrators**: For each partition subtree root,
+    *   **Spawn Sub-Orchestrators**: For each partition subtree root,
         use your harness's subagent tool to spawn a parallel worker:
         *   Subagent: `egm-bootstrap-orchestrator` (`agents/bootstrap_orchestrator.md`) (or a general-purpose subagent)
         *   `Prompt`: "Run egm-bootstrap with path=`[path]`,
             is_worker=true, sub_tree_root=`[partition_root]`,
             target_filename=`[target_filename]`."
-    *   **Unbounded Execution**: Spawn all Sub-Orchestrators in parallel without
-        artificial concurrency limits (as authorized by the user during the
-        safety gate).
+    *   **Worker Cap**: Spawn their Sub-Orchestrators in parallel, never more
+        than 5.
     *   Go idle and wait for all worker subagents to return their JSON subtree
         index payloads. Jump to **Step 5: Root Compilation & Termination**.
 
@@ -313,7 +315,8 @@ If your harness has no subagent tool, run the scout steps inline.
             (class/func/def/route/flag lines) with your search tool, cut the
             directory's files into chunks at those boundaries (never mid-body;
             small files share a chunk), spawn one `goldfish-explorer` per
-            chunk in parallel, and merge their JSON. Give each chunk the
+            chunk in parallel, at most 5 at a time (queue the rest), and merge
+            their JSON. Give each chunk the
             file's imports and top-level definition list so it can judge
             visibility. Check build-manifest deps and `import` / `#include`
             statements before attributing an RPC service, schema, or message

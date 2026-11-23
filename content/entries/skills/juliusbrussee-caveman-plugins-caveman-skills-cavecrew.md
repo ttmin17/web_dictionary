@@ -15,10 +15,10 @@ tags:
   - claude
   - claude-code
 status: active
-quality_percentile: 64
+quality_percentile: 63
 selection_reason: quality_percentile
 first_seen: 2026-04-04T10:03:00
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: JuliusBrussee/caveman
@@ -26,19 +26,19 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 120573
-  last_commit: 2026-11-16T07:30:16Z
-  stars_delta_7d: 2099
-  stars_growth_pct: 1.8
-  trending_score: 2136.19
-  rank_current: 17
-  rank_delta: 4
+  stars: 122268
+  last_commit: 2026-11-23T05:09:14Z
+  stars_delta_7d: 1695
+  stars_growth_pct: 1.4
+  trending_score: 1718.83
+  rank_current: 23
+  rank_delta: -6
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 115110
     - 117655
     - 118474
     - 120573
+    - 122268
 language: en
 needs_keys: false
 prerequisites: []
@@ -46,7 +46,7 @@ readme_source:
   repo: JuliusBrussee/caveman
   path: plugins/caveman/skills/cavecrew/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:15:44.369Z
+  fetched_at: 2026-11-23T10:32:26.194Z
   truncated: false
 type: agent_skill
 skill:
@@ -125,6 +125,13 @@ Spawn 2-3 `cavecrew-investigator` calls in one message (different angles: defs v
 
 **Single-shot edit** (when site is already known):
 Skip investigator. Hand exact path:line to `cavecrew-builder` directly.
+
+## Subagent briefing
+
+Give subagents concise, self-contained handoffs:
+- Name the exact working directory (or worktree path) and target `path:line` ranges up front.
+- Do not include slash-command triggers or hook keywords that would switch modes or fire unrelated hooks inside the subagent.
+- Keep git identity and config repo-local (`git -C <repo> config user.name ...`); never mutate global git config from a subagent.
 
 ## What NOT to do
 

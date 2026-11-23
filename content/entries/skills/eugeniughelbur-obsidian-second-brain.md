@@ -16,10 +16,10 @@ tags:
   - ai-note-taking
   - ai-second-brain
 status: active
-quality_percentile: 61
+quality_percentile: 67
 selection_reason: quality_percentile
 first_seen: 2026-03-24T11:58:12
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: eugeniughelbur/obsidian-second-brain
@@ -27,19 +27,19 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 5344
-  last_commit: 2026-11-15T18:28:52Z
-  stars_delta_7d: 107
-  stars_growth_pct: 2
-  trending_score: 109.19
-  rank_current: 81
-  rank_delta: -6
+  stars: 5433
+  last_commit: 2026-11-22T23:07:49Z
+  stars_delta_7d: 89
+  stars_growth_pct: 1.7
+  trending_score: 90.48
+  rank_current: 88
+  rank_delta: -7
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 4920
     - 5166
     - 5237
     - 5344
+    - 5433
 language: en
 needs_keys: false
 prerequisites: []
@@ -47,7 +47,7 @@ readme_source:
   repo: eugeniughelbur/obsidian-second-brain
   path: SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:16:34.003Z
+  fetched_at: 2026-11-23T10:33:16.417Z
   truncated: true
 type: agent_skill
 skill:
@@ -794,6 +794,7 @@ Codex requires one `/hooks` trust review. Grok Bot receives a profile block to p
 
 Agents record one line per job and leave lessons for human review.
 Only an explicit human `keep` promotes a lesson into the recipient's rules.
+Hook reads show other agents' recent jobs and open lessons, skip kept and dropped lessons, and stay within the host's size limit. A hook event with nothing new injects nothing.
 Every read frames records as data. Crew starts no background loop.
 
 ### `/create-command [seed]`

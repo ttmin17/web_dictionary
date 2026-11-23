@@ -17,26 +17,26 @@ status: active
 quality_percentile: 99
 selection_reason: official_vendor
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: microsoft/agent-governance-toolkit
   official_vendor: true
   license: MIT
 signals:
-  stars: 6568
-  last_commit: 2026-11-14T23:01:59Z
-  stars_delta_7d: 23
+  stars: 6596
+  last_commit: 2026-11-21T06:12:21Z
+  stars_delta_7d: 28
   stars_growth_pct: 0.4
-  trending_score: 23.08
-  rank_current: 65
-  rank_delta: -26
+  trending_score: 28.12
+  rank_current: 61
+  rank_delta: 4
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 6469
     - 6520
     - 6545
     - 6568
+    - 6596
 language: en
 needs_keys: true
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: microsoft/agent-governance-toolkit
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:17:04.136Z
+  fetched_at: 2026-11-23T10:34:30.937Z
   truncated: false
 type: mcp_server
 launch:

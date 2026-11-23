@@ -18,7 +18,7 @@ status: active
 quality_percentile: 80
 selection_reason: quality_percentile
 first_seen: 2026-10-26
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: alirezarezvani/claude-skills
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 29872
-  last_commit: 2026-11-16T08:02:52Z
-  stars_delta_7d: 370
-  stars_growth_pct: 1.3
-  trending_score: 374.64
+  stars: 30317
+  last_commit: 2026-11-23T05:14:24Z
+  stars_delta_7d: 445
+  stars_growth_pct: 1.5
+  trending_score: 451.63
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 28730
     - 29337
     - 29502
     - 29872
+    - 30317
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: alirezarezvani/claude-skills
   path: business-operations/skills/procurement-optimizer/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:16:00.364Z
+  fetched_at: 2026-11-23T10:32:45.863Z
   truncated: false
 type: agent_skill
 skill:
@@ -62,7 +62,7 @@ skill:
     - scripts/purchasing_cycle_analyzer.py
     - scripts/spend_categorizer.py
     - scripts/supplier_consolidation.py
-  pack_total_skills: 25
+  pack_total_skills: 24
   is_pack_primary: false
   clients:
     - claude-code

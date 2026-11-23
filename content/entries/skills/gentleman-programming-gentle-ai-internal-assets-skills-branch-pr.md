@@ -14,10 +14,10 @@ tags:
   - ai-coding
   - claude-code
 status: active
-quality_percentile: 87
+quality_percentile: 86
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: Gentleman-Programming/gentle-ai
@@ -25,19 +25,19 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 9237
-  last_commit: 2026-11-16T06:28:35Z
-  stars_delta_7d: 601
-  stars_growth_pct: 7
-  trending_score: 642.83
-  rank_current: 38
-  rank_delta: 0
+  stars: 9487
+  last_commit: 2026-11-22T10:54:18Z
+  stars_delta_7d: 250
+  stars_growth_pct: 2.7
+  trending_score: 256.77
+  rank_current: 59
+  rank_delta: -21
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 8020
     - 8335
     - 8636
     - 9237
+    - 9487
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: Gentleman-Programming/gentle-ai
   path: internal/assets/skills/branch-pr/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:16:29.026Z
+  fetched_at: 2026-11-23T10:33:10.873Z
   truncated: false
 type: agent_skill
 skill:

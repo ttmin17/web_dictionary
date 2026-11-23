@@ -18,7 +18,7 @@ status: active
 quality_percentile: 79
 selection_reason: quality_percentile
 first_seen: 2026-10-26
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: genspark-ai/genoffice
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 12423
-  last_commit: 2026-11-16T02:25:04Z
-  stars_delta_7d: 426
-  stars_growth_pct: 3.6
-  trending_score: 441.13
+  stars: 12798
+  last_commit: 2026-11-22T13:01:10Z
+  stars_delta_7d: 375
+  stars_growth_pct: 3
+  trending_score: 386.32
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 10872
     - 11764
     - 11997
     - 12423
+    - 12798
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: genspark-ai/genoffice
   path: skills/recommended/lesson-plan/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:16:07.402Z
+  fetched_at: 2026-11-23T10:32:51.661Z
   truncated: false
 type: agent_skill
 skill:

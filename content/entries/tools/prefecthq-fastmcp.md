@@ -11,29 +11,29 @@ tags:
   - llms
   - mcp-clients
 status: active
-quality_percentile: 89
+quality_percentile: 88
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: PrefectHQ/fastmcp
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 28568
-  last_commit: 2026-11-16T08:53:08Z
-  stars_delta_7d: 212
-  stars_growth_pct: 0.7
-  trending_score: 213.58
-  rank_current: 33
-  rank_delta: 28
+  stars: 28716
+  last_commit: 2026-11-23T10:17:45Z
+  stars_delta_7d: 148
+  stars_growth_pct: 0.5
+  trending_score: 148.77
+  rank_current: 40
+  rank_delta: -7
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 28202
     - 28315
     - 28356
     - 28568
+    - 28716
 language: en
 needs_keys: false
 prerequisites:
@@ -42,7 +42,7 @@ readme_source:
   repo: PrefectHQ/fastmcp
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:15:20.912Z
+  fetched_at: 2026-11-23T10:32:05.828Z
   truncated: false
 type: agent_tool
 tool:

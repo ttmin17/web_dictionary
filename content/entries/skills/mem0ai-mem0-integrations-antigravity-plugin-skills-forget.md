@@ -14,10 +14,10 @@ tags:
   - agents
   - ai-agents
 status: active
-quality_percentile: 69
+quality_percentile: 73
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: mem0ai/mem0
@@ -25,19 +25,19 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 69044
-  last_commit: 2026-11-06T16:53:07Z
-  stars_delta_7d: 370
+  stars: 69367
+  last_commit: 2026-11-23T08:51:18Z
+  stars_delta_7d: 323
   stars_growth_pct: 0.5
-  trending_score: 371.99
+  trending_score: 324.51
   rank_current: 53
-  rank_delta: -9
+  rank_delta: 0
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 67824
     - 68461
     - 68674
     - 69044
+    - 69367
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: mem0ai/mem0
   path: integrations/antigravity-plugin/skills/forget/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:16:42.456Z
+  fetched_at: 2026-11-23T10:33:38.740Z
   truncated: false
 type: agent_skill
 skill:

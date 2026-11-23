@@ -17,26 +17,26 @@ status: active
 quality_percentile: 88
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: awslabs/cli-agent-orchestrator
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 1563
-  last_commit: 2026-11-16T09:10:48Z
-  stars_delta_7d: 31
-  stars_growth_pct: 2
-  trending_score: 31.63
-  rank_current: 53
-  rank_delta: -2
+  stars: 1641
+  last_commit: 2026-11-23T08:13:34Z
+  stars_delta_7d: 78
+  stars_growth_pct: 5
+  trending_score: 81.89
+  rank_current: 29
+  rank_delta: 24
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1473
     - 1516
     - 1532
     - 1563
+    - 1641
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: awslabs/cli-agent-orchestrator
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:15:33.777Z
+  fetched_at: 2026-11-23T10:32:20.605Z
   truncated: false
 type: mcp_server
 launch:
@@ -110,6 +110,7 @@ Install:
   [Kiro CLI](https://github.com/awslabs/cli-agent-orchestrator/blob/main/docs/kiro-cli.md), [Claude Code](https://github.com/awslabs/cli-agent-orchestrator/blob/main/docs/claude-code.md),
   [Codex CLI](https://github.com/awslabs/cli-agent-orchestrator/blob/main/docs/codex-cli.md), [Antigravity CLI](https://github.com/awslabs/cli-agent-orchestrator/blob/main/docs/antigravity-cli.md),
   [Hermes](https://github.com/awslabs/cli-agent-orchestrator/blob/main/docs/hermes.md), [Kimi CLI](https://github.com/awslabs/cli-agent-orchestrator/blob/main/docs/kimi-cli.md),
+  [Qwen Code](https://github.com/awslabs/cli-agent-orchestrator/blob/main/docs/qwen-cli.md),
   [MiniMax Code](https://github.com/awslabs/cli-agent-orchestrator/blob/main/docs/minimax-code.md),
   [GitHub Copilot CLI](https://github.com/awslabs/cli-agent-orchestrator/blob/main/docs/copilot-cli.md),
   [OpenCode CLI](https://github.com/awslabs/cli-agent-orchestrator/blob/main/docs/opencode-cli.md), [Oh My Pi(OMP) CLI](https://github.com/awslabs/cli-agent-orchestrator/blob/main/docs/omp-cli.md),
@@ -188,6 +189,9 @@ provider override while keeping the same sequence.
   CLI, operations MCP server, or plugins.
 - [Web UI](https://github.com/awslabs/cli-agent-orchestrator/blob/main/docs/web-ui.md) and [MCP Apps](https://github.com/awslabs/cli-agent-orchestrator/blob/main/docs/mcp-apps.md): browser and
   host-rendered fleet interfaces.
+- [Kiro Crew](https://github.com/awslabs/cli-agent-orchestrator/blob/main/docs/kiro-crew.md): see, steer, start, and stop CAO sessions
+  from the Kiro Crew dashboard with the CAO Shelf App, and remote control a
+  session from a Kiro Crew chat.
 - [Flows](https://github.com/awslabs/cli-agent-orchestrator/blob/main/docs/flows.md) and [workflows](https://github.com/awslabs/cli-agent-orchestrator/blob/main/docs/workflows.md): scheduled runs and
   multi-step pipelines.
 - [Launch decisions](https://github.com/awslabs/cli-agent-orchestrator/blob/main/docs/decisions.md): local routing settings and content-free records.
@@ -211,6 +215,7 @@ provider override while keeping the same sequence.
 - [Kubernetes deployment](https://github.com/awslabs/cli-agent-orchestrator/blob/main/examples/cao-clusters/kubernetes/eks/README.md): run a supervisor and worker fleet on
   Amazon EKS, with shared workspace, per-pod state, and credential delivery.
 - [Updating CAO](https://github.com/awslabs/cli-agent-orchestrator/blob/main/docs/updating.md): update an installed uv tool.
+- [Remote CAO](https://github.com/awslabs/cli-agent-orchestrator/blob/main/docs/remote.md): run CAO on one always-on EC2 box and reach it from your laptop.
 
 ### Configure and integrate
 
@@ -227,12 +232,17 @@ provider override while keeping the same sequence.
   surface — the CLI, TUI, web panel, and the `/plugins*` HTTP routes — is built
   but **gated off by default** pending a naming decision. Set
   `CAO_AGENT_PLUGINS_ENABLED` to open it; until then the routes answer `404`,
-  exactly as an unregistered path would.
+  exactly as an unregistered path would. CAO's own packages also install without
+  that gate from the repository's marketplace catalogs:
+  `/plugin marketplace add awslabs/cli-agent-orchestrator` in Claude Code, or
+  `codex plugin marketplace add awslabs/cli-agent-orchestrator` in Codex
+  ([details](https://github.com/awslabs/cli-agent-orchestrator/blob/main/docs/agent-plugins.md#install-from-the-marketplace)).
 - [Event plugins](https://github.com/awslabs/cli-agent-orchestrator/blob/main/docs/plugins.md): outbound events, installation, and authoring.
 - Provider behavior:
   [Kiro CLI](https://github.com/awslabs/cli-agent-orchestrator/blob/main/docs/kiro-cli.md), [Claude Code](https://github.com/awslabs/cli-agent-orchestrator/blob/main/docs/claude-code.md),
   [Codex CLI](https://github.com/awslabs/cli-agent-orchestrator/blob/main/docs/codex-cli.md), [Antigravity CLI](https://github.com/awslabs/cli-agent-orchestrator/blob/main/docs/antigravity-cli.md),
   [Hermes](https://github.com/awslabs/cli-agent-orchestrator/blob/main/docs/hermes.md), [Kimi CLI](https://github.com/awslabs/cli-agent-orchestrator/blob/main/docs/kimi-cli.md),
+  [Qwen Code](https://github.com/awslabs/cli-agent-orchestrator/blob/main/docs/qwen-cli.md),
   [MiniMax Code](https://github.com/awslabs/cli-agent-orchestrator/blob/main/docs/minimax-code.md),
   [GitHub Copilot CLI](https://github.com/awslabs/cli-agent-orchestrator/blob/main/docs/copilot-cli.md),
   [OpenCode CLI](https://github.com/awslabs/cli-agent-orchestrator/blob/main/docs/opencode-cli.md), [Oh My Pi(OMP) CLI](https://github.com/awslabs/cli-agent-orchestrator/blob/main/docs/omp-cli.md),

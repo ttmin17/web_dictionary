@@ -14,10 +14,10 @@ tags:
   - douyin
   - tiktok
 status: active
-quality_percentile: 57
+quality_percentile: 73
 selection_reason: quality_percentile
 first_seen: 2026-10-26
-last_updated: 2026-11-09T09:28:46.976Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: dreammis/social-auto-upload
@@ -25,16 +25,16 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 16351
-  last_commit: 2026-10-22T18:42:22Z
-  stars_delta_7d: 206
-  stars_growth_pct: 1.3
-  trending_score: 208.63
-  velocity_source: snapshot_delta
+  stars: 16838
+  last_commit: 2026-11-23T09:53:17Z
+  stars_delta_7d: 109
+  stars_growth_pct: 0
+  trending_score: 0
+  velocity_source: age_velocity
   sparkline_4w:
-    - 15815
     - 16145
     - 16351
+    - 16838
 language: zh
 needs_keys: false
 prerequisites: []
@@ -42,7 +42,7 @@ readme_source:
   repo: dreammis/social-auto-upload
   path: skills/youtube-upload/SKILL.md
   branch: main
-  fetched_at: 2026-11-09T09:28:00.968Z
+  fetched_at: 2026-11-23T10:33:09.489Z
   truncated: false
 type: agent_skill
 skill:

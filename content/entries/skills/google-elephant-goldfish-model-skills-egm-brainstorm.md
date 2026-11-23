@@ -18,7 +18,7 @@ status: active
 quality_percentile: 98
 selection_reason: official_vendor
 first_seen: 2026-11-16
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: google/elephant-goldfish-model
@@ -26,16 +26,17 @@ source:
   official_vendor: true
   license: Apache-2.0
 signals:
-  stars: 20023
-  last_commit: 2026-11-15T18:47:38Z
-  stars_delta_7d: 4335
-  stars_growth_pct: 27.6
-  trending_score: 5532.87
+  stars: 22290
+  last_commit: 2026-11-22T17:29:48Z
+  stars_delta_7d: 2267
+  stars_growth_pct: 11.3
+  trending_score: 2523.67
   velocity_source: snapshot_delta
   sparkline_4w:
     - 12110
     - 15688
     - 20023
+    - 22290
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +44,7 @@ readme_source:
   repo: google/elephant-goldfish-model
   path: skills/egm-brainstorm/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:16:03.280Z
+  fetched_at: 2026-11-23T10:32:47.221Z
   truncated: false
 type: agent_skill
 skill:
@@ -59,7 +60,7 @@ skill:
     - agents/openai.yaml
     - assets/icon.svg
     - test_scenarios.yaml
-  pack_total_skills: 7
+  pack_total_skills: 8
   is_pack_primary: false
   clients:
     - claude-code
@@ -304,7 +305,8 @@ these into Alternatives Considered and has no other source for them.]
     *   **Option 0: `Publish concepts_brief.md as RFC for team feedback`**:
         *   Write `concepts_brief.md` to `docs/designs/<feature_name>.md` using
             your file-writing tool.
-        *   Register the RFC in `docs/designs/SITEMAP.md` if it exists.
+        *   Register the RFC in the design index: `docs/designs/SITEMAP.md`
+            if it exists, otherwise `docs/designs/README.md` if it exists.
         *   Notify the user in chat that the RFC has been published and can be
             shared with the team for feedback before formal drafting. Remind the
             user that once feedback is gathered, a detailed design can be

@@ -15,10 +15,10 @@ tags:
   - ai-video
   - claude-code
 status: active
-quality_percentile: 70
+quality_percentile: 69
 selection_reason: quality_percentile
 first_seen: 2026-11-02
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: Vincentwei1021/video-shotcraft
@@ -26,18 +26,19 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 20295
-  last_commit: 2026-11-15T13:34:28Z
-  stars_delta_7d: 2261
-  stars_growth_pct: 12.5
-  trending_score: 2544.47
-  rank_current: 14
-  rank_delta: 6
+  stars: 22194
+  last_commit: 2026-11-21T15:08:04Z
+  stars_delta_7d: 1899
+  stars_growth_pct: 9.4
+  trending_score: 2076.69
+  rank_current: 17
+  rank_delta: -3
   velocity_source: snapshot_delta
   sparkline_4w:
     - 17181
     - 18034
     - 20295
+    - 22194
 language: zh
 needs_keys: false
 prerequisites: []
@@ -45,7 +46,7 @@ readme_source:
   repo: Vincentwei1021/video-shotcraft
   path: SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:16:01.541Z
+  fetched_at: 2026-11-23T10:32:46.074Z
   truncated: false
 type: agent_skill
 skill:

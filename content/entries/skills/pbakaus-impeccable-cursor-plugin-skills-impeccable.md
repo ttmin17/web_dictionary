@@ -19,7 +19,7 @@ status: active
 quality_percentile: 62
 selection_reason: quality_percentile
 first_seen: 2026-11-02
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: pbakaus/impeccable
@@ -27,11 +27,11 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 110998
-  last_commit: 2026-11-16T07:22:59Z
-  stars_delta_7d: 4530
-  stars_growth_pct: 4.3
-  trending_score: 4722.74
+  stars: 115287
+  last_commit: 2026-11-23T06:45:54Z
+  stars_delta_7d: 4289
+  stars_growth_pct: 3.9
+  trending_score: 4454.73
   rank_current: 6
   rank_delta: 0
   velocity_source: snapshot_delta
@@ -39,6 +39,7 @@ signals:
     - 103436
     - 106468
     - 110998
+    - 115287
 language: en
 needs_keys: false
 prerequisites: []
@@ -46,7 +47,7 @@ readme_source:
   repo: pbakaus/impeccable
   path: cursor-plugin/skills/impeccable/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:16:14.979Z
+  fetched_at: 2026-11-23T10:33:01.814Z
   truncated: false
 type: agent_skill
 skill:
@@ -87,15 +88,15 @@ This skill gives you the tools and permission to make design that earns the name
 Core principles:
 - Finish the job. No hedging, no shortcuts: the deliverable is complete, except assets the user must provide.
 - Scale ambition to the surface's mode (see Modes). Persuade and Experience get full commitment: bold, distinct work with a point of view. On Operate and Read, ambition shows as precision and restraint, and patterns the visitor already knows earn their place.
-- Verify by looking at the rendered result at the sizes it ships at, and batch the checks: fix what one look shows before looking again, rather than screenshotting after every tweak.
+- Verify by looking at the rendered result at the sizes it ships at (web: `"<skill-base-dir>/scripts/impeccable" shot <page>`), and batch the checks: fix what one look shows before looking again.
 
 ## Setup
 
-1. Run `"<skill-base-dir>/scripts/impeccable" context` once per session, where `<skill-base-dir>` is the directory that contains this SKILL.md (the skill folder, not a plugin root two levels above it); keep cwd at the user's project. That base directory resolves every `"<skill-base-dir>/scripts/impeccable" <verb>` command in this skill and its references. On a Windows shell without `sh`, call `& "<skill-base-dir>/scripts/impeccable.cmd"` instead. The launcher runs a self-contained binary that ships next to it or is downloaded once on first run; no Node or other runtime is required. Pass a named source file or route as `--target <path>`. It loads PRODUCT.md, DESIGN.md, the matching surface brief, and native-platform guidance when applicable; follow its directives and do not rerun it.
-2. Load the request's playbook: its Commands-table reference for an explicit/implied sub-command, or [reference/new-work.md](https://github.com/pbakaus/impeccable/blob/main/cursor-plugin/skills/impeccable/reference/new-work.md) for a new surface, a replacement visual world, or a build from an approved comp. Some playbooks come in parts; read the part this request needs in the same step, not when the playbook later mentions it: [reference/new-work-world.md](https://github.com/pbakaus/impeccable/blob/main/cursor-plugin/skills/impeccable/reference/new-work-world.md) when a visual world is created or replaced (a redesign, a new look, or no established world), [reference/new-work-comp.md](https://github.com/pbakaus/impeccable/blob/main/cursor-plugin/skills/impeccable/reference/new-work-comp.md) for a build from an approved comp or on a comp-led build path, and [reference/critique-rubric.md](https://github.com/pbakaus/impeccable/blob/main/cursor-plugin/skills/impeccable/reference/critique-rubric.md) for a critique whose Assessment A runs in this context (a native platform, or no sub-agent tool); a delegated Assessment A gets the rubric's path in its prompt instead. Inspect target and incumbent visual truth before editing. When the app cannot run, start with committed visual-regression goldens or screenshot fixtures; verify target and freshness against current tokens, CSS, components, or assets, resolve conflicts, and compare theme/variant captures.
+1. Run `"<skill-base-dir>/scripts/impeccable" context` once per session, where `<skill-base-dir>` is the directory that contains this SKILL.md (the skill folder, not a plugin root two levels above it); keep cwd at the user's project. That base directory resolves every `"<skill-base-dir>/scripts/impeccable" <verb>` command in this skill and its references. On a Windows shell without `sh`, call `& "<skill-base-dir>/scripts/impeccable.cmd"` instead. The launcher runs a self-contained binary that ships next to it or is downloaded once on first run; no Node or other runtime is required. Pass a named source file or route as `--target <path>`. It loads PRODUCT.md and DESIGN.md (long ones as a map: read the sections your task needs), the matching surface brief, and native-platform guidance when applicable; follow its directives and do not rerun it.
+2. Load the request's playbook: its Commands-table reference for an explicit/implied sub-command, or [reference/new-work.md](https://github.com/pbakaus/impeccable/blob/main/cursor-plugin/skills/impeccable/reference/new-work.md) for a new surface, a replacement visual world, or a build from an approved comp. Some playbooks come in parts; read the part this request needs in the same step: [reference/new-work-world.md](https://github.com/pbakaus/impeccable/blob/main/cursor-plugin/skills/impeccable/reference/new-work-world.md) when a visual world is created or replaced (a redesign, a new look, or no established world), [reference/new-work-comp.md](https://github.com/pbakaus/impeccable/blob/main/cursor-plugin/skills/impeccable/reference/new-work-comp.md) for a build from an approved comp or on a comp-led build path, and [reference/critique-rubric.md](https://github.com/pbakaus/impeccable/blob/main/cursor-plugin/skills/impeccable/reference/critique-rubric.md) for a critique whose Assessment A runs in this context (a native platform, or no sub-agent tool); a delegated Assessment A gets the rubric's path in its prompt instead. Inspect target and incumbent visual truth before editing. When the app cannot run, start with committed visual-regression goldens or screenshot fixtures; verify target and freshness against current tokens, CSS, components, or assets, resolve conflicts, and compare theme/variant captures.
 3. After resolving analysis and direction, read [reference/craft-floor.md](https://github.com/pbakaus/impeccable/blob/main/cursor-plugin/skills/impeccable/reference/craft-floor.md) immediately before any UI edit, including small refinements. It carries the quality floor, the absolute bans, and the reflexes no detector catches. Do not load it for planning-only work.
 
-**Launcher unavailable:** On refusal or failure, send a separate message **before the next tool call**: “Context loading did not run; I’ll read the existing project context directly.” Then read existing PRODUCT.md and DESIGN.md without inventing missing context, follow applicable steps 2–3, including reading [reference/craft-floor.md](https://github.com/pbakaus/impeccable/blob/main/cursor-plugin/skills/impeccable/reference/craft-floor.md) immediately before any UI edit, and continue through permitted tools. This applies to planning and editing; launcher failure alone does not block either.
+**Launcher unavailable:** On the first refusal or failure, don’t retry; send a separate message **before the next tool call**: “Context loading did not run; I’ll read the existing project context directly.” Then read existing PRODUCT.md and DESIGN.md without inventing missing context, follow applicable steps 2–3, including reading [reference/craft-floor.md](https://github.com/pbakaus/impeccable/blob/main/cursor-plugin/skills/impeccable/reference/craft-floor.md) immediately before any UI edit, and continue through permitted tools. This applies to planning and editing; launcher failure alone does not block either.
 
 ## How to design
 

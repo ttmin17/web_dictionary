@@ -10,29 +10,29 @@ tags:
   - coding-agent
   - documentation-tool
 status: active
-quality_percentile: 34
+quality_percentile: 30
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: ref-tools/ref-tools-mcp
   official_vendor: false
   license: MIT
 signals:
-  stars: 1185
+  stars: 1186
   last_commit: 2026-11-06T03:08:53Z
-  stars_delta_7d: 0
-  stars_growth_pct: 0
-  trending_score: 0
-  rank_current: 117
-  rank_delta: -14
+  stars_delta_7d: 1
+  stars_growth_pct: 0.1
+  trending_score: 1
+  rank_current: 109
+  rank_delta: 8
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1183
     - 1184
     - 1186
     - 1185
+    - 1186
 language: en
 needs_keys: false
 prerequisites:
@@ -41,7 +41,7 @@ readme_source:
   repo: ref-tools/ref-tools-mcp
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:16:54.168Z
+  fetched_at: 2026-11-23T10:34:03.691Z
   truncated: false
 type: mcp_server
 launch:

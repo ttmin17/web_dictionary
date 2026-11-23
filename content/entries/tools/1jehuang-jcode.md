@@ -16,26 +16,26 @@ status: active
 quality_percentile: 90
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: 1jehuang/jcode
   official_vendor: false
   license: MIT
 signals:
-  stars: 21807
-  last_commit: 2026-11-16T08:14:11Z
-  stars_delta_7d: 174
-  stars_growth_pct: 0.8
-  trending_score: 175.4
-  rank_current: 39
-  rank_delta: -11
+  stars: 21996
+  last_commit: 2026-11-23T09:15:47Z
+  stars_delta_7d: 189
+  stars_growth_pct: 0.9
+  trending_score: 190.64
+  rank_current: 30
+  rank_delta: 9
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 21210
     - 21505
     - 21633
     - 21807
+    - 21996
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: 1jehuang/jcode
   path: README.md
   branch: master
-  fetched_at: 2026-11-16T09:16:46.888Z
+  fetched_at: 2026-11-23T10:33:47.322Z
   truncated: false
 type: agent_tool
 tool:
@@ -108,6 +108,14 @@ tool:
 curl -fsSL https://jcode.sh/install | bash
 ```
 
+Want to switch to prereleases (Linux x86_64) and live-update running sessions? Run:
+
+```bash
+curl -fsSL https://jcode.sh/install | bash -s -- --prerelease
+```
+
+Already on a recent build? You can also run `jcode update --prerelease` (or `/update prerelease` inside jcode), and switch back anytime with `jcode update --stable` (or `/update stable`). See [Update channels](https://raw.githubusercontent.com/1jehuang/jcode/master/docs/UPDATE_CHANNELS.md) and [Linux self-dev prereleases](https://github.com/1jehuang/jcode/blob/master/RELEASING.md#linux-self-dev-prereleases).
+
 <div align="center">
 
 ## Benches
@@ -124,7 +132,7 @@ curl -fsSL https://jcode.sh/install | bash
 | **Claude Code** | 272.9 MB | ~169.3 MB | **51.3× more RAM** |
 | **Codex CLI** | 398.6 MB | ~194.1 MB | **58.8× more RAM** |
 
-[Reproduce](https://raw.githubusercontent.com/1jehuang/jcode/master/scripts/bench_headless_memory.py).
+[Reproduce](https://github.com/1jehuang/jcode/blob/master/scripts/bench_headless_memory.py).
 
 ### Time to first input
 

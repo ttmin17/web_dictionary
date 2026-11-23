@@ -18,7 +18,7 @@ status: active
 quality_percentile: 86
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: HBAI-Ltd/Toonflow-app
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 21958
-  last_commit: 2026-11-16T07:42:47Z
-  stars_delta_7d: 783
-  stars_growth_pct: 3.7
-  trending_score: 811.95
+  stars: 22594
+  last_commit: 2026-11-20T11:01:16Z
+  stars_delta_7d: 636
+  stars_growth_pct: 2.9
+  trending_score: 654.42
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 19429
     - 20698
     - 21175
     - 21958
+    - 22594
 language: zh
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: HBAI-Ltd/Toonflow-app
   path: packages/skills/canvas/SKILL.md
   branch: master
-  fetched_at: 2026-11-16T09:16:45.322Z
+  fetched_at: 2026-11-23T10:33:42.030Z
   truncated: false
 type: agent_skill
 skill:

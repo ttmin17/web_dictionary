@@ -1,9 +1,8 @@
 ---
 slug: zenstory-ai-drama-skills-skills-short-drama-novel-analyze
 name: short-drama-novel-analyze
-tagline: 把小说、连载网文或多集散稿拆成有据可查的原著拆解：支持全书或按创作者指定章节范围（如前 100
-  章、第一季）分批完成章节索引、改编价值快评、逐章情节提取、剧情单元与爽点梳理、人物与设定跨卷演进整理，给出结合目标制作形态的改编取舍建议与分集候选，移交
-  $short-drama-develop 定改编方
+tagline: 拆解长篇小说、连载网文或多章原著，完成章节索引、改编价值评估、情节提取、爽点与人物演进梳理及分集候选，移交
+  short-drama-develop 定改编方案。用户说“导入/拆这本小说”“分析原著”“先拆前N章”或给小说文件时使用；不写立项简报或剧本。
 summary: "- 本技能可独立运行；完整职责范围与规则见 阶段规范。 - 只拆解创作者合法持有、拥有使用权的作品。输入/
   只读，拆解时不改原文、不整段照抄原句（只记章节位置、起止行号和剧情作用概括，必要佐证只摘最短词句），交付文件不夹带原始全文。 -
   通俗题材里的暴力、复仇、背叛、情感拉扯与暗黑冲突照常提取剧情作用；个别片段无法处理时跳过并记明行号范围，不中断整章或整批拆解。"
@@ -15,10 +14,10 @@ tags:
   - ai-video
   - aigc
 status: active
-quality_percentile: 75
+quality_percentile: 79
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: zenstory-ai/drama-skills
@@ -26,17 +25,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 4327
-  last_commit: 2026-11-16T07:17:05Z
-  stars_delta_7d: 347
-  stars_growth_pct: 8.7
-  trending_score: 377.25
+  stars: 4816
+  last_commit: 2026-11-22T07:28:17Z
+  stars_delta_7d: 489
+  stars_growth_pct: 11.3
+  trending_score: 544.26
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3360
     - 3812
     - 3980
     - 4327
+    - 4816
 language: zh
 needs_keys: false
 prerequisites: []
@@ -44,15 +43,13 @@ readme_source:
   repo: zenstory-ai/drama-skills
   path: skills/short-drama-novel-analyze/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:16:35.674Z
+  fetched_at: 2026-11-23T10:33:31.057Z
   truncated: false
 type: agent_skill
 skill:
   skill_name: short-drama-novel-analyze
-  description: 把小说、连载网文或多集散稿拆成有据可查的原著拆解：支持全书或按创作者指定章节范围（如前 100
-    章、第一季）分批完成章节索引、改编价值快评、逐章情节提取、剧情单元与爽点梳理、人物与设定跨卷演进整理，给出结合目标制作形态的改编取舍建议与分集候选，移交
-    $short-drama-develop
-    定改编方案。用户说“导入这本小说”“拆这本书”“先拆前一百章”“分析原著”“这本书能不能改短剧”“把小说拆成分集候选”，或直接给出小说文件路径时使用。
+  description: 拆解长篇小说、连载网文或多章原著，完成章节索引、改编价值评估、情节提取、爽点与人物演进梳理及分集候选，移交
+    short-drama-develop 定改编方案。用户说“导入/拆这本小说”“分析原著”“先拆前N章”或给小说文件时使用；不写立项简报或剧本。
   folder_path: skills/short-drama-novel-analyze
   extra_files:
     - agents/openai.yaml
@@ -61,7 +58,6 @@ skill:
     - references/chapter-extraction.md
     - references/stage-contract.md
     - scripts/novel_index.py
-    - scripts/selftest.py
   pack_total_skills: 13
   is_pack_primary: false
   clients:
@@ -72,16 +68,19 @@ skill:
 ---
 
 # 原著拆解分析
-从小说原文中拆出有据可查的剧情作用，看每一段戏推动了谁的抉择、揭开了什么秘密、或是扭转了人物强弱关系，并结合目标制作形态评估怎样落进短剧或漫剧改编。支持整本拆解，也支持按创作者指定的章节范围（如前 100 章、第一卷、第一季）分批完整拆解。
+从小说原文梳理有据可查的剧情推进：看每段戏改变了谁的抉择、揭开了什么秘密、怎样扭转人物强弱关系，并结合目标制作形态评估如何改成短剧或漫剧。支持整本拆解，也支持按创作者指定的章节范围（如前 100 章、第一卷、第一季）分批完整拆解。
 
 ## 快速开始
 
-离线验证章节索引、抽样和原文变更检测：
+> 下文命令中 `<SKILL_DIR>` 指本 `SKILL.md` 所在目录，`<PYTHON>` 指 Python 3.9+ 解释器（Unix/macOS 用 `python3`，Windows 用 `py -3` 或 `python`）。
+
+为长篇原著建立章节索引：
 
 ```bash
-python3 {技能目录}/scripts/selftest.py
-python3 {技能目录}/scripts/novel_index.py index <原著.txt> --out <chapter-index.json>
+<PYTHON> "<SKILL_DIR>/scripts/novel_index.py" index <原著.txt> --out <chapter-index.json>
 ```
+
+> **无终端 / 无 Python 兜底**：若当前对话环境不支持执行本地脚本，短篇或指定章数可直接由用户分批粘贴正文在对话中完成拆解与汇总；超长篇建议切分章节文件后分批上传读取。
 
 ## 开始前与材料前提
 
@@ -89,15 +88,15 @@ python3 {技能目录}/scripts/novel_index.py index <原著.txt> --out <chapter-
 - 只拆解创作者合法持有、拥有使用权的作品。`输入/` 只读，拆解时不改原文、不整段照抄原句（只记章节位置、起止行号和剧情作用概括，必要佐证只摘最短词句），交付文件不夹带原始全文。
 - 通俗题材里的暴力、复仇、背叛、情感拉扯与暗黑冲突照常提取剧情作用；个别片段无法处理时跳过并记明行号范围，不中断整章或整批拆解。
 
-## 先判断入口
+## 先判断入口（三条路径）
 
-1. **只有书名，没有原文**：请创作者提供文件路径或粘贴正文，不凭书名回忆情节。
-2. **有原文，未建目录**：建立只读输入目录 `输入/` 与工作目录 `项目开发/source-analysis/_work/`，把原文复制到 `输入/` 后用 `novel_index.py` 建索引。
-3. **已有部分拆解结果**：读 `项目开发/source-analysis/_progress.md` 从上次进度接着跑（分批拆解新区间时直接续跑新增章节）。
+1. **短篇直读（≤5 章）**：直接通读原文，在当前对话中给出精炼的改编可行性评估、核心看点与爽点、主要改编难点及简明分集/节拍思路，**无需建立 `输入/`、索引文件或 S0–S5 全套档案**。
+2. **长篇快速可行性评估（>5 章，先判断值不值得改）**：无需落盘完整拆解目录，直接用临时索引搭配 `sample --count 12` 抽样阅读，给出改编可行性快评与建议拆解区间（见 [改编价值快评](https://github.com/zenstory-ai/drama-skills/blob/main/skills/short-drama-novel-analyze/references/adaptation-triage.md)），待创作者拍板后再决定是否进入完整拆解。
+3. **完整拆解档案（S0–S5，整本或指定区间）**：只有书名无原文时请创作者提供文件或粘贴正文，不凭书名回忆情节；已有长篇原文时建立只读 `输入/` 与 `项目开发/source-analysis/_work/`，用 `novel_index.py` 建索引后按 S0–S5 推进（已有部分拆解结果时，读 `项目开发/source-analysis/_progress.md` 从上次进度续跑）。
 
 ## 拆解流程
 
-全部产出落在 `项目开发/source-analysis/`（先写进 `_work/` 核对无误后再整份替换写入正式路径，若项目启用了台账也可配合 `project_tool.py`）。
+全部产出落在 `项目开发/source-analysis/`（先写进 `_work/` 核对无误后再整份替换写入正式路径；若项目已安装 `short-drama` 技能并启用了项目台账，交由 `short-drama` 技能登记进度，独立运行时直接按目录约定落盘，不跨技能调用其他技能的脚本）。
 
 | 阶段 | 做什么 | 产出 | 停顿条件 |
 |---|---|---|---|
@@ -106,22 +105,21 @@ python3 {技能目录}/scripts/novel_index.py index <原著.txt> --out <chapter-
 | S2 | 目标区间逐章情节提取 | `chapters/ch-<N>-extract.md` | 目标区间缺章时补齐 |
 | S3 | 剧情单元汇总与爽点梳理 | `story-units.md`、`rhythm-and-emotion.md` | — |
 | S4 | 人物合并与设定跨卷演进整理 | `characters.md`、`world.md` | — |
-| S5 | 结合制作形态的改编取舍与分集候选 | `adaptation-value.md`、`episode-candidates.jsonl` | 移交 `$short-drama-develop` |
+| S5 | 结合制作形态的改编取舍与分集候选 | `adaptation-value.md`、`episode-candidates.jsonl` | 移交 `short-drama-develop` 技能 |
 
 ### S0 章节索引
 
 各阶段共用 [章节索引脚本](https://github.com/zenstory-ai/drama-skills/blob/main/skills/short-drama-novel-analyze/scripts/novel_index.py) 建立的章节边界，不各自重新切分：
 
 ```bash
-python3 {技能目录}/scripts/novel_index.py index 输入/{原文文件} \
-  --out 项目开发/source-analysis/_work/_index.next.json
-python3 {技能目录}/scripts/novel_index.py verify \
-  项目开发/source-analysis/_work/_index.next.json 输入/{原文文件}
+<PYTHON> "<SKILL_DIR>/scripts/novel_index.py" index 输入/<原文文件> --out 项目开发/source-analysis/_work/_index.next.json
+<PYTHON> "<SKILL_DIR>/scripts/novel_index.py" verify 项目开发/source-analysis/_work/_index.next.json 输入/<原文文件>
 ```
 
 校验通过后将 `_work/_index.next.json` 写入正式 `_index.json`。脚本支持可选 Markdown 标题前缀（`#`–`######`）、阿拉伯与中文数字章号，按 `章 / 回 / 集 / 话 / 話 / 幕 / 节` 由粗到细自动选定主编号单位（其余记入 `ignored_heading_units`，也可传 `--unit` 指定），剔除开头目录块并分卷核对。
 
-- **区分致命错误与源书常见瑕疵**：网文源书常见的作者跳章号、重章号或简短卷首语归入输出 JSON 的 `warnings` 提醒，脚本保持退出码 `0` 正常放行；只有完全识别不到章节（无章标题散稿，可与创作者约定切分后手写 `sequence` / `line_start` / `line_end` 再过 `verify`）、第一章前遗漏大段楔子正文（可在索引开头补一条 `source_number: null` 记录覆盖第 1 行起的正文），或索引自身断号、行区间断裂时，`problems` 非空并返回非零退出码拦截。原文一旦修改须重建索引。
+- **软门禁提醒（退出码 `0`）**：网文源书常见的作者跳章号、重章号或简短卷首语仅归入输出 JSON 的 `warnings` 提醒，脚本正常放行，供 Agent 复核。
+- **确定性硬拦截（非零退出码）**：仅在以下情况拦截——完全识别不到章节（无章标题散稿可与创作者约定切分后手写 `sequence` / `line_start` / `line_end` 再过 `verify`）、第一章前遗漏大段楔子正文（可在索引开头补一条 `source_number: null` 覆盖第 1 行起的正文），或索引自身断号、行区间断裂。原文一旦修改须重建索引。
 
 ### S1 改编价值快评
 
@@ -132,8 +130,7 @@ python3 {技能目录}/scripts/novel_index.py verify \
 按 [逐章提取与人物设定整理](https://github.com/zenstory-ai/drama-skills/blob/main/skills/short-drama-novel-analyze/references/chapter-extraction.md) 将本批目标区间内的每章拆进 `chapters/ch-<N>-extract.md`（支持并行子任务时每批 5–8 章）。写完后核对覆盖情况：
 
 ```bash
-python3 {技能目录}/scripts/novel_index.py coverage \
-  项目开发/source-analysis/_index.json 项目开发/source-analysis/chapters [--start <起> --end <止>]
+<PYTHON> "<SKILL_DIR>/scripts/novel_index.py" coverage 项目开发/source-analysis/_index.json 项目开发/source-analysis/chapters [--start <起> --end <止>]
 ```
 
 全书拆解时直接跑 `coverage`，按创作者指定区间（如 `sequence` 1–100）分批拆解时传 `--start 1 --end 100`；确认返回 `complete: true`（目标章齐全且无 `unmatched_files` 错名文件）即可进入 S3。
@@ -148,7 +145,7 @@ python3 {技能目录}/scripts/novel_index.py coverage \
 
 ### S5 改编取舍与分集候选
 
-按 [改编价值与分集候选](https://github.com/zenstory-ai/drama-skills/blob/main/skills/short-drama-novel-analyze/references/adaptation-value.md#三类判定) 结合目标制作形态评估各剧情单元（区分实拍与动态漫/漫剧对心理吐槽及密集对话的不同承载力），写出 `adaptation-value.md` 与轻量级 `episode-candidates.jsonl`，完成后汇报本批覆盖章数、预计可改集数与主要改编注意点，移交 `$short-drama-develop`（如需独立把关可调 `$short-drama-review` 的 `source_analysis` 范围）。
+按 [改编价值与分集候选](https://github.com/zenstory-ai/drama-skills/blob/main/skills/short-drama-novel-analyze/references/adaptation-value.md#三类判定) 结合目标制作形态评估各剧情单元（区分实拍与动态漫/漫剧对心理吐槽及密集对话的不同承载力），写出 `adaptation-value.md` 与轻量级 `episode-candidates.jsonl`，完成后汇报本批覆盖章数、预计可改集数与主要改编注意点，移交 `short-drama-develop` 技能（如需独立把关可交 `short-drama-review` 技能做 `source_analysis` 范围审查）。
 
 ## 按需加载
 

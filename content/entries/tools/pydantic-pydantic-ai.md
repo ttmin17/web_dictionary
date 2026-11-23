@@ -18,26 +18,26 @@ status: active
 quality_percentile: 82
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: pydantic/pydantic-ai
   official_vendor: false
   license: MIT
 signals:
-  stars: 21233
-  last_commit: 2026-11-16T09:03:42Z
-  stars_delta_7d: 134
-  stars_growth_pct: 0.6
-  trending_score: 134.85
-  rank_current: 47
-  rank_delta: 3
+  stars: 21349
+  last_commit: 2026-11-23T10:19:48Z
+  stars_delta_7d: 116
+  stars_growth_pct: 0.5
+  trending_score: 116.63
+  rank_current: 48
+  rank_delta: -1
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 20875
     - 21037
     - 21099
     - 21233
+    - 21349
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: pydantic/pydantic-ai
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:17:02.767Z
+  fetched_at: 2026-11-23T10:34:23.314Z
   truncated: false
 type: agent_tool
 tool:

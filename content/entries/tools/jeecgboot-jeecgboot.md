@@ -13,29 +13,29 @@ tags:
   - claude-code
   - cli
 status: active
-quality_percentile: 100
+quality_percentile: 99
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: jeecgboot/JeecgBoot
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 48495
+  stars: 48588
   last_commit: 2026-11-11T14:09:01Z
-  stars_delta_7d: 88
+  stars_delta_7d: 93
   stars_growth_pct: 0.2
-  trending_score: 88.16
-  rank_current: 63
-  rank_delta: 20
+  trending_score: 93.18
+  rank_current: 58
+  rank_delta: 5
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 48284
     - 48384
     - 48407
     - 48495
+    - 48588
 language: zh
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: jeecgboot/JeecgBoot
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:15:50.476Z
+  fetched_at: 2026-11-23T10:32:31.407Z
   truncated: false
 type: agent_tool
 tool:

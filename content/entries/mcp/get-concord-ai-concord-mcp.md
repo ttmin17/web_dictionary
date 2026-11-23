@@ -12,28 +12,29 @@ tags:
   - claude-code
   - code-review
 status: active
-quality_percentile: 29
+quality_percentile: 32
 selection_reason: quality_percentile
 first_seen: 2026-11-02
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: Get-Concord-AI/concord-mcp
   official_vendor: false
   license: MIT
 signals:
-  stars: 1158
-  last_commit: 2026-11-13T12:25:11Z
-  stars_delta_7d: 154
-  stars_growth_pct: 15.3
-  trending_score: 177.62
-  rank_current: 18
-  rank_delta: 6
+  stars: 1492
+  last_commit: 2026-11-20T12:25:47Z
+  stars_delta_7d: 334
+  stars_growth_pct: 28.8
+  trending_score: 430.34
+  rank_current: 8
+  rank_delta: 10
   velocity_source: snapshot_delta
   sparkline_4w:
     - 966
     - 1004
     - 1158
+    - 1492
 language: en
 needs_keys: false
 prerequisites:
@@ -42,7 +43,7 @@ readme_source:
   repo: Get-Concord-AI/concord-mcp
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:15:33.803Z
+  fetched_at: 2026-11-23T10:32:20.579Z
   truncated: false
 type: mcp_server
 launch:

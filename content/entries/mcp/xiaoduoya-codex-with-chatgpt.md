@@ -14,29 +14,29 @@ tags:
   - codex
   - model-context-protocol
 status: active
-quality_percentile: 52
+quality_percentile: 48
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: XiaoDuoYa/codex-with-chatgpt
   official_vendor: false
   license: MIT
 signals:
-  stars: 7717
+  stars: 7728
   last_commit: 2026-10-01T05:19:24Z
-  stars_delta_7d: 35
-  stars_growth_pct: 0.5
-  trending_score: 35.16
-  rank_current: 48
-  rank_delta: -11
+  stars_delta_7d: 11
+  stars_growth_pct: 0.1
+  trending_score: 11.02
+  rank_current: 82
+  rank_delta: -34
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 7553
     - 7656
     - 7682
     - 7717
+    - 7728
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: XiaoDuoYa/codex-with-chatgpt
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:15:20.942Z
+  fetched_at: 2026-11-23T10:32:05.845Z
   truncated: false
 type: mcp_server
 launch:

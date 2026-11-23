@@ -11,30 +11,27 @@ tags:
   - mcp-to-openapi
   - open-webui
   - openapi
-status: slowing
-quality_percentile: 5
+status: active
+quality_percentile: 70
 selection_reason: quality_percentile
 first_seen: 2025-03-30T10:03:03
-last_updated: 2026-11-09T09:28:46.976Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: open-webui/mcpo
   official_vendor: false
   license: MIT
 signals:
-  stars: 4421
-  last_commit: 2026-05-17T20:40:30Z
-  stars_delta_7d: 4
-  stars_growth_pct: 0.1
-  trending_score: 4
-  rank_current: 93
-  rank_delta: -1
-  velocity_source: snapshot_delta
+  stars: 4435
+  last_commit: 2026-11-23T10:26:26Z
+  stars_delta_7d: 51
+  stars_growth_pct: 0
+  trending_score: 0
+  velocity_source: age_velocity
   sparkline_4w:
-    - 4405
-    - 4411
     - 4417
     - 4421
+    - 4435
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +41,7 @@ readme_source:
   repo: open-webui/mcpo
   path: README.md
   branch: main
-  fetched_at: 2026-11-09T09:26:53.774Z
+  fetched_at: 2026-11-23T10:31:55.061Z
   truncated: false
 type: mcp_server
 launch:

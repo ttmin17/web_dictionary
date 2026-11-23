@@ -16,26 +16,26 @@ status: active
 quality_percentile: 46
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: CoderLuii/HolyClaude
   official_vendor: false
   license: MIT
 signals:
-  stars: 2661
-  last_commit: 2026-11-16T08:49:30Z
-  stars_delta_7d: 21
-  stars_growth_pct: 0.8
-  trending_score: 21.17
+  stars: 2680
+  last_commit: 2026-11-22T09:52:44Z
+  stars_delta_7d: 19
+  stars_growth_pct: 0.7
+  trending_score: 19.14
   rank_current: 102
-  rank_delta: -24
+  rank_delta: 0
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 2593
     - 2615
     - 2640
     - 2661
+    - 2680
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: CoderLuii/HolyClaude
   path: README.md
   branch: master
-  fetched_at: 2026-11-16T09:16:50.387Z
+  fetched_at: 2026-11-23T10:34:03.884Z
   truncated: true
 type: agent_tool
 tool:
@@ -67,15 +67,17 @@ tool:
 [![Docker Pulls](https://badgen.net/docker/pulls/coderluii/holyclaude?icon=docker)](https://hub.docker.com/r/coderluii/holyclaude)
 [![Full Image](https://img.shields.io/docker/image-size/coderluii/holyclaude/latest?label=full&color=blue&logo=docker)](https://hub.docker.com/r/coderluii/holyclaude)
 [![Slim Image](https://img.shields.io/docker/image-size/coderluii/holyclaude/slim?label=slim&color=green&logo=docker)](https://hub.docker.com/r/coderluii/holyclaude)
+[![Website](https://img.shields.io/badge/website-holyclaude.coderluii.dev-orange?logo=astro)](https://holyclaude.coderluii.dev)
+[![GitHub Release](https://img.shields.io/github/v/release/CoderLuii/HolyClaude?color=369eff&labelColor=black&logo=github&style=flat-square)](https://github.com/CoderLuii/HolyClaude/releases)
 <br>
 [![GitHub Stars](https://img.shields.io/github/stars/CoderLuii/HolyClaude?style=social)](https://github.com/CoderLuii/HolyClaude)
 [![Twitter Follow](https://img.shields.io/twitter/follow/CoderLuii?style=social)](https://x.com/CoderLuii)
 [![PayPal](https://img.shields.io/badge/Donate-PayPal-blue.svg)](https://www.paypal.com/donate/?hosted_button_id=PM2UXGVSTHDNL)
 [![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-support-yellow.svg?style=flat&logo=buy-me-a-coffee)](https://buymeacoffee.com/CoderLuii)
-[![Website](https://img.shields.io/badge/website-holyclaude.coderluii.dev-orange?logo=astro)](https://holyclaude.coderluii.dev)
-[![GitHub Release](https://img.shields.io/github/v/release/CoderLuii/HolyClaude?color=369eff&labelColor=black&logo=github&style=flat-square)](https://github.com/CoderLuii/HolyClaude/releases)
 [![Issues](https://img.shields.io/github/issues/CoderLuii/HolyClaude?color=ff80eb&labelColor=black&style=flat-square)](https://github.com/CoderLuii/HolyClaude/issues)
 [![Contributors](https://img.shields.io/github/contributors/CoderLuii/HolyClaude?color=c4f042&labelColor=black&style=flat-square)](https://github.com/CoderLuii/HolyClaude/graphs/contributors)
+
+<p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/holyclaude.gif" alt="Sponsors"></a></p>
 
 ### Stop configuring. Start building.
 
@@ -98,7 +100,7 @@ One command. Full AI development workstation. Claude Code, web UI, headless brow
 
 You know the drill. You want Claude Code. But you also want it in a browser. With a headless browser for screenshots and testing. With Playwright configured. With every AI CLI. With TypeScript, Python, deployment tools, database clients, GitHub CLI.
 
-v1.6.9 updates the bundled AI CLIs and developer tools using official upstream releases. Node and Python Playwright are aligned at 1.64.1, with Debian Chromium 156.0.8078.79 for AMD64 and ARM64. The Docker client remains an opt-in Full-derived recipe; stock images still ship without it. See the [deferred replacements](https://raw.githubusercontent.com/CoderLuii/HolyClaude/master/docs/official-dependency-updates.md) for integrations that still need an equivalent official release.
+v1.7.0 updates the Node runtime, Claude Code, Gemini CLI, Codex and Apprise using official upstream releases. Node and Python Playwright are aligned at 1.64.1, with Debian Chromium 156.0.8078.79 for AMD64 and ARM64. The Docker client remains an opt-in Full-derived recipe; stock images still ship without it. See the [deferred replacements](https://raw.githubusercontent.com/CoderLuii/HolyClaude/master/docs/official-dependency-updates.md) for integrations that still need an equivalent official release.
 
 > [!WARNING]
 > Dependency scans still run. Accepted upstream vulnerabilities remain listed with their installed versions, raw severity and available fixes; acceptance does not mean fixed. Retained modified third-party artifacts are identified separately from official releases. HolyClaude source checks, artifact integrity and runtime tests still block delivery. See the [dependency policy](https://github.com/CoderLuii/HolyClaude/blob/master/security/upstream-dependency-policy.json) and the release's scan evidence before deploying.
@@ -670,9 +672,9 @@ This is not a minimal container. This is an entire development workstation.
 
 | CLI | Command | Version | What it's for |
 |-----|---------|---------|---------------|
-| **Claude Code** | `claude` | 2.1.318 | The main event — you're running inside this |
-| **Gemini CLI** | `gemini` | 0.67.0 | Google's AI coding agent |
-| **OpenAI Codex** | `codex` | 0.166.0 | OpenAI's coding agent |
+| **Claude Code** | `claude` | 2.1.325 | The main event — you're running inside this |
+| **Gemini CLI** | `gemini` | 0.68.0 | Google's AI coding agent |
+| **OpenAI Codex** | `codex` | 0.169.0 | OpenAI's coding agent |
 | **Cursor** | `cursor` | `2026.09.15-d2fe57e` | Cursor's AI agent |
 | **TaskMaster AI** | `task-master` | 0.43.1 | Task planning and orchestration |
 

@@ -17,26 +17,26 @@ status: active
 quality_percentile: 76
 selection_reason: quality_percentile
 first_seen: 2025-04-15T10:55:56
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: brightdata/brightdata-mcp
   official_vendor: false
   license: MIT
 signals:
-  stars: 2729
-  last_commit: 2026-11-12T15:18:36Z
-  stars_delta_7d: 13
-  stars_growth_pct: 0.5
-  trending_score: 13.06
-  rank_current: 84
-  rank_delta: 2
+  stars: 2734
+  last_commit: 2026-11-22T11:44:03Z
+  stars_delta_7d: 5
+  stars_growth_pct: 0.2
+  trending_score: 5.01
+  rank_current: 98
+  rank_delta: -14
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 2687
     - 2711
     - 2716
     - 2729
+    - 2734
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: brightdata/brightdata-mcp
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:15:16.608Z
+  fetched_at: 2026-11-23T10:32:00.941Z
   truncated: false
 type: mcp_server
 launch:

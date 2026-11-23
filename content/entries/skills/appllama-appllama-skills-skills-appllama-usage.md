@@ -8,12 +8,17 @@ summary: Pair this skill with appllama-app-design-skill for every
   design/implementation step — this skill tells you what to study; that one
   tells you how to build.
 categories:
-  - media-creative
+  - cloud-infra
+tags:
+  - agent-skills
+  - ai-agents
+  - claude
+  - claude-code
 status: active
-quality_percentile: 33
+quality_percentile: 64
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-10-14T14:55:21.336Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: Appllama/appllama-skills
@@ -21,15 +26,14 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 2796
-  last_commit: 2026-09-06T09:01:39Z
-  stars_delta_7d: 49
+  stars: 5639
+  last_commit: 2026-11-21T04:50:38Z
+  stars_delta_7d: 377
   stars_growth_pct: 0
   trending_score: 0
   velocity_source: age_velocity
   sparkline_4w:
-    - 2796
-    - 2796
+    - 5639
 language: en
 needs_keys: false
 prerequisites: []
@@ -37,7 +41,7 @@ readme_source:
   repo: Appllama/appllama-skills
   path: skills/appllama-usage/SKILL.md
   branch: main
-  fetched_at: 2026-10-14T14:55:05.706Z
+  fetched_at: 2026-11-23T10:32:06.028Z
   truncated: false
 type: agent_skill
 skill:
@@ -56,8 +60,13 @@ skill:
     - references/build-from-scratch.md
     - references/improve-a-screen.md
     - references/research-methods.md
-tags:
-  - research
+  pack_total_skills: 2
+  is_pack_primary: false
+  clients:
+    - claude-code
+    - codex
+    - antigravity
+  pack_slug: appllama-appllama-skills
 ---
 
 # Appllama Usage Skill
@@ -73,7 +82,7 @@ step — this skill tells you what to study; that one tells you how to build.
 
 1. **Start with `get_credits` — it's free.** It tells you the balance,
    limits, and reset date. Pro includes 1,500 credits a month (they reset in
-   full on the 1st, UTC); every other call spends 1 credit.
+   full once a month, when the plan renews); every other call spends 1 credit.
 2. **Go deep.** Design language lives in the whole journey, not a sample —
    walk every screen of the apps that matter for the task, images included.
    That is exactly what the library is for. The one thing that's against the
@@ -95,8 +104,9 @@ step — this skill tells you what to study; that one tells you how to build.
    limits sit far above real research; on the rare hit, wait the stated
    time — don't retry-hammer.
 7. **Errors are instructions.** Tool errors are written to be acted on
-   (expired cursor → restart; out of credits → tell the user their credits
-   reset on the 1st and they can request more in Settings → Usage).
+   (expired cursor → restart; out of credits → tell the user when their
+   credits reset, which the error says, and that they can request more in
+   Settings → Usage).
 
 ## Tool map
 

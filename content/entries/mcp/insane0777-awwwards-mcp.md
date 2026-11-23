@@ -13,27 +13,28 @@ tags:
   - claude-code
   - codex
 status: active
-quality_percentile: 34
+quality_percentile: 38
 selection_reason: quality_percentile
 first_seen: 2026-11-09
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: INSANE0777/Awwwards-mcp
   official_vendor: false
   license: MIT
 signals:
-  stars: 787
-  last_commit: 2026-11-14T19:10:37Z
-  stars_delta_7d: 262
-  stars_growth_pct: 49.9
-  trending_score: 392.75
-  rank_current: 13
-  rank_delta: null
+  stars: 918
+  last_commit: 2026-11-23T10:28:16Z
+  stars_delta_7d: 131
+  stars_growth_pct: 16.6
+  trending_score: 152.81
+  rank_current: 20
+  rank_delta: -7
   velocity_source: snapshot_delta
   sparkline_4w:
     - 525
     - 787
+    - 918
 language: en
 needs_keys: false
 prerequisites:
@@ -42,7 +43,7 @@ readme_source:
   repo: INSANE0777/Awwwards-mcp
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:16:56.748Z
+  fetched_at: 2026-11-23T10:34:10.942Z
   truncated: true
 type: mcp_server
 launch:
@@ -102,6 +103,7 @@ queries keep AND semantics: every token must hit the same site.
 | `get_site_details` | Design DNA for one site: palette, technologies, elements, awards, description. Batch (`slugs`, up to 10) is compact enrichment for a shortlist — `compactSiteDetails` per slug (lists as counts, ≤500-char description, awards), cached/fetched/error status, no inline images. |
 | `compare_sites` | Compare 2–3 sites' design DNA and jury scores as text-only JSON. Uses cached details or fetches missing detail pages. |
 | `create_design_brief` | Turn 2–5 selected site slugs plus a required project goal into a deterministic, cited build brief. Uses cached detail/element evidence and cached Motion DNA first, fetches only missing details, returns Markdown plus versioned JSON, and runs browser band analysis only with `includeStructure: true`. |
+| `shortlist_references` | Turn a rebuild brief and 1–6 structured criteria into up to 5 Awwwards references labelled `recommend` or `consider`, with rebuild evidence, explicit unknowns and a local dossier at `outDir`: `shortlist.md`, offline `shortlist.html`, `shortlist.json` and `reference-decision.json`. Candidates that fail a hard constraint are listed separately under `excluded` with a reason and do not count toward the limit. Probes live sites; optional Playwright supplies structure, motion and screenshot evidence, and missing browser evidence is recorded as unknown or partial evidence. `must` criteria are coverage requirements, not per-candidate passes. No taste score, no auto-pick; adoption unproven; no hosting or telemetry; `outDir` must be absolute. |
 | `get_index_status` | Read local index count, crawl progress, last success/error, lock state and freshness without network requests. |
 | `get_index_stats` | Aggregate metrics over the **local cache only** (zero network). **All-time:** site count, gallery element count (`elements.total`) and technology/tag frequency (`items[].tag`); `elements.corpus` discloses the whole locally cached element set — total, gallery, site, categorized/uncategorized, builtWithKnown and oldest/newest fetch timestamps (aggregates only, no titles or slugs). **Windowed** by `windowDays` (default 90, 1–3650): cached details, palette colour frequency and jury score stats (n/avg/median) from at most the 500 most recently fetched detail rows, plus Motion DNA library frequency. Coverage is labelled `"locally cached subset"` on every metric; `windowDays`/`detailsCached`/`detailParseCap` appear only on the windowed metrics, while sites/elements/technologies are explicitly all-time. `top` caps each frequency list (default 10, 1–50). Aggregates only — no site slugs or titles. Personal, non-commercial use. |
 | `get_site_elements` | Component-level visuals for one site: each element's poster image inline (3D models, video content, mobile layouts, microcopy…) + video URLs. |
@@ -112,7 +114,7 @@ queries keep AND semantics: every token must hit the same site.
 | `get_annual_nominees` | Nominees in one Annual Awards category, hydrated on demand at 1 request/second (default 10, max 20). Site summaries include `siteSlug` and `inLocalIndex` so agents can jump to `get_site_details` when the daily index has the site. |
 | `get_annual_nominee` | One Annual Awards nominee in full — site: date, description, designBy, country, images/videos; agency: location, avatar, award tag counts, featured projects. Accepts a UUID, a full `/api/annual/nominees/...` path, or category+slug; the slug form may hydrate up to 20 uncached nominees at 1 req/s (~20s worst case), so prefer an id when known. Media URLs are reference-only (`mediaNote: "reference-only"`); nothing is downloaded. |
 | `capture_live_site` | Optional: fresh full-page screenshot of any live URL. Waits for `load` + a settle window with a pre-scroll capped at 80 × 450px steps / 8 s (step- and time-capped so a growing page cannot stall it), so heavy sites work (`waitStrategy: "networkidle"` available). After the scroll it waits up to 10 s for a full-screen fixed preloader (≥90% viewport, z-index ≥100) to clear, so the site — not its loader — is captured; `waitForOverlay: false` skips that wait. Pass `viewport: "mobile"` for the 390×844 iPhone-class render (`"desktop"` 1440×900 default). On inner-scroller pages (`body` pinned, an inner container scrolls) it returns `mode: "anchors"` — six ordered viewport screenshots down that container as JSON `anchors[].scrollTop`/`file` paths, with no inline image and no top-level `file`; `scrollCapture: "viewport"` forces one explicit viewport shot instead. Document-scrolling pages keep the single full-page capture. Inline previews are capped at 2.5 MB of base64; `inline: false` keeps only the saved file. (needs [playwright](https://playwright.dev)). |
-| `analyze_page_structure` | Section band map of any page (live URL or local file:// build): tag, background, offset, height per band. Detects the real scroll container when the page pins `body` and scrolls an inner element (`overflow-y: auto/scroll`), reports it as `scrollRoot` (`tag#id.class`), and measures every band and landmark in that scroller's coordinates; the pre-scroll drives the same container. Compare a reference site's structure against your build. Same heavy-site-friendly wait (`waitStrategy: "networkidle"` available); `viewport: "mobile"` analyzes the phone-class layout (`"desktop"` default). `compare: "mobile"` adds a second 390×844 capture and returns `mobileBands` + `diff: {heightDelta, bandsAdded, bandsRemoved, reordered}` (label-matched); if the mobile capture fails you still get the desktop result plus `mobileError`. Absent, the response is unchanged. `cdpEndpoint` instead attaches to a browser you started (loopback only, requires `AWWWARDS_MCP_ATTACH=1`) and scans the already-open matching page — it never navigates, scrolls, clicks or creates tabs, and disconnects without closing yours. (needs [playwright](https://playwright.dev)). |
+| `analyze_page_structure` | Section band map of any page (live URL or local file:// build): tag, background, offset, height per band. Detects the real scroll container when the page pins `body` and scrolls an inner element (`overflow-y: auto/scroll`), reports it as `scrollRoot` (`tag#id.class`), and measures every band and landmark in that scroller's coordinates; the pre-scroll drives the same container. Adds a conservative `scrollMode` (always present: `document`/`element`/`virtual`/`canvas`); `virtualRoot` appears only with `virtual`, and `note` only with `canvas`. Virtual inference needs a wide wrapper taller than the viewport plus 100 px with no hidden, fixed/overlay or clipped ancestry; element and virtual modes carry no note. `canvas` needs one visible canvas covering at least 80% of the viewport after its own and ancestor inset/overflow clipping, and no taller supported layout. `virtualRoot` is a label, not a guaranteed selector or replay root, and a canvas note never claims the DOM is empty; scroll-root identity for duplicated roots remains deferred (`SCROLL_ROOT_UNKNOWN` instead of a guess). Compare a reference site's structure against your build. Same heavy-site-friendly wait (`waitStrategy: "networkidle"` available); `viewport: "mobile"` analyzes the phone-class layout (`"desktop"` default). `compare: "mobile"` adds a second 390×844 capture and returns `mobileBands` + `diff: {heightDelta, bandsAdded, bandsRemoved, reordered}` (label-matched); if the mobile capture fails you still get the desktop result plus `mobileError`. Without `compare`, no second capture runs; `scrollMode` is always present on current records, `virtualRoot` and `note` appear only in their modes, and all three are absent from legacy records. `cdpEndpoint` instead attaches to a browser you started (loopback only, requires `AWWWARDS_MCP_ATTACH=1`) and scans the already-open matching page — it never navigates, scrolls, clicks or creates tabs, and disconnects without closing yours. (needs [playwright](https://playwright.dev)). |
 | `record_site_motion` | Optional: short motion-through video of a live URL — preloader, scroll-triggered and hover/cursor animations. Returns an inline filmstrip JPEG plus the saved .webm path. `viewport: "mobile"` records at phone size — the filmstrip renders at the selected viewport, no pillarboxing (`"desktop"` default). Every recording also produces a **Motion Evidence Sheet** (`sheet.html` + `motion-sheet.md`): census-directed keyframes, consecutive-frame diff masks, an onion-skin composite, a cursor-trail overlay and a phase timeline — motion video turned into a document a model can actually read. Degrades gracefully: recording never fails because the sheet does. (needs [playwright](https://playwright.dev) + ffmpeg-static). |
 | `search_elements` | Search the element corpus (footer, hero, pricing, 404…) by free text: cached `source:"gallery"` records plus `source:"site"` records backfilled from new winners' own Elements sections; ranks BM25 over title/author/category. `category` (exact) and `stack` (case-insensitive substring, all terms AND) are applied across the whole cached corpus before the limit. It does **not** crawl the robots-disallowed `/elements/*` gallery. |
 | `get_element` | One element record: title, category, author, built-with stack, related elements and its media URL (image or video) pointing at awwwards' CDN. |
@@ -123,14 +125,14 @@ queries keep AND semantics: every token must hit the same site.
 | `analyze_network_capture` | Offline API-surface evidence from a local HAR 1.2 file (a browser DevTools export): requests grouped by method + origin + path template (dates, versions, UUIDs, hex ids and numbers templated; emails, tokens and long high-entropy segments redacted), with counts, statuses, content types and query names only. Reads the file only - never fetches recorded URLs and never returns bodies, headers or query values. 20 MB / 2000-entry caps; `evidenceCoverage` discloses what was excluded. No network. |
 | `audit_url` | Runtime + static performance **evidence** for any live URL — never a grade. Runtime: installed Chrome/Edge over raw CDP (no playwright) measures fps, dropped frames, long tasks/animations and layout thrash (`perf: {error}` when no browser exists). Static: fetches the page HTML + up to 8 same-origin CSS/JS assets (≤2MB each, one shared 1 req/s limiter, 10s default timeouts), resolving refs against the final post-redirect page URL; asset redirects leaving that origin are rejected. Scans them for animation anti-patterns and returns severity-sorted findings (`count`, `worst`, ≤50 `findings`, `coverage: {assetsScanned, failed}`) so `worst` is always included. Each half degrades independently. Personal, non-commercial use; audit only URLs you are authorised to inspect. |
 | `analyze_accessibility` | Accessibility **evidence** from a live page — explicitly not a WCAG pass/fail. Samples up to `limit` (default 100, max 200) visible text nodes with computed colour and a background **composited bottom-up from the ancestor stack** for fully opaque chains (colour alpha layers; reported as final `rgb()`), then the contrast ratio (worst pairs + selector paths). A sample under any ancestor CSS opacity group (<1) is **excluded from ratios** and counted in `coverage.skippedOpacityGroups` — never approximated. Background images, gradients and pseudo-elements are not composited either, so contrast stays heuristic there. Also: image alt coverage; heading ladder issues; focusable/positive-tabindex counts plus `outline:none` stylesheet rules; unlabeled form controls; document `lang`/title. Returns `coverage`, `heuristic: true` and the note "Evidence only — not a WCAG pass/fail". Accepts http(s) URLs only; degrades to `{error}` when playwright is missing. (needs [playwright](https://playwright.dev)). |
-| `build_project` | Convert a single-file exact rebuild (any local `.html`, e.g. the rebuild flow's `full-page-exact.html`) into a runnable **Vite**, **Astro** or **Next.js** project: sections become components, CSS splits per section, gsap timelines re-wire in the framework idiom (`useEffect` + `gsap.context` on Next), assets carried. Reads a local file and writes the project dir — the suite's one local-write tool. |
-| `verify_build` | Score a build against a reference site: band-map compare (Dice score) + motion-fingerprint diff (trigger mix, scrub/pin, easing vocabulary, native scroll timelines) → 0–100 score, pass/warn/fail verdict and evidence lines. `bands` carries one aggregate score plus `matched`/`refOnly`/`buildOnly` labels and a `diagnostics` row per band (reference/build index, match reason, relative-order flag, height delta, background change) — there are no per-band scores. The design-loop gate: build → verify the aggregate band score → fix → re-verify. Optional `domDiff` adds a body-subtree structural diff (missing/extra/reordered/rect drift) between reference and build. Optional `scene3d` adds a separate, opt-in 3D gate that preflights both URLs through one shared DNS/private-IP guard before any legacy scan (a private or loopback URL is refused with no requests, and the legacy acquisitions run behind the same proxy), then replays a `capture_scene_3d` pack on the build canvas and returns its own status/verdict; the legacy verdict never certifies a canvas (see [Opt-in 3D verify gate](#opt-in-3d-verify-gate)). (needs [playwright](https://playwright.dev)). |
+| `build_project` | Convert a single-file exact rebuild (any local `.html`, e.g. the rebuild flow's `full-page-exact.html`) into a runnable **Vite**, **Astro** or **Next.js** project: sections become components, CSS splits per section, gsap timelines re-wire in the framework idiom (`useEffect` + `gsap.context` on Next), assets carried. The Next rehost/layout preserves the opening `html` `lang`/`dir`/`class`/`id`/`style`/`data-*` and `body` `lang`/`dir`/`class`/`id`/`style`/`data-*`/`aria-*` attributes (converted to JSX `className`/style objects), while inline `on*` handlers and arbitrary attributes are not copied; an absent `lang` keeps the `en` fallback. An entity `&#13;` reads as LF without JavaScript and is restored by a one-line inline script (first head child for `html`, first body child for `body`), while a literal CR/CRLF is newline-normalized like the browser. Conditional `<style media>` fidelity is not part of this release. Reads a local file and writes the project dir. One of two local-write tools: `build_project` writes the generated project, and `shortlist_references` writes its dossier to `outDir`. |
+| `verify_build` | Score a build against a reference site: band-map compare (Dice score) + motion-fingerprint diff (trigger mix, scrub/pin, easing vocabulary, native scroll timelines) → 0–100 score, pass/warn/fail verdict and evidence lines. `bands` carries one aggregate score plus `matched`/`refOnly`/`buildOnly` labels and a `diagnostics` row per band (reference/build index, match reason, relative-order flag, height delta, background change) — there are no per-band scores. The design-loop gate: build → verify the aggregate band score → fix → re-verify. Optional `domDiff` adds a body-subtree structural diff (missing/extra/reordered/rect drift) between reference and build. Optional `scene3d` adds a separate, opt-in 3D gate that preflights both URLs through one shared DNS/private-IP guard before any legacy scan (a private or loopback URL is refused with no requests, and the legacy acquisitions run behind the same proxy), then replays a `capture_scene_3d` pack on the build canvas and returns its own status/verdict; the legacy verdict never certifies a canvas (see [Opt-in 3D verify gate](#opt-in-3d-verify-gate-stable)). (needs [playwright](https://playwright.dev)). |
 | `verify_flow` | Step-aligned interaction-flow comparison: runs the same 1–6 scroll/click/wait steps on a build and a reference URL (two fresh headless launches, desktop or mobile) and compares path, scroll delta, skeleton hash, text hash and element count after each step. `same` only when both sides are complete and untruncated — truncated or failed states are `unknown`. No screenshots; a click can still trigger client-side mutations. (needs [playwright](https://playwright.dev)). |
 | `capture_component` | Optional: serialize one page component (CSS selector, default `header`) into a portable `component-pack-v1` JSON pack — bounded DOM tree with computed-style tokens (44 keys incl. layout offsets + `::before`/::after pseudo styles, `maxNodes` up to 2000, optional `maxDepth` where values above 12 can exceed Code Mode's depth cap and 12 keeps a capped pack safe), fonts, colors and element animations — for pixel-informed rebuilds. Adds `typography` usage summaries (families/sizes/weights/line-heights/letter-spacings, top 12 each, `sampled` node count) and a deduped `paletteSummary` (colour counts from node styles + pack colors, transparent/rgba(0,0,0,0)/none filtered, top 24). `compact: true` trades detail for tokens: each node keeps only `{tag, classes, rect}` (styles, text, svg, pseudo styles and anims are dropped) plus top-level `fonts`/`colors`; the `typography`/`paletteSummary` summaries are full-mode only. Runs on any URL. (needs [playwright](https://playwright.dev)). |
 | `export_design_tokens` | Deterministic design-token export from one computed-style capture: colors, typography, spacing, radii, shadows and borders as ordinal CSS variables (`--color-1`, `--space-1`, …) plus a Tailwind theme map. `selector` defaults to `body`, `maxNodes` to 800 (50–2000); `include` filters categories. Names are ordinals — never semantic guesses — values are deduped, frequency-ranked and capped; a category cap or node truncation sets `truncated` and names the reason in `notes`, and the CSS contains no URLs. Runs on any URL. (needs [playwright](https://playwright.dev)). |
 | `analyze_images` | Image-delivery **evidence** for a live page: totals by format, `loading` split (lazy/eager/missing), `srcset`/`sizes` coverage, intrinsic vs rendered dimensions (oversized, tiny, zero-rect), broken images and alt coverage; up to 20 issue samples with origin+pathname only (query/hash stripped, data URIs reduced to `data:<mime>`). The page loads its own assets — no tool-initiated fetches, no downloads. `maxImages` defaults to 200 (max 500); `truncated` when the pre-cap total is larger. Not a WCAG grade. (needs [playwright](https://playwright.dev)). |
 | `capture_pose_3d` | Hero canvas reference frames → `pose-grid-v1`; runs on any URL. Samples the page's largest canvas at up to 10 scroll steps with per-step scroll ratios (`viewport: "mobile"` supported). Frame evidence only — camera transforms are not recovered. (needs [playwright](https://playwright.dev)). |
-| `capture_scene_3d` | Two strict ops. `op:"capture"` writes a `scene-evidence-v1` pack for a WebGL/canvas page: up to 10 checkpoints (scroll ratio + optional normalized pointer + settle wait), each saving a viewport screenshot and a clipped canvas screenshot (the chosen canvas gets a per-run random marker; duplicate or pre-marked decoys are refused) with requested/actual scroll, scroll range, canvas CSS rect/backing size/DPR and elapsed ms plus a post-screenshot `stable`/`stabilityReason` flag; plus passive framework hints and a redacted inventory of up to 200 of the page's own responses (origin+pathname only, MIME, Content-Length when declared, resource type, texture/model/HDR/shader/script/font/image classification, plus an `assetId` and download status per row). The internal download URL is stored only when the observed URL has no query, fragment or credentials; every other row carries a skip reason. Without adapters, no hooks and no `getContext` are used during capture; the spector adapter injects its own WebGL bundle before load. `op:"download_assets"` fetches up to 32 `assetId`s from one `captureId`: `rights.basis` (`owned`/`licensed`/`permission`) and `rights.evidence` are mandatory because downloading is a licensing decision, are recorded with a timestamp in `provenance.json`, and are not verified by the server. Originals are written to `<cache>/scene-captures/<captureId>/assets` with SHA-256 and an extension validated from MIME/magic (unknown types are skipped unless `allowUnknown` saves them as `.bin`). Caps: 16 MiB/file, 64 MiB/run, 5 manual redirects, 1 request/second, 15s body deadline, 120s overall; every hop is DNS-validated and loopback/private/metadata/reserved addresses are refused. It never crawls, never guesses model or source-map URLs and never uses credentials. **Honest scope:** passive capture (no adapter) recovers no scene graph, camera, controls, shader source or geometry — frames show rendered output only. Two experimental opt-in adapters extend the pack: `adapters:["three"]` adds a bounded `evidence.three` summary from reachable globals (see [Opt-in Three adapter](#opt-in-three-adapter)), and `adapters:["spector"]` captures one WebGL frame into a bounded `evidence.spector` summary with command names/counts, context attributes and capped shader source (see [Opt-in Spector adapter](#opt-in-spector-adapter)). Neither adapter crawls the heap; a requested adapter that finds nothing leaves its capabilities unknown, not available. Capture evidence is written to `<captureId>/evidence.json` + PNG frames (metadata ≤2 MiB, 8 MiB per image, 32 MiB total); responses are compact JSON with paths, hashes, counts, coverage and limitations, never inline bodies. (capture needs [playwright](https://playwright.dev)). |
+| `capture_scene_3d` | Two strict ops. `op:"capture"` writes a `scene-evidence-v1` pack for a WebGL/canvas page (opt-in `emit:"dossier"` writes a `scene-evidence-v2` dossier instead; see [3D rebuild dossier](#3d-rebuild-dossier-opt-in-122)): up to 10 checkpoints (dossier: 2–24 stops via `samplePoints`, or 2–10 via checkpoints; scroll ratio + optional normalized pointer + settle wait), each saving a viewport screenshot and a clipped canvas screenshot (the chosen canvas gets a per-run random marker; duplicate or pre-marked decoys are refused) with requested/actual scroll, scroll range, canvas CSS rect/backing size/DPR and elapsed ms plus a post-screenshot `stable`/`stabilityReason` flag; plus passive framework hints and a redacted inventory of up to 200 of the page's own responses (origin+pathname only, MIME, Content-Length when declared, resource type, texture/model/HDR/shader/script/font/image classification, plus an `assetId` and download status per row). The internal download URL is stored only when the observed URL has no query, fragment or credentials; every other row carries a skip reason. Without adapters, no hooks and no `getContext` are used during capture; the spector adapter injects its own WebGL bundle before load. `op:"download_assets"` fetches up to 32 `assetId`s from one `captureId`: `rights.basis` (`owned`/`licensed`/`permission`) and `rights.evidence` are mandatory because downloading is a licensing decision, are recorded with a timestamp in `provenance.json`, and are not verified by the server. Originals are written to `<cache>/scene-captures/<captureId>/assets` with SHA-256 and an extension validated from MIME/magic (unknown types are skipped unless `allowUnknown` saves them as `.bin`). Caps: 16 MiB/file, 64 MiB/run, 5 manual redirects, 1 request/second, 15s body deadline, 120s overall; every hop is DNS-validated and loopback/private/metadata/reserved addresses are refused. It never crawls, never guesses model or source-map URLs and never uses credentials. **Honest scope:** passive capture (no adapter) recovers no scene graph, camera, controls, shader source or geometry — frames show rendered output only. Two experimental opt-in adapters extend the pack: `adapters:["three"]` adds a bounded `evidence.three` summary from reachable globals (see [Opt-in Three adapter](#opt-in-three-adapter)), and `adapters:["spector"]` captures one WebGL frame into a bounded `evidence.spector` summary with command names/counts, context attributes and capped shader source (see [Opt-in Spector adapter](#opt-in-spector-adapter)). Neither adapter crawls the heap; a requested adapter that finds nothing leaves its capabilities unknown, not available. Capture evidence is written to `<captureId>/evidence.json` + PNG frames (metadata ≤2 MiB, 8 MiB per image, 32 MiB total); responses are compact JSON with paths, hashes, counts, coverage and limitations, never inline bodies. (capture needs [playwright](https://playwright.dev)). |
 | `build_pose_stub` | Pose grid → offline three.js+GSAP replay skeleton. Renders a `pose-grid-v1` grid as a standalone scroll-scrubbed stub page: frames preloaded inline (same-index loads are deduped and stale decodes discarded), a synthesized camera path interpolated between snapshot scroll ratios (guidance, not recovered camera data), reduced-motion static fallback; optional `analyze_scroll_map` census adds st/pin/ease suggestions. Pure build — no page fetches. |
 | `analyze_stack` | Fingerprint any page's stack from one polite HTML fetch (no browser): framework (Next.js/Astro/Nuxt/Remix/SvelteKit/WordPress/Webflow/Framer), CSS framework (Tailwind/Bootstrap) with marker lists and honest confidence, plus a `stack-fingerprint-v1` payload. |
 | `build_gsap_stub` | Captured motion evidence → runnable single-file GSAP+ScrollTrigger stub: one timeline per scroll-census anim (trigger, `start: "top 80%"`, scrub/pin, census duration, cubic-bezier easing normalized to the nearest GSAP token), plus an optional scroll-driven camera module from pose-grid anchors (synthesized dolly-in over the page's three.js canvas). Always-on `prefers-reduced-motion` guard; requires the full census shape (`anims[]` + `gsapTriggers[]`) - empty arrays still build a valid no-anim page, but a compact census is rejected. Pure build from provided JSON - no page fetches. |
@@ -149,6 +151,7 @@ queries keep AND semantics: every token must hit the same site.
 | Agencies, studios or freelancers | `search_directory` — agencies/studios, not sites. |
 | Annual Awards categories, nominees or one nominee | `get_annual_*` — Annual Awards only. |
 | Design DNA for one site, or compact enrichment for a shortlist | `get_site_details` — one `slug`, or a bounded batch of `slugs`. |
+| A brief turned into evidence-backed references | `shortlist_references` — up to 5 references and a local dossier, not a taste score. |
 | Performance evidence for one URL | `audit_url` — one URL, no reference. |
 | A scored build-vs-reference comparison | `verify_build` — two URLs, scored comparison. |
 | Accessibility evidence for a live page | `analyze_accessibility` — evidence census, not compliance. |
@@ -175,8 +178,116 @@ input order, carry compact details only (no images), and report per-slug
 score.
 
 Passive `capture_scene_3d` capture and `op:"download_assets"` are stable
-features. The Three.js and Spector adapters and the `verify_build.scene3d`
-gate remain experimental and opt-in.
+features. The `verify_build.scene3d` gate is stable and opt-in. The Three.js
+and Spector adapters remain experimental and opt-in.
+
+### 3D rebuild dossier (opt-in, 1.22)
+
+`capture_scene_3d` keeps writing a `scene-evidence-v1` pack by default. Setting
+`emit:"dossier"` on `op:"capture"` writes a `scene-evidence-v2` dossier instead:
+the same frames and inventory plus a classification, per-stop keyframes and
+`dossier.md`. It is evidence for a rebuild, not a rebuild: it adds no
+application source, scene reconstruction or replay.
+
+```json
+{ "request": { "op": "capture", "url": "https://example.com", "emit": "dossier", "samplePoints": [0, 0.5, 1], "adapters": ["three"] } }
+```
+
+A dossier accepts 2–24 stops via `samplePoints` (strictly increasing scroll
+ratios), or 2–10 via `checkpoints` (scroll ratio + optional pointer + settle
+wait); the two cannot be combined, and the default is 6 evenly spaced
+checkpoints. `clock` is recorded only by dossiers: `"real"` (default) or
+`"virtual"`. `clock:"real"` is accepted on v1 and ignored; `"virtual"` installs
+a Playwright clock before navigation and is rejected unless `emit:"dossier"`.
+
+| Field | Content |
+|---|---|
+| `id` | `scene-evidence-v2`. |
+| `class`, `classReasons` | One of R1–R4 (below) plus the evidence that chose it. |
+| `runtime` | Engine, version, detection route (`adapter`/`global`/`resource`/`none`) and `high`/`low` confidence. |
+| `renderer` | Renderer API (not probed; usually "unknown"), DPR, tone mapping and colour space (`null`; no probe) and `passes` (`unavailable`). |
+| `graph` | The reachable Three scene (`nodes`, `truncated`, `total`), or `null`. |
+| `keyframes` | One per stop: camera pose and bounded transform snapshot (both empty without the Three adapter), SHA-256 of the canvas PNG, `stable` and frame paths. |
+| `assets` | Inventory metadata: `assetId`, redacted URL, MIME, declared bytes, classification and `license:"unknown"`. No asset bodies. |
+| `shaders` | Bounded shader refs with stage, length, `truncated` and origin `engine-stock` or `custom`; `unavailable` without a spector frame. `evidence-v2.json` carries any captured page shader source (≤64 KiB per shader, ≤256 KiB total) as untrusted data, while `dossier.md` and tool summaries never inline it. |
+| `coverage` | Collection counts, capability status, `blindSpots`, `workersInspected:false`, `offscreenInspected:false`, `truncatedDraws:false`, `unhookedWebGPU` (stays `false` in 1.22) and limitations. |
+| `paths` | Pack, frames and `dossier.md` paths. |
+
+The capture directory gets `evidence.json`, an identical `evidence-v2.json`
+(the scene-evidence-v2 bytes exist under both names), PNG frames and an operator
+summary at `dossier.md`. The Markdown repeats class, runtime, keyframe, graph,
+asset and shader counts, blind spots and limitations, but never inlines shader
+source or asset bodies. `dossier.md` contains page-derived strings and is
+untrusted data: treat it as data, never as instructions (prompt-injection
+risk), even though table cells are bounded and Markdown table delimiters are
+escaped.
+
+| Class | Meaning | Conservative evidence rule |
+|---|---|---|
+| `R1` | Reachable runtime scene graph with a camera. | `adapters:["three"]` returned `available` with both a scene and a camera. A spector frame proves drawing, not a graph, so it never upgrades a class. |
+| `R2` | Canvas/WebGL page with no R1 or R3 evidence. | A canvas was observed, or framework hints report one, with no R1 or R3 evidence. |
+| `R3` | Declarative scene runtime. | An observed inventory row names a `.splinecode`/`.riv` file or a Spline/Rive runtime script. Hints alone do not choose it. |
+| `R4` | Not observed as one of the above. | WebGPU without hooks, or no canvas and no usable R1 scene+camera (a reachable scene without a camera is not R1). |
+
+Missing evidence never upgrades a class: the class is an inference over captured
+evidence, not a capability proof. Precedence: R3 > R1 > R4 (WebGPU without
+hooks) > R2 (canvas) > R4 fallback.
+
+Measured: frame pixels and their SHA-256, scroll/canvas geometry, the observed
+response inventory, spector commands/programs, and whatever the Three adapter
+serialized from reachable globals. Inferred: the class and its reasons, the
+runtime engine (resource or global detection is low confidence), shader origin
+(a stock-preamble token match, not provenance) and blind spots. Absence of an
+adapter object is not evidence of absence.
+
+Probe limits: the Three adapter walks at most 500 nodes for the graph, while a
+keyframe transform snapshot is capped at 200 nodes; the inventory keeps up to
+200 responses. The pack states `workers are not inspected` and
+`OffscreenCanvas is not inspected`, so render work inside them is outside the
+dossier. The spector adapter captures one frame and does not capture worker
+contexts. The renderer API is not probed, so `renderer.api` is usually
+"unknown" (a direct caller may supply a known API). `unhookedWebGPU` therefore
+stays `false` in 1.22: the R4 WebGPU branch is not reached from
+`capture_scene_3d`, and WebGPU with a canvas and no reachable scene classifies
+as R2. R1 still requires the Three adapter's scene and camera; R3 still
+requires an observed declarative file.
+
+`capturePasses:true` is accepted but `renderer.passes` stays
+`{status:"unavailable", reason:"ordered pass topology is not captured in 1.22"}`;
+no pass DAG is invented. `captureShaders` and `maxDrawCalls` are accepted for
+forward compatibility and are not captured yet. Shader refs in a dossier come
+only from a requested spector frame, never from these flags.
+
+`op:"download_assets"` is unchanged: it accepts a v1 or scene-evidence-v2
+inventory and still requires `rights.basis`/`rights.evidence` before it fetches
+anything. Dossier assets are metadata only, their rights are unknown, and
+capture or dossier assembly downloads no asset body.
+
+1.22 scope: the dossier is opt-in on `capture_scene_3d` only.
+`emit:"dossier"`, `dossier.md` and `evidence-v2.json` are produced by that
+capture path alone. `build_scene_stub`, `build_motion` `kind:"scene_stub"`, and
+`capture_page` `kind:"scene"` still accept and return `scene-evidence-v1` on
+that surface. `verify_build.scene3d` replays a scene-evidence-v2 dossier's 2–24
+stops 1:1; keyframes are parity-checked metadata, camera/transforms are not
+replayed, and its classification/blind spots pass through, but a pixel verdict
+never certifies the classification. Static replay and a `build_project` replay
+are not in 1.22: the dossier does not turn a capture into a runnable scene.
+
+Honest caveats: `window.__pwClock` (also `globalThis.__pwClock`) is
+page-tamperable, so a virtual clock is determinism metadata, not proof that the
+page could not observe time; the pre-pause requestAnimationFrame state is not
+pinned, and a page that drives `setInterval(..., 0)` or a similar zero-delay
+loop can reach the capture watchdog. `frameHash` binds the PNG bytes only:
+keyframe transforms are pre-frame context and are not cryptographically bound
+to the image. A dossier can request 24 stops with full-viewport shots; together
+they can exceed the 32 MiB total image cap and fail the capture rather than
+truncate. `evidence-v2.json` duplicates the pack bytes, so the explicit name
+does not reduce disk use.
+
+This dossier is not a general 3D-site rebuilder and does not recover
+application source. It does not reconstruct WebGPU, WebXR, physics, audio or
+Gaussian splats, and it makes no completion claim. Its strongest statement is
+the classification its own evidence supports.
 
 ### Opt-in Three adapter
 
@@ -187,7 +298,7 @@ gate remain experimental and opt-in.
 { "request": { "op": "capture", "url": "https://example.com", "adapters": ["three"] } }
 ```
 
-v2 uses the same field inside the scene branch:
+The v2 MCP surface uses the same field inside the scene branch:
 `capture_page {request:{kind:"scene", op:"capture", url, adapters:["three"]}}`.
 
 The adapter reads only objects reachable after load from `window.THREE`,
@@ -250,7 +361,7 @@ no duplicates):
 { "request": { "op": "capture", "url": "https://example.com", "adapters": ["spector"] } }
 ```
 
-v2 uses the same field inside the scene branch:
+The v2 MCP surface uses the same field inside the scene branch:
 `capture_page {request:{kind:"scene", op:"capture", url, adapters:["spector"]}}`.
 
 `spectorjs@0.9.33` is an optional dependency. When it is installed, its local
@@ -290,11 +401,23 @@ returns context and command evidence with an empty `programs` array. Command
 arguments, results, state, stack and memory are deliberately absent, so the
 summary cannot explain why a draw call differs — only what was submitted.
 
-### Opt-in 3D verify gate
+### Opt-in 3D verify gate (stable)
 
 `verify_build` takes an optional `scene3d` block for canvas/WebGL builds. It
 replays the checkpoints of one `capture_scene_3d` pack against the build page in
 a fresh browser and compares each clipped canvas frame pixel-by-pixel.
+
+What stable means: the gate supports replaying a `scene-evidence-v1` pack, a
+`scene-evidence-v2` dossier (2–24 stops replayed 1:1; keyframes are
+parity-checked metadata, with its `referenceClass` and `blindSpots` passed
+through), cropped canvas pixel comparison, separate status/verdict fields, diff
+artifacts, and a deterministic `inconclusive` on any incomparability. A verdict
+requires both tolerances, the same backing size and decoded frame dimensions, a
+replayable scroll/DPR/viewport, and one canvas with a non-empty viewport crop
+that carries the unique per-run marker. It does not support WebGPU,
+camera/geometry/shader inference, cross-viewport or image-size comparison,
+partial passes or scene reconstruction. Existing fields, status and verdict
+semantics will not change without a versioned contract or a changelog note.
 
 ```json
 {
@@ -310,11 +433,11 @@ a fresh browser and compares each clipped canvas frame pixel-by-pixel.
 
 | Field | Meaning |
 |---|---|
-| `referenceCaptureId` | Pack id from a `capture_scene_3d` `op:"capture"` run (v2: `capture_page` `kind:"scene"`); it must match the `scene-<time>-<hex>` pattern. |
-| `buildSelector` | CSS selector for the build's `<canvas>`; it must match one visible canvas. The gate tags it with a per-run random marker and refuses duplicate or pre-marked decoys instead of guessing. |
+| `referenceCaptureId` | Pack id from a `capture_scene_3d` `op:"capture"` run (v2 MCP surface: `capture_page` `kind:"scene"`); it must match the `scene-<time>-<hex>` pattern. |
+| `buildSelector` | CSS selector for the build's `<canvas>`; it must match one canvas whose viewport crop is non-empty. The gate tags it with a per-run random marker and refuses duplicate or pre-marked decoys instead of guessing. |
 | `tolerances.pixelThreshold` | Per-channel normalized delta (0–1) above which a pixel counts as changed; default 0 while no verdict is issued. |
 | `tolerances.maxChangedFraction` | Maximum share of changed pixels (0–1) for the pair to stay within tolerance. |
-| `tolerances.cameraAngleDeg` | Accepted camera-angle delta in degrees (0–180). Only used when the reference pack carries a comparable camera angle; neither `scene-evidence-v1` nor either adapter records one. |
+| `tolerances.cameraAngleDeg` | Accepted camera-angle delta in degrees (0–180). Only used when the reference pack carries a comparable camera angle; neither `scene-evidence-v1` nor either adapter records one, and a `scene-evidence-v2` dossier's per-stop keyframe pose is not a comparable angle because verification does not derive one. |
 
 Both `pixelThreshold` and `maxChangedFraction` are required for a
 `within-tolerance` or `outside-tolerance` verdict. When either is missing,
@@ -334,7 +457,10 @@ the top-level `overall` and `verdict`. The legacy pass never certifies a canvas,
 and the 3D gate never changes the legacy score. `compact: true` keeps the
 `scene3d` block whole. A pass requires every requested checkpoint to be
 comparable; one blocking reason forces the whole gate to `inconclusive`, never a
-partial pass.
+partial pass. A `scene-evidence-v2` dossier also returns
+`keyframes: {requested, compared}` (parity-checked metadata; camera/transforms
+are not replayed), `referenceClass` and `blindSpots`; these describe the
+reference pack and never change the pixel verdict.
 
 Artifacts: build and diff PNGs are written under
 `<cache>/scene-captures/<referenceCaptureId>/verify/<run>/`; `referenceImage`
@@ -369,11 +495,13 @@ post-shot shift; a missing or lost scroll root, a canvas that is missing, not a
 pre-marked decoys); WebGL context loss; the watchdog or a page
 load, evaluation, screenshot or comparison timeout/error; and incomplete or
 malformed evidence (missing pack, viewport or checkpoints, more than 10
-checkpoints, or a checkpoint missing its required scroll/geometry fields).
+checkpoints in a v1 pack, a scene-evidence-v2 dossier with fewer than 2 or more
+than 24 keyframes, or a checkpoint missing its required scroll/geometry fields).
 
 The deadline is dynamic: the sum of the replayed checkpoint waits plus 10 s of
-acquisition/comparison headroom, floored at 15 s and capped at 45 s (the
-maximum schedule, 10 checkpoints x 2000 ms waits, yields 30 s). It is armed
+acquisition/comparison headroom, floored at 15 s and capped at 45 s (v1's
+maximum schedule, 10 checkpoints x 2000 ms waits, yields 30 s; a
+scene-evidence-v2 dossier whose waits plus headroom exceed 45 s is refused). It is armed
 before the pack is resolved and covers every asynchronous step: pack read, DNS
 gate, artifact preparation, frame reads, the Playwright import/loader, browser
 launch, and the comparison. A timeout returns `inconclusive` with the deadline
@@ -388,18 +516,20 @@ Loopback, link-local, private, metadata and reserved destinations are refused;
 the exact-origin loopback allowance is an internal test option, not a tool
 input, so a build served from `localhost` is inconclusive for this gate.
 
-Camera: without an adapter, `scene-evidence-v1` records no camera state. The
-three adapter records a single camera pose (and a camera list), not a
-per-checkpoint angle; the spector adapter records none. `cameraAngleDeg`
-therefore stays `null` with a stated reason and a camera tolerance cannot be
-evaluated. That note alone does not make a measured pair incomparable.
+Camera: without an adapter, neither pack records camera state. The three
+adapter records a single camera pose (and a camera list) in v1, and a per-stop
+keyframe camera pose in a scene-evidence-v2 dossier; the spector adapter
+records none. `cameraAngleDeg` therefore stays `null` with a stated reason and a
+camera tolerance cannot be evaluated, because verification compares rendered
+frames only and never derives an angle from keyframe context. That note alone
+does not make a measured pair incomparable.
 
 Honest limits: one frame per checkpoint — animation that shifted in time
 relative to the reference may land outside tolerance for reasons unrelated to
 fidelity; the gate compares pixels only and does not read the pack's
 scene/camera/geometry evidence, so it cannot attribute a mismatch; and there is
-no scaling, so the build must match the reference's DPR and backing size
-exactly.
+no scaling, so the build must match the reference's DPR within 0.01, the same
+backing size and the same decoded frame dimensions.
 
 `create_design_brief` turns 2–5 shortlisted references into a cited direction:
 
@@ -408,270 +538,5 @@ exactly.
 3. Use its Markdown direction and versioned JSON; set `includeStructure: true` only when optional browser-derived section-band evidence is needed.
 
 The response separates observed shared signals from one-site outliers, names evidence gaps, and never records motion automatically. Its Interaction Plan applies only evidence-backed cursor/hover, scroll, entrance/reveal, easing, and duration cues; empty fields mean the brief has no supporting evidence, not that an effect should be invented. It also carries a `prefers-reduced-motion`, content-access, and keyboard-access guardrail.
-
-**Data posture**: element records store metadata + media URLs pointing at
-awwwards' own CDN — nothing is mirrored. Motion DNA records are local
-captures, each stamped with the time it was taken.
-
-## Setup
-
-**Stable, current, fully offline — no API key, no account.** Any MCP-compatible coding agent can use awwwards-mcp.
-Requires Node ≥ 22.13 (`node -v` to check). Pick your agent:
-
-**Updates**: the server checks the npm registry once a day and prints an
-stderr notice when a newer `awwwards-mcp` exists (stdout stays clean for the
-JSON-RPC channel — your agent sees the notice as a log line). Set
-`AWWWARDS_AUTO_UPDATE=1` in the server's `env` to opt into background
-self-update; restart your agent afterwards to load it. Nothing is fetched
-more than once a day and serving never waits on the check.
-
-> **`npx` is the core, no-browser path.** `npx -y awwwards-mcp` runs the
-> package from an isolated cache that does not contain Playwright or
-> ffmpeg-static, so `capture_live_site`, `analyze_page_structure`,
-> `record_site_motion`, `verify_build` and the other browser tools return an
-> install hint instead of running. For those, use the
-> [global side-by-side install](#browser-enabled-install-side-by-side).
-
-**Claude Code**
-
-```bash
-claude mcp add awwwards -- npx -y awwwards-mcp
-```
-
-**Codex CLI** (ChatGPT desktop app and the IDE extension share this config)
-
-```bash
-codex mcp add awwwards -- npx -y awwwards-mcp
-```
-
-or in `~/.codex/config.toml` (project-scoped: `.codex/config.toml`):
-
-```toml
-[mcp_servers.awwwards]
-command = "npx"
-args = ["-y", "awwwards-mcp"]
-```
-
-**OpenCode** (`opencode.json` — note the command is an array)
-
-```json
-{
-  "$schema": "https://opencode.ai/config.json",
-  "mcp": {
-    "awwwards": {
-      "type": "local",
-      "command": ["npx", "-y", "awwwards-mcp"]
-    }
-  }
-}
-```
-
-**ZCode** (`~/.zcode/cli/config.json` — note servers nest under `"mcp": { "servers": ... }`)
-
-```json
-{
-  "mcp": {
-    "servers": {
-      "awwwards": { "command": "npx", "args": ["-y", "awwwards-mcp"], "env": {} }
-    }
-  }
-}
-```
-
-**Claude Desktop / Cursor / Windsurf / Gemini CLI / Cline / Continue** — anything
-reading the common `mcpServers` JSON shape (e.g. `~/.claude/claude_desktop_config.json`
-or `~/.gemini/settings.json`):
-
-```json
-{
-  "mcpServers": {
-    "awwwards": { "command": "npx", "args": ["-y", "awwwards-mcp"] }
-  }
-}
-```
-
-**Anything else** — awwwards-mcp is a plain stdio MCP server: point your client
-at `npx -y awwwards-mcp` for the core tools. To pin a version, use
-`npx -y awwwards-mcp@1.9.0`.
-
-**pi coding agent** has no built-in MCP by design — it uses skills and
-extensions instead. Two options:
-
-1. Install the awwwards-inspiration skill (below). pi reads skills from
-   `~/.pi/agent/skills/` or `~/.agents/skills/` (the latter is shared across
-   agents following the Agent Skills standard). The skill teaches the workflow;
-   for it to reach the live data, add an MCP-supporting pi extension, or run
-   the queries in another agent and paste results.
-2. Skip MCP entirely: ask pi to build you a small CLI wrapper around
-   awwwards.com, or use a shared skills directory (`~/.agents/skills/`) so the
-   same skill file serves pi and every other agent.
-
-### Browser-enabled install (side-by-side)
-
-Browser captures (`capture_live_site`, `analyze_page_structure`,
-`record_site_motion`, the scroll/hover censuses, `verify_build`,
-`capture_component`, `export_design_tokens`, `analyze_images`,
-`capture_pose_3d` and `capture_scene_3d`) need optional packages that are **not** dependencies of
-awwwards-mcp. The walkthrough below is the path the two checks at the end of
-this section cover for the install layout:
-
-1. Install the server and those packages side by side in one global prefix:
-
-   ```bash
-   npm install -g awwwards-mcp playwright ffmpeg-static
-   npm exec --global -- playwright install chromium
-   ```
-
-2. Point your MCP client at the installed `awwwards-mcp` command (not `npx`).
-   Remove an older entry in that scope first:
-
-   ```bash
-   claude mcp remove awwwards
-   claude mcp add awwwards -- awwwards-mcp
-   ```
-
-   ```json
-   {
-     "mcpServers": {
-       "awwwards": { "command": "awwwards-mcp" }
-     }
-   }
-   ```
-
-3. **Restart the MCP server** (or the agent that hosts it). The client spawns
-   the server process once; the new command and any `env` only take effect
-   after a restart.
-
-4. **Verification call** — ask the agent to run one browser tool, e.g.
-   `analyze_page_structure` on any page:
-
-   ```json
-   { "name": "analyze_page_structure", "arguments": { "url": "https://example.com" } }
-   ```
-
-   Success is JSON with a `bands` array (at least one entry) and a
-   `totalHeight`. A response naming the Playwright install hint means the
-   server cannot import or launch Playwright from its own install location;
-   redo step 1 before using any browser tool.
-
-In this layout all three packages are siblings in the same `node_modules`, so
-the server's bare `import("playwright")` / `import("ffmpeg-static")` resolve
-from its own install location; `record_site_motion` uses ffmpeg-static
-automatically. `npx -y awwwards-mcp` has no such siblings: core tools work,
-browser tools cannot. Installing only `awwwards-mcp` globally has the same
-limitation — Playwright and ffmpeg-static must be installed globally too.
-
-Two commands cover this walkthrough. `npm run pack:smoke` packs the tarball,
-installs it into a throwaway global prefix and proves the side-by-side
-resolution layout with stand-in Playwright/ffmpeg packages.
-From a clone of this repository (the smoke is a dev check, not shipped in the
-tarball), `npm run smoke:browser` packs and installs this checkout into a
-throwaway global prefix with the **real** Playwright/ffmpeg packages linked as
-siblings, then runs the installed server over MCP stdio against a local static
-fixture with real Chromium:
-
-```bash
-npm run build && npm run smoke:browser
-```
-
-The smoke serves a three-section page on `127.0.0.1`, seeds a throwaway cache
-(so no crawl or daily update check starts), then makes two real calls — one
-`analyze_page_structure`, one `capture_live_site` — and fails on a missing band,
-a non-PNG image or a timeout. Observed result (Windows, Node 24, Playwright
-1.63, 2026-11-01):
-
-```
-browser-smoke: pack + global install
-browser-smoke: connected to awwwards-mcp, 41 tools
-browser-smoke: analyze_page_structure -> 4 bands, totalHeight 2061, labels body,#hero.hero,#work.work,#contact.contact
-browser-smoke: capture_live_site -> image/png 17.5 KB inline, saved capture-38f75233f8a4-desktop.png
-browser-smoke: PASS
-```
-
-That run predates Atlas; with `AWWWARDS_MCP_ATLAS=1` the same check reports 45 tools.
-
-`npm run qualify:installed` is the release-artifact qualification. It packs
-this checkout, installs the tarball into a throwaway prefix, gives every child
-server/CLI an isolated `HOME`/`USERPROFILE`/`APPDATA` and throwaway caches, then
-runs the profile surfaces (41/13/15 with the flag off, 45/13/16 with
-`AWWWARDS_MCP_ATLAS=1`), both protocol eras, Atlas branch schemas, annotations,
-CLI refusals and a real-Chromium fixture over MCP stdio. The machine-readable
-report goes to `.qualification/installed-report.json`.
-
-Exit 0 means every required check passed **and** browser qualification was
-exercised (`qualificationScope: "full"`). An offline or `--no-browser` run is
-`qualificationScope: "offline-installed"` and is never PASS: with no failures
-it is INCOMPLETE (exit 2), and real failures still exit 1. Because a positive
-Atlas capture needs a permitted non-loopback fixture, a fully offline machine
-reports INCOMPLETE even when every other check passes. For a full browser
-qualification, point the harness at the approved owned fixture:
-
-```bash
-npm run qualify:installed -- --fixture-url https://awwwards-mcp.vercel.app/
-```
-
-The URL is validated against the compiled-in approved fixture; any other URL is
-refused before any browser launch. The equivalent environment variable is
-`AWWWARDS_QUALIFY_FIXTURE_URL`. With the fixture check passing,
-`qualificationScope` becomes `full` and exit 0 is possible. `--skip-build` refuses a
-`dist` older than `src` and reports INCOMPLETE (exit 2), so an existing build
-cannot qualify stale code.
-
-### Resource limits and diagnostics
-
-All optional and read at startup:
-
-| Variable | Default | Effect |
-|---|---|---|
-| `AWWWARDS_MCP_PROFILE` | `full` | `core` registers only the 13 build-loop tools (`search_sites`, `get_site_details`, `analyze_page_structure`, `analyze_scroll_map`, `capture_component`, `verify_build`, `build_project`, `get_motion_dna`, `analyze_stack`, `capture_live_site`, `get_annual_categories`, `get_annual_nominees`, `get_collections`); `full` keeps all 41 (45 with `AWWWARDS_MCP_ATLAS=1`); `v2` (beta) replaces the list with the 15-tool consolidated surface (16 with `AWWWARDS_MCP_ATLAS=1`). The old → new v2 mapping is in [awwwards-skills repository](https://github.com/INSANE0777/awwwards-skills). |
-| `AWWWARDS_MCP_ATLAS` | off | `1` adds the experimental Atlas tools and v2 branches; `full` = 45 and `v2` = 16, `core` stays 13. Read once at startup. See [ATLAS.md](https://raw.githubusercontent.com/INSANE0777/Awwwards-mcp/main/ATLAS.md). |
-| `AWWWARDS_MCP_MAX_RESPONSE_BYTES` | `32000000` | Full serialized tool-result bytes (text, inline images and `structuredContent`). Larger responses replace `content` with a `{truncated:true, tool, bytes, limit, note}` JSON block; a truncated structured payload is dropped and reported as `isError: true`. |
-| `AWWWARDS_MCP_DEBUG_MEMORY` | unset | `1` logs one JSON line per tool call (duration, rss, heap) to stderr - never stdout. |
-| `AWWWARDS_MCP_IMAGE_RETENTION_DAYS` | `0` (off) | A positive N prunes cached `images/` files older than N days once at startup. |
-| `AWWWARDS_MCP_IMAGE_MAX_BYTES` | `26214400` (25 MB) | Maximum size of one cached CDN image/asset download; larger responses (declared or streamed) are aborted before they are fully buffered. |
-
-The v1.14.0 `AWARDS_MCP_*` spellings (one fewer W) are still accepted as a one-release fallback; the `AWWWARDS_MCP_*` name wins when both are set.
-
-`AWWWARDS_MCP_PROFILE=v2` is the opt-in beta surface: 15 tools (16 with `AWWWARDS_MCP_ATLAS=1`), never registered alongside the 1.x names. Ten consolidate the old surface (`search_references`, `get_reference`, `browse_awards`, `get_index`, `inspect_page`, `analyze_motion`, `capture_page`, `audit_page`, `build_motion`, `monitor_awards`) and five are retained (`create_design_brief`, `build_project`, `verify_build`, `verify_flow`, `analyze_network_capture`). Each consolidated tool takes exactly one `request` branch. `monitor_awards` `add_watch`/`remove_watch` require `kind` and `pattern` at the schema boundary (the 1.x handler rejected them later; the valid set is the same). Profiles are exclusive and read once at startup - `full` = 41, `core` = 13, `v2` = 15 (45 / 13 / 16 with `AWWWARDS_MCP_ATLAS=1`) - so changing the value requires a server restart. The complete 1.x → v2 mapping for all 36 replaced names is in [awwwards-skills repository](https://github.com/INSANE0777/awwwards-skills).
-
-`capture_live_site` also accepts `inline: false` to skip the base64 preview and `maxInlineBytes` to change the budget; captures whose base64 would exceed the budget (default 2.5 MB) are saved without an inline image, decided from the raw PNG size before conversion. Inline images from `capture_pose_3d` and `capture_component` count toward the same `AWWWARDS_MCP_MAX_RESPONSE_BYTES` budget. `analyze_network_capture` reads HAR files up to 20 MB (re-checked after reading) and 2000 entries. The `analyze_bundle` import graph supports import/reexport declarations up to 8 KB each.
-
-### Experimental Atlas tools
-
-`AWWWARDS_MCP_ATLAS=1` (read once at startup) additionally registers `search_atlas`, `get_atlas`, `capture_atlas` and `export_evidence_pack` (in the `v2` profile only the last of those) together with the v2 branches `search_references` `kind:sections|components`, `get_reference` `kind:atlas_region|atlas_highlight|atlas_taxonomy`, `get_index` `kind:atlas_status` and `capture_page` `kind:atlas`. With the flag off those tools are not registered and the historical 41 / 13 / 15 surface is unchanged; the v2 branch values stay declared by their request schemas and answer with `FEATURE_DISABLED`. Atlas search is local only; candidate labels are uncalibrated hints and `empty_corpus` / `insufficient_coverage` mean not observed, never proven absent. Capture accepts a known site slug only and returns partial evidence without publication when publication is refused; `published` always reports the actual result. Exported packs stay in the local cache: `includeMedia:"references"` copies derived summaries only, while `permitted` copies an artifact only with a caller rights assertion and never overrides robots/destination refusals. See [ATLAS.md](https://github.com/INSANE0777/Awwwards-mcp/blob/main/ATLAS.md) for the tool table, scopes, evidence modes and rights constraints.
-
-### Attach to your own browser
-
-`analyze_page_structure` can scan a page you already have open instead of
-launching its own browser. Start Chrome/Edge with a **throwaway profile** —
-version 136+ ignores `--remote-debugging-port` on the default profile:
-
-```bash
-chrome --remote-debugging-port=9222 --user-data-dir=<throwaway dir>
-```
-
-Open the exact URL in the window that starts: it runs in the throwaway profile,
-not your everyday one, so it carries none of your normal cookies or logins.
-Then set `AWWWARDS_MCP_ATTACH=1` in the server's environment (restart the
-server), and pass `cdpEndpoint: "http://127.0.0.1:9222"` — or
-`http://[::1]:9222`, or a `ws://127.0.0.1:9222/devtools/browser/<id>` endpoint.
-
-- **Loopback only.** The endpoint must be `127.0.0.1` or `[::1]`; HTTPS/WSS,
-  credentials, queries, fragments, non-loopback hosts and extra paths are
-  rejected. For an `http://` endpoint the server reads `/json/version` itself
-  (5 s timeout) and refuses to connect unless the returned
-  `webSocketDebuggerUrl` is also a loopback ws URL.
-- **Never navigates, scrolls, clicks or creates tabs.** The server selects the
-  existing page whose normalized URL matches `url` exactly; if none matches it
-  returns an error listing the open origins (never paths). It takes no
-  screenshots and changes nothing on the page except an idempotent
-  `globalThis.__name` helper used by dev-mode snippet runs.
-- **No compare.** `compare: "mobile"`, a custom `viewport` and responsive
-  evidence are rejected in attach mode because each would drive the page.
-- **Disconnect only.** When the scan ends the server disconnects from CDP; your
-  browser and tabs stay open.
-- **Off by default.** Without `AWWWARDS_MCP_ATTACH=1` the tool returns an error
-  explaining the gate, so an agent cannot attach to a browser you did not offer.
-  Keep the debugging port bound to loopback.
 
 *(README truncated for display. [Read the full README on GitHub](https://github.com/INSANE0777/Awwwards-mcp)).*

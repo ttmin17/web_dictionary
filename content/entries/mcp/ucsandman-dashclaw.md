@@ -17,7 +17,7 @@ status: active
 quality_percentile: 44
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: ucsandman/DashClaw
@@ -25,17 +25,17 @@ source:
   license: MIT
 signals:
   stars: 318
-  last_commit: 2026-11-14T03:14:12Z
-  stars_delta_7d: 2
-  stars_growth_pct: 0.6
-  trending_score: 2.01
-  rank_current: 109
-  rank_delta: -11
+  last_commit: 2026-11-21T01:53:05Z
+  stars_delta_7d: 0
+  stars_growth_pct: 0
+  trending_score: 0
+  rank_current: 117
+  rank_delta: -8
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 313
     - 314
     - 316
+    - 318
     - 318
 language: en
 needs_keys: true
@@ -45,7 +45,7 @@ readme_source:
   repo: ucsandman/DashClaw
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:17:08.315Z
+  fetched_at: 2026-11-23T10:34:38.953Z
   truncated: false
 type: mcp_server
 launch:

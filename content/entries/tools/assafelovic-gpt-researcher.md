@@ -16,26 +16,26 @@ status: active
 quality_percentile: 95
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: assafelovic/gpt-researcher
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 30718
-  last_commit: 2026-11-12T19:34:46Z
-  stars_delta_7d: 124
-  stars_growth_pct: 0.4
-  trending_score: 124.5
-  rank_current: 54
-  rank_delta: -16
+  stars: 30873
+  last_commit: 2026-11-22T20:36:30Z
+  stars_delta_7d: 155
+  stars_growth_pct: 0.5
+  trending_score: 155.78
+  rank_current: 37
+  rank_delta: 17
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 30295
     - 30498
     - 30594
     - 30718
+    - 30873
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: assafelovic/gpt-researcher
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:14:56.496Z
+  fetched_at: 2026-11-23T10:31:41.460Z
   truncated: false
 type: agent_tool
 tool:
@@ -285,8 +285,8 @@ GPT Researcher now includes Deep Research - an advanced recursive research workf
 - 🌳 Tree-like exploration with configurable depth and breadth
 - ⚡️ Concurrent processing for faster results
 - 🤝 Smart context management across research branches
-- ⏱️ Takes ~5 minutes per deep research
-- 💰 Costs ~$0.4 per research (using `o3-mini` on "high" reasoning effort)
+- ⏱️ Takes ~8 minutes per deep research
+- 💰 Costs ~$1.30 per deep research with the default models and settings
 
 [Learn more about Deep Research](https://docs.gptr.dev/docs/gpt-researcher/gptr/deep_research) in our documentation.
 

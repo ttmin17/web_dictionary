@@ -15,7 +15,7 @@ status: active
 quality_percentile: 79
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: zenstory-ai/oh-story-claudecode
@@ -23,17 +23,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 8649
-  last_commit: 2026-11-13T06:27:00Z
-  stars_delta_7d: 201
-  stars_growth_pct: 2.4
-  trending_score: 205.78
+  stars: 8845
+  last_commit: 2026-11-22T17:16:23Z
+  stars_delta_7d: 196
+  stars_growth_pct: 2.3
+  trending_score: 200.44
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 8006
     - 8324
     - 8448
     - 8649
+    - 8845
 language: zh
 needs_keys: false
 prerequisites: []
@@ -41,7 +41,7 @@ readme_source:
   repo: zenstory-ai/oh-story-claudecode
   path: skills/story-long-scan/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:16:33.368Z
+  fetched_at: 2026-11-23T10:33:08.986Z
   truncated: false
 type: agent_skill
 skill:
@@ -133,7 +133,7 @@ skill:
 
 报告讲本次样本支持的结论和作者能写的方向；无可比上期时，趋势栏写「未比较」，不填涨跌。脚本名、命令和采集状态不进报告；缺榜时说「XX 榜这次没拿到（原因），结论不含它」。题材热度排行按热度中位从高到低排，没有热度数字的平台按本数排；与全平台比较用白话，如「比全平台四分之三的书都热」，不写 P75。
 
-报告展示给作者，同时写进 `{outdir}/选题决策.md`：文件不存在就先按 [references/topic-decision.md](https://github.com/zenstory-ai/oh-story-claudecode/blob/main/skills/story-long-scan/references/topic-decision.md) 的模板写文件头，再把报告作为「扫榜结论」一节写入（已有同名一节就整节替换）。作者只扫榜不选题，结论也已落盘。
+报告展示给作者，同时写进 `{outdir}/选题决策.md`：文件不存在就先按 [references/topic-decision.md](https://github.com/zenstory-ai/oh-story-claudecode/blob/main/skills/story-long-scan/references/topic-decision.md) 的模板写文件头，再把报告作为「扫榜结论」一节写入（已有同名一节就整节替换）。作者只扫榜不选题，结论也已保存。
 
 <!-- author-report -->
 ```md

@@ -15,10 +15,10 @@ tags:
   - agent-orchestration
   - python
 status: active
-quality_percentile: 90
+quality_percentile: 95
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: kungfu-systems/kungfu
@@ -26,19 +26,19 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 4542
-  last_commit: 2026-10-31T06:41:20Z
-  stars_delta_7d: 0
+  stars: 4543
+  last_commit: 2026-11-20T23:53:20Z
+  stars_delta_7d: 1
   stars_growth_pct: 0
-  trending_score: 0
-  rank_current: 135
-  rank_delta: -3
+  trending_score: 1
+  rank_current: 134
+  rank_delta: 1
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 4533
     - 4540
     - 4542
     - 4542
+    - 4543
 language: en
 needs_keys: false
 prerequisites: []
@@ -46,7 +46,7 @@ readme_source:
   repo: kungfu-systems/kungfu
   path: framework/core/src/python/kungfu/agent/skills/amp/SKILL.md
   branch: dev/v4/v4.0
-  fetched_at: 2026-11-16T09:17:05.020Z
+  fetched_at: 2026-11-23T10:34:32.821Z
   truncated: false
 type: agent_skill
 skill:

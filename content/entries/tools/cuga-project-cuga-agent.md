@@ -13,29 +13,29 @@ tags:
   - ai-agents
   - coding-agent
 status: active
-quality_percentile: 73
+quality_percentile: 72
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: cuga-project/cuga-agent
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 1187
-  last_commit: 2026-11-16T09:08:52Z
-  stars_delta_7d: 47
-  stars_growth_pct: 4.1
-  trending_score: 48.94
-  rank_current: 83
-  rank_delta: -31
+  stars: 1195
+  last_commit: 2026-11-23T09:21:27Z
+  stars_delta_7d: 8
+  stars_growth_pct: 0.7
+  trending_score: 8.05
+  rank_current: 122
+  rank_delta: -39
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1049
     - 1086
     - 1140
     - 1187
+    - 1195
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: cuga-project/cuga-agent
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:16:54.116Z
+  fetched_at: 2026-11-23T10:34:03.793Z
   truncated: false
 type: agent_tool
 tool:
@@ -87,7 +87,7 @@ English · [简体中文](https://github.com/cuga-project/cuga-agent/blob/main/d
 
 ## Quick install
 
-Use **Python 3.12** and [uv](https://docs.astral.sh/uv/getting-started/installation/).
+Use **Python 3.12** and [uv](https://docs.astral.sh/uv/getting-started/installation/). CUGA supports Python 3.11.5 to 3.14; we recommend 3.12.
 
 ```bash
 git clone https://github.com/cuga-project/cuga-agent.git

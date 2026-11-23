@@ -13,29 +13,29 @@ tags:
   - google-flights
   - google-flights-api
 status: active
-quality_percentile: 59
+quality_percentile: 53
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: punitarani/fli
   official_vendor: false
   license: MIT
 signals:
-  stars: 3504
+  stars: 3513
   last_commit: 2026-11-11T23:49:13Z
-  stars_delta_7d: 15
-  stars_growth_pct: 0.4
-  trending_score: 15.06
-  rank_current: 77
-  rank_delta: -13
+  stars_delta_7d: 9
+  stars_growth_pct: 0.3
+  trending_score: 9.02
+  rank_current: 86
+  rank_delta: -9
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3430
     - 3477
     - 3489
     - 3504
+    - 3513
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: punitarani/fli
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:15:12.365Z
+  fetched_at: 2026-11-23T10:31:55.998Z
   truncated: false
 type: mcp_server
 launch:

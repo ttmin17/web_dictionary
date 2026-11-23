@@ -1,11 +1,8 @@
 ---
 slug: zenstory-ai-drama-skills-skills-short-drama-assets
 name: short-drama-assets
-tagline: 从短剧剧本拆出角色与造型、场景与视角、道具与状态及跨场连戏关系，写成创作者可读的视觉设定。用户说“拆角色/场景/道具”“做视觉设定”“判断沿用还是新造型”“更新造型/道具状态”，或拿现成剧本直接拆美术设定时使用；不写图片提示词，不生成媒体。
-summary: 1. 定年代与读视觉方向：读取当前剧本与项目视觉方向；在 《视觉设定.md》 顶部写明 - 制作形态： 与 -
-  时代背景：（尚未写明年代时按剧本里的设备、传播渠道、制服或年份提炼，依据不足标待创作者拍板），器物制式不与年代设定冲突，合理的日常物理旧化质感正常保留（见
-  视觉设定拆解指南）。 2.
-  顺场盘点与归属定性：逐场盘点出镜人物、场景与戏用道具，归为沿用旧设定、新增造型/状态、新建条目或待创作者拍板（指代含糊处列候选待拍板，不硬...
+tagline: Agent skill from zenstory-ai/drama-skills
+summary: Agent skill from zenstory-ai/drama-skills
 categories:
   - media-creative
 tags:
@@ -14,10 +11,10 @@ tags:
   - ai-video
   - aigc
 status: active
-quality_percentile: 75
+quality_percentile: 79
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: zenstory-ai/drama-skills
@@ -25,30 +22,30 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 4327
-  last_commit: 2026-11-16T07:17:05Z
-  stars_delta_7d: 347
-  stars_growth_pct: 8.7
-  trending_score: 377.25
+  stars: 4816
+  last_commit: 2026-11-22T07:28:17Z
+  stars_delta_7d: 489
+  stars_growth_pct: 11.3
+  trending_score: 544.26
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3360
     - 3812
     - 3980
     - 4327
-language: zh
+    - 4816
+language: en
 needs_keys: false
 prerequisites: []
 readme_source:
   repo: zenstory-ai/drama-skills
   path: skills/short-drama-assets/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:16:35.674Z
+  fetched_at: 2026-11-23T10:33:31.056Z
   truncated: false
 type: agent_skill
 skill:
   skill_name: short-drama-assets
-  description: 从短剧剧本拆出角色与造型、场景与视角、道具与状态及跨场连戏关系，写成创作者可读的视觉设定。用户说“拆角色/场景/道具”“做视觉设定”“判断沿用还是新造型”“更新造型/道具状态”，或拿现成剧本直接拆美术设定时使用；不写图片提示词，不生成媒体。
+  description: Agent skill from zenstory-ai/drama-skills
   folder_path: skills/short-drama-assets
   extra_files:
     - agents/openai.yaml

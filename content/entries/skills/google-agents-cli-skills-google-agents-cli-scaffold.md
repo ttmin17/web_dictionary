@@ -17,7 +17,7 @@ status: active
 quality_percentile: 97
 selection_reason: official_vendor
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: google/agents-cli
@@ -25,17 +25,17 @@ source:
   official_vendor: true
   license: Apache-2.0
 signals:
-  stars: 6359
-  last_commit: 2026-11-12T15:04:58Z
-  stars_delta_7d: 34
-  stars_growth_pct: 0.5
-  trending_score: 34.18
+  stars: 6395
+  last_commit: 2026-11-17T18:14:03Z
+  stars_delta_7d: 36
+  stars_growth_pct: 0.6
+  trending_score: 36.2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 6176
     - 6304
     - 6325
     - 6359
+    - 6395
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: google/agents-cli
   path: skills/google-agents-cli-scaffold/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:16:52.196Z
+  fetched_at: 2026-11-23T10:33:59.537Z
   truncated: false
 type: agent_skill
 skill:
@@ -184,8 +184,9 @@ agents-cli scaffold enhance . --cicd-runner github_actions
 > **`adk_python` and `adk_go` are the only built-in templates.** `adk_python` is the default, so a Go project
 > needs `--agent adk_go`. `adk` is an alias for `adk_python`.
 > Other frameworks and third-party templates ship as template repos you scaffold
-> from directly: `--agent google/agents-cli/extensions/langchain/template@v1.14.0`, with nothing installed. First-party
-> templates live in `extensions/` (`langchain/template`, `claude/template`); see
+> from directly: `--agent google/agents-cli-extensions/core/langchain/template`, with nothing installed. First-party
+> templates live in the `google/agents-cli-extensions` repo under `core/` (`core/langchain/template`,
+> `core/claude/template`); the old copies in `google/agents-cli/extensions/` are deprecated. See
 > `/google-agents-cli-workflow` → `references/extension.md` to publish your own. Capabilities
 > beyond the template — retrieval, sandboxed execution, memory, OAuth, guardrails — are
 > clone-and-study recipes, not templates. **ADK Python:** see the topic index in

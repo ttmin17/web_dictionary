@@ -13,29 +13,29 @@ tags:
   - mcp-gateway
   - mcp-registry
 status: active
-quality_percentile: 58
+quality_percentile: 64
 selection_reason: quality_percentile
 first_seen: 2026-10-26
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: mcpjungle/MCPJungle
   official_vendor: false
   license: MPL-2.0
 signals:
-  stars: 1625
-  last_commit: 2026-11-03T22:51:07Z
-  stars_delta_7d: 9
-  stars_growth_pct: 0.6
-  trending_score: 9.05
-  rank_current: 119
-  rank_delta: -27
+  stars: 1637
+  last_commit: 2026-11-19T22:21:13Z
+  stars_delta_7d: 12
+  stars_growth_pct: 0.7
+  trending_score: 12.09
+  rank_current: 112
+  rank_delta: 7
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1310
     - 1599
     - 1616
     - 1625
+    - 1637
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: mcpjungle/MCPJungle
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:15:33.765Z
+  fetched_at: 2026-11-23T10:32:20.537Z
   truncated: false
 type: agent_tool
 tool:

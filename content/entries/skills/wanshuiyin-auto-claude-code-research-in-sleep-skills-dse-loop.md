@@ -15,10 +15,10 @@ tags:
   - aris
   - autonomous-agent
 status: active
-quality_percentile: 86
+quality_percentile: 85
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: wanshuiyin/Auto-claude-code-research-in-sleep
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 19278
-  last_commit: 2026-11-14T09:10:57Z
-  stars_delta_7d: 367
+  stars: 19641
+  last_commit: 2026-11-19T10:40:49Z
+  stars_delta_7d: 363
   stars_growth_pct: 1.9
-  trending_score: 374.12
+  trending_score: 369.84
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 18088
     - 18704
     - 18911
     - 19278
+    - 19641
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: wanshuiyin/Auto-claude-code-research-in-sleep
   path: skills/dse-loop/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:15:01.698Z
+  fetched_at: 2026-11-23T10:31:50.641Z
   truncated: false
 type: agent_skill
 skill:

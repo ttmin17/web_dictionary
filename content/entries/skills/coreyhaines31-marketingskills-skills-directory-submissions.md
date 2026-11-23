@@ -19,7 +19,7 @@ status: active
 quality_percentile: 80
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: coreyhaines31/marketingskills
@@ -27,17 +27,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 60667
-  last_commit: 2026-11-11T17:49:23Z
-  stars_delta_7d: 1366
-  stars_growth_pct: 2.3
-  trending_score: 1397.47
+  stars: 62140
+  last_commit: 2026-11-20T02:15:08Z
+  stars_delta_7d: 1473
+  stars_growth_pct: 2.4
+  trending_score: 1508.76
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 56570
     - 58638
     - 59301
     - 60667
+    - 62140
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: coreyhaines31/marketingskills
   path: skills/directory-submissions/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:15:48.050Z
+  fetched_at: 2026-11-23T10:32:35.632Z
   truncated: false
 type: agent_skill
 skill:
@@ -216,6 +216,7 @@ The safety gate above still applies to every step. On top of it:
 - **Contact hygiene.** Directories get scraped and resold. Use the brand name, a role email on the product domain, and the contact page URL. Leave phone and street address blank unless the directory requires them, and never use a home address or a personal phone number.
 - **No spending.** Use free tiers only. If the only path is paid, log `skipped_paid_only` and move on unless the user has approved that specific paid listing.
 - **Close verification loops.** Many listings stay unpublished until an email link or code is confirmed. Tell the user which inbox to check, or check it if you have access, the same day.
+- **Read the status, not only the response code.** A submission API can answer with success while the listing is still pending review. Report it as pending, don't resubmit a pending proposal, and record a listing as published only after you have seen the public page. A `/llms.txt` file alone doesn't prove a submission API exists, and an endpoint is never inferred from a site's other APIs.
 - **Awesome-list PRs.** Before opening one, read the list's `CONTRIBUTING.md`, PR template, CI checks, and the last few merged PRs. Respect lists that don't accept AI-written PRs or commercial products. Edit the real source file (some lists generate the README from data files), match the ordering and punctuation, strip `?ref=` and UTM parameters, and submit one PR per list, with the user's approval.
 
 ### Filling Web Forms with Browser or Computer Use

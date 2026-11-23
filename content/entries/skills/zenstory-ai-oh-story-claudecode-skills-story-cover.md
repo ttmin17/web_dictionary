@@ -17,7 +17,7 @@ status: active
 quality_percentile: 79
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: zenstory-ai/oh-story-claudecode
@@ -25,17 +25,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 8649
-  last_commit: 2026-11-13T06:27:00Z
-  stars_delta_7d: 201
-  stars_growth_pct: 2.4
-  trending_score: 205.78
+  stars: 8845
+  last_commit: 2026-11-22T17:16:23Z
+  stars_delta_7d: 196
+  stars_growth_pct: 2.3
+  trending_score: 200.44
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 8006
     - 8324
     - 8448
     - 8649
+    - 8845
 language: zh
 needs_keys: false
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: zenstory-ai/oh-story-claudecode
   path: skills/story-cover/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:16:33.367Z
+  fetched_at: 2026-11-23T10:33:08.986Z
   truncated: false
 type: agent_skill
 skill:
@@ -74,7 +74,7 @@ skill:
 ## 生成通路
 
 - **内置生图（优先）**：当前会话可调 Codex `$imagegen` / `image_gen` 或 Antigravity `generate_image` / `image-generator` 时，直接调用生成并保存，无需 `OPENAI_API_KEY` 或 `GPT_IMAGE_API_KEY`，不跑 `curl`。
-- **API 回退**：仅在无内置工具或用户指定 API 时使用，需 `GPT_IMAGE_API_KEY`；变量和命令见 [references/api-fallback.md](https://github.com/zenstory-ai/oh-story-claudecode/blob/main/skills/story-cover/references/api-fallback.md)，走该通路再读。工具缺失不等于订阅不支持生图；内置失败先报错，不静默切到收费 API。
+- **API 回退**：仅在无内置工具或用户指定 API 时使用，需 `GPT_IMAGE_API_KEY`；变量和命令见 [references/api-fallback.md](https://github.com/zenstory-ai/oh-story-claudecode/blob/main/skills/story-cover/references/api-fallback.md)，走该通路再读。工具缺失不等于订阅不支持生图；内置失败先报错，不会不经提示切到收费 API。
 
 ## 生成流程
 

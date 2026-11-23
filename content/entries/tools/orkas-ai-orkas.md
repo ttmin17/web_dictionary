@@ -15,28 +15,29 @@ tags:
   - agent-orchestration
   - agent-team
 status: active
-quality_percentile: 54
+quality_percentile: 53
 selection_reason: quality_percentile
 first_seen: 2026-11-02
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: Orkas-AI/Orkas
   official_vendor: false
   license: MIT
 signals:
-  stars: 9395
-  last_commit: 2026-11-15T22:44:53Z
-  stars_delta_7d: 269
-  stars_growth_pct: 2.9
-  trending_score: 276.93
-  rank_current: 27
-  rank_delta: 13
+  stars: 9552
+  last_commit: 2026-11-23T05:34:19Z
+  stars_delta_7d: 157
+  stars_growth_pct: 1.7
+  trending_score: 159.62
+  rank_current: 35
+  rank_delta: -8
   velocity_source: snapshot_delta
   sparkline_4w:
     - 9034
     - 9126
     - 9395
+    - 9552
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +46,7 @@ readme_source:
   repo: Orkas-AI/Orkas
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:16:59.348Z
+  fetched_at: 2026-11-23T10:34:11.426Z
   truncated: false
 type: agent_tool
 tool:
@@ -81,7 +82,7 @@ Orkas is built to keep a project moving, not just answer one prompt. A **project
 [![X: @leochenpm](https://img.shields.io/badge/X-%40leochenpm-black?logo=x)](https://x.com/leochenpm)
 [![Website: orkas.ai](https://img.shields.io/badge/Website-orkas.ai-5b57d6)](https://orkas.ai/?source=gh-orkas)
 
-[English](https://raw.githubusercontent.com/Orkas-AI/Orkas/main/README.md) · [简体中文](https://github.com/Orkas-AI/Orkas/blob/main/README.zh-CN.md) · [日本語](https://github.com/Orkas-AI/Orkas/blob/main/README.ja.md)
+[English](https://raw.githubusercontent.com/Orkas-AI/Orkas/main/README.en.md) · [简体中文](https://github.com/Orkas-AI/Orkas/blob/main/README.zh-CN.md) · [日本語](https://github.com/Orkas-AI/Orkas/blob/main/README.ja.md) · [한국어](https://github.com/Orkas-AI/Orkas/blob/main/README.ko.md) · [Español](https://github.com/Orkas-AI/Orkas/blob/main/README.es.md) · [Bahasa Indonesia](https://github.com/Orkas-AI/Orkas/blob/main/README.id.md) · [Español (Latinoamérica)](https://github.com/Orkas-AI/Orkas/blob/main/README.es-419.md) · [Русский](https://github.com/Orkas-AI/Orkas/blob/main/README.ru.md) · [Português (Brasil)](https://github.com/Orkas-AI/Orkas/blob/main/README.pt-BR.md) · [Türkçe](https://github.com/Orkas-AI/Orkas/blob/main/README.tr.md) · [繁體中文](https://github.com/Orkas-AI/Orkas/blob/main/README.zh-TW.md) · [Tiếng Việt](https://github.com/Orkas-AI/Orkas/blob/main/README.vi.md) · [Deutsch](https://github.com/Orkas-AI/Orkas/blob/main/README.de.md) · [ไทย](https://github.com/Orkas-AI/Orkas/blob/main/README.th.md) · [Français](https://github.com/Orkas-AI/Orkas/blob/main/README.fr.md) · [Italiano](https://github.com/Orkas-AI/Orkas/blob/main/README.it.md) · [Português (Portugal)](https://github.com/Orkas-AI/Orkas/blob/main/README.pt-PT.md) · [العربية](https://github.com/Orkas-AI/Orkas/blob/main/README.ar.md)
 
 ---
 
@@ -154,8 +155,6 @@ One task is a good start. Orkas is built for the work that keeps going.
 
 > [!NOTE]
 > Shared projects, cloud sync and web-app publishing are only in the packaged app — the open-source build doesn't support them yet. To use them, **[download Orkas for macOS & Windows](https://orkas.ai/download/?source=gh-orkas&entry_point=github_readme&download=1)** (free, with 500 credits to start).
-
-Voice input also works in the source build. Configure an **Orkas API Key** in **Settings → Models**, then click the microphone beside a composer. Allow microphone access when prompted. Audio is sent to Orkas for recognition and uses the key owner’s Orkas credits. Click again to stop, review the text, and send it yourself. If access was denied, enable the microphone in your system settings.
 
 ---
 
@@ -298,7 +297,7 @@ See the [reflection scheduler](https://github.com/Orkas-AI/Orkas/blob/main/src/m
 ## FAQ
 
 **What is Orkas?**
-Orkas is an open-source (MIT), local-first multi-agent desktop app. Its Commander turns your goal into to-dos and coordinates 16 built-in specialist agents — plus Claude Code, Codex, OpenCode, OpenClaw and Hermes-Agent — to deliver finished files. Not a single chatbot, not a code framework, not a hosted SaaS.
+Orkas is an open-source (MIT), local-first multi-agent desktop app. Its Commander turns your goal into to-dos and coordinates 16 built-in specialist agents — plus Claude Code, Codex, OpenCode, OpenClaw and Hermes-Agent — to deliver finished files.
 
 **Do I need an API key?**
 No. The packaged app comes with 500 credits for the built-in Orkas model. After that, buy credits, choose a paid plan or add your own provider keys; provider charges are separate.

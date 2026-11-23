@@ -15,10 +15,10 @@ tags:
   - agent-skills
   - canvas
 status: active
-quality_percentile: 62
+quality_percentile: 61
 selection_reason: quality_percentile
 first_seen: 2026-10-26
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: melonjs/melonJS
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 6506
-  last_commit: 2026-11-16T09:03:16Z
-  stars_delta_7d: 64
-  stars_growth_pct: 1
-  trending_score: 64.64
+  stars: 6517
+  last_commit: 2026-11-23T09:46:31Z
+  stars_delta_7d: 11
+  stars_growth_pct: 0.2
+  trending_score: 11.02
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 6419
     - 6442
     - 6442
     - 6506
+    - 6517
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: melonjs/melonJS
   path: packages/melonjs/skills/melonjs-audio/SKILL.md
   branch: master
-  fetched_at: 2026-11-16T09:16:39.033Z
+  fetched_at: 2026-11-23T10:33:16.174Z
   truncated: false
 type: agent_skill
 skill:

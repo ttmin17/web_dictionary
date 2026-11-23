@@ -11,29 +11,29 @@ tags:
   - clawbot
   - cli-tool
 status: active
-quality_percentile: 74
+quality_percentile: 72
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: HKUDS/DeepTutor
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 59616
-  last_commit: 2026-11-15T20:11:05Z
-  stars_delta_7d: 2311
-  stars_growth_pct: 4
-  trending_score: 2404.2
-  rank_current: 5
-  rank_delta: -1
+  stars: 61772
+  last_commit: 2026-11-23T10:25:53Z
+  stars_delta_7d: 2156
+  stars_growth_pct: 3.6
+  trending_score: 2233.97
+  rank_current: 3
+  rank_delta: 2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 42934
     - 55257
     - 57305
     - 59616
+    - 61772
 language: en
 needs_keys: false
 prerequisites:
@@ -42,7 +42,7 @@ readme_source:
   repo: HKUDS/DeepTutor
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:16:42.912Z
+  fetched_at: 2026-11-23T10:33:31.592Z
   truncated: true
 type: agent_tool
 tool:
@@ -106,6 +106,8 @@ tool:
 </div>
 
 ### 📦 Releases
+
+> **[2026.11.20]** [v1.7.4](https://github.com/HKUDS/DeepTutor/releases/tag/v1.7.4) — Desktop security update for macOS and Windows. Install the new app to trust the replacement runtime signing key.
 
 > **[2026.11.16]** [v1.7.3](https://github.com/HKUDS/DeepTutor/releases/tag/v1.7.3) — Flexible reading and book editing, richer search and agent connections, clearer learning records, and more reliable model streams and desktop upgrades.
 
@@ -290,7 +292,7 @@ tool:
 
 </details>
 
-> ✨ **v1.7.3 is live.** `pip install -U "deeptutor[full]"` installs the full Web app and CLI; bare `deeptutor` installs core only. See the upgrade steps below for legacy CLI installations.
+> ✨ **v1.7.4 is live.** `pip install -U "deeptutor[full]"` installs the full Web app and CLI; bare `deeptutor` installs core only. See the upgrade steps below for legacy CLI installations.
 
 ### 📰 News
 
@@ -667,7 +669,5 @@ Memory is a file-backed, three-layer system you can read, curate, and audit — 
 <div align="center">
 <img src="https://raw.githubusercontent.com/HKUDS/DeepTutor/main/assets/figs/web-dev/memory-graph.png" alt="DeepTutor memory graph" width="900">
 </div>
-
-The Memory Graph shows the whole pyramid — L3 synthesis at the centre, L2 in the middle ring, L1 traces on the outside — with exact L2 → L1 evidence edges and L3 → contributing-surface links. Memory is tracked across `chat`, `notebook`, `quiz`, `kb`, `book`, partner, and `cowriter` surfaces; the consolidator's Update / Audit / Dedup budgets are tuned in **Settings → Memory**.
 
 *(README truncated for display. [Read the full README on GitHub](https://github.com/HKUDS/DeepTutor)).*

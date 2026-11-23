@@ -15,10 +15,10 @@ tags:
   - claude-skills
   - hyperframes
 status: active
-quality_percentile: 63
+quality_percentile: 56
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: latent-spaces/brag
@@ -26,16 +26,18 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 21642
+  stars: 22291
   last_commit: 2026-11-15T17:07:46Z
-  stars_delta_7d: 986
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars_delta_7d: 649
+  stars_growth_pct: 3
+  trending_score: 668.46
+  rank_current: 36
+  rank_delta: null
+  velocity_source: snapshot_delta
   sparkline_4w:
-    - 18669
     - 20370
     - 21642
+    - 22291
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +45,7 @@ readme_source:
   repo: latent-spaces/brag
   path: skills/brag-slim/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:16:01.667Z
+  fetched_at: 2026-11-23T10:32:46.255Z
   truncated: false
 type: agent_skill
 skill:

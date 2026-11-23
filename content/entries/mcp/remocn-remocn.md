@@ -3,7 +3,7 @@ slug: remocn-remocn
 name: remocn
 tagline: Production-ready animations, transitions, backgrounds, and scenes for Remotion
 summary: Remocn is a Claude Code plugin, agent skill and MCP server for making
-  Remotion videos from 932 MIT-licensed Remotion components. Your agent plans a
+  Remotion videos from 934 MIT-licensed Remotion components. Your agent plans a
   storyboard, installs the components into your Remotion project with t...
 categories:
   - media-creative
@@ -16,21 +16,24 @@ status: active
 quality_percentile: 48
 selection_reason: quality_percentile
 first_seen: 2026-11-16
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: Remocn/remocn
   official_vendor: false
   license: MIT
 signals:
-  stars: 1758
-  last_commit: 2026-11-15T15:57:16Z
-  stars_delta_7d: 55
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 1842
+  last_commit: 2026-11-23T09:05:33Z
+  stars_delta_7d: 84
+  stars_growth_pct: 4.8
+  trending_score: 88.01
+  rank_current: 26
+  rank_delta: null
+  velocity_source: snapshot_delta
   sparkline_4w:
     - 1758
+    - 1842
 language: en
 needs_keys: false
 prerequisites:
@@ -39,7 +42,7 @@ readme_source:
   repo: Remocn/remocn
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:15:28.321Z
+  fetched_at: 2026-11-23T10:32:15.685Z
   truncated: false
 type: mcp_server
 launch:
@@ -58,7 +61,7 @@ launch:
 
 # Remocn: Claude Code plugin & agent skill for making Remotion videos
 
-Remocn is a Claude Code plugin, agent skill and MCP server for making Remotion videos from 932 MIT-licensed Remotion components. Your agent plans a storyboard, installs the components into your Remotion project with the shadcn CLI and writes the video: a product demo, a launch video, a changelog video or a social clip.
+Remocn is a Claude Code plugin, agent skill and MCP server for making Remotion videos from 934 MIT-licensed Remotion components. Your agent plans a storyboard, installs the components into your Remotion project with the shadcn CLI and writes the video: a product demo, a launch video, a changelog video or a social clip.
 
 **Works with Claude Code, Codex, Cursor, GitHub Copilot and any agent that loads skills or connects to MCP.**
 
@@ -88,7 +91,7 @@ Remotion is a prerequisite. The plugin creates a project in an empty folder; by 
 
 `/remocn:video` runs brief → storyboard → install → compose → visual check → hand-off. It stops after the storyboard so you can change direction before any code is written. Then the `scene-reviewer` agent renders stills of every beat and checks them for clipped text, empty frames and low contrast. The video lands in `src/videos/<slug>/index.tsx`; render it with `npx remotion render <slug>` or open it in [Remocn Studio](https://remocn.studio).
 
-Also in the plugin: `/remocn:changelog` turns git tags, commits or merged PRs into a changelog video, `/remocn:add <name>` installs and places one component, `/remocn:studio` opens the project in Remocn Studio. [Plugin docs](https://remocn.dev/docs/getting-started/plugin).
+Also in the plugin: `/remocn:changelog` turns git tags, commits or merged PRs into a changelog video, `/remocn:add <name>` installs and places one component, `/remocn:setup` prepares a Remotion project for `shadcn add`. [Plugin docs](https://remocn.dev/docs/getting-started/plugin).
 
 ## What you can make
 
@@ -146,7 +149,7 @@ They answer different questions and work together.
 | Answers | How to write correct Remotion code | What goes on screen: which component for each beat, for how many frames |
 | Install | `npx skills add remotion-dev/skills` | `/plugin install remocn --marketplace Remocn/remocn` or `npx skills add Remocn/remocn` |
 | Output | Code the agent writes from scratch | Code built from installed component source files, in your repo |
-| Ready-made scenes | No | 932 components and full video templates |
+| Ready-made scenes | No | 934 components and full video templates |
 | Cost | Free; Remotion may need a company license | Free, MIT; Remotion's license still applies |
 
 We ran both setups on the same 15-second brief on November 10, 2026, with timings, costs and both MP4s: [the test](https://remocn.dev/docs/getting-started/plugin#test-the-same-15-second-promo-with-and-without-remocn).
@@ -210,7 +213,7 @@ Rather direct the video than write it? [Remocn Studio](https://remocn.studio) is
 
 ### Is there a Claude Code plugin or skill for creating Remotion videos?
 
-Yes. Remocn's plugin (`/plugin install remocn --marketplace Remocn/remocn`) adds the `/remocn:video` workflow and 932 ready-made components; the skill (`npx skills add Remocn/remocn`) adds the catalog alone. Remotion also maintains official skills that teach Claude its API, and the two work together.
+Yes. Remocn's plugin (`/plugin install remocn --marketplace Remocn/remocn`) adds the `/remocn:video` workflow and 934 ready-made components; the skill (`npx skills add Remocn/remocn`) adds the catalog alone. Remotion also maintains official skills that teach Claude its API, and the two work together.
 
 ### Does it work in Cursor or Codex?
 

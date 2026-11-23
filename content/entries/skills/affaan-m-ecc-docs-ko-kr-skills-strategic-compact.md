@@ -13,10 +13,10 @@ tags:
   - claude
   - claude-code
 status: active
-quality_percentile: 97
+quality_percentile: 96
 selection_reason: quality_percentile
 first_seen: 2026-11-02
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: affaan-m/ECC
@@ -24,17 +24,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 304047
-  last_commit: 2026-11-16T04:55:46Z
-  stars_delta_7d: 4190
-  stars_growth_pct: 1.4
-  trending_score: 4248.55
+  stars: 309233
+  last_commit: 2026-11-23T04:55:48Z
+  stars_delta_7d: 5186
+  stars_growth_pct: 1.7
+  trending_score: 5274.46
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 289072
     - 297571
     - 299857
     - 304047
+    - 309233
 language: en
 needs_keys: false
 prerequisites: []
@@ -42,7 +42,7 @@ readme_source:
   repo: affaan-m/ECC
   path: docs/ko-KR/skills/strategic-compact/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:15:39.273Z
+  fetched_at: 2026-11-23T10:32:26.344Z
   truncated: false
 type: agent_skill
 skill:

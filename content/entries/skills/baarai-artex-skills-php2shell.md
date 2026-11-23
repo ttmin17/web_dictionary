@@ -1,0 +1,123 @@
+---
+slug: baarai-artex-skills-php2shell
+name: php2shell
+tagline: "Invoke this skill when a task holds an LFI/file-inclusion finding on a
+  PHP target (or needs to assess one) and the target may run PHP 5.4-8.5.11 with
+  "
+summary: "1. Authorization: the target must be inside the task's authorized
+  scope. 2. Program policy first: many programs exclude or do not pay for
+  recently-patched third-party/framework zero-days within 14 days of the patch
+  re..."
+categories:
+  - agent-frameworks
+tags:
+  - ai-agents
+  - autonomous-agents
+  - bug-bounty
+  - docker
+status: active
+quality_percentile: 100
+selection_reason: quality_percentile
+first_seen: 2026-11-23
+last_updated: 2026-11-23T10:34:45.896Z
+source:
+  kind: github_repo
+  repo: BaaRai/ARTEX
+  subpath: skills/php2shell
+  official_vendor: false
+  license: AGPL-3.0
+signals:
+  stars: 16834
+  last_commit: 2026-11-22T22:01:48Z
+  stars_delta_7d: 2572
+  stars_growth_pct: 0
+  trending_score: 0
+  velocity_source: age_velocity
+  sparkline_4w:
+    - 16834
+language: en
+needs_keys: false
+prerequisites: []
+readme_source:
+  repo: BaaRai/ARTEX
+  path: skills/php2shell/SKILL.md
+  branch: main
+  fetched_at: 2026-11-23T10:33:46.983Z
+  truncated: false
+type: agent_skill
+skill:
+  skill_name: php2shell
+  description: "Invoke this skill when a task holds an LFI/file-inclusion finding
+    on a PHP target (or needs to assess one) and the target may run PHP
+    5.4-8.5.11 with default session.upload_progress settings: turns a read-only
+    LFI into verified RCE via the session-file-injection chain
+    (CVE-2026-109618/109619), lab-first and gated by program policy. Also covers
+    passive detection of the vulnerable configuration."
+  folder_path: skills/php2shell
+  extra_files: []
+  pack_total_skills: 11
+  is_pack_primary: false
+  clients:
+    - claude-code
+    - codex
+    - antigravity
+  pack_slug: baarai-artex
+---
+
+# php2shell: session.upload_progress LFI-to-RCE (CVE-2026-109618/109619)
+Under an **authorized** engagement only. This skill upgrades an existing
+LFI/unsafe-include finding on a PHP target into RCE, or classifies the target
+as not affected, using the vendored PoCs under `scripts/poc/php2shell/`
+(upstream: ikow/php2shell-poc, MIT; see the LICENSE there).
+
+## Hard gates (read before touching any target)
+
+1. **Authorization**: the target must be inside the task's authorized scope.
+2. **Program policy first**: many programs exclude or do not pay for
+   recently-patched third-party/framework zero-days within ~14 days of the
+   patch release. PHP patched these in 8.2.35/8.3.36/8.4.27/8.5.12
+   (2026-10-21). CHECK the program's policy on component zero-days BEFORE
+   testing a live target, and reflect the policy in how the finding is claimed
+   (often "reportable, not payable" or payable only after the clause lapses).
+3. **Detection before exploitation**: fingerprint passively first (response
+   headers, error pages, X-Powered-By). Only targets on PHP 5.4.0-8.5.11
+   (any build with session.upload_progress enabled, the default) are
+   candidates.
+4. **Lab first**: run chain 1 against the local lab (`lab/setup.sh` builds a
+   vulnerable PHP 8.2 FPM+nginx environment) until the mechanism is
+   understood, then one-shot the authorized target.
+5. **Chains 2 and 3 (var_destroy UAF, serializer mismatch) are LAB-ONLY**:
+   never fire memory-corruption or serializer-confusion primitives at a
+   remote target. Detection of their preconditions is fine.
+6. **One-shot verification** on the target: prove execution once (a marker
+   echo), capture evidence, stop. No persistence, no further exploration
+   through the shell.
+
+## Chain 1 workflow (session file injection + LFI -> RCE)
+
+1. Start with the task's LFI finding: note the include path parameter and its
+   constraints (prefix/suffix, truncation, wrapper filters).
+2. Confirm the session path is reachable through that LFI: with
+   `session.upload_progress.enabled=On` (default), an in-flight multipart POST
+   with an attacker-named file field writes a session file under the session
+   save path containing the raw filename.
+3. Inject PHP into the uploaded **filename** (not the file content):
+   `verify_session_injection.py` demonstrates the full mechanics (session
+   fixation via POST body PHPSESSID, raw filename storage, inclusion).
+4. Race the session file's lifetime: include it through the LFI while the
+   upload is still in flight (or keep the upload connection open).
+5. Verify RCE with a single marker command; record the request sequence as
+   evidence.
+
+## Detection without an LFI
+
+The chains need an app-level file-inclusion primitive; without one the
+configuration is hardening-relevant, not exploitable. Report posture only.
+
+## Vendored artifacts
+
+- `poc/verify_session_injection.py` - chain 1 end-to-end against a lab URL
+- `poc/verify_handler_mismatch.py` - chain 3 (lab only)
+- `poc/verify_uaf_asan.php` - chain 2 under an ASAN PHP build (lab only)
+- `lab/setup.sh` - builds the vulnerable docker lab locally
+- `docs/ANALYSIS.md`, `README.upstream.md` - the upstream technical writeup

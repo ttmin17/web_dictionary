@@ -14,29 +14,29 @@ tags:
   - boss-zhipin
   - claude
 status: active
-quality_percentile: 59
+quality_percentile: 64
 selection_reason: quality_percentile
 first_seen: 2026-03-20T08:41:59
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: can4hou6joeng4/boss-agent-cli
   official_vendor: false
   license: MIT
 signals:
-  stars: 2225
-  last_commit: 2026-11-16T09:06:50Z
-  stars_delta_7d: 23
-  stars_growth_pct: 1
-  trending_score: 23.24
-  rank_current: 100
-  rank_delta: 13
+  stars: 2291
+  last_commit: 2026-11-23T10:14:19Z
+  stars_delta_7d: 66
+  stars_growth_pct: 3
+  trending_score: 67.96
+  rank_current: 70
+  rank_delta: 30
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 2145
     - 2197
     - 2202
     - 2225
+    - 2291
 language: zh
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: can4hou6joeng4/boss-agent-cli
   path: README.md
   branch: master
-  fetched_at: 2026-11-16T09:15:24.727Z
+  fetched_at: 2026-11-23T10:32:10.567Z
   truncated: false
 type: agent_tool
 tool:
@@ -154,7 +154,7 @@ boss --platform zhipin search "Python"     # --platform 默认即 zhipin，可�
 推荐先读：[Agent Quickstart](https://github.com/can4hou6joeng4/boss-agent-cli/blob/master/docs/agent-quickstart.md) · [Capability Matrix](https://github.com/can4hou6joeng4/boss-agent-cli/blob/master/docs/capability-matrix.md) · [Host Examples](https://github.com/can4hou6joeng4/boss-agent-cli/blob/master/docs/agent-hosts.md)
 
 ```json
-// 方式一：MCP（推荐）—— Claude Desktop / Cursor 等 MCP 宿主，暴露 79 个已实现工具
+// 方式一：MCP（推荐）—— Claude Desktop / Cursor 等 MCP 宿主，暴露 80 个已实现工具
 { "mcpServers": { "boss-agent": { "command": "uvx", "args": ["--from", "boss-agent-cli[mcp]", "boss-mcp"] } } }
 ```
 

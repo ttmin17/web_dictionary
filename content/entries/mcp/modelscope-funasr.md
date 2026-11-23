@@ -15,29 +15,29 @@ tags:
   - chinese
   - emotion-recognition
 status: active
-quality_percentile: 78
+quality_percentile: 77
 selection_reason: quality_percentile
 first_seen: 2022-11-24T02:28:11
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: modelscope/FunASR
   official_vendor: false
   license: MIT
 signals:
-  stars: 21042
-  last_commit: 2026-11-15T17:33:49Z
-  stars_delta_7d: 69
+  stars: 21105
+  last_commit: 2026-11-23T10:15:03Z
+  stars_delta_7d: 63
   stars_growth_pct: 0.3
-  trending_score: 69.23
-  rank_current: 32
-  rank_delta: 6
+  trending_score: 63.19
+  rank_current: 37
+  rank_delta: -5
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 20817
     - 20947
     - 20973
     - 21042
+    - 21105
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: modelscope/FunASR
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:14:56.463Z
+  fetched_at: 2026-11-23T10:31:41.556Z
   truncated: false
 type: mcp_server
 launch:
@@ -421,7 +421,9 @@ recordings with the same evaluation scope.
 ## What's new
 
 - **MOSS-Transcribe-Diarize** brings long-form ASR, timestamps, and anonymous speaker labels to FunASR services, Docker, Kubernetes, vLLM/SGLang workflows, and FunClip. [Deploy MOSS ->](https://github.com/modelscope/FunASR/blob/main/docs/moss_transcribe_diarize.md)
-- **FunASR 1.4.26** preserves word spaces between English/Korean VAD segments and returns plain text for HTTP `response_format=text`. [#3874](https://github.com/modelscope/FunASR/pull/3874), [#3883](https://github.com/modelscope/FunASR/pull/3883). `python -m pip install -U "funasr==1.4.26"`. [Release / 验证范围](https://github.com/modelscope/FunASR/releases/tag/v1.4.26)
+- **FunASR 1.4.28** preserves each utterance's feature length in mixed-length Whisper frontend batches and keeps symbol-token timestamps aligned in core sentence postprocessing. [#3918](https://github.com/modelscope/FunASR/pull/3918), [#3929](https://github.com/modelscope/FunASR/pull/3929). `python -m pip install -U "funasr==1.4.28"`. This root-package release does not update standalone ONNX or Torch packages. [Release and verification scope ->](https://github.com/modelscope/FunASR/releases/tag/v1.4.28)
+  **FunASR 1.4.27** accepts int16 and multichannel NumPy audio arrays, handles zero-duration VAD results, preserves sentence timestamp output when punctuation is absent, and skips blank segmentation-dictionary lines. [#3890](https://github.com/modelscope/FunASR/pull/3890), [#3891](https://github.com/modelscope/FunASR/pull/3891), [#3896](https://github.com/modelscope/FunASR/pull/3896), [#3898](https://github.com/modelscope/FunASR/pull/3898), [#3903](https://github.com/modelscope/FunASR/pull/3903). `python -m pip install -U "funasr==1.4.27"`. [Release and verification scope ->](https://github.com/modelscope/FunASR/releases/tag/v1.4.27)
+  **FunASR 1.4.26** preserves word spaces between English/Korean VAD segments and returns plain text for HTTP `response_format=text`. [#3874](https://github.com/modelscope/FunASR/pull/3874), [#3883](https://github.com/modelscope/FunASR/pull/3883). `python -m pip install -U "funasr==1.4.26"`. [Release / 验证范围](https://github.com/modelscope/FunASR/releases/tag/v1.4.26)
   **FunASR 1.4.25** restores Python 3.12 boolean argument parsing without `distutils` and preserves normalized error messages; removes synthetic leading spaces from Latin sentence timestamps while preserving boundaries and raw text. [Fix #3863](https://github.com/modelscope/FunASR/pull/3863), [fix #3866](https://github.com/modelscope/FunASR/pull/3866). Install with `python -m pip install -U "funasr==1.4.25"`. [Release and verification scope ->](https://github.com/modelscope/FunASR/releases/tag/v1.4.25)
   **FunASR 1.4.24** ignores empty non-linguistic symbols to prevent tokenizer loops, fixes padded variance normalization, and prevents CIF crashes in mixed batches containing zero-fire samples. [Fix #3852](https://github.com/modelscope/FunASR/pull/3852), [fix #3853](https://github.com/modelscope/FunASR/pull/3853), [fix #3854](https://github.com/modelscope/FunASR/pull/3854). A checkpoint trained with both `norm_means=True` and `norm_vars=True` needs recognition-quality reevaluation because normalized features change; `norm_vars=False` remains the default. Install with `python -m pip install -U "funasr==1.4.24"`. [Release and verification scope ->](https://github.com/modelscope/FunASR/releases/tag/v1.4.24)
   **FunASR 1.4.23** fixes the online frontend cursor for `lfr_m=lfr_n=1` and redundant empty final offline VAD chunks. With a supplied `token_list`, SentencePiece `ids2tokens` returns model pieces; use `tokens2text` for text. Without `token_list`, legacy text decoding is unchanged. [Fix #3849](https://github.com/modelscope/FunASR/pull/3849), [fix #3783](https://github.com/modelscope/FunASR/pull/3783). [Release and verification scope ->](https://github.com/modelscope/FunASR/releases/tag/v1.4.23)

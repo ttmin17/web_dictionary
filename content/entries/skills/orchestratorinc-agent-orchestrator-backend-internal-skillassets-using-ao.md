@@ -2,12 +2,12 @@
 slug: orchestratorinc-agent-orchestrator-backend-internal-skillassets-using-ao
 name: using-ao
 tagline: Use the Orchestrator `ao` CLI to manage workers, sessions, projects,
-  Cues, messages, browser previews, and daemon control. Also covers importing
-  exist
-summary: "- For importing existing agent conversations from outside
-  Orchestrator, read commands/import.md. This includes Claude Code and Codex
-  terminal sessions. - Most read commands accept --json for machine-readable
-  output. -..."
+  Cues, messages, browser previews, and daemon control. Also covers first-time
+  setu
+summary: "- When the user asks you to set up Orchestrator, add their first
+  project, or get them started, read commands/setup.md first and follow it. -
+  For importing existing agent conversations from outside Orchestrator, read
+  c..."
 categories:
   - agent-frameworks
 tags:
@@ -16,10 +16,10 @@ tags:
   - agent-orchestration
   - agent-swarm
 status: active
-quality_percentile: 79
+quality_percentile: 80
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: OrchestratorInc/agent-orchestrator
@@ -27,17 +27,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 14784
-  last_commit: 2026-11-16T09:03:35Z
-  stars_delta_7d: 470
-  stars_growth_pct: 3.3
-  trending_score: 485.43
+  stars: 15040
+  last_commit: 2026-11-23T10:23:44Z
+  stars_delta_7d: 256
+  stars_growth_pct: 1.7
+  trending_score: 260.43
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 13656
     - 14127
     - 14314
     - 14784
+    - 15040
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,14 +45,14 @@ readme_source:
   repo: OrchestratorInc/agent-orchestrator
   path: backend/internal/skillassets/using-ao/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:16:04.584Z
+  fetched_at: 2026-11-23T10:32:48.901Z
   truncated: false
 type: agent_skill
 skill:
   skill_name: using-ao
   description: Use the Orchestrator `ao` CLI to manage workers, sessions,
     projects, Cues, messages, browser previews, and daemon control. Also covers
-    importing existing agent sessions.
+    first-time setup and importing existing agent sessions.
   folder_path: backend/internal/skillassets/using-ao
   extra_files:
     - commands/account.md
@@ -80,7 +80,7 @@ skill:
 | Command | What it does | When to use | Details |
 |---|---|---|---|
 | `spawn` | Spawn a project worker, orchestrator, or projectless standalone worker | Starting a new task or issue | [commands/spawn.md](https://github.com/OrchestratorInc/agent-orchestrator/blob/main/backend/internal/skillassets/using-ao/commands/spawn.md) |
-| `session` | Manage agent sessions (list, kill, rename, restore, history, etc.) | Inspecting or controlling running/terminated sessions, or reading the full conversation after taking over from another agent | [commands/session.md](https://github.com/OrchestratorInc/agent-orchestrator/blob/main/backend/internal/skillassets/using-ao/commands/session.md) |
+| `session` | Manage agent sessions (list, interrupt, kill, rename, restore, history, etc.) | Inspecting or controlling running/terminated sessions, or reading the full conversation after taking over from another agent | [commands/session.md](https://github.com/OrchestratorInc/agent-orchestrator/blob/main/backend/internal/skillassets/using-ao/commands/session.md) |
 | `account` | List Claude Code and Codex subscription accounts, set the default, show or move a session's account | Starting work on a specific account, or moving a session off an account that hit its limit | [commands/account.md](https://github.com/OrchestratorInc/agent-orchestrator/blob/main/backend/internal/skillassets/using-ao/commands/account.md) |
 | `agent` | Inspect installed harnesses and launch readiness | Choosing or diagnosing an agent harness | `ao agent ls --refresh` |
 | `pr` | Merge a PR or resolve its review threads | Completing a reviewed change | `ao pr merge` / `ao pr resolve-comments` |
@@ -109,6 +109,7 @@ skill:
 
 ## Conventions
 
+- When the user asks you to set up Orchestrator, add their first project, or get them started, read [commands/setup.md](https://github.com/OrchestratorInc/agent-orchestrator/blob/main/backend/internal/skillassets/using-ao/commands/setup.md) first and follow it.
 - For importing existing agent conversations from outside Orchestrator, read [commands/import.md](https://github.com/OrchestratorInc/agent-orchestrator/blob/main/backend/internal/skillassets/using-ao/commands/import.md). This includes Claude Code and Codex terminal sessions.
 - Most read commands accept `--json` for machine-readable output.
 - `-p / --project` scopes session subcommand lookups to one project.

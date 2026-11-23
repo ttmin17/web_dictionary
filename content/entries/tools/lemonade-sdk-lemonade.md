@@ -18,26 +18,26 @@ status: active
 quality_percentile: 81
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: lemonade-sdk/lemonade
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 6222
-  last_commit: 2026-11-16T08:48:45Z
-  stars_delta_7d: 65
-  stars_growth_pct: 1.1
-  trending_score: 65.69
-  rank_current: 75
-  rank_delta: -17
+  stars: 6267
+  last_commit: 2026-11-23T09:02:51Z
+  stars_delta_7d: 45
+  stars_growth_pct: 0.7
+  trending_score: 45.33
+  rank_current: 86
+  rank_delta: -11
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 5999
     - 6111
     - 6157
     - 6222
+    - 6267
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: lemonade-sdk/lemonade
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:15:08.372Z
+  fetched_at: 2026-11-23T10:31:52.698Z
   truncated: false
 type: agent_tool
 tool:
@@ -293,7 +293,7 @@ Lemonade supports multiple inference engines for LLM, speech, TTS, and image gen
       <td rowspan="1"><code>gufo</code></td>
       <td><code>rocm</code>‡</td>
       <td>AMD Strix Halo</td>
-      <td>Linux</td>
+      <td>Windows, Linux</td>
     </tr>
     <tr>
       <td rowspan="6"><strong>Speech-to-text</strong></td>

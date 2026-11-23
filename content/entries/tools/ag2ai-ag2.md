@@ -17,26 +17,26 @@ status: active
 quality_percentile: 90
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: ag2ai/ag2
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 5068
-  last_commit: 2026-11-16T04:42:47Z
-  stars_delta_7d: 15
+  stars: 5081
+  last_commit: 2026-11-22T18:24:26Z
+  stars_delta_7d: 13
   stars_growth_pct: 0.3
-  trending_score: 15.04
+  trending_score: 13.03
   rank_current: 110
-  rank_delta: -8
+  rank_delta: 0
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 5019
     - 5045
     - 5053
     - 5068
+    - 5081
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: ag2ai/ag2
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:17:04.135Z
+  fetched_at: 2026-11-23T10:34:30.989Z
   truncated: false
 type: agent_tool
 tool:

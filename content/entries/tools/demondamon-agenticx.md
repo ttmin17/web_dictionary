@@ -14,29 +14,29 @@ tags:
   - ai-agent
   - ai-orchestration
 status: active
-quality_percentile: 49
+quality_percentile: 45
 selection_reason: quality_percentile
 first_seen: 2026-10-26
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: DemonDamon/AgenticX
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 1102
-  last_commit: 2026-11-15T15:46:19Z
-  stars_delta_7d: 73
-  stars_growth_pct: 7.1
-  trending_score: 78.18
-  rank_current: 69
-  rank_delta: -18
+  stars: 1170
+  last_commit: 2026-11-23T07:56:10Z
+  stars_delta_7d: 68
+  stars_growth_pct: 6.2
+  trending_score: 72.2
+  rank_current: 66
+  rank_delta: 3
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 693
     - 971
     - 1029
     - 1102
+    - 1170
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: DemonDamon/AgenticX
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:17:08.274Z
+  fetched_at: 2026-11-23T10:34:38.965Z
   truncated: false
 type: agent_tool
 tool:

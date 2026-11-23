@@ -13,10 +13,10 @@ tags:
   - agent-skills
   - ai-coding
 status: active
-quality_percentile: 62
+quality_percentile: 61
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: mvschwarz/openrig
@@ -24,17 +24,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 8867
-  last_commit: 2026-11-16T09:10:00Z
-  stars_delta_7d: 93
-  stars_growth_pct: 1.1
-  trending_score: 93.99
+  stars: 8953
+  last_commit: 2026-11-23T09:59:08Z
+  stars_delta_7d: 86
+  stars_growth_pct: 1
+  trending_score: 86.83
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 8198
     - 8648
     - 8774
     - 8867
+    - 8953
 language: en
 needs_keys: false
 prerequisites: []
@@ -42,7 +42,7 @@ readme_source:
   repo: mvschwarz/openrig
   path: packages/daemon/assets/plugins/openrig-core/skills/openrig-user/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:16:32.400Z
+  fetched_at: 2026-11-23T10:33:11.053Z
   truncated: true
 type: agent_skill
 skill:

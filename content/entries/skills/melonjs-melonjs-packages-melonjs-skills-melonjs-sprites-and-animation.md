@@ -15,10 +15,10 @@ tags:
   - agent-skills
   - canvas
 status: active
-quality_percentile: 62
+quality_percentile: 61
 selection_reason: quality_percentile
 first_seen: 2026-10-26
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: melonjs/melonJS
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 6506
-  last_commit: 2026-11-16T09:03:16Z
-  stars_delta_7d: 64
-  stars_growth_pct: 1
-  trending_score: 64.64
+  stars: 6517
+  last_commit: 2026-11-23T09:46:31Z
+  stars_delta_7d: 11
+  stars_growth_pct: 0.2
+  trending_score: 11.02
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 6419
     - 6442
     - 6442
     - 6506
+    - 6517
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: melonjs/melonJS
   path: packages/melonjs/skills/melonjs-sprites-and-animation/SKILL.md
   branch: master
-  fetched_at: 2026-11-16T09:16:39.044Z
+  fetched_at: 2026-11-23T10:33:16.188Z
   truncated: false
 type: agent_skill
 skill:
@@ -222,6 +222,19 @@ sprite.flicker(1000, function () {    // blink for a second, then…
 });
 ```
 
+**A tint multiplies, so it can only darken.** It cannot turn a red sprite blue,
+or flash it white. For one sprite drawn in several palettes (a team colour, an
+elite enemy, a frozen one) use a `GradientMapEffect`, which redraws it from its
+brightness in the colours you list; for a white hit flash, a `FlashEffect`. Both
+are in `melonjs-effects-and-shaders`.
+
+```js
+// the same art as a second team
+enemy.addPostEffect(new GradientMapEffect(app.renderer, {
+    colors: [[0.1, 0.05, 0.3], [0.3, 0.4, 0.9], [0.8, 0.9, 1]],
+}));
+```
+
 **`scale()` is multiplicative, not absolute.** Calling it every frame compounds.
 For absolute scaling reset first:
 
@@ -287,6 +300,8 @@ Two consequences:
 | `this` is wrong in a `flicker(ms, callback)` callback, or a flicker started from it stops at once | before 20.13.0 the callback ran on an internal object and the flicker was stopped after it; now `this` is the sprite and the flicker has already ended |
 | sprites do not batch | more distinct textures in one frame than `renderer.maxTextures` |
 | nine-slice corners stretch anyway | `insetX`/`insetY` instead of `insetx`/`insety` |
+| an atlas animation blinks: the sprite vanishes on some of its frames (before 20.17) | the frames the packer stored rotated were drawn off the screen unless the sprite was at (0, 0); a nine-slice sprite from a rotated frame was stretched along the wrong axis. Update; on an older version, turn rotation off in the packer |
+| a tint will not turn the sprite the colour asked for, only a darker one | a tint multiplies the art's own colours: recolour with a `GradientMapEffect`, flash with a `FlashEffect` |
 
 ## Related skills
 

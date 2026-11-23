@@ -17,26 +17,26 @@ status: active
 quality_percentile: 36
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: sbroenne/mcp-server-excel
   official_vendor: false
   license: MIT
 signals:
-  stars: 896
-  last_commit: 2026-11-15T09:20:25Z
-  stars_delta_7d: 28
-  stars_growth_pct: 3.2
-  trending_score: 28.9
-  rank_current: 59
-  rank_delta: -16
+  stars: 935
+  last_commit: 2026-11-22T09:43:54Z
+  stars_delta_7d: 39
+  stars_growth_pct: 4.4
+  trending_score: 40.7
+  rank_current: 51
+  rank_delta: 8
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 834
     - 847
     - 868
     - 896
+    - 935
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: sbroenne/mcp-server-excel
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:15:34.644Z
+  fetched_at: 2026-11-23T10:32:21.450Z
   truncated: false
 type: mcp_server
 launch:

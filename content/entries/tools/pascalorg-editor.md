@@ -15,29 +15,29 @@ tags:
   - aec
   - agent-skills
 status: active
-quality_percentile: 93
+quality_percentile: 95
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: pascalorg/editor
   official_vendor: false
   license: MIT
 signals:
-  stars: 25536
-  last_commit: 2026-11-14T06:42:01Z
-  stars_delta_7d: 129
-  stars_growth_pct: 0.5
-  trending_score: 129.65
-  rank_current: 52
-  rank_delta: -6
+  stars: 25689
+  last_commit: 2026-11-22T23:36:22Z
+  stars_delta_7d: 153
+  stars_growth_pct: 0.6
+  trending_score: 153.92
+  rank_current: 38
+  rank_delta: 14
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 25114
     - 25337
     - 25407
     - 25536
+    - 25689
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: pascalorg/editor
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:14:56.506Z
+  fetched_at: 2026-11-23T10:31:41.546Z
   truncated: false
 type: agent_tool
 tool:
@@ -277,6 +277,10 @@ docker run -d -p 3000:3000 -v pascal-data:/data \
 
 See [SETUP.md, "Self-hosting"](https://github.com/pascalorg/editor/blob/main/SETUP.md#self-hosting) for the compose file, the variables, agent
 access and public embeds.
+
+To have the container hosted and managed for you, deploy it on Elestio:
+
+<a href="https://dash.elest.io/deploy?soft=Pascal&id=595"><img src="https://elest.io/images/logos/deploy-to-elestio-btn.svg" alt="Deploy on Elestio" height="32"></a>
 
 ## Use the published packages
 

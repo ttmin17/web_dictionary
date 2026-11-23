@@ -18,7 +18,7 @@ status: active
 quality_percentile: 60
 selection_reason: quality_percentile
 first_seen: 2026-11-02
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: cocoindex-io/cocoindex
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 11899
-  last_commit: 2026-11-14T05:59:02Z
-  stars_delta_7d: 67
-  stars_growth_pct: 0.6
-  trending_score: 67.38
+  stars: 11929
+  last_commit: 2026-11-21T18:54:44Z
+  stars_delta_7d: 30
+  stars_growth_pct: 0.3
+  trending_score: 30.08
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 11754
     - 11826
     - 11832
     - 11899
+    - 11929
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: cocoindex-io/cocoindex
   path: dev/agent-skills/create-release/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:16:46.749Z
+  fetched_at: 2026-11-23T10:33:48.923Z
   truncated: false
 type: agent_skill
 skill:

@@ -13,28 +13,26 @@ tags:
   - claude-ai
   - code-intelligence
 status: active
-quality_percentile: 43
+quality_percentile: 44
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-09T09:28:46.976Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: bgauryy/octocode
   official_vendor: false
   license: MIT
 signals:
-  stars: 958
-  last_commit: 2026-11-06T18:36:24Z
-  stars_delta_7d: 0
+  stars: 966
+  last_commit: 2026-11-23T07:06:16Z
+  stars_delta_7d: 13
   stars_growth_pct: 0
   trending_score: 0
-  rank_current: 140
-  rank_delta: null
-  velocity_source: snapshot_delta
+  velocity_source: age_velocity
   sparkline_4w:
-    - 950
     - 958
     - 958
+    - 966
 language: en
 needs_keys: false
 prerequisites:
@@ -43,7 +41,7 @@ readme_source:
   repo: bgauryy/octocode
   path: README.md
   branch: main
-  fetched_at: 2026-11-09T09:27:13.042Z
+  fetched_at: 2026-11-23T10:32:21.235Z
   truncated: false
 type: agent_tool
 tool:

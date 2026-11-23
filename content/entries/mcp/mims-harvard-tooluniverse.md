@@ -12,29 +12,29 @@ tags:
   - ai-communication
   - ai-for-science
 status: active
-quality_percentile: 38
+quality_percentile: 37
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: mims-harvard/ToolUniverse
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 1791
-  last_commit: 2026-11-16T07:02:17Z
-  stars_delta_7d: 12
-  stars_growth_pct: 0.7
-  trending_score: 12.08
-  rank_current: 87
-  rank_delta: 14
+  stars: 1800
+  last_commit: 2026-11-23T09:28:08Z
+  stars_delta_7d: 9
+  stars_growth_pct: 0.5
+  trending_score: 9.05
+  rank_current: 83
+  rank_delta: 4
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1759
     - 1777
     - 1779
     - 1791
+    - 1800
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: mims-harvard/ToolUniverse
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:16:59.378Z
+  fetched_at: 2026-11-23T10:34:17.292Z
   truncated: false
 type: mcp_server
 launch:
@@ -183,7 +183,7 @@ Full documentation: [zitniklab.hms.harvard.edu/ToolUniverse](https://zitniklab.h
 
 **[Shanghua Gao](https://shgao.site)**, the lead creator of this project, is currently on the job market.
 
-[Slack](https://join.slack.com/t/tooluniversehq/shared_invite/zt-3dic3eoio-5xxoJch7TLNibNQn5_AREQ) · [GitHub Issues](https://github.com/mims-harvard/ToolUniverse/issues) · [Shanghua Gao](mailto:shanghuagao@gmail.com) · [Marinka Zitnik](mailto:marinka@hms.harvard.edu)
+[Slack](https://join.slack.com/t/tooluniversehq/shared_invite/zt-4hbw8ff4y-AaMwpTbkvbjWsnmMqHmQYA) · [GitHub Issues](https://github.com/mims-harvard/ToolUniverse/issues) · [Shanghua Gao](mailto:shanghuagao@gmail.com) · [Marinka Zitnik](mailto:marinka@hms.harvard.edu)
 
 
 **Leaders:** [Shanghua Gao](https://shgao.site) · [Marinka Zitnik](https://zitniklab.hms.harvard.edu/)

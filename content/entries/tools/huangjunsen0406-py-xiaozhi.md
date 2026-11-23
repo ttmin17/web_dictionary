@@ -3,9 +3,7 @@ slug: huangjunsen0406-py-xiaozhi
 name: py-xiaozhi
 tagline: Open-source AI assistant ecosystem with MCP integrations, multimodal
   workflows, IoT support, and cross-platform voice interaction.
-summary: Thanks to GitDo.net for sponsoring this project! GitDo.net is an AI API
-  aggregation platform — one API Key for Claude, Gemini, GPT and other major
-  models. Direct connection, no proxy needed, stable and efficient. An i...
+summary: Dynadot是ICANN认证，域名保有量全球前五的域名注册商，首屈一指的国际域名交易平台。为所有用户提供以域名为中心的域名注册，域名交易，域名管理，以及企业邮箱及建站服务。为所有用户提供多种域名优惠，并支持免费提交域名抢注需求。Dynadot黑五活动正式上线！探索我们的官方优惠页面，个位数价格注册域名，五折购入建站工具与专业版邮箱。
 categories:
   - productivity-ops
 tags:
@@ -14,29 +12,29 @@ tags:
   - embodied-ai
   - esp32
 status: active
-quality_percentile: 95
+quality_percentile: 97
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: huangjunsen0406/py-xiaozhi
   official_vendor: false
   license: MIT
 signals:
-  stars: 3552
-  last_commit: 2026-11-09T01:32:31Z
-  stars_delta_7d: 4
-  stars_growth_pct: 0.1
-  trending_score: 4
-  rank_current: 133
-  rank_delta: -30
+  stars: 3560
+  last_commit: 2026-11-23T02:24:11Z
+  stars_delta_7d: 8
+  stars_growth_pct: 0.2
+  trending_score: 8.02
+  rank_current: 123
+  rank_delta: 10
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3528
     - 3541
     - 3548
     - 3552
+    - 3560
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +43,7 @@ readme_source:
   repo: huangjunsen0406/py-xiaozhi
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:15:12.358Z
+  fetched_at: 2026-11-23T10:31:55.990Z
   truncated: false
 type: agent_tool
 tool:
@@ -102,15 +100,26 @@ English | [简体中文](https://github.com/huangjunsen0406/py-xiaozhi/blob/main
 <details open>
 <summary>Click to collapse</summary>
 
-[**GitDo.net**](https://gitdo.net/)
+<a href="https://www.dynadot.com/zh/black-friday-sale?utm_source=github&amp;utm_medium=display&amp;utm_campaign=Promo&amp;drefid=5656">
+  <img src="https://raw.githubusercontent.com/huangjunsen0406/py-xiaozhi/main/assets/dynadot-logo.png" alt="Dynadot" width="220" />
+</a>
 
-Thanks to GitDo.net for sponsoring this project! GitDo.net is an AI API aggregation platform — one API Key for **Claude, Gemini, GPT** and other major models. Direct connection, no proxy needed, stable and efficient. An ideal choice for enterprise-grade AI programming. **[Visit GitDo.net](https://gitdo.net/)**
+Dynadot是ICANN认证，域名保有量全球前五的域名注册商，首屈一指的国际域名交易平台。为所有用户提供以域名为中心的域名注册，域名交易，域名管理，以及企业邮箱及建站服务。为所有用户提供多种域名优惠，并支持免费提交域名抢注需求。[Dynadot黑五活动](https://www.dynadot.com/zh/black-friday-sale?utm_source=github&utm_medium=display&utm_campaign=Promo&drefid=5656)正式上线！探索我们的官方优惠页面，个位数价格注册域名，五折购入建站工具与专业版邮箱。
 
 ---
 
-|                                                                     |                                                                                                                                                                                                                                             |
-| ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [**Token能量站**](https://factory.pub/register?aff=3rXc)            | Thanks to Token能量站 (Factory.pub) for sponsoring this project! Providing API relay for **GPT, Grok, Claude** and other major models — stable, reliable, and affordable. **[Register here](https://factory.pub/register?aff=3rXc)**        |
+<table>
+  <tbody>
+    <tr>
+      <td><a href="https://factory.pub/register?aff=3rXc"><strong>Token能量站</strong></a></td>
+      <td>Thanks to Token能量站 (Factory.pub) for sponsoring this project! Providing API relay for <strong>GPT, Grok, Claude</strong> and other major models — stable, reliable, and affordable. <strong><a href="https://factory.pub/register?aff=3rXc">Register here</a></strong></td>
+    </tr>
+    <tr>
+      <td><a href="https://gitdo.net/"><strong>GitDo.net</strong></a></td>
+      <td>Thanks to GitDo.net for sponsoring this project! GitDo.net is an AI API aggregation platform — one API Key for <strong>Claude, Gemini, GPT</strong> and other major models. Direct connection, no proxy needed, stable and efficient. An ideal choice for enterprise-grade AI programming. <strong><a href="https://gitdo.net/">Visit GitDo.net</a></strong></td>
+    </tr>
+  </tbody>
+</table>
 
 </details>
 

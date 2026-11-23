@@ -1,20 +1,24 @@
 ---
 slug: kaomei-stickman-video-director-skills-directing-stickman-videos
 name: directing-stickman-videos
-tagline: Agent skill from kaomei/stickman-video-director
-summary: Agent skill from kaomei/stickman-video-director
+tagline: "Turn topics, requirements, articles or scripts into stickman (stick
+  figure) animated videos: explainers, short stories and faceless YouTube,
+  Shorts or"
+summary: Use A · Model Engine（模型引擎） as the canonical A mode name in Chinese
+  guidance. Recognize “导演模式 / Director” as its previous name. Likewise use B ·
+  Code Engine（代码引擎） as the canonical B mode name, and recognize “Autopilot...
 categories:
   - media-creative
 tags:
   - agent-skills
-  - ai-animation
-  - ai-video
-  - animation-prompts
+  - ai-animation-generator
+  - ai-video-production
+  - animation
 status: active
-quality_percentile: 63
+quality_percentile: 83
 selection_reason: quality_percentile
 first_seen: 2026-10-26
-last_updated: 2026-10-26T07:46:02.721Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: kaomei/stickman-video-director
@@ -22,14 +26,14 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 3047
-  last_commit: 2026-10-25T14:20:16Z
-  stars_delta_7d: 130
+  stars: 7567
+  last_commit: 2026-11-23T02:17:16Z
+  stars_delta_7d: 471
   stars_growth_pct: 0
   trending_score: 0
   velocity_source: age_velocity
   sparkline_4w:
-    - 3047
+    - 7567
 language: en
 needs_keys: false
 prerequisites: []
@@ -37,24 +41,33 @@ readme_source:
   repo: kaomei/stickman-video-director
   path: skills/directing-stickman-videos/SKILL.md
   branch: main
-  fetched_at: 2026-10-26T07:45:25.826Z
+  fetched_at: 2026-11-23T10:33:11.450Z
   truncated: false
 type: agent_skill
 skill:
   skill_name: directing-stickman-videos
-  description: Agent skill from kaomei/stickman-video-director
+  description: "Turn topics, requirements, articles or scripts into stickman
+    (stick figure) animated videos: explainers, short stories and faceless
+    YouTube, Shorts or TikTok content, in styles from minimal line art and retro
+    TV to pixel art, rubber hose and meme animation. Model Engine (A) delivers
+    storyboards and standalone prompts, or uses available authorized tools to
+    generate and finish videos; Code Engine (B, formerly Autopilot) produces
+    narrated, captioned illustration-and-micro-animation videos through
+    configured generation tools and a local renderer. Also use for 火柴人视频
+    requests, and to guide installation handoff, first use and setup of this
+    specific Skill."
   folder_path: skills/directing-stickman-videos
   extra_files:
+    - .gitattributes
     - agents/openai.yaml
-    - assets/b1/ATTRIBUTION.md
-    - assets/b1/LUCIDE-LICENSE.txt
-    - assets/b1/approved-2026-10-23-contact-sheet.png
-    - assets/b1/approved-2026-10-23-motion-sheet.png
-    - assets/b1/approved-2026-10-23.mp4
-    - assets/b1/approved-2026-10-24-longform-contact-sheet.jpg
-    - assets/b1/approved-baseline.json
-    - assets/b1/approved-production-standard.json
-    - assets/b1/calendar-crayon.png
+    - assets/a6/SOURCE-NOTES.md
+    - assets/a6/apartment-style-example.png
+    - assets/a6/cafe-face-and-light.jpg
+    - assets/a6/reference-manifest.json
+    - assets/a6/shop-full-body.jpg
+    - assets/a7/approved-prompt-lock.json
+    - assets/a7/attic.jpg
+    - assets/a7/courtyard.jpg
   pack_total_skills: 1
   is_pack_primary: true
   clients:
@@ -64,4 +77,45 @@ skill:
   pack_slug: kaomei-stickman-video-director
 ---
 
-Agent skill from kaomei/stickman-video-director
+# Directing Stickman Videos
+## Two modes, one Skill
+
+Use **A · Model Engine（模型引擎）** as the canonical A mode name in Chinese guidance. Recognize “导演模式 / Director” as its previous name. Likewise use **B · Code Engine（代码引擎）** as the canonical B mode name, and recognize “Autopilot / 自动成片” as its previous name; existing `autopilot` file names and commands are unchanged. Keep the Skill name, A style IDs, existing paths and each style's visual and sound identity; the unified A workflow replaces legacy A delivery and fixed-duration rules.
+
+A follows one staged workflow: confirm story/style/ratio/duration/sound and the storyboard → deliver standalone prompts with reference/settings guidance → offer optional built-in-browser generation of representative tests at the chosen model's lowest available resolution → after test acceptance, confirm final resolution and total credit budget → continuously produce, repair and finish the film. Prompt delivery is a complete stopping point. Reuse prior authorizations; an explicitly approved full production need not repeat a trial. Default browser-assisted generation to Google Flow for proximity to the showcased results, honoring the user's chosen platform. Read the [unified A workflow](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/mode-execution-boundaries.md#a-unified-workflow); do not ask users to choose two routes upfront. Do not imply A always requires manual editing or that every installation can automatically operate a video service. Preserve the selected style's drawing, prompt/reference and actual-output acceptance requirements; use the shared A stages for delivery and execution authorization.
+
+For every Model Engine project, read the [A production and review contract](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/a-production-and-review.md) and [independent audio timeline and listening contract](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/a-audio-timeline-and-review.md), with the selected [voice continuity profile](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/voice-continuity.md). Distinguish generated source clips from edited shots, preserve the requested final runtime, fix the selected character/style/reference rules while varying the story, save execution progress and limit ineffective retries. Keep music, narration, native dialogue, effects and ambience on their appropriate final timelines; review actual acting, camera, continuity and sound. Repair the affected scope and reuse explicitly user-confirmed samples without repeating their review. Apply [action and camera continuity](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/a-production-and-review.md#action-and-camera-continuity) at assembled joins, including each insert's entry and return.
+
+Keep the name and known choices; clarify ambiguity once. Before planning, read [mode execution boundaries](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/mode-execution-boundaries.md), then the selected route:
+
+- **A · Model Engine（模型引擎） / A1–A5:** confirmed proposals and standalone video prompts, followed by optional authorized testing and production. A1 maps to Style 1 light/dark, A2 to Style 2/2A/2B, A3–A5 to Styles 3–5. Read [A1–A5 direction](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/a1-a5-direction.md) and the shared unified A workflow before planning; also read the selected style reference: [A1 Classic prompt structure](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/a1-prompt-structure.md), [A3 Prehistoric](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/prehistoric-dark-comedy.md), [A4 Cozy Storytelling](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/cozy-storytelling.md), or [A5 Historical Cartoon](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/historical-cartoon.md).
+- **A6 · Amber Noir:** read [A6](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/amber-noir.md) when selected, before planning; bypass the A1–A5 direction reference while following the shared A workflow. It owns reference-guided execution, Gemini Puck narration and finishing.
+- **A7 · 橡皮管动画风 / Rubber Hose Animation:** read [production](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/rubber-hose.md), [four-block frozen prompts](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/a7-prompt-contract.md), [visual references](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/assets/a7/reference-manifest.json) and [actual-output acceptance](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/a7-acceptance.md). Default to the successful MV route: fixed character/style blocks + existing kitchen reference material + compact new scene and timed acting/camera → direct video generation. Use the image as an actual identity/drawing reference, not a compulsory kitchen first frame; no mandatory new still or low-resolution probe for every location. Reuse the [two accepted expanded examples](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/assets/a7/validated-workflow.json), preserving the thin-line two-tuft hero and 1930s ink-and-paint scenery. Review actual motion, contacts, drawing and sound; matching prompts/reference inputs do not certify output. A7 owns its Model Engine workflow and optional narration/captions; sample lyrics are not default requirements. Bypass A1–A5 rules and B renderers.
+- **A8 · 吉卜力画风 / Studio Ghibli Style:** read [A8 production and acceptance](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/a8-production-guide.md) and [character and style prompts](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/a8-summer-two-roles-prompts.md) before planning. Follow the shared Model Engine workflow. Start in text-to-video. To continue the same scene and action across generations, use the last approved frame of the retained source range as the next clip's start frame, then review the join in motion. For a new scene, reuse the character and drawing descriptions with new scene and action beats. An approved hand-painted character reference is optional for recurring cast when needed. Keep programmatic drawings out of character and first-frame inputs. Match the drawing and motion quality of the approved A8 examples. Reject face or anatomy errors, broken contact, cast swaps, stiff acting and visual drift in source footage. Review the full cut for continuous, visible character-driven story beats, including in MVs.
+- **B · Code Engine（代码引擎）:** read [Code Engine (Autopilot)](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/autopilot.md), then B1 [Minimal Line Art](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/b1-minimal-handdrawn.md), B2 [Colorful Hand-Drawn](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/b2-colorful-handdrawn.md), or B3 [Retro TV](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/b3-television.md). B3 also requires [semantic lines and purposeful motion](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/b3-semantic-motion.md): plan cue-linked events and object-bound connectors automatically, then independently review every event/graphic in the actual MP4; geometry and pixel change do not establish meaning. B1/B2/B3 require [sample-effect acceptance](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/b1-b2-b3-reference-acceptance.md): capable agents target the samples; genuine tool limits permit disclosed best effort, never an equivalence claim.
+- **B4 · Survival Thriller:** read [visuals](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/b4-survival-storytelling.md), [asset boundary](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/b4-asset-origin.md), [picture animation](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/b4-picture-animation.md), [audio](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/b4-audio-direction.md), [opening](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/b4-opening-direction.md), [typography](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/b4-typography-acceptance.md) and [QA](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/b4-repeatability-check.md). Create story-specific artwork; references/showcases are quality standards only. Require independent `story_asset_origin` plus all existing reviews. Automatically plan and render story-led local picture changes through the body as well as animated text; no reminder to animate is needed. Preserve the white-glove drawing lock; limb animation is not a completion requirement. Apply the first-three-second visual escalation gate and story-led horror visibility gate, keep every opening/body/ending shot at most three seconds, and time meaningful action within that limit against events/actual speech. Crops, subtitle updates, micro-zooms and decoration do not reset an unchanged principal-picture state’s three-second dwell. Use `b4-hook-v1` for landscape and the [approved portrait poster treatment](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/b4-opening-direction.md#native-portrait-opening) for portrait through the [helper](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/scripts/b4-opening.mjs). Every language/ratio needs separate independent actual-MP4 picture and text reviews; technical checks are not acceptance.
+- **B5 · Avatar Explainer:** read [B5](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/b5-character-explainer.md) and the [default first-preview workflow](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/b5-first-preview.md). **Before composing a first preview or new story, read the latest [approved filled Mei example](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/b5-mei-filled-example.md), watch its [exact approved film](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/assets/b5/local-baselines/mei-event-relay/approved-sample.mp4), and read the [actual relay stage and Mei rig](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/examples/b5-mei-event-relay/README.md). Read the [original Mei prompt](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/b5-mei-original-prompt.md) and fill the [Mei scene template](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/b5-mei-scene-template.md).** Apply [directing structure](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/b5-crazymei-directing-structure.md) and the [motion contract](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/b5-left-stage-motion.md): successive lead visuals and clear handoffs, source proportions, scene richness, and motivated physical action. **CrazyMei + Spider remain the drawing/action standard in both native ratios**; Jensen is historical only. Let the current words choose the ending; never force a side-by-side recap or summary to fill time. [Draw the needed objects, states and contact poses before tweening](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/b5-left-stage-motion.md#draw-needed-states-before-tweening), reusing approved identity/audio and suitable artwork. Use the installed [executable artwork and relay kit](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/b5-art-kit.md), copied by default into each new project: source-drawn contours, complete figure/contact poses, whole cartoon animal states, safe composition and evaluated endpoint handoffs. Prefer graphic substitution and whole-object comic motion over unnecessary animal-joint simulation. Author, render and encode an internal candidate, then inspect that actual candidate once at normal speed with sound, checking motion relay, figures/contact, composition and semantic captions. Inspect suspect frames only as needed; repair and recheck affected intervals and neighbors. Default previews do not require independent storyboard rehearsal, plan-lock, blind PNG/seal/contextual rounds or per-event evidence clips. The [strict formal protocol](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/b5-visual-acceptance.md) remains opt-in. State actual viewing/listening limitations without inventing a pass or replacing unavailable playback with repeated whole-image audits; user acceptance is never inferred.
+
+- **B6 · 动感 Meme 风:** read [B6](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/b6-dynamic-meme.md), the mandatory [installed production workflow](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/b6-installed-production.md) and [character-binding contract](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/b6-character-binding.md). Turn the brief into a finished new film: assets, native shots, binding, sound and QA; a copied gallery or V90 rerender is insufficient. Default init provides compositor, puppet and spatial helpers without exposing the old V90 performance to new-story scenes. Bundled reference/test/example media are compare/study-only, even renamed; paint new story assets. Legacy tests remain diagnostic regardless of fixture/review edits. Explicit unchanged V90 reproduction uses its [recipe](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/b6-hong-kong-v90.md), labelled `example-reproduction`. Native 16:9/9:16 requires separately authored plans; the V90 performance currently validates 16:9 only. For new cast/actions use the installed [executable character packages and compositor](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/b6-puppet-api.md), not numeric pins alone; default projects require their final visible-alpha evidence. Reuse identity/view bindings across scene branches and background cast; verify complete chains, fixed lengths, elbow direction, occlusion, handoffs and grounded legs before extending. For an era/place, apply [period and trend direction](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/b6-art-direction.md#era-place-and-trend-direction) to clothing, hair, accessories and scenery while preserving the brushwork.
+
+B6 authoring defaults to the [faster iteration path](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/b6-fast-iteration.md): check [character imports](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/b6-character-preflight.md) before new paid narration/full encoding, reuse compatible [action timing helpers](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/b6-actions.md), then inspect a true lower-resolution 30fps draft through `scene.draft_frame` and `context.viewport`. Reuse accepted audio; draft/worklist results do not inherit review passes or replace final acceptance.
+
+B6 works best in **portrait (9:16)**. **Sample 1's portrait Eiffel V44 is the strict primary drawing and animation standard**, including its heavier relative limb stroke; Sample 2 V90 is secondary binding/engineering evidence. **Archivo Black is B6’s user-approved default caption font**, retaining the established size, placement, outline and phrase switching. Apply the [Sample 1 acceptance matrix](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/b6-sample-1-acceptance.md) and [motion execution and review gate](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/b6-motion-review.md): lock the primary reference, compare limbs at matched head width, check assets before promising a shot, inspect actual decoded playback with its implementation, and separate technical checks, creative review and user approval. New-story init includes the exact portrait reference, its style standard and the portable spatial helper. A plan label, finer V90 limbs or successful encode does not establish matched quality. All 35 detailed subchecks are mandatory review coverage, including the approved Archivo Black portrait caption profile/placement/raster, semantic timing, head/body paint, all-cast limbs, soft-light/material hierarchy, independent background life, purposeful camera and original-speed sound. An unchanged/synced subtitle is not evidence of matching the approved caption standard. A broad pass cannot hide an unchecked subcheck. Animation performance and spatial richness are mandatory acceptance items. On pending/needs-repair findings, continue authorized local correction, re-rendering and actual review; do not treat a failed test preview as completion or hand the unfinished acceptance work to the user. Preserve and link each rejected version’s repair findings.
+
+- **B7 · Pixel Theater:** read [B7](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/b7-pixel-theater.md), inspect both bundled approved full audiovisual references, then use reviewed project-local code with the bundled pixel/ending helpers. For 9:16, also read the [native portrait and short-caption contract](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/b7-native-portrait.md) and inspect its approved internal 10-second reference. Apply the [B7 evidence and actual-film review gate](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/b7-review.md). B7 is not a shared-manifest style or an image-generation fallback; preserve pixel geometry, causal contact/action, semantic captions and story-led sound.
+
+A and B share installation. The [A1–A5 direction](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/a1-a5-direction.md) applies only to A1–A5, and A6–A8 keep dedicated style references. The [unified A workflow](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/mode-execution-boundaries.md#a-unified-workflow) applies to A1–A8. Follow each B style's own production, visuals, captions, voice, pacing and SFX rules. Preserve unrelated styles.
+
+B1–B6: read the [installed workflow](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/b-style-installed-workflow.md) and run its style/ratio query before production.
+
+B accepts topics, briefs, articles and scripts; default English unless overridden. Follow [selected-provider execution](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/autopilot.md#selected-provider-execution): a missing adapter is not a provider prohibition. Use native named TTS without style descriptions; B4 allows secondary-role acting, not narrator tuning. Read the [story-led sound system](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/autopilot-sound-system.md). Never automatically revoice accepted media.
+
+Captions: B1–B4 and B6 single-line; B5 up to three semantic lines. Apply fixed style typography and actual local motion/audio checks in the [common gate](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/autopilot-production-qa.md#natural-captions-and-semantic-sound). B1/B2/B3/B5 voice credits are illustrative; Brian remains B4-only. New B5 real/complex presenters require an available image tool or approved supplied raster, not code-face substitutes; follow the [production gate](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/b5-production-gate.md).
+
+All B styles: native **16:9 and 9:16**, under the [dual-format gate](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/autopilot-production-qa.md#native-landscape-and-portrait). For **B1–B3 portrait**, also read the [native portrait contract](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/b1-b2-b3-native-portrait.md): ratio-specific readable captions, authored per-shot focal regions, safe-area/visible-action checks and independent 1× phone-size review are required. Use the approved internal 10-second B1/B2/B3 portrait samples as effect targets alongside the landscape references; B1 retains its handwritten hierarchy and sequential element builds, while B2/B3 retain their original visual languages. They are not additional README showcases. Their exact-clip user approval, technical diagnostics and each new output's independent review remain separate; an engineering render does not establish portrait acceptance.
+
+## First use and next steps
+
+Read [first-use and stage guidance](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/getting-started.md) after verified installation or on first invocation. Use the conversation/requested guidance language independently of video language or README edition. Reuse choices; do not replay welcome or add approvals. Follow **A5 proactive character guidance** and **Optional A character references** there without changing voice rules.
+
+Read [optional finishing](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/thumbnail-publishing-kit.md) after video approval or a packaging request; offer once, never block delivery. See that reference for the optional project credit and when to include a closing GitHub Star invitation.

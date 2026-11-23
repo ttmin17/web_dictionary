@@ -11,29 +11,29 @@ tags:
   - cli
   - code-assistant
 status: active
-quality_percentile: 60
+quality_percentile: 59
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: Twigpine/zero
   official_vendor: false
   license: MIT
 signals:
-  stars: 1780
-  last_commit: 2026-11-16T08:54:44Z
-  stars_delta_7d: 0
-  stars_growth_pct: 0
-  trending_score: 0
-  rank_current: 141
-  rank_delta: -4
+  stars: 1782
+  last_commit: 2026-11-20T14:45:33Z
+  stars_delta_7d: 2
+  stars_growth_pct: 0.1
+  trending_score: 2
+  rank_current: 135
+  rank_delta: 6
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1744
     - 1781
     - 1781
     - 1780
+    - 1782
 language: en
 needs_keys: false
 prerequisites:
@@ -42,7 +42,7 @@ readme_source:
   repo: Twigpine/zero
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:16:54.292Z
+  fetched_at: 2026-11-23T10:34:03.748Z
   truncated: false
 type: agent_tool
 tool:

@@ -15,10 +15,10 @@ tags:
   - agentic-skills
   - claude-code-marketplace
 status: active
-quality_percentile: 69
+quality_percentile: 62
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: phuryn/pm-skills
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 28030
+  stars: 28249
   last_commit: 2026-11-08T23:10:04Z
-  stars_delta_7d: 233
+  stars_delta_7d: 219
   stars_growth_pct: 0.8
-  trending_score: 234.95
+  trending_score: 220.71
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 27381
     - 27709
     - 27797
     - 28030
+    - 28249
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: phuryn/pm-skills
   path: pm-go-to-market/skills/beachhead-segment/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:16:27.275Z
+  fetched_at: 2026-11-23T10:33:05.894Z
   truncated: false
 type: agent_skill
 skill:

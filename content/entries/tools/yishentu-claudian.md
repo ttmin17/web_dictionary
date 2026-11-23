@@ -14,29 +14,29 @@ tags:
   - deepseek-harness
   - grok
 status: active
-quality_percentile: 63
+quality_percentile: 62
 selection_reason: quality_percentile
 first_seen: 2025-12-05T17:58:26
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: YishenTu/claudian
   official_vendor: false
   license: MIT
 signals:
-  stars: 16004
-  last_commit: 2026-11-14T16:39:39Z
-  stars_delta_7d: 54
+  stars: 16057
+  last_commit: 2026-11-23T03:25:57Z
+  stars_delta_7d: 53
   stars_growth_pct: 0.3
-  trending_score: 54.18
-  rank_current: 78
-  rank_delta: -15
+  trending_score: 53.18
+  rank_current: 77
+  rank_delta: 1
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 15800
     - 15912
     - 15950
     - 16004
+    - 16057
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: YishenTu/claudian
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:16:03.397Z
+  fetched_at: 2026-11-23T10:32:47.431Z
   truncated: false
 type: agent_tool
 tool:

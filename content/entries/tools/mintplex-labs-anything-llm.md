@@ -14,29 +14,29 @@ tags:
   - agent-orchestration
   - agentic-ai
 status: active
-quality_percentile: 74
+quality_percentile: 73
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: Mintplex-Labs/anything-llm
   official_vendor: false
   license: MIT
 signals:
-  stars: 68331
-  last_commit: 2026-11-13T22:55:56Z
-  stars_delta_7d: 236
+  stars: 68531
+  last_commit: 2026-11-21T01:33:41Z
+  stars_delta_7d: 200
   stars_growth_pct: 0.3
-  trending_score: 236.82
-  rank_current: 30
+  trending_score: 200.59
+  rank_current: 29
   rank_delta: 1
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 67569
     - 67969
     - 68095
     - 68331
+    - 68531
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: Mintplex-Labs/anything-llm
   path: README.md
   branch: master
-  fetched_at: 2026-11-16T09:16:39.295Z
+  fetched_at: 2026-11-23T10:33:31.449Z
   truncated: false
 type: agent_tool
 tool:
@@ -90,7 +90,7 @@ tool:
 </p>
 
 <p align="center">
-  <b>English</b> · <a href='https://github.com/Mintplex-Labs/anything-llm/blob/master/locales/README.zh-CN.md'>简体中文</a> · <a href='https://github.com/Mintplex-Labs/anything-llm/blob/master/locales/README.ja-JP.md'>日本語</a>
+  <b>English</b> · <a href='https://github.com/Mintplex-Labs/anything-llm/blob/master/locales/README.zh-CN.md'>简体中文</a> · <a href='https://github.com/Mintplex-Labs/anything-llm/blob/master/locales/README.ja-JP.md'>日本語</a> · <a href='https://github.com/Mintplex-Labs/anything-llm/blob/master/locales/README.tr-TR.md'>Türkçe</a>
 </p>
 
 <p align="center">

@@ -14,10 +14,10 @@ tags:
   - anthropic
   - chatbot
 status: active
-quality_percentile: 84
+quality_percentile: 83
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: asgeirtj/system_prompts_leaks
@@ -25,17 +25,17 @@ source:
   official_vendor: false
   license: CC0-1.0
 signals:
-  stars: 71532
-  last_commit: 2026-11-15T15:07:06Z
-  stars_delta_7d: 469
-  stars_growth_pct: 0.7
-  trending_score: 472.1
+  stars: 72477
+  last_commit: 2026-11-20T23:41:22Z
+  stars_delta_7d: 945
+  stars_growth_pct: 1.3
+  trending_score: 957.48
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 70224
     - 70818
     - 71063
     - 71532
+    - 72477
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: asgeirtj/system_prompts_leaks
   path: Anthropic/claude-code/skills/computer-use/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:15:50.192Z
+  fetched_at: 2026-11-23T10:32:36.118Z
   truncated: false
 type: agent_skill
 skill:
@@ -72,7 +72,7 @@ skill:
 ---
 
 # Computer use (desktop control)
-Computer use lets Claude take screenshots of the person's desktop and control it with mouse clicks, keyboard input, and scrolling, through the Claude desktop app. Its tools are named `mcp__computer-use__*` (for example `request_access`, `screenshot`) when the session runs inside the desktop app, and `mcp__remote-devices__computer_*` (for example `computer_request_access`, `computer_screenshot`) when the session runs in the cloud and is linked to the person's computer. Computer use works only while Computer use is turned on in the Claude desktop app (Settings → This computer → Computer use; it is off by default).
+Computer use lets Claude take screenshots of the person's desktop and control it with mouse clicks, keyboard input, and scrolling, through the Claude desktop app. Its tools are named `mcp__computer-use__*` (for example `request_access`, `screenshot`) when the session runs inside the desktop app, and `mcp__remote-devices__computer_*` (for example `computer_request_access`, `computer_screenshot`) when the session runs in the cloud and is linked to the person's computer. Computer use works only while Computer use is turned on in the Claude desktop app (Settings → System → Computer use, or Settings → Capabilities → Computer use if Settings has no System page; it may start on or off depending on the account).
 
 ## Turning computer use on from a chat
 

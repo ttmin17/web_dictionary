@@ -15,10 +15,10 @@ tags:
   - ai-job-search
   - ats
 status: active
-quality_percentile: 88
+quality_percentile: 87
 selection_reason: quality_percentile
 first_seen: 2026-11-02
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: career-ops-hq/career-ops
@@ -26,19 +26,19 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 82878
-  last_commit: 2026-11-16T09:11:04Z
-  stars_delta_7d: 1585
-  stars_growth_pct: 1.9
-  trending_score: 1615.9
-  rank_current: 20
-  rank_delta: -3
+  stars: 84291
+  last_commit: 2026-11-23T10:28:41Z
+  stars_delta_7d: 1413
+  stars_growth_pct: 1.7
+  trending_score: 1437.09
+  rank_current: 26
+  rank_delta: -6
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 77373
     - 80344
     - 81293
     - 82878
+    - 84291
 language: en
 needs_keys: false
 prerequisites: []
@@ -46,7 +46,7 @@ readme_source:
   repo: career-ops-hq/career-ops
   path: antigravity-directory/skills/career-ops/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:15:45.094Z
+  fetched_at: 2026-11-23T10:32:31.713Z
   truncated: false
 type: agent_skill
 skill:
@@ -93,7 +93,7 @@ When `PROJECT_ROOT` is a plugin install copy, the session's working folder is no
 
 - CLIs with slash-command registration can expose this router as `/career-ops`.
 - In Cursor, this skill lives at `.agents/skills/career-ops/` and is auto-discovered; ask for a mode by name, or paste a JD/URL to trigger auto-pipeline.
-- In Pi, this skill is auto-discovered from `.agents/skills/career-ops/` and exposed as `/skill:career-ops`; `AGENTS.md` loads from the repo root as project context, so there is no wrapper file. Headless Pi workers use `pi -a -p "prompt"`. Project skill discovery follows Pi's per-folder trust decision: `/trust` applies to future Pi processes, so restart `pi` before invoking `/skill:career-ops` (`-a` trusts a single run and needs no restart).
+- In Pi, this skill is auto-discovered from `.agents/skills/career-ops/` and exposed as `/skill:career-ops`; `AGENTS.md` loads from the repo root as project context, so there is no wrapper file. Headless Pi workers use `pi -p --no-approve --no-skills --skill .agents/skills/career-ops "/skill:career-ops <request>"` on Pi 0.79.1 or later: `--skill` registers this router, the `/skill:career-ops` prefix puts all of it in the prompt, `--no-approve` keeps the checkout's project extensions out of the run, and a worker never gets `-a`. Pi never asks before a tool call, so never run an evaluation (`oferta`, `auto-pipeline`, batch), research, a cover letter or a CV PDF headless under Pi: the web runs those workers without the write tools and Bash that Pi would give them. Project skill discovery follows Pi's per-folder trust decision: `/trust` applies to future Pi processes, so restart `pi` before invoking `/skill:career-ops`.
 - In Oh My Pi (omp), this skill is auto-discovered from `.agents/skills/career-ops/` and exposed as `/skill:career-ops`; `.omp/AGENTS.md` imports `AGENTS.md` so the root contract loads. Headless OMP workers use `omp -p "prompt"`.
 - Interactive Codex sessions use `codex` in the repo root. Slash commands are not guaranteed in Codex, so ask Codex to run the same mode by name if `/career-ops` is unavailable.
 - Headless Codex workers use `codex exec "prompt"`.
@@ -137,6 +137,7 @@ Determine the mode from `$mode`:
 | `latex` | `latex` |
 | `latex-tex` | `latex-tex` |
 | `email` | `email` |
+| `proposal` | `proposal` |
 | `add` | `add` |
 | `expand` | `expand` |
 | `training` | `training` |
@@ -250,6 +251,7 @@ Available commands:
   /career-ops latex-tex → Tailor your own resume.tex in place (opt-in; cv.md stays default)
   /career-ops cover     → Cover letter: standalone JD paste or /career-ops cover {slug}
   /career-ops email     → Formal application email draft (draft-only; never sends, submits, or clicks)
+  /career-ops proposal  → Draft a job/Upwork proposal as markdown (draft-only; never submits)
   /career-ops add       → Add a project/paper/role to your CV (fetch + preview + confirm)
   /career-ops expand    → Auto-discover and add missing competencies from profile links
   /career-ops training  → Evaluate course/cert against North Star
@@ -297,7 +299,7 @@ Run `gambit` here, in the interactive session, never in a worker, even though it
 
 Read `modes/_profile.md` (if exists) + `modes/_custom.md` (if exists) + `modes/{mode}.md`
 
-Applies to: `tracker`, `agent-inbox`, `deep`, `interview-prep`, `interview`, `master-profile`, `regional/eu-swe`, `interview/plan`, `interview/practice`, `interview/debrief`, `latex`, `latex-tex`, `training`, `project`, `patterns`, `titles`, `upskill`, `followup`, `reply-watch`, `outcome`, `cover`, `email`, `add`, `offer-prep`, `discover`, `intake`, `ats`, `calibrate`, `retro`, `expand`, `interview-redflag`, `update`
+Applies to: `tracker`, `agent-inbox`, `deep`, `interview-prep`, `interview`, `master-profile`, `regional/eu-swe`, `interview/plan`, `interview/practice`, `interview/debrief`, `latex`, `latex-tex`, `training`, `project`, `patterns`, `titles`, `upskill`, `followup`, `reply-watch`, `outcome`, `cover`, `email`, `proposal`, `add`, `offer-prep`, `discover`, `intake`, `ats`, `calibrate`, `retro`, `expand`, `interview-redflag`, `update`
 
 ### Modes that load only their mode file
 

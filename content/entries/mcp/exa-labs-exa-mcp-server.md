@@ -12,29 +12,29 @@ tags:
   - crawling
   - model-context-protocol
 status: active
-quality_percentile: 49
+quality_percentile: 58
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: exa-labs/exa-mcp-server
   official_vendor: false
   license: MIT
 signals:
-  stars: 5237
-  last_commit: 2026-11-05T23:18:45Z
-  stars_delta_7d: 20
-  stars_growth_pct: 0.4
-  trending_score: 20.08
-  rank_current: 66
-  rank_delta: 21
+  stars: 5264
+  last_commit: 2026-11-21T00:16:23Z
+  stars_delta_7d: 27
+  stars_growth_pct: 0.5
+  trending_score: 27.14
+  rank_current: 62
+  rank_delta: 4
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 5169
     - 5212
     - 5217
     - 5237
+    - 5264
 language: en
 needs_keys: false
 prerequisites:
@@ -43,7 +43,7 @@ readme_source:
   repo: exa-labs/exa-mcp-server
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:15:08.287Z
+  fetched_at: 2026-11-23T10:31:54.841Z
   truncated: false
 type: mcp_server
 launch:
@@ -182,7 +182,7 @@ Skills live in [`skills/`](https://github.com/exa-labs/exa-mcp-server/blob/main/
 
 | Skill | Path | Use when |
 | --- | --- | --- |
-| `search` | [`skills/search/`](https://github.com/exa-labs/exa-mcp-server/blob/main/skills/search/SKILL.md) | Deep research, lead gen, competitive analysis, multi-step web investigation |
+| `search` | [`skills/search/`](https://github.com/exa-labs/exa-mcp-server/blob/main/skills/search/SKILL.md) | Current facts, external sources, a supplied URL, people, companies, news or publications |
 | `exa-agent` | [`skills/exa-agent/`](https://github.com/exa-labs/exa-mcp-server/blob/main/skills/exa-agent/SKILL.md) | Exa Agent runs, enrichment, structured output, Connect providers |
 
 Invoke from your client's skill UI (or `/skill-name` where supported). MCP-only setups still get the tools; skills add orchestration on top.

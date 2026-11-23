@@ -15,29 +15,29 @@ tags:
   - autonomous-pentest
   - collaboration
 status: active
-quality_percentile: 67
+quality_percentile: 59
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: infobyte/faraday
   official_vendor: false
   license: GPL-3.0
 signals:
-  stars: 6861
+  stars: 6878
   last_commit: 2026-10-29T20:25:25Z
-  stars_delta_7d: 14
+  stars_delta_7d: 17
   stars_growth_pct: 0.2
-  trending_score: 14.03
-  rank_current: 111
-  rank_delta: -5
+  trending_score: 17.04
+  rank_current: 105
+  rank_delta: 6
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 6821
     - 6841
     - 6847
     - 6861
+    - 6878
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: infobyte/faraday
   path: README.md
   branch: master
-  fetched_at: 2026-11-16T09:16:59.411Z
+  fetched_at: 2026-11-23T10:34:11.274Z
   truncated: false
 type: agent_tool
 tool:

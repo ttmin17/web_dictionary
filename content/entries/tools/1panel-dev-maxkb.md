@@ -17,26 +17,26 @@ status: active
 quality_percentile: 82
 selection_reason: quality_percentile
 first_seen: 2023-09-14T02:05:12
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: 1Panel-dev/MaxKB
   official_vendor: false
   license: GPL-3.0
 signals:
-  stars: 23161
-  last_commit: 2026-11-16T08:50:01Z
-  stars_delta_7d: 32
+  stars: 23192
+  last_commit: 2026-11-23T09:52:01Z
+  stars_delta_7d: 31
   stars_growth_pct: 0.1
-  trending_score: 32.04
+  trending_score: 31.04
   rank_current: 95
-  rank_delta: 3
+  rank_delta: 0
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 23036
     - 23114
     - 23129
     - 23161
+    - 23192
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: 1Panel-dev/MaxKB
   path: README.md
   branch: v2
-  fetched_at: 2026-11-16T09:14:56.491Z
+  fetched_at: 2026-11-23T10:31:41.472Z
   truncated: false
 type: agent_tool
 tool:

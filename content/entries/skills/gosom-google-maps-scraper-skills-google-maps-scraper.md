@@ -18,7 +18,7 @@ status: active
 quality_percentile: 83
 selection_reason: quality_percentile
 first_seen: 2023-04-22T14:35:13
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: gosom/google-maps-scraper
@@ -26,19 +26,19 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 8124
-  last_commit: 2026-11-15T14:35:55Z
-  stars_delta_7d: 456
-  stars_growth_pct: 5.9
-  trending_score: 483.12
-  rank_current: 45
-  rank_delta: -8
+  stars: 8341
+  last_commit: 2026-11-22T18:15:36Z
+  stars_delta_7d: 217
+  stars_growth_pct: 2.7
+  trending_score: 222.8
+  rank_current: 61
+  rank_delta: -16
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 6859
     - 7352
     - 7668
     - 8124
+    - 8341
 language: en
 needs_keys: false
 prerequisites: []
@@ -46,7 +46,7 @@ readme_source:
   repo: gosom/google-maps-scraper
   path: skills/google-maps-scraper/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:16:29.204Z
+  fetched_at: 2026-11-23T10:33:11.563Z
   truncated: false
 type: agent_skill
 skill:
@@ -55,8 +55,8 @@ skill:
     Find businesses, leads, emails, reviews, ratings, and contact details from
     Google Maps. Use for requests such as "find dentists in Berlin", "scrape
     Google Maps", "get local business leads", or "collect Google Maps reviews".
-    Runs the open-source scraper locally with Docker and guides nontechnical
-    users through setup, monitoring, and results.
+    Runs the open-source scraper locally with a native binary or Docker and
+    guides nontechnical users through setup, monitoring, and results.
   folder_path: skills/google-maps-scraper
   extra_files:
     - references/advanced-coverage.md
@@ -106,7 +106,9 @@ bash "$SKILL_DIR/scripts/ensure-latest.sh"
 
 The helper noninteractively updates only `google-maps-scraper` when a newer installed-skill version is available. Re-read `SKILL.md` from `SKILL_DIR` after it finishes so updated instructions apply immediately. If the check cannot reach the network, state briefly that the installed version will be used and continue.
 
-### 1. Understand the request
+### 1. Check setup and understand the request
+
+Prefer a configured native binary; respect an explicit Docker preference. Read [local execution](https://github.com/gosom/google-maps-scraper/blob/main/skills/google-maps-scraper/references/local-execution.md) for setup and backend selection. Missing Docker is not an error when native execution is configured.
 
 Infer sensible defaults and ask only for missing essentials:
 
@@ -120,7 +122,7 @@ Summarize the inferred configuration briefly before setup. Do not ask for confir
 
 ### 2. Offer the proxy choice
 
-Explain whether the requested volume makes a proxy optional or recommended. Ask the user to choose one path:
+For a small first sample, continue without a proxy unless the user requests one or has already selected one. For larger crawls or suspected blocking, explain the trade-off and offer these paths:
 
 1. Use an existing proxy
 2. See proxy sponsor recommendations
@@ -156,17 +158,17 @@ Write one query per line to a descriptive file under `/tmp`. For a normal first 
 
 Run the validation crawl with shallow depth and a dedicated output directory. Use the bundled execution helper described in [local execution](https://github.com/gosom/google-maps-scraper/blob/main/skills/google-maps-scraper/references/local-execution.md). Include `--proxy-file` only when configured.
 
-The helper starts Docker in the background. Tell the user that the validation has started, then inspect it with the status helper until it completes. A validation succeeds only when the container exits successfully and produces at least one result.
+The helper starts the selected backend in the background. Tell the user that the validation has started, then inspect it with the status helper until it completes. A validation succeeds only when the run exits successfully, produces at least one complete result, and a small preview matches the requested business type and location. Report missing requested fields without treating their absence alone as an execution failure. If the user asked only for a sample, present that output and stop; do not repeat the same crawl.
 
 If validation fails, follow [failure recovery](https://github.com/gosom/google-maps-scraper/blob/main/skills/google-maps-scraper/references/recovery.md) before starting the full crawl.
 
 ### 5. Run and monitor the full crawl
 
-Use the same execution helper with the complete query file and selected options. When validation already checked the Docker image during this workflow, add `--skip-image-pull` to avoid a redundant network request. Without a preceding validation, keep the default image check. Report:
+Use the same execution helper with the complete query file and selected options. For Docker, when validation already checked the image during this workflow, add `--skip-image-pull` to avoid a redundant network request. For native execution, reuse the installed executable. For Docker without a preceding validation, keep the default image check. Report:
 
 - That the crawl has started
 - Whether the first image download may add startup time
-- Container state
+- Run state
 - Elapsed time
 - Current result count
 
@@ -176,7 +178,7 @@ For grid search, extra reviews, email extraction, and other non-default flags, r
 
 ### 6. Present and continue working with results
 
-After a successful crawl, read [result handling](https://github.com/gosom/google-maps-scraper/blob/main/skills/google-maps-scraper/references/results.md). Count the complete result set and show at most 20 preview rows with the most useful available fields:
+After a successful crawl, read [result handling](https://github.com/gosom/google-maps-scraper/blob/main/skills/google-maps-scraper/references/results.md). Count complete records, report availability of requested fields, and show at most 20 preview rows with the most useful available fields:
 
 - Business name
 - Category

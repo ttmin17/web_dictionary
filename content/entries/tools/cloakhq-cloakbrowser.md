@@ -13,29 +13,29 @@ tags:
   - antidetect-browser
   - bot-detection
 status: active
-quality_percentile: 68
+quality_percentile: 67
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: CloakHQ/CloakBrowser
   official_vendor: false
   license: MIT
 signals:
-  stars: 32918
-  last_commit: 2026-11-15T20:12:50Z
-  stars_delta_7d: 128
+  stars: 33038
+  last_commit: 2026-11-22T20:13:04Z
+  stars_delta_7d: 120
   stars_growth_pct: 0.4
-  trending_score: 128.5
-  rank_current: 53
-  rank_delta: -4
+  trending_score: 120.44
+  rank_current: 47
+  rank_delta: 6
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 32498
     - 32727
     - 32790
     - 32918
+    - 33038
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: CloakHQ/CloakBrowser
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:16:42.970Z
+  fetched_at: 2026-11-23T10:33:40.107Z
   truncated: true
 type: agent_tool
 tool:
@@ -209,9 +209,9 @@ page.goto("https://example.com")
 
 ---
 
-## Latest: v0.7.2 — 87 source-level stealth patches (Chromium 156.0.8078.47.1)
+## Latest: v0.7.3 — 87 source-level stealth patches (Chromium 156.0.8078.47.8)
 
-- **CloakBrowser Pro Stable** — Chromium `156.0.8078.47.1` on Linux x64, Linux ARM64, Windows x64, and macOS (Apple Silicon and Intel). Set a `license_key` (`licenseKey` in JS) or the `CLOAKBROWSER_LICENSE_KEY` env var and the wrapper fetches the latest Stable build for your platform automatically. See [CloakBrowser Pro](#cloakbrowser-pro)
+- **CloakBrowser Pro Stable** — Chromium `156.0.8078.47.8` on Linux x64 and Linux ARM64, `156.0.8078.47.7` on Windows x64, and `156.0.8078.47.1` on macOS (Apple Silicon and Intel). Set a `license_key` (`licenseKey` in JS) or the `CLOAKBROWSER_LICENSE_KEY` env var and the wrapper fetches the latest Stable build for your platform automatically. See [CloakBrowser Pro](#cloakbrowser-pro)
 - **.NET 8 / C# client** — CloakBrowser now ships as a NuGet package (`CloakBrowser`), mirroring the Python and JS wrappers.
 - **Chromium 156 upgrade** — rebased the full patch set onto Chromium 156 on every platform
 - **87 fingerprint patches** — rendering consistency improvements across Linux and Windows, corrected GPU/display/graphics parameters to match stock Chrome profiles
@@ -528,7 +528,7 @@ from cloakbrowser import binary_info, clear_cache, ensure_binary
 
 # Check binary installation status
 print(binary_info())
-# {'version': '156.0.8078.47.1', 'platform': 'linux-x64', 'installed': True, ...}
+# {'version': '156.0.8078.47.8', 'platform': 'linux-x64', 'installed': True, ...}
 # ('version' is None until a build has been downloaded)
 
 # Force re-download
@@ -706,7 +706,7 @@ For an arbitrary expression, `page._stealth_world.evaluate("…")` evaluates it 
 | `CLOAKBROWSER_CACHE_DIR` | `~/.cloakbrowser` | Binary cache directory |
 | `CLOAKBROWSER_AUTO_UPDATE` | `true` | Set to `false` to keep the cached build and skip update checks |
 | `CLOAKBROWSER_GEOIP_TIMEOUT_SECONDS` | `5` | Max seconds for GeoIP resolution before continuing without it |
-| `CLOAKBROWSER_VERSION` | — | Pin to an exact Chromium version for rollback (e.g. `155.0.8059.39.1`). Paid Pro key only |
+| `CLOAKBROWSER_VERSION` | — | Pin to an exact Chromium version for rollback (e.g. `156.0.8078.47.1`). Paid Pro key only |
 | `CLOAKBROWSER_RELEASE_CHANNEL` | `stable` | Set to `preview` to opt into the Preview binary channel |
 
 ## Fingerprint Management
@@ -759,7 +759,7 @@ Supported by the binary but **not set by default** — pass via `args` to custom
 | `--fingerprint-screen-height` | Screen height (seed-derived when unset) |
 | `--fingerprint-platform-version` | Client Hints platform version |
 | `--fingerprint-timezone` | Timezone (e.g. `America/New_York`) |
-| `--fingerprint-locale` | Locale (e.g. `en-US`) |
+| `--fingerprint-locale` | Locale (e.g. `en-US`), or a language list such as `en-US,el-GR`: English pages while the browser still shows a second language. The list needs 156.0.8078.47.5+ (Linux and Windows Stable) or 158 |
 | `--fingerprint-storage-quota` | Storage headroom in MB, reported on top of current usage — affects `storage.estimate()`, `storageBuckets`, and legacy webkit APIs. Default 10 GiB, like a regular Chrome profile |
 | `--fingerprint-taskbar-height` | Override taskbar height (binary defaults: Win=48, Mac=95, Linux=0) |
 | `--fingerprint-webrtc-ip` | WebRTC ICE candidate IP replacement. Use `auto` to resolve from proxy exit IP (makes an HTTP call through the proxy), or pass an explicit IP. Auto-injected when `geoip=True` |

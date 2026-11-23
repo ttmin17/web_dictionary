@@ -15,10 +15,10 @@ tags:
   - golang
   - kubernetes
 status: active
-quality_percentile: 80
+quality_percentile: 81
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: stacklok/toolhive
@@ -26,19 +26,19 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 2342
-  last_commit: 2026-11-16T09:10:50Z
-  stars_delta_7d: 13
-  stars_growth_pct: 0.6
-  trending_score: 13.07
-  rank_current: 126
+  stars: 2352
+  last_commit: 2026-11-23T09:57:04Z
+  stars_delta_7d: 10
+  stars_growth_pct: 0.4
+  trending_score: 10.04
+  rank_current: 124
   rank_delta: 2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 2311
     - 2325
     - 2329
     - 2342
+    - 2352
 language: en
 needs_keys: false
 prerequisites: []
@@ -46,7 +46,7 @@ readme_source:
   repo: stacklok/toolhive
   path: skills/toolhive-cli-user/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:15:24.856Z
+  fetched_at: 2026-11-23T10:32:10.667Z
   truncated: false
 type: agent_skill
 skill:

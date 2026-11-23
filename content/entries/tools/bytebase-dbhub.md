@@ -2,7 +2,7 @@
 slug: bytebase-dbhub
 name: dbhub
 tagline: Token conscious database MCP server for Postgres, MySQL, SQL Server,
-  Oracle, MariaDB, SQLite.
+  Oracle, MariaDB, SQLite, ClickHouse.
 summary: "DBHub is a minimal MCP server: token-efficient, zero-dependency, and
   just two tools by default with opt-in extras. This lightweight gateway allows
   MCP-compatible clients to connect to and explore different databases:"
@@ -10,33 +10,33 @@ categories:
   - databases-memory
 tags:
   - agents
-  - anthropic
   - claude
   - claude-ai
+  - claude-code
 status: active
-quality_percentile: 72
+quality_percentile: 76
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: bytebase/dbhub
   official_vendor: false
   license: MIT
 signals:
-  stars: 3858
-  last_commit: 2026-11-16T05:57:51Z
-  stars_delta_7d: 44
-  stars_growth_pct: 1.2
-  trending_score: 44.51
-  rank_current: 87
-  rank_delta: -6
+  stars: 3949
+  last_commit: 2026-11-21T16:52:52Z
+  stars_delta_7d: 91
+  stars_growth_pct: 2.4
+  trending_score: 93.15
+  rank_current: 59
+  rank_delta: 28
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3721
     - 3791
     - 3814
     - 3858
+    - 3949
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: bytebase/dbhub
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:15:12.394Z
+  fetched_at: 2026-11-23T10:31:56.020Z
   truncated: false
 type: agent_tool
 tool:
@@ -54,19 +54,21 @@ tool:
   runtime: node
   execution_mode: local
   has_mcp_support: true
+  mcp_launch:
+    transport: stdio
+    command: npx
+    args:
+      - -y
+      - dbhub
+    env_vars: []
+    confidence: manifest
 ---
 
 > [!NOTE]  
 > If you need an enterprise-level database MCP server with built-in guardrails like approval flow, access control, data masking, and audit logging beyond what DBHub offers, check out [Bytebase](https://www.bytebase.com/).
 
 <p align="center">
- <a href="https://www.star-history.com/bytebase/dbhub">
-  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=bytebase/dbhub&type=trending&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/badge?repo=bytebase/dbhub&type=trending" />
-   <img alt="GitHub Trending Repository of the Day" src="https://api.star-history.com/badge?repo=bytebase/dbhub&type=trending" />
-  </picture>
- </a>
+<a href="https://code.claude.com/docs/en/mcp#example-query-your-postgresql-database"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/featured-by-claude-code-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="docs/images/featured-by-claude-code-light.svg" /><img alt="Featured in the official Claude Code docs — read the DBHub example" src="https://raw.githubusercontent.com/bytebase/dbhub/main/docs/images/featured-by-claude-code-light.svg" width="280" height="64" /></picture></a>
 </p>
 
 <p align="center">
@@ -86,13 +88,15 @@ tool:
             |                  |    |              |    |                  |
             |  Claude Code     +--->+              +--->+    SQL Server    |
             |                  |    |              |    |                  |
-            |  Cursor          +--->+    DBHub     +--->+    Oracle        |
+            |  Codex           +--->+    DBHub     +--->+    Oracle        |
             |                  |    |              |    |                  |
-            |  VS Code         +--->+              +--->+    SQLite        |
+            |  Cursor          +--->+              +--->+    SQLite        |
             |                  |    |              |    |                  |
-            |  Copilot CLI     +--->+              +--->+    MySQL         |
+            |  VS Code         +--->+              +--->+    MySQL         |
             |                  |    |              |    |                  |
-            |                  |    |              +--->+    MariaDB       |
+            |  Copilot CLI     +--->+              +--->+    MariaDB       |
+            |                  |    |              |    |                  |
+            |                  |    |              +--->+    ClickHouse    |
             |                  |    |              |    |                  |
             +------------------+    +--------------+    +------------------+
                  MCP Clients           MCP Server             Databases
@@ -101,22 +105,26 @@ tool:
 DBHub is a minimal MCP server: token-efficient, zero-dependency, and just two tools by default with opt-in extras. This lightweight gateway allows MCP-compatible clients to connect to and explore different databases:
 
 - **Minimal**: Zero dependency, token efficient with a minimal set of MCP tools to maximize context window
-- **Multi-Database**: PostgreSQL, MySQL, MariaDB, SQL Server, Oracle, and SQLite through a single interface
+- **Multi-Database**: PostgreSQL, MySQL, MariaDB, SQL Server, Oracle, ClickHouse, and SQLite through a single interface
 - **Multi-Connection**: Connect to multiple databases simultaneously with TOML configuration
 - **Guardrails**: Read-only mode, row limiting, and query timeout to prevent runaway operations
 - **Secure Access**: SSH tunneling and SSL/TLS encryption
 
-> DBHub is the official example in the [Claude Code docs](https://code.claude.com/docs/en/mcp#example-query-your-postgresql-database) for connecting to PostgreSQL via MCP.
+<p align="center">
+ <img src="https://raw.githubusercontent.com/bytebase/dbhub/main/docs/images/community-logo-wall.png" alt="Our community includes developers from 30 companies and 10 universities, including Microsoft, NVIDIA, Amazon, Google, Oxford, Cornell, Duke, Tsinghua, Peking, KAIST, UBC, and Waseda." width="100%" />
+</p>
 
 ## Token Efficiency
 
-DBHub loads just 2 tools by default at **1.4k tokens** — 13-14x fewer than alternatives — keeping the context window open for your actual work.
+DBHub's two built-in tool definitions total **261 tokens** with the `cl100k_base` tokenizer.
 
-| MCP Server | Default Config | Default Tools |
-|------------|---------------|--------------|
-| **DBHub** | **1.4k** | 2 (`execute_sql`, `search_objects`) |
-| MCP Toolbox | 19.0k | 28 |
-| Supabase MCP | 19.3k | all |
+| MCP Server | Definition Tokens | Tools |
+|------------|-------------------|-------|
+| **DBHub 2.0.1** | **261** | 2 |
+| MCP Toolbox 1.18.0 | 3,901 | 29 |
+| Supabase MCP 0.19.0 | 6,982 | 36 |
+
+Full tool definitions, not session usage. See the [November 2026 benchmark](https://dbhub.ai/blog/database-mcp-server-token-benchmark-2026) for configurations and reproduction steps.
 
 ## Use Cases
 
@@ -125,9 +133,11 @@ DBHub loads just 2 tools by default at **1.4k tokens** — 13-14x fewer than alt
 - **Multi-Database Consolidation**: Replace separate MCP servers for each database with a single DBHub process
 - **Production Troubleshooting**: Read-only diagnostics with guardrails against runaway queries
 
+> Read-only mode is a guardrail, not a permission boundary. Always connect with a least-privilege, read-only database user. See [Read-Only Mode](https://dbhub.ai/config/read-only-mode).
+
 ## Supported Databases
 
-PostgreSQL, MySQL, SQL Server, MariaDB, Oracle, and SQLite.
+PostgreSQL, MySQL, SQL Server, MariaDB, Oracle, ClickHouse, and SQLite.
 
 ## MCP Tools
 
@@ -143,7 +153,24 @@ DBHub implements MCP tools for database operations:
 
 DBHub includes a [built-in web interface](https://dbhub.ai/workbench/overview) for interacting with your database tools. It provides a visual way to execute queries, run custom tools, and view request traces without requiring an MCP client.
 
-![workbench](https://raw.githubusercontent.com/bytebase/dbhub/main/docs/images/workbench/workbench.webp)
+<table>
+  <tr>
+    <td colspan="2">
+      <strong>Workbench overview</strong><br /><br />
+      <a href="https://github.com/bytebase/dbhub/blob/main/docs/images/workbench/workbench.webp"><img src="https://raw.githubusercontent.com/bytebase/dbhub/main/docs/images/workbench/workbench.webp" alt="DBHub Workbench showing connection details and available tools" width="100%" /></a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Execute SQL</strong><br /><br />
+      <a href="https://github.com/bytebase/dbhub/blob/main/docs/images/workbench/execute-sql.webp"><img src="https://raw.githubusercontent.com/bytebase/dbhub/main/docs/images/workbench/execute-sql.webp" alt="SQL editor showing an employee query and its results" width="100%" /></a>
+    </td>
+    <td width="50%" valign="top">
+      <strong>Request traces</strong><br /><br />
+      <a href="https://github.com/bytebase/dbhub/blob/main/docs/images/workbench/request-trace.webp"><img src="https://raw.githubusercontent.com/bytebase/dbhub/main/docs/images/workbench/request-trace.webp" alt="Recent SQL requests with execution times and client details" width="100%" /></a>
+    </td>
+  </tr>
+</table>
 
 ## Installation
 
@@ -151,13 +178,58 @@ DBHub includes a [built-in web interface](https://dbhub.ai/workbench/overview) f
 npx @bytebase/dbhub@latest --transport http --port 8080 --dsn "postgres://user:password@localhost:5432/dbname?sslmode=disable"
 ```
 
+For Claude Code, install the [plugin](https://dbhub.ai/claude-code-plugin):
+
+```
+/plugin marketplace add bytebase/dbhub
+/plugin install dbhub@dbhub
+```
+
+For Codex, install the [plugin](https://dbhub.ai/codex-plugin) (reads the connection string from `DBHUB_DSN`):
+
+```bash
+codex plugin marketplace add bytebase/dbhub
+codex plugin add dbhub@dbhub
+```
+
 Also available as:
 
 - [Docker image](https://dbhub.ai/installation#docker)
 - [MCP Bundle](https://dbhub.ai/mcpb) (one-click install, read-only)
-- [Claude Code plugin](https://dbhub.ai/claude-code-plugin)
 
 See the [Installation Guide](https://dbhub.ai/installation) for all options, [Command-Line Options](https://dbhub.ai/config/command-line) for parameters, and [Multi-Database Configuration](https://dbhub.ai/config/toml) for connecting several databases at once.
+
+## Replacing `@modelcontextprotocol/server-postgres`
+
+The reference PostgreSQL MCP server, `@modelcontextprotocol/server-postgres`, is archived and marked deprecated on npm ("Archived and unmaintained; no security guarantees"). DBHub is a maintained replacement. Swap the package and pass the connection string with `--dsn`; an existing `postgresql://` URL works unchanged.
+
+Before:
+
+```json
+{
+  "mcpServers": {
+    "postgres": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-postgres", "postgresql://localhost/mydb"]
+    }
+  }
+}
+```
+
+After:
+
+```json
+{
+  "mcpServers": {
+    "dbhub": {
+      "command": "npx",
+      "args": ["-y", "@bytebase/dbhub@latest", "--dsn", "postgresql://localhost/mydb"]
+    }
+  }
+}
+```
+
+The old server only ran read-only queries. With `--dsn` alone, DBHub's `execute_sql` can also write. To keep it read-only, point `--config` at a TOML file that sets `readonly = true`. The [replacement guide](https://dbhub.ai/blog/modelcontextprotocol-server-postgres-alternative) has that config and the other differences.
 
 ## Development
 
@@ -174,7 +246,9 @@ pnpm dev
 pnpm build && pnpm start --transport stdio --dsn "postgres://user:password@localhost:5432/dbname"
 ```
 
-See [Testing](https://raw.githubusercontent.com/bytebase/dbhub/main/.claude/skills/testing/SKILL.md) and [Debug](https://dbhub.ai/config/debug).
+See [Testing](https://github.com/bytebase/dbhub/blob/main/.claude/skills/testing/SKILL.md) and [Debug](https://dbhub.ai/config/debug).
+
+See the [branding guide](https://github.com/bytebase/dbhub/blob/main/BRANDING.md) for logo assets, the Zinc color theme, and the asset sync workflow.
 
 ## Contributors
 

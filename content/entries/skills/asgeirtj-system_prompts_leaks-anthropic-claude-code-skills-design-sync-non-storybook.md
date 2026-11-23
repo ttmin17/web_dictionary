@@ -13,10 +13,10 @@ tags:
   - anthropic
   - chatbot
 status: active
-quality_percentile: 84
+quality_percentile: 83
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: asgeirtj/system_prompts_leaks
@@ -24,17 +24,17 @@ source:
   official_vendor: false
   license: CC0-1.0
 signals:
-  stars: 71532
-  last_commit: 2026-11-15T15:07:06Z
-  stars_delta_7d: 469
-  stars_growth_pct: 0.7
-  trending_score: 472.1
+  stars: 72477
+  last_commit: 2026-11-20T23:41:22Z
+  stars_delta_7d: 945
+  stars_growth_pct: 1.3
+  trending_score: 957.48
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 70224
     - 70818
     - 71063
     - 71532
+    - 72477
 language: en
 needs_keys: false
 prerequisites: []
@@ -42,8 +42,8 @@ readme_source:
   repo: asgeirtj/system_prompts_leaks
   path: Anthropic/claude-code/skills/design-sync/non-storybook/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:15:50.194Z
-  truncated: false
+  fetched_at: 2026-11-23T10:32:36.123Z
+  truncated: true
 type: agent_skill
 skill:
   skill_name: non-storybook
@@ -97,6 +97,7 @@ No Storybook - the component list comes from the package's shipped `.d.ts` expor
    Top-level config keys are validated strictly: an unknown or removed key fails the run immediately with the fix named in the message (a `config: ...` error line, prefixed with a cross mark). That is the migration path when the schema changes - fix the config as the message says; the scripts carry no compat code.
 
    **`.design-sync/NOTES.md`** is where repo-specific quirks live (workspace build order, flaky stories, odd entry paths, anything a future re-sync should know). Write it as multi-line markdown - one bullet per gotcha. **Append to it whenever the user tells you about an issue or you learn something during the verify loop**, so the next sync picks it up without the user repeating themselves. Before finishing, also write the forward-looking part - a **Re-sync risks** section listing what can silently go stale (data inlined into config, neutralized or owned previews tied to upstream code), what was only partially verified, and what the build assumed (toolchain version, network-fetched assets). Fixes record what you did; this section tells the next run what to watch. Commit it alongside the config.
+
 7. **Run the converter.** For large DSes (200+ components) the ts-morph `.d.ts` parse can take several minutes - `[DTS]` progress lines on stderr show it's working. Stage scripts into `.ds-sync/` and install converter deps there (isolated from the repo's lockfile/package manager):
 
 ```bash
@@ -122,7 +123,7 @@ In a monorepo, point `--node-modules` at the DS package's own `node_modules` (wh
 
 `@types/react` is required for prop extraction - without it `React.ComponentPropsWithoutRef<...>` and similar utility types resolve to `any` and the emitted `<Name>.d.ts` loses inherited props (converter prints `[DTS_REACT]`).
 
-If building the monorepo is complex, `npm install <your-pkg>@latest react react-dom` into a scratch dir and pass `--node-modules <scratch>/node_modules` - uses your published dist with flattened deps.
+If building the monorepo is complex and the package is published, its published dist can stand in - with the user's yes, asked naming the package, the version (its `package.json`'s, or one they pick from `npm view <your-pkg> versions`) and the address `npm view <your-pkg>@<version> dist.tarball` prints at the repo root (so the repo's `.npmrc` applies); say plainly if that address is on the public npm registry, and with `publishConfig.registry` set it must be on that host. `"private": true` in its `package.json`, `E404` or no output: don't use this alternative, and don't install a package of that name from anywhere else. On their yes, in a scratch dir with its own `package.json` and a copy of the repo's `.npmrc` if any: `npm install --ignore-scripts <your-pkg>@<version> react react-dom`, then pass `--node-modules <scratch>/node_modules` - uses your published dist with flattened deps.
 
 ## What the converter emits
 
@@ -141,7 +142,7 @@ Per component, under `components/<group>/<Name>/`: `<Name>.jsx` (one-line re-exp
 | Tag | Symptom | Fix |
 |---|---|---|
 | `[NO_DIST]` | `entry <path> doesn't exist` | The DS package isn't built. Run its build script (`npm run build` / `turbo run build`), or use the published-dist alternative above. |
-| `[WORKSPACE_SIBLING]` | `Could not resolve "<sibling>"` during bundle | A workspace sibling package isn't built. Build it (`turbo build`), or `npm install` the published versions into a scratch dir. |
+| `[WORKSPACE_SIBLING]` | `Could not resolve "<sibling>"` during bundle | A workspace sibling package isn't built. Build it (`turbo build`), or take the published-dist alternative above for them (one question can name them all). |
 | `[PNPM_SELF_PROVISION]` (environment, not a converter tag - recognize it from the install tool's output) | `packageManager: pnpm@X` tries to auto-install and fails | Corepack: set `COREPACK_ENABLE_STRICT=0` (use system pnpm). npm's own provisioning: `npm_config_manage_package_manager_versions=false`. Retry. |
 | `[CONFIG]` | `<path>: <json error>` | `.design-sync/config.json` is missing or malformed JSON. Fix the syntax. |
 | `[ZERO_MATCH]` | no components discovered | No PascalCase `.d.ts` exports and `componentSrcMap` empty. |
@@ -274,7 +275,7 @@ Which of the two paths applies was decided by the base skill §1 router (pinned-
 `DesignSync(finalize_plan)` with `localDir: "./ds-bundle"`.
 
 - **Writes - everything, always** (full re-verifies and re-syncs alike): `writes: ["components/**", "tokens/**", "fonts/**", "_vendor/**", "_preview/**", "guidelines/**", "_ds_bundle.js", "_ds_bundle.css", "styles.css", "README.md", "_ds_sync.json", "_ds_needs_recompile"]`. Re-uploading unchanged files is idempotent and cheap. An under-scoped writes list silently and permanently desyncs the project - full writes are the safe default.
-- **Deletes.** The field is required even when empty. Anchored re-syncs: verbatim from the diff - copy `.sync-diff.json`'s `upload.deletePaths` exactly (removed components and regrouped old paths); never hand-derive the list, never pass `[]` when the diff lists paths. No anchor (a re-adopted or recovered non-empty project being fully re-verified): the diff can't see the project's history, so review its `list_files` NOW - before `finalize_plan` - for files this build doesn't produce, and put those reviewed paths in the plan's `deletes` (a delete not named in the plan is rejected); `[]` only when that review found nothing.
+- **Deletes.** The field is required even when empty. Anchored re-syncs: verbatim from the diff - copy `.sync-diff.json`'s `upload.deletePaths` exactly (removed components and regrouped old paths); never hand-derive the list, never pass `[]` when the diff lists paths. No anchor (a re-adopted or recovered non-empty project being fully re-verified): the diff can't see the project's history, so review its `list_files` NOW - before `finalize_plan` - for files this build doesn't produce (by stored name: a listed `guidelines/c-guide.md` IS this build's `guidelines/c#-guide.md`; the `DesignSync` tool's description gives the rule), and put those reviewed paths in the plan's `deletes` (a delete not named in the plan is rejected); `[]` only when that review found nothing.
 - **Make the session's FINAL build a driver run** (the "Re-syncs are one command" block below). Every `package-build.mjs` run wipes `.sync-diff.json`; the driver's diff stage regenerates it, so `deletePaths` and `upload.any` describe the exact bytes you upload.
 - **`upload.any === false` -> skip the upload entirely** - the project already matches this build. (The handoff audit below still applies.)
 - **`_ds_sync.json` is the absolute final write** - after all content writes, all deletes, and the sentinel re-arm, in its own `write_files` call. It is the anchor that vouches for the rest: uploaded first, a mid-plan failure leaves it vouching for files the project doesn't have, and the next sync's diff would never repair them.
@@ -318,7 +319,7 @@ The converter does NOT emit the adherence config, the `ds_manifest`, a version f
 
 **Scope**: React design systems. Both `_ds_bundle.js` and the previews render via React - a non-React DS has nothing for the claude.ai/design agent to build with.
 
-**To inspect**: `npx serve ds-bundle` and open any `<Name>.html`.
+**To inspect**: `node .ds-sync/storybook/http-serve.mjs ./ds-bundle` (it stays running) and open `.review.html` at the address it prints.
 
 ## Troubleshooting
 
@@ -341,6 +342,4 @@ Look for exports named `*Provider` or `Theme`, or check the DS's own docs for "w
 - Monorepo with a central `apps/storybook`: set `cfg.storybookConfigDir` to run the storybook shape instead.
 - Tokens-only DS (no components): emits `styles.css` only with an empty-bodied `_ds_bundle.js`.
 
-## What this is not
-
-Not an LLM rewriting components. The repo's real shipped code is the source of truth: the bundle is built deterministically from the package's published entry, and every preview renders the real exported component. What you author in §4 is **composition** - realistic props and children for components that already exist - never a reimplementation. If a preview needs markup the component doesn't render itself, that's a signal to fix the composition (props, provider, children), not to hand-write a lookalike.
+*(README truncated for display. [Read the full README on GitHub](https://github.com/asgeirtj/system_prompts_leaks)).*

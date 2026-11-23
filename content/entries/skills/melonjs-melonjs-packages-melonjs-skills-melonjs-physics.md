@@ -1,9 +1,9 @@
 ---
 slug: melonjs-melonjs-packages-melonjs-skills-melonjs-physics
 name: physics
-tagline: Use this skill for collision, physics bodies, movement, and spatial
-  queries in melonJS — the built-in SAT world and the planck, matter, Rapier and
-  Rap
+tagline: "Use this skill for collision, physics bodies, movement, and spatial
+  queries in melonJS: the built-in SAT world and the planck, matter, Rapier and
+  Rapi"
 summary: "Start with the built-in. It is the default for a reason: no
   dependency, the smallest bundle, and its position-based model is what most 2D
   games actually want — a platformer's jump arc is a designed curve, not a
@@ -16,10 +16,10 @@ tags:
   - agent-skills
   - canvas
 status: active
-quality_percentile: 62
+quality_percentile: 61
 selection_reason: quality_percentile
 first_seen: 2026-10-26
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: melonjs/melonJS
@@ -27,17 +27,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 6506
-  last_commit: 2026-11-16T09:03:16Z
-  stars_delta_7d: 64
-  stars_growth_pct: 1
-  trending_score: 64.64
+  stars: 6517
+  last_commit: 2026-11-23T09:46:31Z
+  stars_delta_7d: 11
+  stars_growth_pct: 0.2
+  trending_score: 11.02
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 6419
     - 6442
     - 6442
     - 6506
+    - 6517
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,13 +45,13 @@ readme_source:
   repo: melonjs/melonJS
   path: packages/melonjs/skills/melonjs-physics/SKILL.md
   branch: master
-  fetched_at: 2026-11-16T09:16:39.042Z
+  fetched_at: 2026-11-23T10:33:16.185Z
   truncated: true
 type: agent_skill
 skill:
   skill_name: physics
   description: "Use this skill for collision, physics bodies, movement, and
-    spatial queries in melonJS — the built-in SAT world and the planck, matter,
+    spatial queries in melonJS: the built-in SAT world and the planck, matter,
     Rapier and Rapier 3D adapters. Covers bodyDef vs Body, collision types and
     masks, the collision callback family and their firing rules,
     raycast/queryAABB/querySphere, how the adapters differ, and which one to
@@ -62,7 +62,7 @@ skill:
     collisionType, collisionMask, onCollision, onCollisionStart,
     onCollisionActive, raycast, queryAABB, querySphere, raycast3d,
     PlanckAdapter, MatterAdapter, RapierAdapter, Rapier3dAdapter, enableCcd,
-    gravity, velocity, applyForce, isGrounded, isSensor, isTrigger,
+    gravity, velocity, applyForce, isGrounded, isSleeping, isSensor, isTrigger,
     onShapeCollisionStart, kinematic, subSteps, pixelsPerMeter, Box3d, Sphere,
     getBodyShapes, Capsule3d, TriangleMesh3d, slope, SAT."
   folder_path: packages/melonjs/skills/melonjs-physics
@@ -234,8 +234,9 @@ app.world.setAdapter(new RapierAdapter({ gravity: { x: 0, y: 900 } }));
 // build the scene here
 ```
 
-`setAdapter()` rebuilds any body made before it from its `bodyDef`, so the
-order is safe either way; building the scene after the switch skips that
+`setAdapter()` rebuilds any body made before it from its `bodyDef`, turned as
+it stood (a body a 3D adapter tilted keeps its whole rotation on an adapter
+with `setRotation`, since 20.16), so the order is safe either way; building the scene after the switch skips that
 rebuild. Do not `await X.create()` inside the `Application` settings for a
 WebAssembly adapter: the page stays blank, with no loading screen, while
 it downloads.
@@ -419,7 +420,9 @@ Rapier read it only when the body is built, so after changing it call
 works on every adapter. On those three `updateShape()` builds a new body: its
 velocity carries over, and on planck and Rapier its angle and the joints
 `world.addJoint()` made too; on matter the angle does not. On planck, called
-from a collision handler, it takes effect when the step ends. The built-in also
+from a collision handler, it takes effect when the step ends. The Rapier 3D
+adapter keeps the body and replaces its colliders, so everything set on it at
+run time, its joints and the handle on `renderable.body` stay. The built-in also
 reads `isActive` live, from the shapes the body holds; those are not always
 the ones you authored, since a `Rect` is stored as a converted `Polygon`, so
 toggle `body.getShape(i)` there.
@@ -797,6 +800,10 @@ app.world.addChild(crate, crate.depth);   // the depth, or autoDepth renumbers i
   geometry. A moving prop is a `ConvexHull3d`, or several shapes.
 - **Move a 3D body with `setPosition` and `setRotation`**, never by writing
   `pos` or `currentTransform`: the next step writes them back from the body.
+- **Joints take a `z`**: `anchorA`, `anchorB` and `axis` may carry one, and a
+  hinge turns about `axis` (default Z, as in 2D), given in `a`'s own space.
+  Bodies are joined as they stand, however each is turned. `maxVelocity`
+  takes a `z` too; left out, the depth axis has no cap.
 - **On the built-in, a capsule, hull or triangle mesh is its bounding box**,
   which never turns, and a flat triangle mesh is a box of no thickness that a
   fast body steps straight through. Give it a thick slab, or use the Rapier 3D

@@ -15,10 +15,10 @@ tags:
   - ai-coding
   - ai-governance
 status: active
-quality_percentile: 77
+quality_percentile: 76
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: yvgude/lean-ctx
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 3952
-  last_commit: 2026-11-15T17:08:45Z
-  stars_delta_7d: 16
-  stars_growth_pct: 0.4
-  trending_score: 16.07
+  stars: 3959
+  last_commit: 2026-11-22T23:43:29Z
+  stars_delta_7d: 7
+  stars_growth_pct: 0.2
+  trending_score: 7.01
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3901
     - 3928
     - 3936
     - 3952
+    - 3959
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: yvgude/lean-ctx
   path: skills/lean-ctx-review/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:15:12.654Z
+  fetched_at: 2026-11-23T10:31:56.324Z
   truncated: false
 type: agent_skill
 skill:

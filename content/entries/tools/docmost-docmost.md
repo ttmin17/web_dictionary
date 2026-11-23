@@ -13,29 +13,29 @@ tags:
   - confluence
   - document
 status: active
-quality_percentile: 61
+quality_percentile: 60
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: docmost/docmost
   official_vendor: false
   license: AGPL-3.0
 signals:
-  stars: 22345
-  last_commit: 2026-11-16T00:11:52Z
-  stars_delta_7d: 78
-  stars_growth_pct: 0.4
-  trending_score: 78.27
-  rank_current: 67
-  rank_delta: -3
+  stars: 22402
+  last_commit: 2026-11-23T07:00:13Z
+  stars_delta_7d: 57
+  stars_growth_pct: 0.3
+  trending_score: 57.15
+  rank_current: 74
+  rank_delta: -7
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 22100
     - 22230
     - 22267
     - 22345
+    - 22402
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: docmost/docmost
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:16:44.697Z
+  fetched_at: 2026-11-23T10:33:40.560Z
   truncated: false
 type: agent_tool
 tool:

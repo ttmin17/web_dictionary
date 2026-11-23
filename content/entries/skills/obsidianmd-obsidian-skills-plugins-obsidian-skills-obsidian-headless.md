@@ -15,10 +15,10 @@ tags:
   - bases
   - chatgpt
 status: active
-quality_percentile: 58
+quality_percentile: 63
 selection_reason: quality_percentile
 first_seen: 2026-11-16
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: obsidianmd/obsidian-skills
@@ -26,14 +26,15 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 52878
-  last_commit: 2026-11-11T16:12:33Z
-  stars_delta_7d: 1105
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 53514
+  last_commit: 2026-11-20T19:22:47Z
+  stars_delta_7d: 636
+  stars_growth_pct: 1.2
+  trending_score: 643.65
+  velocity_source: snapshot_delta
   sparkline_4w:
     - 52878
+    - 53514
 language: en
 needs_keys: false
 prerequisites: []
@@ -41,7 +42,7 @@ readme_source:
   repo: obsidianmd/obsidian-skills
   path: plugins/obsidian/skills/obsidian-headless/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:15:51.188Z
+  fetched_at: 2026-11-23T10:32:32.504Z
   truncated: false
 type: agent_skill
 skill:

@@ -12,29 +12,29 @@ tags:
   - browser
   - browser-automation
 status: active
-quality_percentile: 91
+quality_percentile: 90
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: browseros-ai/BrowserOS
   official_vendor: false
   license: AGPL-3.0
 signals:
-  stars: 14361
-  last_commit: 2026-11-16T03:50:38Z
-  stars_delta_7d: 73
-  stars_growth_pct: 0.5
-  trending_score: 73.37
-  rank_current: 27
-  rank_delta: 3
+  stars: 14454
+  last_commit: 2026-11-23T03:47:33Z
+  stars_delta_7d: 93
+  stars_growth_pct: 0.6
+  trending_score: 93.6
+  rank_current: 25
+  rank_delta: 2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 14102
     - 14253
     - 14288
     - 14361
+    - 14454
 language: en
 needs_keys: false
 prerequisites:
@@ -43,7 +43,7 @@ readme_source:
   repo: browseros-ai/BrowserOS
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:16:44.673Z
+  fetched_at: 2026-11-23T10:33:43.834Z
   truncated: false
 type: mcp_server
 launch:

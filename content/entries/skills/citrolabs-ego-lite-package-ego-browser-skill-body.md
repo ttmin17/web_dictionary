@@ -11,10 +11,10 @@ tags:
   - automation
   - browser
 status: active
-quality_percentile: 63
+quality_percentile: 62
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: citrolabs/ego-lite
@@ -22,19 +22,19 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 23046
-  last_commit: 2026-11-16T09:01:56Z
-  stars_delta_7d: 815
-  stars_growth_pct: 3.7
-  trending_score: 844.88
-  rank_current: 31
-  rank_delta: -2
+  stars: 24106
+  last_commit: 2026-11-23T10:13:20Z
+  stars_delta_7d: 1060
+  stars_growth_pct: 4.6
+  trending_score: 1108.75
+  rank_current: 30
+  rank_delta: 1
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 19598
     - 21747
     - 22231
     - 23046
+    - 24106
 language: en
 needs_keys: false
 prerequisites: []
@@ -42,7 +42,7 @@ readme_source:
   repo: citrolabs/ego-lite
   path: package/ego-browser/skill-body/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:16:02.186Z
+  fetched_at: 2026-11-23T10:32:46.435Z
   truncated: false
 type: agent_skill
 skill:

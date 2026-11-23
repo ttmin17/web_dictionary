@@ -12,29 +12,29 @@ tags:
   - ai-tools
   - anthropic
 status: active
-quality_percentile: 54
+quality_percentile: 50
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: OpenCoworkAI/open-cowork
   official_vendor: false
   license: MIT
 signals:
-  stars: 2281
+  stars: 2284
   last_commit: 2026-10-20T10:08:13Z
-  stars_delta_7d: 19
-  stars_growth_pct: 0.8
-  trending_score: 19.16
-  rank_current: 106
-  rank_delta: -2
+  stars_delta_7d: 3
+  stars_growth_pct: 0.1
+  trending_score: 3
+  rank_current: 133
+  rank_delta: -27
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 2229
     - 2256
     - 2262
     - 2281
+    - 2284
 language: en
 needs_keys: false
 prerequisites:
@@ -43,7 +43,7 @@ readme_source:
   repo: OpenCoworkAI/open-cowork
   path: readme.md
   branch: main
-  fetched_at: 2026-11-16T09:16:50.283Z
+  fetched_at: 2026-11-23T10:34:03.769Z
   truncated: false
 type: agent_tool
 tool:

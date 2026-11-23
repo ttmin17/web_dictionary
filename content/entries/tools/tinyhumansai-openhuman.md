@@ -14,29 +14,29 @@ tags:
   - ai-assistant
   - desktop
 status: active
-quality_percentile: 91
+quality_percentile: 90
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: tinyhumansai/openhuman
   official_vendor: false
   license: GPL-3.0
 signals:
-  stars: 42712
-  last_commit: 2026-11-16T07:20:04Z
-  stars_delta_7d: 114
+  stars: 42823
+  last_commit: 2026-11-23T08:32:03Z
+  stars_delta_7d: 111
   stars_growth_pct: 0.3
-  trending_score: 114.31
-  rank_current: 57
-  rank_delta: 5
+  trending_score: 111.29
+  rank_current: 53
+  rank_delta: 4
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 42343
     - 42559
     - 42598
     - 42712
+    - 42823
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: tinyhumansai/openhuman
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:16:42.880Z
+  fetched_at: 2026-11-23T10:33:31.462Z
   truncated: false
 type: agent_tool
 tool:

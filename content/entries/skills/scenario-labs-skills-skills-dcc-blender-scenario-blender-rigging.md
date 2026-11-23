@@ -14,10 +14,10 @@ tags:
   - ai-agents
   - ai-art
 status: active
-quality_percentile: 72
+quality_percentile: 75
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: scenario-labs/skills
@@ -25,17 +25,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 3826
-  last_commit: 2026-11-16T08:23:53Z
-  stars_delta_7d: 258
-  stars_growth_pct: 7.2
-  trending_score: 276.66
+  stars: 3987
+  last_commit: 2026-11-23T08:18:15Z
+  stars_delta_7d: 161
+  stars_growth_pct: 4.2
+  trending_score: 167.77
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1139
     - 2778
     - 3568
     - 3826
+    - 3987
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: scenario-labs/skills
   path: skills/dcc/blender/scenario-blender-rigging/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:15:28.165Z
+  fetched_at: 2026-11-23T10:32:15.320Z
   truncated: false
 type: agent_skill
 skill:
@@ -104,7 +104,10 @@ Module: [`scripts/bx_rig.py`](https://github.com/scenario-labs/skills/blob/main/
   limit each seam to 2 or 3 bones ("bones fighting for influence"); slight intersection is better
   than rubbery transitions; rigid parts are assigned at 1.0, never painted (CGDive, Demeter, Dikko).
 - **Everything that deforms together gets weights from the same source,** transferred and applied,
-  so garments cannot drift while animating (Dikko, CGDive).
+  so garments cannot drift while animating (Dikko, CGDive). [added, measured] Nearest-face suits
+  parts that follow the skin; a part that hangs off it (skirt, coat tail, cape) takes
+  `garment_mapping="ROBUST"`, which copies only close, aligned skin and inpaints the rest (P15). It
+  applies to every garment in the `bind` call, and a tight one still copies whole.
 - **Export decides the deformation tools.** Four twist bones per segment instead of Preserve Volume;
   Preserve Volume, Corrective Smooth and B-bones are Blender-only, which is why Rigify segments its
   DEF bones (CGDive, Ivan).
@@ -144,8 +147,9 @@ Module: [`scripts/bx_rig.py`](https://github.com/scenario-labs/skills/blob/main/
    explained.
 3. **Fit.** Rigify: `meta = R.add_metarig("basic"|"human")`, `R.fit_metarig(meta, lm)` (joints as
    shared points, pre-bends, hinge rolls, left side symmetrized; hands and face by similarity,
-   coarse). Manual: build the deform skeleton with `new_bone` from the same landmarks. GATE:
-   `R.check_metarig(meta, body) == []` AND
+   coarse). Manual: build the deform skeleton with `new_bone` from the same landmarks. A body that
+   must share an existing skeleton (clips, an engine skeleton, other characters) still gets its own
+   rig and bind, then moves onto that skeleton (P16). GATE: `R.check_metarig(meta, body) == []` AND
    `R.placement_sheet([body, eyes], out, arm_obj=meta, views=("front","right","top"))` looked at;
    zoom the head with `center=`, `size=`.
 4. **Face (Rigify Human).** Fit, then `R.upgrade_face(meta)` (irreversible; eyelid follow Z 0.3,
@@ -163,9 +167,10 @@ Module: [`scripts/bx_rig.py`](https://github.com/scenario-labs/skills/blob/main/
    islands, clean and normalize, Armature after Mirror and before Subdivision. GATE: `rep["ok"]`,
    `unweighted == 0`, no non-deform groups; for export `max_influences=4`.
 7. **Range of motion.** `dr = R.deformation_report(rig, [body, *garments], R.RIGIFY_POSES)`,
-   `R.flag_report(dr)`, then `R.pose_sheet(...)` and `R.joint_sheet(...)` close-ups and LOOK at
-   them. GATE: no leaks, no unexplained collapse, renders acceptable at armpit, elbow, wrist twist,
-   groin, knee, collar.
+   `R.flag_report(dr)`, `R.garment_depth(rig, body, garments)` (skirts and coats: add P15's knee
+   lift), then `R.pose_sheet(...)` and `R.joint_sheet(...)` close-ups and LOOK at them. GATE: no
+   leaks, no unexplained collapse, no garment sinking into the body, renders acceptable at armpit,
+   elbow, wrist twist, groin, knee, collar.
 8. **Fix, in this order.** Placement or roll problems: back to the metarig and regenerate. Weights:
    targeted data edits (`strip_opposite_side`, `assign_rigid`, `smooth_weights` with a vertex mask,
    `clean_weights`). Volume at deep bends: corrective shape keys (`volume_restore_targets`,
@@ -241,11 +246,13 @@ export [verified], so the file looks complete.
 | Neck moved without the spine tip                    | "bone position is disjoint"               | move joints as units (`move_points`)    |
 | Straight knee or elbow                              | IK bends sideways or backward             | pre-bend in the bend view               |
 | Parented to the metarig                             | mesh follows nothing useful               | bind to the generated rig               |
+| A body for shared clips left on its own skeleton    | the shared clips do not play on it        | bind, then move it onto the names (P16) |
 | Heat failure unnoticed                              | mesh does not move                        | `weight_report`; proxy route            |
 | Armature below Subdivision, or before Mirror        | slow; mirrored half copies the posed half | `armature_first`                        |
 | Left thigh weights on the right leg                 | opposite side moves                       | `strip_opposite_side`                   |
 | Eyes and teeth auto-weighted                        | drift, poke through                       | `assign_rigid`                          |
 | Live Data Transfer on clothes                       | weights change while animating            | apply it                                |
+| A loose skirt bound like a close-fitting garment    | it tears between the legs                 | `garment_mapping='ROBUST'`              |
 | Driver on an animatable bone                        | channel cannot be keyed                   | Transformation or Copy Rotation Mix Add |
 | Inherit Rotation off for isolation                  | root rotation breaks the limb             | follow bones (World Copy Loc/Rot/Scale) |
 | IK target parented inside its chain                 | jitter, flips                             | clear parent; `static_cycles`           |

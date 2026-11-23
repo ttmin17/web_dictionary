@@ -16,10 +16,10 @@ tags:
   - claude
   - claude-code
 status: active
-quality_percentile: 97
+quality_percentile: 96
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: affaan-m/ECC
@@ -27,17 +27,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 304047
-  last_commit: 2026-11-16T04:55:46Z
-  stars_delta_7d: 4190
-  stars_growth_pct: 1.4
-  trending_score: 4248.55
+  stars: 309233
+  last_commit: 2026-11-23T04:55:48Z
+  stars_delta_7d: 5186
+  stars_growth_pct: 1.7
+  trending_score: 5274.46
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 289072
     - 297571
     - 299857
     - 304047
+    - 309233
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: affaan-m/ECC
   path: pi/core/skills/agent-self-evaluation/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:15:39.274Z
+  fetched_at: 2026-11-23T10:32:26.346Z
   truncated: false
 type: agent_skill
 skill:
@@ -81,7 +81,16 @@ After completing a complex task, the agent pauses to rate its own output against
 - After a debugging session that involved 3+ attempts
 - After producing a design document, architecture decision, or written analysis
 - When the user asks "how good was that?" or "rate yourself"
-- At the end of any session Stop hook (if configured — see `references/hook-integration.md`)
+- At the end of any session Stop hook (if configured — see the [hook integration guide](https://github.com/affaan-m/ECC/blob/main/pi/core/skills/agent-self-evaluation/references/hook-integration.md))
+
+## Supporting Files
+
+- [Evaluation criteria](https://github.com/affaan-m/ECC/blob/main/pi/core/skills/agent-self-evaluation/references/evaluation-criteria.md) — concrete score anchors for distinguishing adjacent ratings
+- [Hook integration](https://github.com/affaan-m/ECC/blob/main/pi/core/skills/agent-self-evaluation/references/hook-integration.md) — opt-in Stop and PostToolUse reminders
+- [High-score example](https://github.com/affaan-m/ECC/blob/main/pi/core/skills/agent-self-evaluation/examples/high-score-example.md) — a fully verified evaluation report
+- [Low-score example](https://github.com/affaan-m/ECC/blob/main/pi/core/skills/agent-self-evaluation/examples/low-score-example.md) — an evaluation that identifies substantive gaps
+- [Report template](https://github.com/affaan-m/ECC/blob/main/pi/core/skills/agent-self-evaluation/templates/evaluation-report.md) — copy-ready scorecard and scoring triggers
+- [Evaluator script](https://github.com/affaan-m/ECC/blob/main/pi/core/skills/agent-self-evaluation/scripts/evaluate.py) — optional heuristic first pass for file or piped output
 
 ## Core Concepts
 
@@ -135,7 +144,7 @@ Do NOT average the scores in your head first and then work backwards. Score each
 
 ### Step 3: Produce the Evaluation Report
 
-Use the template from `templates/evaluation-report.md`. The report must include:
+Use the [evaluation report template](https://github.com/affaan-m/ECC/blob/main/pi/core/skills/agent-self-evaluation/templates/evaluation-report.md). The report must include:
 
 ```
 - One-line summary

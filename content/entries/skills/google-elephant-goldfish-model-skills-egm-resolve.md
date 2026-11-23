@@ -19,7 +19,7 @@ status: active
 quality_percentile: 98
 selection_reason: official_vendor
 first_seen: 2026-11-16
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: google/elephant-goldfish-model
@@ -27,16 +27,17 @@ source:
   official_vendor: true
   license: Apache-2.0
 signals:
-  stars: 20023
-  last_commit: 2026-11-15T18:47:38Z
-  stars_delta_7d: 4335
-  stars_growth_pct: 27.6
-  trending_score: 5532.87
+  stars: 22290
+  last_commit: 2026-11-22T17:29:48Z
+  stars_delta_7d: 2267
+  stars_growth_pct: 11.3
+  trending_score: 2523.67
   velocity_source: snapshot_delta
   sparkline_4w:
     - 12110
     - 15688
     - 20023
+    - 22290
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +45,7 @@ readme_source:
   repo: google/elephant-goldfish-model
   path: skills/egm-resolve/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:16:03.281Z
+  fetched_at: 2026-11-23T10:32:47.223Z
   truncated: false
 type: agent_skill
 skill:
@@ -59,7 +60,7 @@ skill:
     - agents/openai.yaml
     - assets/icon.svg
     - test_scenarios.yaml
-  pack_total_skills: 7
+  pack_total_skills: 8
   is_pack_primary: false
   clients:
     - claude-code

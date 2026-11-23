@@ -13,29 +13,29 @@ tags:
   - automation
   - autonomous-agents
 status: active
-quality_percentile: 94
+quality_percentile: 93
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: netease-youdao/LobsterAI
   official_vendor: false
   license: MIT
 signals:
-  stars: 6192
-  last_commit: 2026-11-16T09:06:28Z
-  stars_delta_7d: 16
+  stars: 6211
+  last_commit: 2026-11-23T09:56:30Z
+  stars_delta_7d: 19
   stars_growth_pct: 0.3
-  trending_score: 16.04
-  rank_current: 108
-  rank_delta: -7
+  trending_score: 19.06
+  rank_current: 103
+  rank_delta: 5
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 6151
     - 6168
     - 6176
     - 6192
+    - 6211
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: netease-youdao/LobsterAI
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:16:59.416Z
+  fetched_at: 2026-11-23T10:34:11.606Z
   truncated: false
 type: agent_tool
 tool:

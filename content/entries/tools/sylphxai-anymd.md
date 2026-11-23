@@ -18,26 +18,26 @@ status: active
 quality_percentile: 48
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: SylphxAI/anymd
   official_vendor: false
   license: MIT
 signals:
-  stars: 1070
-  last_commit: 2026-11-16T07:59:46Z
-  stars_delta_7d: 4
-  stars_growth_pct: 0.4
-  trending_score: 4.02
-  rank_current: 130
-  rank_delta: -16
+  stars: 1077
+  last_commit: 2026-11-23T10:21:16Z
+  stars_delta_7d: 7
+  stars_growth_pct: 0.7
+  trending_score: 7.05
+  rank_current: 124
+  rank_delta: 6
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1054
     - 1062
     - 1066
     - 1070
+    - 1077
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: SylphxAI/anymd
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:15:34.346Z
+  fetched_at: 2026-11-23T10:32:21.162Z
   truncated: false
 type: agent_tool
 tool:
@@ -59,7 +59,7 @@ tool:
 
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/SylphxAI/anymd/main/docs/public/og-image.png" alt="anymd — any file → clean Markdown for AI agents" width="820" />
+<img src="https://raw.githubusercontent.com/SylphxAI/anymd/main/apps/web/public/og-image.png" alt="anymd — any file → clean Markdown for AI agents" width="820" />
 
 <h1 hidden>anymd</h1>
 
@@ -68,7 +68,7 @@ PDF, Word, PowerPoint, Excel, EPUB, HTML and web pages, images (OCR), audio and 
 <!-- /generated:lead -->
 
 <!-- generated:hosted -->
-anymd is the free, local mode of the same crates that run [Sylphx AI parse](https://sylphx.com/ai), the hosted document-parse service: the same crates, hosted and metered per page for callers that want no local runtime.
+Need verifiable PDF quote checks and video frames? Get [anymd Pro](https://anymd.sylphx.com/pricing) to verify PDF quotes and cite exact video frames offline for US$29 once.
 <!-- /generated:hosted -->
 
 [![npm](https://mark.sylphx.com/npm/v/@sylphx/anymd?style=flat-square&labelColor=0a0d07&color=c3f53c)](https://www.npmjs.com/package/@sylphx/anymd)
@@ -78,22 +78,37 @@ anymd is the free, local mode of the same crates that run [Sylphx AI parse](http
 [![license](https://mark.sylphx.com/badge/license-MIT-c3f53c?style=flat-square&labelColor=0a0d07)](https://github.com/SylphxAI/anymd/blob/main/LICENSE)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/SylphxAI/anymd/badge)](https://scorecard.dev/viewer/?uri=github.com/SylphxAI/anymd) <!-- repomap:agent-ready -->[![agent-ready 93/100](https://mark.sylphx.com/badge/agent--ready-93%2F100-brightgreen?style=flat-square&labelColor=0a0d07)](https://github.com/SylphxAI/repomap#agent-readiness-score)<!-- /repomap:agent-ready -->
 
-[Install](#install) · [Benchmarks](#benchmarks) · [Tools](#mcp-tools) · [CLI](#cli) · [Formats](#formats) · [Docs](https://sylphxai.github.io/anymd/?utm_source=github&utm_medium=readme) · [Pro](https://sylphxai.github.io/anymd/pricing?utm_source=github&utm_medium=readme)
+[Install](#install) · [Benchmarks](#benchmarks) · [Tools](#mcp-tools) · [CLI](#cli) · [Formats](#formats) · [Docs](https://anymd.sylphx.com/?utm_source=github&utm_medium=readme) · [Pro, US$29 once](https://anymd.sylphx.com/pricing?utm_source=github&utm_medium=readme&utm_content=nav)
 
 <!-- generated:formerly -->
-<sub>Formerly **pdf-reader-mcp**. [Migrating from pdf-reader-mcp](https://sylphxai.github.io/anymd/guide/migration)</sub>
+<sub>Formerly **pdf-reader-mcp**. [Migrating from pdf-reader-mcp](https://anymd.sylphx.com/guide/migration)</sub>
 <!-- /generated:formerly -->
 
-<img src="https://raw.githubusercontent.com/SylphxAI/anymd/main/docs/public/demo.gif" alt="Real terminal session: anymd converts a PDF page with its table, searches a folder, reads a spreadsheet, then Claude Code answers from the PDF through the anymd MCP server" width="820" />
+<img src="https://raw.githubusercontent.com/SylphxAI/anymd/main/apps/web/public/demo.gif" alt="Real terminal session: anymd converts a PDF page with its table, searches a folder, reads a spreadsheet, then Claude Code answers from the PDF through the anymd MCP server" width="820" />
 
 <sub>A real, unedited terminal recording (asciinema + agg, <a href="https://github.com/SylphxAI/anymd/tree/main/bench/demo">script</a>). The last command is Claude Code answering from the PDF through the anymd MCP server.</sub>
 
 </div>
 
 ```bash
-npx -y @sylphx/anymd setup              # add anymd to every MCP client on this machine
-npx -y @sylphx/anymd report.pdf > report.md   # or convert from the shell
+npx -y @sylphx/anymd setup                                    # add anymd to every MCP client on this machine
+npx -y @sylphx/anymd setup --client cursor,claude-code,codex  # or only the clients you name
+npx -y @sylphx/anymd report.pdf > report.md                   # or convert from the shell
 ```
+
+Also on Homebrew (`brew install sylphxai/tap/anymd`), crates.io (`cargo install anymd`) and Docker (`ghcr.io/sylphxai/anymd`). See [every install option](#install).
+
+<!-- The line below is generated by bench/leaderboard.py from bench/results/*.json. Do not edit it by hand. -->
+<!-- proof:start -->
+
+**Head to head on the same 38 documents** (AgentDocBench score · time for all 38 · output tokens):
+
+- [vs Docling](https://anymd.sylphx.com/vs/docling?utm_source=github&utm_medium=readme&utm_content=vs_docling): **96.4** vs 93.0 · **11.5 s** vs 2,432.4 s · **14% fewer tokens**
+- [vs Kreuzberg](https://anymd.sylphx.com/vs/kreuzberg?utm_source=github&utm_medium=readme&utm_content=vs_kreuzberg): **96.4** vs 81.7 · **11.5 s** vs 16.0 s · **19% fewer tokens**
+- [vs Unstructured](https://anymd.sylphx.com/vs/unstructured?utm_source=github&utm_medium=readme&utm_content=vs_unstructured): **96.4** vs 81.2 · **11.5 s** vs 346.5 s · **11% fewer tokens**
+- [vs MarkItDown](https://anymd.sylphx.com/vs/markitdown?utm_source=github&utm_medium=readme&utm_content=vs_markitdown): **96.4** vs 76.8 · **11.5 s** vs 75.6 s · **32% fewer tokens**
+
+<!-- proof:end -->
 
 ## Why anymd
 
@@ -104,6 +119,7 @@ npx -y @sylphx/anymd report.pdf > report.md   # or convert from the shell
 - **Lean on tokens.** Pages come back as Markdown with `<!-- page 3 -->` citation anchors, a small front-matter header, and compact tables. A token budget and a cursor keep large documents within your agent's context.
 - **Every format, one call.** One tool reads every format listed below. It also accepts web URLs and whole directories, and `search` looks across all of them.
 - **Local and private.** Nothing is uploaded. OCR uses installed local doc-VLM models or tesseract; transcripts use ffmpeg and bundled Qwen3-ASR. OCR setup and ASR model downloads require explicit opt-in.
+- **Evidence your agent can show (Pro).** [anymd Pro](#anymd-pro) checks a PDF quote against the page and area it cites, and returns the exact video frame behind a claim. US$29, one payment.
 
 ## Install
 
@@ -112,6 +128,8 @@ Add anymd to every MCP client on your machine (Claude Code, Codex, Cursor, VS Co
 ```bash
 npx -y @sylphx/anymd setup     # --dry-run to preview, --remove to undo
 ```
+
+To set up only some clients, name them: `--client cursor,claude-code,codex`. The other ids are `vscode`, `vscode-insiders`, `claude-desktop`, `windsurf` and `gemini`.
 
 Or add it by hand: every MCP client runs the same command, `npx -y @sylphx/anymd`. Node 18+ is the only requirement; npm installs the native binary for your platform.
 
@@ -194,8 +212,6 @@ Any client that speaks MCP over stdio: command `npx`, args `["-y", "@sylphx/anym
 npm install -g @sylphx/anymd     # or run it once with: npx -y @sylphx/anymd <file>
 ```
 
-Python wheels carry the same prebuilt binary and are on PyPI as `anymd` from the first release after publication.
-
 Use npm on Windows, macOS and Linux. On macOS and Linux, Homebrew is also available:
 
 ```bash
@@ -220,7 +236,7 @@ npm, pip and Docker ship a prebuilt binary, while `cargo install` compiles one o
 
 ## Benchmarks
 
-[AgentDocBench](https://sylphxai.github.io/anymd/guide/benchmarks) is an open benchmark for document → Markdown conversion for agents: license-clean documents in 12 categories (math papers, two-column papers, financial tables, forms, scans, CJK, slides, spreadsheets, Word, EPUB, HTML), scored on verbatim sentences, text F1, reading order, and table cells, with time and output tokens. Every tool runs on the same kind of GitHub-hosted runner (4 CPUs):
+[AgentDocBench](https://anymd.sylphx.com/guide/benchmarks) is an open benchmark for document → Markdown conversion for agents: license-clean documents in 12 categories (math papers, two-column papers, financial tables, forms, scans, CJK, slides, spreadsheets, Word, EPUB, HTML), scored on verbatim sentences, text F1, reading order, and table cells, with time and output tokens. Every tool runs on the same kind of GitHub-hosted runner (4 CPUs):
 
 <!-- headline:start -->
 
@@ -234,11 +250,11 @@ npm, pip and Docker ship a prebuilt binary, while `cargo install` compiles one o
 
 <!-- headline:end -->
 
-The generated leaderboard, per-category scores (including where anymd loses), and method are in the [benchmark guide](https://sylphxai.github.io/anymd/guide/benchmarks). The corpus, ground truth, adapters, and raw results are in [`bench/`](https://github.com/SylphxAI/anymd/tree/main/bench), and the [Benchmark workflow](https://github.com/SylphxAI/anymd/blob/main/.github/workflows/benchmark.yml) reruns everything; new tools can join with a single adapter file.
+The generated leaderboard, per-category scores (including where anymd loses), and method are in the [benchmark guide](https://anymd.sylphx.com/guide/benchmarks). [All comparisons](https://anymd.sylphx.com/vs/?utm_source=github&utm_medium=readme&utm_content=benchmarks) puts the seven tools side by side, and head-to-head pages compare anymd with [Docling](https://anymd.sylphx.com/vs/docling?utm_source=github&utm_medium=readme&utm_content=benchmarks), [Kreuzberg](https://anymd.sylphx.com/vs/kreuzberg?utm_source=github&utm_medium=readme&utm_content=benchmarks), [Marker](https://anymd.sylphx.com/vs/marker?utm_source=github&utm_medium=readme&utm_content=benchmarks), [MarkItDown](https://anymd.sylphx.com/vs/markitdown?utm_source=github&utm_medium=readme&utm_content=benchmarks), [pdftotext](https://anymd.sylphx.com/vs/pdftotext?utm_source=github&utm_medium=readme&utm_content=benchmarks) and [Unstructured](https://anymd.sylphx.com/vs/unstructured?utm_source=github&utm_medium=readme&utm_content=benchmarks). The corpus, ground truth, adapters, and raw results are in [`bench/`](https://github.com/SylphxAI/anymd/tree/main/bench), and the [Benchmark workflow](https://github.com/SylphxAI/anymd/blob/main/.github/workflows/benchmark.yml) reruns everything; new tools can join with a single adapter file.
 
 ### Image and video extraction
 
-[Image and video benchmarks](https://sylphxai.github.io/anymd/guide/benchmarks#image-and-video-extraction)
+[Image and video benchmarks](https://anymd.sylphx.com/guide/benchmarks#image-and-video-extraction)
 cover page-image OCR and embedded video subtitles separately:
 
 | Dataset | anymd | Reference alternative |
@@ -263,7 +279,7 @@ anymd exposes four tools.
 | **`outline`** | Navigate a heading tree, with node ids and unit/Markdown ranges | `source`, `format` (`json` · `tree`) |
 | **`read`** | Turn a file, URL, or folder into Markdown | `source`, `pages` (`"1-5,8"`), `max_tokens` (default 20000), `cursor`, `ocr`, `images` (`refs` · `none`), `revisions` (`markup` · `accept` · `reject`), `transcript`, `download_asr_model` |
 | **`search`** | Find text across files, folders, and URLs | `query`, `sources`, `mode` (`auto` · `literal` · `ranked`), `glob`, `max_results` |
-| **`inspect`** | Go deeper on a PDF | `operation`: `render_page`, `extract_regions`, `ocr_pages`, `structure` (JSON with geometry), `compare`, `inspect`, [`cite_check`](https://sylphxai.github.io/anymd/guide/cite-check) (quote and location support, [anymd Pro](https://sylphxai.github.io/anymd/pricing)) |
+| **`inspect`** | Go deeper on a PDF or video | `operation`: `render_page`, `extract_regions`, `ocr_pages`, `structure` (JSON with geometry), `compare`, `inspect`, [`cite_check`](https://anymd.sylphx.com/guide/cite-check) (quote and location support) and [`video_timeline`, `render_frame`](https://anymd.sylphx.com/guide/video-timeline) (video evidence), both [anymd Pro](https://anymd.sylphx.com/pricing?utm_source=github&utm_medium=readme&utm_content=tools) |
 
 A `read` answer looks like this:
 
@@ -340,18 +356,30 @@ For PDFs, anymd reads glyph positions rather than text runs. Glyphs are grouped 
 
 ## anymd Pro
 
-The anymd core is free and open source (MIT), and nothing that was free has moved to Pro. **anymd Pro** (current one-time price, from 8.4.0) adds exactly two things for agents that must show their evidence: video timelines with exact, hashed frames (`inspect` `video_timeline` and `render_frame`, and the `timeline` option of `read` and `outline`) and cite-check, which verifies a quote at a page and location in a PDF. Licences are checked offline; no account. Pro funds anymd's development. [Buy anymd Pro](https://sylphxai.github.io/anymd/pricing) for instant delivery after payment: copy your licence token from the checkout confirmation page, or [recover it](https://sylphxai.github.io/anymd/recover) through the product's recovery page. Buy from the terminal: `anymd pro buy` opens the checkout in your browser and turns the payment into a licence token on this machine, so there is nothing to copy.
+**One-time US$29 purchase. No subscription.** Pro adds two tools for agents that must show where an answer came from. The core stays free and MIT licensed, and nothing that was free has moved to Pro.
 
-## Local and hosted
+- **PDF `cite_check`.** Give it a quote and the page and area your agent cited. It answers whether the quote is there, is not there, or cannot be decided, using the text and its position on the page rather than an AI opinion, and returns the boxes on the page that support a match. [How cite-check works](https://anymd.sylphx.com/guide/cite-check)
+- **Video timelines and exact frames.** Scene changes, chapters and subtitle or transcript timings for up to 10 minutes per request (`inspect` `video_timeline`, and the `timeline` option of `read` and `outline`). `render_frame` returns the frame behind a citation with the requested time, the actual decoded timestamp and a SHA-256 hash of the image, so anyone can check which moment it shows. [How video timelines work](https://anymd.sylphx.com/guide/video-timeline)
 
-anymd has two modes, and only one of them runs on your machine:
+**[Get anymd Pro for US$29 →](https://anymd.sylphx.com/pricing?utm_source=github&utm_medium=readme&utm_content=pro_section)**
 
-- **Local (free, MIT, this repository).** The `anymd` binary, the MCP server, the CLI and the `anymd-core`, `anymd-pdf` and `anymd-formats` crates. It converts on your machine, uploads nothing, and needs no API key.
-- **Hosted ([Sylphx AI parse](https://sylphx.com/ai), metered).** The same crates, pinned at the published version and imported unchanged, serve document parsing for Sylphx AI callers that do not want a local runtime. The call is billed per page and needs a Sylphx AI account. This is the paid mode; there is no licence key and nothing in the local binary is gated by it.
+Sign in and pay securely in one of 16 currencies (tax included). Then run `anymd login` and use the same account in your browser to activate Pro on this machine. The Pro tools work offline after activation. If you bought Pro before account checkout, use [purchase recovery](https://anymd.sylphx.com/recover). Pro funds anymd's development.
 
-Sylphx AI parse is not a different parser and not a fork: the hosted service imports these crates, so a fix here reaches both modes and the two never drift into separate engines. Only the free local binary lives in this repository; the hosted service lives in the Sylphx platform.
+| | anymd | anymd Pro |
+|---|---|---|
+| Price | Free, MIT | US$29 once (16 currencies, tax included) |
+| Runs | On your machine | On your machine, offline after activation |
+| You get | `read`, `outline`, `search`, `inspect`, OCR, transcripts, MCP server and CLI | Everything in anymd, plus `cite_check` and video timelines with exact frames |
+| Start | `npx -y @sylphx/anymd setup` | [Buy Pro](https://anymd.sylphx.com/pricing?utm_source=github&utm_medium=readme&utm_content=plans), then run `anymd login` |
 
-For importers, the `anymd-core`, `anymd-pdf` and `anymd-formats` crate APIs are stable within a major version: no breaking change ships without a major version bump, so the service's pinned version keeps working and is moved forward deliberately, never forced by a patch or minor release.
+## Local core and Pro
+
+anymd runs on your machine in both tiers:
+
+- **Local core (free, MIT, this repository).** The `anymd` binary, the MCP server, the CLI and the `anymd-core`, `anymd-pdf` and `anymd-formats` crates. It converts on your machine, uploads nothing, and needs no API key.
+- **anymd Pro ([US$29 once](https://anymd.sylphx.com/pricing?utm_source=github&utm_medium=readme&utm_content=hosted), no subscription).** Unlocks deterministic PDF `cite_check` and SHA-256 verifiable video timelines and frame extraction in the same local binary. Sign in to buy, then activate with `anymd login`.
+
+For Rust importers, the `anymd-core`, `anymd-pdf` and `anymd-formats` crate APIs are stable within a major version: no breaking change ships without a major version bump.
 
 ## Security
 

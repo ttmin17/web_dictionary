@@ -18,7 +18,7 @@ status: active
 quality_percentile: 95
 selection_reason: quality_percentile
 first_seen: 2026-11-09
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: mcp-use/mcp-use
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 10979
-  last_commit: 2026-11-13T22:02:51Z
-  stars_delta_7d: 120
-  stars_growth_pct: 1.1
-  trending_score: 121.33
+  stars: 11004
+  last_commit: 2026-11-21T02:22:16Z
+  stars_delta_7d: 25
+  stars_growth_pct: 0.2
+  trending_score: 25.06
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 10814
     - 10848
     - 10859
     - 10979
+    - 11004
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,19 +44,20 @@ readme_source:
   repo: mcp-use/mcp-use
   path: skills/manufact-cloud/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:15:07.644Z
+  fetched_at: 2026-11-23T10:31:52.419Z
   truncated: false
 type: agent_skill
 skill:
   skill_name: manufact-cloud
   description: Deploy and manage MCP servers on Manufact Cloud with the mcp-use
     CLI, including authentication, projects, environments, deployments, domains,
-    organizations, publishing checks, and YAML alerts.
+    organizations, publishing checks, YAML alerts, and YAML eval suites.
   folder_path: skills/manufact-cloud
   extra_files:
     - references/alerts.md
     - references/cloud-commands.md
     - references/deployments.md
+    - references/evals.md
     - references/management.md
   pack_total_skills: 8
   is_pack_primary: false
@@ -140,6 +141,8 @@ Network failures and timeouts leave acceptance unknown; do not retry automatical
   [other Cloud commands](https://github.com/mcp-use/mcp-use/blob/main/skills/manufact-cloud/references/cloud-commands.md).
 - **Create or update alerts:** read [alert rules](https://github.com/mcp-use/mcp-use/blob/main/skills/manufact-cloud/references/alerts.md) for the
   dashboard YAML format, metric selection, and useful recovery conditions.
+- **Write, push, or run eval suites:** read [eval suites](https://github.com/mcp-use/mcp-use/blob/main/skills/manufact-cloud/references/evals.md)
+  for the YAML format, client selection, and CI usage.
 - **Analyze server usage, errors, latency, or clients:** use the bundled
   `manufact-analytics` skill for `analytics catalog` and read-only SQL queries.
 

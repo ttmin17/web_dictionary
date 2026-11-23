@@ -16,10 +16,10 @@ tags:
   - adobe-premiere-pro
   - adobe-premiere-pro-mcp
 status: active
-quality_percentile: 65
+quality_percentile: 70
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: hetpatel-11/Adobe_Premiere_Pro_MCP
@@ -27,17 +27,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 881
-  last_commit: 2026-11-02T23:20:08Z
-  stars_delta_7d: 46
-  stars_growth_pct: 5.5
-  trending_score: 48.53
+  stars: 926
+  last_commit: 2026-11-19T21:19:39Z
+  stars_delta_7d: 45
+  stars_growth_pct: 5.1
+  trending_score: 47.3
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 758
     - 819
     - 835
     - 881
+    - 926
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: hetpatel-11/Adobe_Premiere_Pro_MCP
   path: skills/premiere-pro-mcp/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:15:34.926Z
+  fetched_at: 2026-11-23T10:32:21.910Z
   truncated: false
 type: agent_skill
 skill:

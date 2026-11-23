@@ -5,8 +5,8 @@ tagline: 小说发布准备：调用即生成并保存发布资料，缺失字�
   2 万字、准备上架时也适用。当前适配番茄长篇与短故事（短故事无需简介）
 summary: "- 每次调用必须交付资料。
   不得只提问、列计划或因缺项结束本轮。先保存可逐步完善的资料，再补问；所有未获取或未确认的填写值留空。平台未适配、书目录不明、封面未就绪都不豁免生成。回复前\
-  确认文件存在且可读并给出路径；写入失败或无写入能力时，在回复中完整输出资料并说明未落盘。 - 只有作者确认的才是定稿。
-  每个字段标一种状态：已确认（作者明确指定或接受）、建议（从作品材料推导或新拟）、待确认（缺失、含糊、矛盾）、待平台核实（平台规则不明..."
+  确认文件存在且可读并给出路径；写入失败或无写入能力时，在回复中完整输出资料并说明未能保存到文件。 - 只有作者确认的才是定稿。
+  每个字段标一种状态：已确认（作者明确指定或接受）、建议（从作品材料推导或新拟）、待确认（缺失、含糊、矛盾）、待平台核实（平台..."
 categories:
   - productivity-ops
 tags:
@@ -18,7 +18,7 @@ status: active
 quality_percentile: 79
 selection_reason: quality_percentile
 first_seen: 2026-11-02
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: zenstory-ai/oh-story-claudecode
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 8649
-  last_commit: 2026-11-13T06:27:00Z
-  stars_delta_7d: 201
-  stars_growth_pct: 2.4
-  trending_score: 205.78
+  stars: 8845
+  last_commit: 2026-11-22T17:16:23Z
+  stars_delta_7d: 196
+  stars_growth_pct: 2.3
+  trending_score: 200.44
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 8006
     - 8324
     - 8448
     - 8649
+    - 8845
 language: zh
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: zenstory-ai/oh-story-claudecode
   path: skills/story-publish/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:16:33.368Z
+  fetched_at: 2026-11-23T10:33:08.987Z
   truncated: false
 type: agent_skill
 skill:
@@ -58,7 +58,7 @@ skill:
     - references/fanqie-reading-male.md
     - references/fanqie-short.md
     - references/fanqie.md
-    - scripts/check-publish-format.py
+    - scripts/check-publish-format.js
   pack_total_skills: 14
   is_pack_primary: false
   clients:
@@ -73,7 +73,7 @@ skill:
 
 ## 原则
 
-- **每次调用必须交付资料。** 不得只提问、列计划或因缺项结束本轮。先保存可逐步完善的资料，再补问；所有未获取或未确认的填写值留空。平台未适配、书目录不明、封面未就绪都不豁免生成。回复前确认文件存在且可读并给出路径；写入失败或无写入能力时，在回复中完整输出资料并说明未落盘。
+- **每次调用必须交付资料。** 不得只提问、列计划或因缺项结束本轮。先保存可逐步完善的资料，再补问；所有未获取或未确认的填写值留空。平台未适配、书目录不明、封面未就绪都不豁免生成。回复前确认文件存在且可读并给出路径；写入失败或无写入能力时，在回复中完整输出资料并说明未能保存到文件。
 - **只有作者确认的才是定稿。** 每个字段标一种状态：`已确认`（作者明确指定或接受）、`建议`（从作品材料推导或新拟）、`待确认`（缺失、含糊、矛盾）、`待平台核实`（平台规则不明或与界面不符）。沉默不算确认；作者接受整套候选方案，算确认其中列出的每一项。作者给的故事简介、大纲是素材，不自动当成平台“作品简介”。
 - **作者已定的值不擅自改。** 书名、简介、笔名有问题时指出并给建议，保留原值。
 - **平台候选只取自本 skill 的平台参考文件。** 不凭记忆，不从扫榜、拆文、选题材料里挪用，平台之间不共享。没有故事事实时先留空、保存后补问，不编人物、情节或卖点。
@@ -169,4 +169,4 @@ skill:
 
 ## 格式检查
 
-保存后依次探测 `python3`、`python`、`py`，运行本 skill 根目录下的 `scripts/check-publish-format.py <发布资料文件>`。脚本只读：FAIL 是文件不合契约，或填了平台没有的选项和标签，要修正后重跑；WARN 是已确认的值可能被平台拒收（如书名、长度），转告作者，不替作者改。环境不能运行脚本时，重读文件逐项核对，并告诉作者没跑自动检查。
+保存后使用 Node.js 运行本 skill 根目录下的 `node scripts/check-publish-format.js <发布资料文件>`。脚本只读：FAIL 是文件不合契约，或填了平台没有的选项和标签，要修正后重跑；WARN 是已确认的值可能被平台拒收（如书名、长度），转告作者，不替作者改。环境不能运行脚本时，重读文件逐项核对，并告诉作者没跑自动检查。

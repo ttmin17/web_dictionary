@@ -12,29 +12,29 @@ tags:
   - codex
   - guide
 status: active
-quality_percentile: 61
+quality_percentile: 55
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: AlephAITech/WorkBuddyGuide
   official_vendor: false
   license: MIT
 signals:
-  stars: 3822
+  stars: 3868
   last_commit: 2026-11-15T10:26:08Z
-  stars_delta_7d: 41
-  stars_growth_pct: 1.1
-  trending_score: 41.44
-  rank_current: 89
-  rank_delta: -23
+  stars_delta_7d: 46
+  stars_growth_pct: 1.2
+  trending_score: 46.55
+  rank_current: 85
+  rank_delta: 4
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3610
     - 3747
     - 3781
     - 3822
+    - 3868
 language: zh
 needs_keys: false
 prerequisites:
@@ -43,7 +43,7 @@ readme_source:
   repo: AlephAITech/WorkBuddyGuide
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:16:34.127Z
+  fetched_at: 2026-11-23T10:33:16.547Z
   truncated: false
 type: agent_tool
 tool:

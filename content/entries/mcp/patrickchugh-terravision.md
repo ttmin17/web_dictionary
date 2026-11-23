@@ -17,26 +17,26 @@ status: active
 quality_percentile: 56
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: patrickchugh/terravision
   official_vendor: false
   license: AGPL-3.0
 signals:
-  stars: 1691
-  last_commit: 2026-11-12T23:06:35Z
-  stars_delta_7d: 13
-  stars_growth_pct: 0.8
-  trending_score: 13.1
-  rank_current: 82
-  rank_delta: -10
+  stars: 1698
+  last_commit: 2026-11-20T09:51:42Z
+  stars_delta_7d: 7
+  stars_growth_pct: 0.4
+  trending_score: 7.03
+  rank_current: 93
+  rank_delta: -11
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1662
     - 1670
     - 1678
     - 1691
+    - 1698
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: patrickchugh/terravision
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:16:14.859Z
+  fetched_at: 2026-11-23T10:32:57.088Z
   truncated: false
 type: mcp_server
 launch:

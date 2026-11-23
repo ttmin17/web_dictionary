@@ -12,29 +12,29 @@ tags:
   - daw
   - generative-ai
 status: active
-quality_percentile: 44
+quality_percentile: 40
 selection_reason: quality_percentile
 first_seen: 2025-03-19T17:00:09
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: ahujasid/ableton-mcp
   official_vendor: false
   license: MIT
 signals:
-  stars: 3393
+  stars: 3431
   last_commit: 2026-09-22T10:37:13Z
-  stars_delta_7d: 67
-  stars_growth_pct: 2
-  trending_score: 68.35
-  rank_current: 34
-  rank_delta: 6
+  stars_delta_7d: 38
+  stars_growth_pct: 1.1
+  trending_score: 38.43
+  rank_current: 52
+  rank_delta: -18
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3247
     - 3302
     - 3326
     - 3393
+    - 3431
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: ahujasid/ableton-mcp
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:15:24.890Z
+  fetched_at: 2026-11-23T10:32:10.629Z
   truncated: false
 type: mcp_server
 launch:

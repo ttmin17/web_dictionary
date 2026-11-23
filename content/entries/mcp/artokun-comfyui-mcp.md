@@ -15,29 +15,29 @@ tags:
   - claude-code
   - claude-plugin
 status: active
-quality_percentile: 58
+quality_percentile: 64
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: artokun/comfyui-mcp
   official_vendor: false
   license: MIT
 signals:
-  stars: 929
-  last_commit: 2026-11-09T09:32:15Z
-  stars_delta_7d: 26
-  stars_growth_pct: 2.9
-  trending_score: 26.75
-  rank_current: 60
-  rank_delta: 7
+  stars: 950
+  last_commit: 2026-11-23T09:28:56Z
+  stars_delta_7d: 21
+  stars_growth_pct: 2.3
+  trending_score: 21.47
+  rank_current: 64
+  rank_delta: -4
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 863
     - 893
     - 903
     - 929
+    - 950
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: artokun/comfyui-mcp
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:15:34.331Z
+  fetched_at: 2026-11-23T10:32:21.427Z
   truncated: false
 type: mcp_server
 launch:
@@ -76,7 +76,7 @@ launch:
 **The local-first, agent-native control plane for [ComfyUI](https://github.com/comfyanonymous/ComfyUI).** An MCP server plus a live sidebar agent that generates images, video and audio, authors and runs workflows, manages models and custom nodes, and **edits your live ComfyUI graph in natural language**. Bring whatever model you have: **Claude or ChatGPT on your subscription, Gemini on your Google login, a free local model via Ollama (fully offline), or any hosted model over one API key** (DeepSeek, GLM, MiMo, Kimi, GPT, Claude via OpenRouter). The tools and the panel are the same on every tier, and the built-in [LLM Arena](https://comfyui-mcp.artokun.io/docs/arena) scores each model on real ComfyUI tasks so you know what yours can do. One config targets local installs, LAN, VPS, or Comfy Cloud.
 
 [![npm version](https://img.shields.io/npm/v/comfyui-mcp)](https://www.npmjs.com/package/comfyui-mcp)
-[![Node.js](https://img.shields.io/badge/node-%3E%3D22.0.0-brightgreen)](https://nodejs.org)
+[![Node.js](https://img.shields.io/badge/node-22.14%2B%20(22.x)%20or%2024%2B-brightgreen)](https://nodejs.org)
 [![License](https://img.shields.io/npm/l/comfyui-mcp)](https://raw.githubusercontent.com/artokun/comfyui-mcp/main/LICENSE)
 [![Documentation](https://img.shields.io/badge/docs-comfyui--mcp.artokun.io-2563EB?logo=readthedocs&logoColor=white)](https://comfyui-mcp.artokun.io/docs)
 
@@ -796,7 +796,7 @@ All communication with the MCP client (Claude Code) happens over stdio using the
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org) >= 22.0.0
+- [Node.js](https://nodejs.org) 22.14 or later in the 22.x line, or 24+. The native SQLite dependency requires Node-API 10; earlier Node 22 releases and Node 23 are not supported.
 - [ComfyUI](https://github.com/comfyanonymous/ComfyUI) running locally
 
 ### Setup

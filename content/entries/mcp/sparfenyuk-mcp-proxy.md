@@ -11,29 +11,29 @@ tags:
   - sse
   - streamable-http
 status: active
-quality_percentile: 72
+quality_percentile: 65
 selection_reason: quality_percentile
 first_seen: 2024-12-26T20:31:54
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-23T10:34:45.896Z
 source:
   kind: github_repo
   repo: sparfenyuk/mcp-proxy
   official_vendor: false
   license: MIT
 signals:
-  stars: 2827
-  last_commit: 2026-11-15T18:16:51Z
-  stars_delta_7d: 8
+  stars: 2836
+  last_commit: 2026-11-16T21:05:25Z
+  stars_delta_7d: 9
   stars_growth_pct: 0.3
-  trending_score: 8.02
-  rank_current: 97
-  rank_delta: -12
+  trending_score: 9.03
+  rank_current: 85
+  rank_delta: 12
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 2806
     - 2814
     - 2819
     - 2827
+    - 2836
 language: en
 needs_keys: false
 prerequisites:
@@ -43,7 +43,7 @@ readme_source:
   repo: sparfenyuk/mcp-proxy
   path: README.md
   branch: main
-  fetched_at: 2026-11-16T09:15:16.668Z
+  fetched_at: 2026-11-23T10:32:00.938Z
   truncated: false
 type: mcp_server
 launch:
