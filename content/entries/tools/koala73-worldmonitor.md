@@ -15,29 +15,29 @@ tags:
   - geopolitics
   - monitoring
 status: active
-quality_percentile: 97
+quality_percentile: 96
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: koala73/worldmonitor
   official_vendor: false
   license: AGPL-3.0
 signals:
-  stars: 91090
-  last_commit: 2026-11-23T10:24:40Z
-  stars_delta_7d: 360
-  stars_growth_pct: 0.4
-  trending_score: 361.43
-  rank_current: 17
-  rank_delta: 3
+  stars: 91349
+  last_commit: 2026-11-30T11:00:36Z
+  stars_delta_7d: 259
+  stars_growth_pct: 0.3
+  trending_score: 259.74
+  rank_current: 25
+  rank_delta: -8
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 90185
     - 90401
     - 90730
     - 91090
+    - 91349
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: koala73/worldmonitor
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:31:40.663Z
+  fetched_at: 2026-11-30T11:20:12.483Z
   truncated: false
 type: agent_tool
 tool:
@@ -218,7 +218,7 @@ World Monitor is built for agents and scripts as well as browsers:
 
 - **MCP server** — `https://worldmonitor.app/mcp` (Streamable HTTP). Public `tools/list`; `tools/call` authenticates with a `X-WorldMonitor-Key` header or OAuth.
   The server also publishes its Agent Skills through the draft `io.modelcontextprotocol/skills` extension (`skills/list`, `skills/get`, and `skill://…` resource reads).
-- **Google Antigravity and Gemini listing preparation** — install the bundled Antigravity plugin (`.antigravity-plugin/plugin.json` + `mcp_config.json`) with `agy plugin install ./worldmonitor`. Gemini custom apps and Connected Apps sign in through Google's OAuth callbacks. See [Gemini and Antigravity](https://www.worldmonitor.app/docs/gemini-antigravity).
+- **Google Antigravity and Gemini listing preparation** — install the standalone Antigravity plugin with `agy plugin install https://github.com/koala73/worldmonitor/tree/main/antigravity-plugin`. Gemini custom apps and Connected Apps sign in through Google's OAuth callbacks. See [Gemini and Antigravity](https://www.worldmonitor.app/docs/gemini-antigravity).
 - **REST API** — base `https://api.worldmonitor.app`, described by the [OpenAPI spec](https://worldmonitor.app/openapi.yaml).
 - **CLI** — the official [`worldmonitor`](https://www.npmjs.com/package/worldmonitor) npm package (source in [`cli/`](https://github.com/koala73/worldmonitor/blob/main/cli/)). Run it with no arguments in a terminal for the [terminal dashboard](https://www.worldmonitor.app/docs/cli-dashboard):
 

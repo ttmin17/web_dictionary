@@ -12,26 +12,26 @@ status: active
 quality_percentile: 99
 selection_reason: official_vendor
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: modelcontextprotocol/python-sdk
   official_vendor: true
   license: MIT
 signals:
-  stars: 24947
+  stars: 25012
   last_commit: 2026-11-17T09:38:48Z
-  stars_delta_7d: 77
+  stars_delta_7d: 65
   stars_growth_pct: 0.3
-  trending_score: 77.24
-  rank_current: 63
-  rank_delta: 11
+  trending_score: 65.17
+  rank_current: 69
+  rank_delta: -6
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 24770
     - 24804
     - 24870
     - 24947
+    - 25012
 language: en
 needs_keys: false
 prerequisites:
@@ -40,7 +40,7 @@ readme_source:
   repo: modelcontextprotocol/python-sdk
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:31:41.457Z
+  fetched_at: 2026-11-30T11:20:13.146Z
   truncated: false
 type: agent_tool
 tool:

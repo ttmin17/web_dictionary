@@ -18,7 +18,7 @@ status: active
 quality_percentile: 85
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: EvoMap/evolver
@@ -26,19 +26,19 @@ source:
   official_vendor: false
   license: GPL-3.0
 signals:
-  stars: 8749
-  last_commit: 2026-11-21T16:26:22Z
+  stars: 8753
+  last_commit: 2026-11-29T14:50:44Z
   stars_delta_7d: 4
   stars_growth_pct: 0
   trending_score: 4
-  rank_current: 132
-  rank_delta: -3
+  rank_current: 134
+  rank_delta: -2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 8722
     - 8734
     - 8745
     - 8749
+    - 8753
 language: en
 needs_keys: false
 prerequisites: []
@@ -46,7 +46,7 @@ readme_source:
   repo: EvoMap/evolver
   path: SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:34:23.299Z
+  fetched_at: 2026-11-30T11:22:22.513Z
   truncated: false
 type: agent_skill
 skill:

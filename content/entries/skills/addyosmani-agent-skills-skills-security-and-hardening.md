@@ -18,7 +18,7 @@ status: active
 quality_percentile: 70
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: addyosmani/agent-skills
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 119887
-  last_commit: 2026-11-18T20:06:38Z
-  stars_delta_7d: 1796
-  stars_growth_pct: 1.5
-  trending_score: 1823.31
+  stars: 121489
+  last_commit: 2026-11-24T07:11:17Z
+  stars_delta_7d: 1602
+  stars_growth_pct: 1.3
+  trending_score: 1623.41
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 113397
     - 114287
     - 118091
     - 119887
+    - 121489
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: addyosmani/agent-skills
   path: skills/security-and-hardening/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:32:30.626Z
+  fetched_at: 2026-11-30T11:21:00.445Z
   truncated: false
 type: agent_skill
 skill:
@@ -61,6 +61,7 @@ skill:
   folder_path: skills/security-and-hardening
   extra_files:
     - references/hardening-patterns.md
+    - references/shared/security-checklist.md
   pack_total_skills: 25
   is_pack_primary: false
   clients:
@@ -182,7 +183,7 @@ Pattern: [SSRF](https://github.com/addyosmani/agent-skills/blob/main/skills/secu
 
 A delete, move, or overwrite is only as safe as the value naming its target, and trust follows who *wrote* that value, not which channel delivered it: another process's command line is as attacker-controlled as a form field. A shape check proves well-formedness, not authorization. Before the call, require all three: the resolved target (symlinks resolved) sits under an **allowlisted root**; it is at least one level **below** that root; and it carries **ownership evidence read before the operation**. On refusal, log the rejected target and stop; never fall back to a broader default path.
 
-Why the check is weaker than it reads (marker self-attestation, check/use races): [Destructive paths](https://github.com/addyosmani/agent-skills/blob/main/skills/security-and-hardening/references/hardening-patterns.md#destructive-operations-on-derived-paths). Worked code: `../../references/security-checklist.md`.
+Why the check is weaker than it reads (marker self-attestation, check/use races): [Destructive paths](https://github.com/addyosmani/agent-skills/blob/main/skills/security-and-hardening/references/hardening-patterns.md#destructive-operations-on-derived-paths). Worked code: `references/shared/security-checklist.md`.
 
 ### Rate limiting
 
@@ -203,7 +204,7 @@ Pattern: [Secrets management](https://github.com/addyosmani/agent-skills/blob/ma
 3. **Run the native audit against the committed lockfile before every release.** Triage critical/high by **reachability** (runtime, build, test, deploy paths) and fix availability. Never apply forced remediation (`npm audit fix --force` or equivalent) automatically, since forced fixes may cross declared dependency ranges; preview, read changelogs, test each upgrade. Document every deferral with a reason and a review date.
 4. **Audits only match known advisories.** They do not catch a newly malicious or typosquatted package (`cross-env` vs `crossenv`). Review new dependencies, lockfile diffs, and script-policy changes together: ownership, maintenance, release age, provenance, transitive graph. Verify registry signatures where supported (`npm audit signatures`, `pnpm audit signatures`) and treat their absence as a signal to investigate, not automatic proof of compromise (A03:2025, LLM03).
 
-Triage decision tree: [Dependency audit triage](https://github.com/addyosmani/agent-skills/blob/main/skills/security-and-hardening/references/hardening-patterns.md#dependency-audit-triage). Manager matrix and install-script gate: `../../references/security-checklist.md`.
+Triage decision tree: [Dependency audit triage](https://github.com/addyosmani/agent-skills/blob/main/skills/security-and-hardening/references/hardening-patterns.md#dependency-audit-triage). Manager matrix and install-script gate: `references/shared/security-checklist.md`.
 
 ### Personal data and privacy
 
@@ -229,7 +230,7 @@ Pattern: [LLM output handling](https://github.com/addyosmani/agent-skills/blob/m
 
 ## Review Checklist
 
-Before sign-off, walk `../../references/security-checklist.md`: it covers authentication, authorization, input, data protection and privacy, headers and CORS, dependencies and supply chain, AI/LLM, and error handling, plus the OWASP quick-reference tables.
+Before sign-off, walk `references/shared/security-checklist.md`: it covers authentication, authorization, input, data protection and privacy, headers and CORS, dependencies and supply chain, AI/LLM, and error handling, plus the OWASP quick-reference tables.
 
 ## Common Rationalizations
 

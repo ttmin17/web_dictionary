@@ -15,10 +15,10 @@ tags:
   - ai-pentesting
   - autonomous-agents
 status: active
-quality_percentile: 93
+quality_percentile: 95
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: samugit83/redamon
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 3473
-  last_commit: 2026-11-19T19:03:15Z
-  stars_delta_7d: 62
-  stars_growth_pct: 1.8
-  trending_score: 63.13
+  stars: 3545
+  last_commit: 2026-11-29T19:34:20Z
+  stars_delta_7d: 72
+  stars_growth_pct: 2.1
+  trending_score: 73.49
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3298
     - 3340
     - 3411
     - 3473
+    - 3545
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: samugit83/redamon
   path: skills/graph-db-writes/SKILL.md
   branch: master
-  fetched_at: 2026-11-23T10:34:22.961Z
+  fetched_at: 2026-11-30T11:22:17.859Z
   truncated: false
 type: agent_skill
 skill:
@@ -59,10 +59,11 @@ skill:
     adds a node, relationship or property; adding a new node label to the graph;
     editing the restore of an import or version (webapp/src/lib/graphRestore.ts)
     or the re-tenant of an ownership transfer
-    (graph_db/mixins/tenancy_mixin.py).
+    (graph_db/mixins/tenancy_mixin.py); editing the agent's own findings
+    (graph_db/agent_vulnerability.py).
   folder_path: skills/graph-db-writes
   extra_files: []
-  pack_total_skills: 20
+  pack_total_skills: 22
   is_pack_primary: false
   clients:
     - claude-code
@@ -175,6 +176,27 @@ graph-write rules it depends on.
   `Subdomain {is_scan_root: true}`, never a Domain; only
   `update_graph_from_domain_discovery`, `update_graph_from_ip_recon` and
   `ensure_root_domains` may MERGE a Domain (`tests/test_no_stray_domain_merge.py`).
+- **NEVER create, MERGE or re-parent a `Vulnerability {source: 'agent'}` outside
+  [graph_db/agent_vulnerability.py](https://github.com/samugit83/redamon/blob/master/skills/graph-db-writes/../../graph_db/agent_vulnerability.py)** (`promote`,
+  `reanchor`; the backfill reuses `promote`). Its id comes from the finding's key, never a
+  cited id; it lands only on a recon node the project holds (the agent creates none); it keeps
+  exactly one `HAS_VULNERABILITY` parent and at most one `FOUND_AT` / `AFFECTS_PARAMETER`
+  (the report joins on them: a second prints the row twice); `promote` MERGEs, locks
+  (`SET v._agent_lock = true REMOVE v._agent_lock`), then reads, and `reanchor` locks
+  before it reads. `agent` is in
+  `NON_RECON_SOURCES` ([schema.py](https://github.com/samugit83/redamon/blob/master/skills/graph-db-writes/../../graph_db/schema.py)), so recon's clears and prune
+  spare it. The other writers touch only their part:
+
+  | Writer | May |
+  | --- | --- |
+  | session delete ([sessionDelete.ts](https://github.com/samugit83/redamon/blob/master/skills/graph-db-writes/../../webapp/src/lib/agentVulnerabilities/sessionDelete.ts)) | `DETACH DELETE` the ones only that chat evidences and no person touched, after the chain's `_agent_lock` and each node's `_prune_lock` |
+  | import restore and activation ([graphRestore.ts](https://github.com/samugit83/redamon/blob/master/skills/graph-db-writes/../../webapp/src/lib/graphRestore.ts)) | MERGE an imported one on its key plus tenant; an activation's clear keeps them (`AGENT_FINDING_PREDICATE`, [scanSnapshot.ts](https://github.com/samugit83/redamon/blob/master/skills/graph-db-writes/../../webapp/src/lib/scanSnapshot.ts)); both call `reanchor` after |
+  | triage ([triage_mixin.py](https://github.com/samugit83/redamon/blob/master/skills/graph-db-writes/../../graph_db/mixins/recon/triage_mixin.py)) | its `triage_*` layers, never `updated_at` or an `agent_*` property |
+  | mutes (a person's, MCP, Multi mute, rules) | `:Muted` and its `muted_*` stamp; MCP, Multi and rule mutes refuse a demonstrated one |
+  | re-tenant ([tenancy_mixin.py](https://github.com/samugit83/redamon/blob/master/skills/graph-db-writes/../../graph_db/mixins/tenancy_mixin.py)) | `user_id` only |
+
+  A new path that deletes or rebuilds the assets it hangs off calls `reanchor` afterwards, as
+  recon, triage start and the Graph page's node delete do.
 - **NEVER write an unscoped `MATCH` for an entity node.** Uniqueness is the
   `(id, user_id, project_id)` triple, so a natural id is NOT unique across the
   database and `MATCH (n {id: $id})` can read or write another project's node.

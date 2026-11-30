@@ -11,10 +11,10 @@ tags:
   - autonomous-pentest
   - c2
 status: active
-quality_percentile: 77
+quality_percentile: 82
 selection_reason: quality_percentile
 first_seen: 2026-11-23
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: chu0119/Pojun
@@ -22,14 +22,15 @@ source:
   official_vendor: false
   license: AGPL-3.0
 signals:
-  stars: 464
-  last_commit: 2026-11-23T09:04:01Z
-  stars_delta_7d: 73
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 618
+  last_commit: 2026-11-29T03:03:18Z
+  stars_delta_7d: 154
+  stars_growth_pct: 33.2
+  trending_score: 205.11
+  velocity_source: snapshot_delta
   sparkline_4w:
     - 464
+    - 618
 language: zh
 needs_keys: false
 prerequisites: []
@@ -37,7 +38,7 @@ readme_source:
   repo: chu0119/Pojun
   path: skills/zero-day-research/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:34:29.957Z
+  fetched_at: 2026-11-30T11:22:22.291Z
   truncated: false
 type: agent_skill
 skill:
@@ -45,7 +46,7 @@ skill:
   description: 要做补丁差分、堆栈/错误分析、协议 fuzz 或从行为异常推到 0day 时调用——假设驱动的研究路径、补丁比对方法、最小复现与影响面扩大。
   folder_path: skills/zero-day-research
   extra_files: []
-  pack_total_skills: 23
+  pack_total_skills: 25
   is_pack_primary: false
   clients:
     - claude-code

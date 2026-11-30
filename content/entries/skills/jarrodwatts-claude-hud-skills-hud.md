@@ -12,10 +12,10 @@ tags:
   - claude-code
   - cli
 status: active
-quality_percentile: 57
+quality_percentile: 58
 selection_reason: quality_percentile
 first_seen: 2026-11-02
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: jarrodwatts/claude-hud
@@ -23,16 +23,18 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 29293
-  last_commit: 2026-11-20T11:25:15Z
-  stars_delta_7d: 609
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 29330
+  last_commit: 2026-11-30T00:46:56Z
+  stars_delta_7d: 37
+  stars_growth_pct: 0.1
+  trending_score: 37.05
+  rank_current: 107
+  rank_delta: null
+  velocity_source: snapshot_delta
   sparkline_4w:
-    - 29115
     - 29137
     - 29293
+    - 29330
 language: en
 needs_keys: false
 prerequisites: []
@@ -40,7 +42,7 @@ readme_source:
   repo: jarrodwatts/claude-hud
   path: skills/hud/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:32:41.705Z
+  fetched_at: 2026-11-30T11:21:11.988Z
   truncated: false
 type: agent_skill
 skill:

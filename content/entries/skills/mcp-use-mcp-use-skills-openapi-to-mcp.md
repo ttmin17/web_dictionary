@@ -13,10 +13,10 @@ tags:
   - apps-sdk
   - chatgpt
 status: active
-quality_percentile: 95
+quality_percentile: 94
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: mcp-use/mcp-use
@@ -24,17 +24,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 11004
-  last_commit: 2026-11-21T02:22:16Z
-  stars_delta_7d: 25
-  stars_growth_pct: 0.2
-  trending_score: 25.06
+  stars: 11018
+  last_commit: 2026-11-28T00:28:59Z
+  stars_delta_7d: 14
+  stars_growth_pct: 0.1
+  trending_score: 14.02
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 10848
     - 10859
     - 10979
     - 11004
+    - 11018
 language: en
 needs_keys: false
 prerequisites: []
@@ -42,7 +42,7 @@ readme_source:
   repo: mcp-use/mcp-use
   path: skills/openapi-to-mcp/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:31:52.420Z
+  fetched_at: 2026-11-30T11:20:21.807Z
   truncated: false
 type: agent_skill
 skill:

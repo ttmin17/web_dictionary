@@ -13,29 +13,29 @@ tags:
   - ai-agent
   - ai-assistant
 status: active
-quality_percentile: 65
+quality_percentile: 66
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: ShenSeanChen/waku-agent
   official_vendor: false
   license: MIT
 signals:
-  stars: 2250
-  last_commit: 2026-11-23T06:47:48Z
-  stars_delta_7d: 72
-  stars_growth_pct: 3.3
-  trending_score: 74.38
-  rank_current: 64
-  rank_delta: 35
+  stars: 2306
+  last_commit: 2026-11-30T02:35:04Z
+  stars_delta_7d: 56
+  stars_growth_pct: 2.5
+  trending_score: 57.39
+  rank_current: 76
+  rank_delta: -12
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 2135
     - 2152
     - 2178
     - 2250
+    - 2306
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: ShenSeanChen/waku-agent
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:34:30.953Z
+  fetched_at: 2026-11-30T11:22:27.530Z
   truncated: false
 type: agent_tool
 tool:

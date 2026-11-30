@@ -15,7 +15,7 @@ status: active
 quality_percentile: 79
 selection_reason: quality_percentile
 first_seen: 2026-11-02
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: makecindy/cindy
@@ -23,17 +23,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 10460
-  last_commit: 2026-11-23T10:26:17Z
-  stars_delta_7d: 256
-  stars_growth_pct: 2.5
-  trending_score: 262.42
+  stars: 10827
+  last_commit: 2026-11-30T11:15:56Z
+  stars_delta_7d: 367
+  stars_growth_pct: 3.5
+  trending_score: 379.88
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 9318
     - 9577
     - 10204
     - 10460
+    - 10827
 language: zh
 needs_keys: false
 prerequisites: []
@@ -41,7 +41,7 @@ readme_source:
   repo: makecindy/cindy
   path: apps/desktop/resources/bot-packages/sable-game-art/0.5.2/skills/sable-game-art-evidence/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:32:56.717Z
+  fetched_at: 2026-11-30T11:21:30.568Z
   truncated: false
 type: agent_skill
 skill:

@@ -19,7 +19,7 @@ status: active
 quality_percentile: 70
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: addyosmani/agent-skills
@@ -27,17 +27,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 119887
-  last_commit: 2026-11-18T20:06:38Z
-  stars_delta_7d: 1796
-  stars_growth_pct: 1.5
-  trending_score: 1823.31
+  stars: 121489
+  last_commit: 2026-11-24T07:11:17Z
+  stars_delta_7d: 1602
+  stars_growth_pct: 1.3
+  trending_score: 1623.41
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 113397
     - 114287
     - 118091
     - 119887
+    - 121489
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: addyosmani/agent-skills
   path: skills/shipping-and-launch/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:32:30.626Z
+  fetched_at: 2026-11-30T11:21:00.446Z
   truncated: false
 type: agent_skill
 skill:
@@ -55,7 +55,11 @@ skill:
     when you need a pre-launch checklist, when setting up monitoring, when
     planning a staged rollout, or when you need a rollback strategy.
   folder_path: skills/shipping-and-launch
-  extra_files: []
+  extra_files:
+    - references/shared/accessibility-checklist.md
+    - references/shared/definition-of-done.md
+    - references/shared/performance-checklist.md
+    - references/shared/security-checklist.md
   pack_total_skills: 25
   is_pack_primary: false
   clients:
@@ -345,10 +349,10 @@ Every deployment needs a rollback plan before it happens:
 ```
 ## See Also
 
-- For the project-wide Definition of Done that every change must clear before this checklist, see `../../references/definition-of-done.md`
-- For security pre-launch checks, see `../../references/security-checklist.md`
-- For performance pre-launch checklist, see `../../references/performance-checklist.md`
-- For accessibility verification before launch, see `../../references/accessibility-checklist.md`
+- For the project-wide Definition of Done that every change must clear before this checklist, see `references/shared/definition-of-done.md`
+- For security pre-launch checks, see `references/shared/security-checklist.md`
+- For performance pre-launch checklist, see `references/shared/performance-checklist.md`
+- For accessibility verification before launch, see `references/shared/accessibility-checklist.md`
 - For the alerting rules and SLO-tied thresholds, see `observability-and-instrumentation`
 
 ## Common Rationalizations

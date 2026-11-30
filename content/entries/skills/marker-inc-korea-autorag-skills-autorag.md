@@ -18,7 +18,7 @@ status: active
 quality_percentile: 81
 selection_reason: quality_percentile
 first_seen: 2026-11-16
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: Marker-Inc-Korea/AutoRAG
@@ -26,15 +26,16 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 6239
-  last_commit: 2026-11-23T09:54:37Z
-  stars_delta_7d: 365
-  stars_growth_pct: 6.2
-  trending_score: 387.68
+  stars: 6177
+  last_commit: 2026-11-30T09:28:24Z
+  stars_delta_7d: 0
+  stars_growth_pct: 0
+  trending_score: 0
   velocity_source: snapshot_delta
   sparkline_4w:
     - 5874
     - 6239
+    - 6177
 language: en
 needs_keys: false
 prerequisites: []
@@ -42,7 +43,7 @@ readme_source:
   repo: Marker-Inc-Korea/AutoRAG
   path: skills/autorag/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:31:54.639Z
+  fetched_at: 2026-11-30T11:20:27.504Z
   truncated: false
 type: agent_skill
 skill:
@@ -77,8 +78,7 @@ Indexing and refresh read source documents and write only under the configured
 workspace `.autorag/` directory and Jikji's central store (`<OS data dir>/jikji/`,
 plus a `.jikji_agent_map.md` guide in each indexed root). The librarian may
 organize, create, or modify the user's own files in local sessions when the
-user asks; it never deletes permanently (OS trash only) and lists every change
-as old path → new path. Do not move, rename, edit, or delete source files on your own
+user asks; it never deletes permanently (OS trash only). Do not move, rename, edit, or delete source files on your own
 initiative while searching or diagnosing.
 
 ## Preflight
@@ -250,7 +250,7 @@ default, OpenRouter), Jev first routes the question:
   keeps its startup model; changes apply to the next `autorag` launch.
 - A request to act on files or folders (move, bulk rename, rename by content,
   convert, sort) is carried out in one tool turn with no retrieval and no
-  verification, and reports every change as old path → new path.
+  verification, and reports what it did.
 - Anything else that needs no retrieval (commit, push, open a PR, run a build)
   is carried out in one tool turn the same way.
 - Private-data questions use local search. Questions about public facts that may

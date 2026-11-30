@@ -4,17 +4,17 @@ name: greet-user
 tagline: Greets the user warmly. Use when the user asks to be greeted.
 summary: 'Reply with exactly: "Hello from greet-user!"'
 categories:
-  - coding-agents
+  - agent-frameworks
 tags:
+  - ai-agents
+  - chatgpt
+  - claude
   - claude-code
-  - codex
-  - deepseek
-  - gemini-cli
 status: active
-quality_percentile: 69
+quality_percentile: 70
 selection_reason: quality_percentile
 first_seen: 2026-11-02
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: yetone/magpie
@@ -22,19 +22,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 40312
-  last_commit: 2026-11-23T10:19:10Z
-  stars_delta_7d: 2966
-  stars_growth_pct: 7.9
-  trending_score: 3201.56
-  rank_current: 12
-  rank_delta: -7
+  stars: 43531
+  last_commit: 2026-11-30T11:15:09Z
+  stars_delta_7d: 3219
+  stars_growth_pct: 8
+  trending_score: 3476.04
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 30263
     - 32788
     - 37346
     - 40312
+    - 43531
 language: en
 needs_keys: false
 prerequisites: []
@@ -42,7 +40,7 @@ readme_source:
   repo: yetone/magpie
   path: internal/sessions/testdata/droid-skills/skills/greet-user/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:32:36.771Z
+  fetched_at: 2026-11-30T11:21:02.934Z
   truncated: false
 type: agent_skill
 skill:
@@ -50,8 +48,8 @@ skill:
   description: Greets the user warmly. Use when the user asks to be greeted.
   folder_path: internal/sessions/testdata/droid-skills/skills/greet-user
   extra_files: []
-  pack_total_skills: 2
-  is_pack_primary: true
+  pack_total_skills: 3
+  is_pack_primary: false
   clients:
     - claude-code
     - codex

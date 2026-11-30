@@ -18,7 +18,7 @@ status: active
 quality_percentile: 89
 selection_reason: quality_percentile
 first_seen: 2026-11-05
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: yikart/AiToEarn
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 28619
-  last_commit: 2026-11-16T10:34:40Z
-  stars_delta_7d: 569
-  stars_growth_pct: 2
-  trending_score: 580.54
+  stars: 28897
+  last_commit: 2026-11-27T13:58:30Z
+  stars_delta_7d: 278
+  stars_growth_pct: 1
+  trending_score: 280.7
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 27298
     - 27517
     - 28050
     - 28619
+    - 28897
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: yikart/AiToEarn
   path: skills/claude-plugin-aitoearn/skills/byted-mediakit-cloudedit-basic/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:31:46.119Z
+  fetched_at: 2026-11-30T11:20:18.006Z
   truncated: false
 type: agent_skill
 skill:
@@ -193,6 +193,6 @@ The gate validates only the Editor project state that the current MCP can read b
 
 MediaKit CloudEdit is a human-agent collaborative editing environment: users preview the project, review the result, and continue making adjustments. Do not export automatically after editing unless the user explicitly requests an export or explicitly asks for a viewable, downloadable standalone file.
 
-When an export is required, use the callable tools provided by the current environment and follow their current public schemas. Do not assume fixed tool names, parameters, formats, or task-query interfaces. For an asynchronous export, a submitted status or task ID means only that the request was accepted. Use the task-query or wait tools provided by the environment to follow the same task to a terminal state. Claim that the export file has been generated only after obtaining a concrete file, resource link, or equivalent accessible artifact. Export completion alone does not prove that visual quality, audio quality, encoding, or file integrity has been verified.
+When an export is required, use the callable tools provided by the current environment and follow their current public schemas. Do not assume fixed tool names, parameters, formats, or task-query interfaces. For an asynchronous export, a submitted status or task ID means only that the request was accepted. Use the task-query or wait tools provided by the environment to follow the same task to a terminal state. Claim that the export file has been generated only after obtaining a concrete file, resource link, or equivalent accessible artifact. Once the export completes, write the exported file's URL verbatim in your reply; omitting the URL is a failed delivery, and reporting only a task ID or a completed status does not count. Export completion alone does not prove that visual quality, audio quality, encoding, or file integrity has been verified.
 
 If the current environment provides no export capability, clearly report the capability gap and the completed editable-project state. Do not call unregistered tools or claim that a file was generated.

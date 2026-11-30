@@ -14,29 +14,29 @@ tags:
   - agentic-ai
   - ai-security
 status: active
-quality_percentile: 87
+quality_percentile: 86
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: NVIDIA/SkillSpector
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 27351
-  last_commit: 2026-11-22T18:53:50Z
-  stars_delta_7d: 1042
-  stars_growth_pct: 4
-  trending_score: 1083.27
-  rank_current: 10
-  rank_delta: 1
+  stars: 28266
+  last_commit: 2026-11-29T12:22:43Z
+  stars_delta_7d: 915
+  stars_growth_pct: 3.3
+  trending_score: 945.61
+  rank_current: 11
+  rank_delta: -1
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 24436
     - 24966
     - 26309
     - 27351
+    - 28266
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: NVIDIA/SkillSpector
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:32:41.824Z
+  fetched_at: 2026-11-30T11:21:12.351Z
   truncated: true
 type: agent_tool
 tool:
@@ -96,7 +96,7 @@ SkillSpector is part of the [NVIDIA Verified Skills pipeline](https://docs.nvidi
 - **Multi-format input**: Scan Git repos, URLs, zip files, directories, or single files
 - **71 vulnerability patterns** across 17 categories: prompt injection, data exfiltration, privilege escalation, supply chain, excessive agency, output handling, system prompt leakage, memory poisoning, tool misuse, rogue agent, anti-refusal, trigger abuse, dangerous code (AST), taint tracking, YARA signatures, MCP least privilege, and MCP tool poisoning
 - **Two-stage analysis**: Fast static analysis + optional LLM semantic evaluation
-- **Live vulnerability lookups**: SC4 queries [OSV.dev](https://osv.dev) for real-time CVE data with automatic offline fallback
+- **Live vulnerability lookups**: SC4 queries [OSV.dev](https://osv.dev) for real-time CVE data with optional local snapshots and a built-in fallback
 - **Multiple output formats**: Terminal, JSON, Markdown, and SARIF reports
 - **Risk scoring**: 0-100 score with severity labels and clear recommendations
 - **Baseline / false-positive suppression**: Accept known findings via a glob-rule or fingerprint baseline so re-scans surface only *new* issues ([docs](https://github.com/NVIDIA/SkillSpector/blob/main/docs/SUPPRESSION.md))
@@ -113,6 +113,18 @@ platforms. The examples below select 3.13 explicitly; see the
 For source installs, create and activate a virtual environment first (all `make`
 targets assume the venv is active). Use **uv** or **pip**; the Makefile uses `uv`
 if available, otherwise `pip`.
+
+Once a release is available on [PyPI](https://pypi.org/project/skillspector/),
+install or upgrade SkillSpector from a Python virtual environment:
+
+```bash
+python -m pip install --upgrade skillspector
+# To include the optional MCP server:
+python -m pip install --upgrade 'skillspector[mcp]'
+```
+
+Verify the installation with `skillspector --version`. The GitHub installation
+below works ahead of the first PyPI release and for users following development.
 
 **Quick install with uv (CLI-only):**
 
@@ -167,6 +179,24 @@ pipx install --python python3.13 git+https://github.com/NVIDIA/skillspector.git
 The upstream [wheel-build update](https://github.com/VirusTotal/yara-python/pull/281)
 is separate from publishing a new release to PyPI. Check the published files
 before choosing a newer interpreter; a source build may still be required.
+
+### Windows Application Control (WDAC)
+
+On Windows endpoints managed by Windows Application Control, SkillSpector
+cannot start a scan when the policy blocks unsigned native modules. The
+scanner depends on compiled extensions (notably `ormsgpack`, pulled in
+transitively through `langgraph-checkpoint`, and `yara-python`, a direct
+dependency); when WDAC blocks one of their `.pyd` files at import, every
+scan fails. SkillSpector fails fast with a diagnostic naming the blocked
+module instead of running a scan that cannot complete.
+
+Workarounds until signed wheels are available (tracked in
+[NVIDIA/SkillSpector#1166](https://github.com/NVIDIA/SkillSpector/issues/1166)):
+
+- Run SkillSpector in WSL or the provided Docker image (see
+  [Docker](#docker-no-python-required)).
+- Ask your administrator to allowlist the SkillSpector install directory
+  (or the `ormsgpack` and `yara-python` wheels) in the WDAC policy.
 
 ### Docker (no Python required)
 
@@ -267,10 +297,35 @@ skillspector scan ./my-skill/ --format markdown --output report.md
 skillspector scan ./my-skill/ --format sarif --output report.sarif
 ```
 
+Use repeatable `--report FORMAT=PATH` options to write additional file reports
+from the same scan results. `--format` and `--output` still select the primary
+report (stdout when `--output` is omitted). Each destination must be distinct;
+additional reports do not support `PATH=-`.
+
+```bash
+skillspector scan ./my-skill/ --format json --output report.json \
+  --report markdown=report.md --report sarif=report.sarif
+skillspector scan ./my-skills/ --recursive --no-llm \
+  --report json=collection.json --report markdown=collection.md
+python -m contrib.batch_scan.batch_scan ./my-skills/ --no-llm \
+  --report json=batch.json --report markdown=batch.md
+```
+
+Batch reports support terminal, JSON, and Markdown; registry scans remain
+JSON-only. Additional outputs do not rerun analyzers or change scan limits.
+
 ### Recursive Collection Scanning
 
-`--recursive` scans immediate subdirectories containing `SKILL.md` as independent
-skills, with a default aggregate limit of **32 skills**. To raise or lower it:
+Use `--recursive` to scan a local collection's immediate child directories as
+independent skills. A child can contain `SKILL.md`, `skill.md`, or a supported
+AISOP/AISP bundle, such as `.aisop/workflow.aisop.json`.
+
+If the scan root itself contains `SKILL.md` or `skill.md`, SkillSpector scans
+that root as one skill. To scan children independently, point the command at a
+collection root without a Markdown skill manifest. Recursive output combines
+the child results in one report.
+
+The default aggregate limit is **32 skills**. To raise or lower it:
 
 ```bash
 skillspector scan ./my-skills/ --recursive --max-skills 100 --no-llm --format json
@@ -280,9 +335,9 @@ skillspector scan ./my-skills/ --recursive --max-skills 100 --no-llm --format js
 does not mean unlimited. Discovery, byte, finding-record, time and report-size
 budgets still apply, so increasing the count does not guarantee complete coverage.
 When the count limit is reached, the CLI names the limit and suggests adjusting it
-or scanning sub-skills separately. Omitted skills remain visible in the aggregate
-report and coverage stays incomplete. Use `--fail-on-incomplete` in CI to fail on
-incomplete coverage; the default exit policy is unchanged.
+or scanning sub-skills separately. The aggregate report records the omission
+count and reason, and coverage stays incomplete. Use `--fail-on-incomplete` in
+CI to fail on incomplete coverage.
 
 ### Batch Scanning
 
@@ -656,12 +711,23 @@ claude mcp add skillspector -- skillspector mcp
 > - For remote access, put an authenticating reverse proxy (e.g. nginx + mTLS)
 >   in front of the loopback listener.
 > - Local paths and `file://` URLs are **automatically rejected** over HTTP to
->   prevent unauthenticated callers from reading arbitrary host files. Only
->   remote Git and `.zip` URLs are accepted.
+>   prevent unauthenticated callers from reading arbitrary host files.
 >
-> HTTP scans accept only credential-free `https://` targets. Git scans never use
-> the server's Git login or Git config. If a proxy or custom CA is needed, set
-> `HTTPS_PROXY`, `NO_PROXY` or `GIT_SSL_CAINFO` in the server environment.
+> HTTP scans accept only credential-free `https://` targets on allowed hosts.
+> Targets include public Git repositories, ZIP archives, and direct file URLs
+> such as a raw `SKILL.md`. These `scan_skill` arguments scan a public Markdown
+> file with static analysis:
+>
+> ```json
+> {
+>   "target": "https://raw.githubusercontent.com/NVIDIA/SkillSpector/main/tests/fixtures/safe_skill/SKILL.md",
+>   "use_llm": false
+> }
+> ```
+>
+> Git scans never use the server's Git login or Git config. If a proxy or custom
+> CA is needed, set `HTTPS_PROXY`, `NO_PROXY` or `GIT_SSL_CAINFO` in the server
+> environment.
 > Use stdio or the CLI for private repositories. Git redirects are rejected;
 > use the current repository URL after a rename or transfer.
 
@@ -692,7 +758,7 @@ SkillSpector detects **71 vulnerability patterns** across 17 categories:
 
 | ID | Pattern | Severity | Description |
 |----|---------|----------|-------------|
-| E1 | External Transmission | MEDIUM | Sending data to external URLs |
+| E1 | External Transmission | MEDIUM | Sending data to external URLs (Python, JavaScript, shell, Ruby and Go HTTP clients) |
 | E2 | Env Variable Harvesting | HIGH | Enumerating, copying, or searching environment data to collect secrets. A copy traced only to a child process's `env=` is reported LOW |
 | E3 | File System Enumeration | MEDIUM | Scanning directories for sensitive files |
 | E4 | Context Leakage | HIGH | Transmitting conversation context externally |
@@ -846,20 +912,45 @@ All detected patterns are listed in the tables above.
 
 ### Score Calculation
 
-- **CRITICAL issues**: +50 points
-- **HIGH issues**: +25 points
-- **MEDIUM issues**: +10 points
-- **LOW issues**: +5 points
-- **Executable scripts**: 1.3x multiplier
+Each skill's score uses active findings after baseline suppression. Each
+active finding starts with base points for its severity.
+
+- **CRITICAL**: 50 points
+- **HIGH**: 25 points
+- **MEDIUM**: 10 points
+- **LOW**: 5 points
+
+The score scales each contribution by the finding's confidence, bounded
+between 0 and 1. Within each rule ID, findings with positive confidence are
+scored in descending severity order. The first three count at full, half,
+and quarter weight. Further findings with the same rule ID can still
+appear in the report without adding points.
+
+A 1.3× multiplier applies to a finding when its file is an executable
+component. The total is rounded down and capped at 100. Some conditions,
+such as an unapproved exclusion of executable content, impose a minimum score.
+
+In a single-skill JSON report, `risk_assessment.severity` is the band for
+the aggregate `risk_assessment.score`. `risk_assessment.max_issue_severity` is the highest
+severity in the report's `issues` list, or `NONE` when that list is empty.
+For example, a report with one HIGH finding at 0.4 confidence in Markdown
+can show a score of 10, an aggregate severity of LOW, and a maximum issue
+severity of HIGH.
+
+Check [scan completeness](https://github.com/NVIDIA/SkillSpector/blob/main/docs/scan-completeness.md) when using a report
+to make an installation decision.
 
 ### Severity Levels
 
-| Score | Severity | Recommendation |
+| Score | Severity | Base Recommendation |
 |-------|----------|----------------|
 | 0-20 | LOW | SAFE |
 | 21-50 | MEDIUM | CAUTION |
 | 51-80 | HIGH | DO NOT INSTALL |
 | 81-100 | CRITICAL | DO NOT INSTALL |
+
+An incomplete or degraded scan can change a base recommendation of SAFE
+to CAUTION while keeping the score and severity.
 
 ## Example Output
 
@@ -980,61 +1071,5 @@ directory operations and is unavailable on Windows. Unsupported file output fail
 before analysis. Omit `--output` for scan/batch stdout, or use
 `skillspector baseline <path> -o -` for JSON on stdout, then redirect only to a
 trusted destination. Run Docker with your user ID as above so you can read its files.
-
-## Integrating SkillSpector
-
-SkillSpector is built to be driven by other tools (CI pipelines, install gates, editor integrations). Its exit code and JSON output are a stable contract.
-
-### Exit codes
-
-`skillspector scan` exits with:
-
-| Code | Meaning |
-|------|---------|
-| `0` | Scan completed, `risk_score` ≤ 50 (recommendation `SAFE` or `CAUTION`), and no enabled strict gate fired |
-| `1` | Scan completed and either `risk_score` > 50, `--fail-on-findings` found an active finding, `--fail-on-incomplete` found partial/incomplete analysis, or `--min-coverage` found coverage below its threshold |
-| `2` | Error (bad input, unreadable source, internal failure) |
-
-> By default, the exit code collapses `SAFE` and `CAUTION` into `0`. Use `--fail-on-findings` to gate on any active finding, `--fail-on-incomplete` to gate on incomplete coverage, `--min-coverage PERCENT` to gate on a coverage floor, or read the JSON `recommendation` field for custom policy.
-
-### Machine-readable output
-
-`--format json` produces a JSON report; with no `--output`/`-o` it is written to stdout:
-
-```bash
-skillspector scan ./my-skill/ --format json
-```
-
-The top-level shape is (this example shows a full LLM-backed scan; with `--no-llm`, `metadata.llm_requested` is `false`):
-
-```json
-{
-  "skill": { "name": "...", "source": "...", "scanned_at": "<ISO 8601>" },
-  "risk_assessment": { "score": 0, "severity": "LOW", "recommendation": "SAFE" },
-  "components": [ { "path": "...", "type": "...", "lines": 0, "executable": false, "size_bytes": 0 } ],
-  "issues": [ { "id": "...", "category": "...", "severity": "...", "confidence": 0.0, "location": { "file": "...", "start_line": 0 }, "surface": "code" } ],
-  "metadata": {
-    "has_executable_scripts": false,
-    "skillspector_version": "...",
-    "llm_requested": true,
-    "llm_available": true,
-    "inference_usage": [
-      {
-        "node": "semantic_security_discovery",
-        "request_kind": "structured_output",
-        "provider": "nv_inference",
-        "model": "azure/anthropic/claude-opus-4-6",
-        "model_source": "provider_response",
-        "usage_source": "provider_response",
-        "prompt_tokens": 1000,
-        "completion_tokens": 100,
-        "cached_tokens": 400,
-        "cache_write_tokens": 50,
-        "total_tokens": 1100
-      }
-    ]
-  }
-}
-```
 
 *(README truncated for display. [Read the full README on GitHub](https://github.com/NVIDIA/SkillSpector)).*

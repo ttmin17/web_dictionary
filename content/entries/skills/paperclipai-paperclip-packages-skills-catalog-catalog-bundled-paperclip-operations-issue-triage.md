@@ -18,7 +18,7 @@ status: active
 quality_percentile: 97
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: paperclipai/paperclip
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 116122
-  last_commit: 2026-11-23T10:15:01Z
-  stars_delta_7d: 1906
-  stars_growth_pct: 1.7
-  trending_score: 1937.81
+  stars: 118333
+  last_commit: 2026-11-30T10:17:01Z
+  stars_delta_7d: 2211
+  stars_growth_pct: 1.9
+  trending_score: 2253.1
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 111275
     - 112446
     - 114216
     - 116122
+    - 118333
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: paperclipai/paperclip
   path: packages/skills-catalog/catalog/bundled/paperclip-operations/issue-triage/SKILL.md
   branch: master
-  fetched_at: 2026-11-23T10:32:30.993Z
+  fetched_at: 2026-11-30T11:21:00.616Z
   truncated: false
 type: agent_skill
 skill:

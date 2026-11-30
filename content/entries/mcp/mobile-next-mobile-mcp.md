@@ -16,29 +16,29 @@ tags:
   - appium-alternative
   - claude-code
 status: active
-quality_percentile: 88
+quality_percentile: 84
 selection_reason: quality_percentile
 first_seen: 2026-11-02
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: mobile-next/mobile-mcp
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 10819
-  last_commit: 2026-11-22T21:29:06Z
-  stars_delta_7d: 209
-  stars_growth_pct: 2
-  trending_score: 213.12
-  rank_current: 15
-  rank_delta: 1
+  stars: 11000
+  last_commit: 2026-11-24T14:32:05Z
+  stars_delta_7d: 181
+  stars_growth_pct: 1.7
+  trending_score: 184.03
+  rank_current: 17
+  rank_delta: -2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 10314
     - 10425
     - 10610
     - 10819
+    - 11000
 language: en
 needs_keys: false
 prerequisites:
@@ -47,7 +47,7 @@ readme_source:
   repo: mobile-next/mobile-mcp
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:31:51.294Z
+  fetched_at: 2026-11-30T11:20:20.571Z
   truncated: false
 type: mcp_server
 launch:
@@ -608,6 +608,7 @@ Gmail to contacts "team@example.com".
 |---|---|---|
 | `MOBILEMCP_AUTH` | Require a Bearer token on the Streamable HTTP server (`--listen`) — every request must then send `Authorization: Bearer <token>`. | `MOBILEMCP_AUTH=my-secret-token` |
 | `MOBILEMCP_DISABLE_TELEMETRY` | Disable anonymous usage telemetry. | `MOBILEMCP_DISABLE_TELEMETRY=1` |
+| `DO_NOT_TRACK` | Standard [Console Do Not Track](https://consoledonottrack.com) opt-out; same effect as `MOBILEMCP_DISABLE_TELEMETRY`. | `DO_NOT_TRACK=1` |
 | `MOBILEMCP_ALLOW_UNSAFE_URLS` | Allow `mobile_open_url` to open non-standard URL schemes (blocked by default). | `MOBILEMCP_ALLOW_UNSAFE_URLS=1` |
 | `MOBILEMCP_LEGACY_ROBOT` | Use the legacy platform-specific robots for Android devices and physical iOS devices. iOS simulators continue to use `mobilecli`. | `MOBILEMCP_LEGACY_ROBOT=1` |
 
@@ -622,7 +623,7 @@ Make sure you have your mobile platform SDKs (Xcode, Android SDK) installed and 
 
 ### Telemetry
 
-Mobile MCP collects anonymous usage telemetry via PostHog and Scarf. To disable it, set the `MOBILEMCP_DISABLE_TELEMETRY` environment variable:
+Mobile MCP collects anonymous usage telemetry via PostHog and Scarf. To disable it, set the `MOBILEMCP_DISABLE_TELEMETRY` (or the standard `DO_NOT_TRACK=1`) environment variable:
 
 ```bash
 MOBILEMCP_DISABLE_TELEMETRY=1 npx @mobilenext/mobile-mcp@latest

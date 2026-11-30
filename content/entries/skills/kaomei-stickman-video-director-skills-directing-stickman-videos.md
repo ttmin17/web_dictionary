@@ -18,7 +18,7 @@ status: active
 quality_percentile: 83
 selection_reason: quality_percentile
 first_seen: 2026-10-26
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: kaomei/stickman-video-director
@@ -26,14 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 7567
-  last_commit: 2026-11-23T02:17:16Z
-  stars_delta_7d: 471
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 9220
+  last_commit: 2026-11-30T10:41:04Z
+  stars_delta_7d: 1653
+  stars_growth_pct: 21.8
+  trending_score: 2014.1
+  rank_current: 17
+  rank_delta: null
+  velocity_source: snapshot_delta
   sparkline_4w:
     - 7567
+    - 9220
 language: en
 needs_keys: false
 prerequisites: []
@@ -41,7 +44,7 @@ readme_source:
   repo: kaomei/stickman-video-director
   path: skills/directing-stickman-videos/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:33:11.450Z
+  fetched_at: 2026-11-30T11:21:39.303Z
   truncated: false
 type: agent_skill
 skill:
@@ -78,6 +81,7 @@ skill:
 ---
 
 # Directing Stickman Videos
+- **B8 · Greek Mythology:** read [B8](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/b8-greek-mythology.md), its [approved default standard](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/b8-approved-standard.md) and [visual quality gates](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/b8-visual-quality-gates.md), including the actual landscape/portrait references, before planning. The user-approved exact reference versions define the default visual target; apply the sample-derived production methods directly without requiring an additional test film to establish the standard. One B8 selection fixes the shared drawing family for every character. Compose natively for the target ratio; 9:16 needs its own visible-action and full-body/close-up intent. Use drawn whole contact poses, layered scenes, meaningful shot/state changes and finite cameras; check body-relative hand/wrist/elbow ownership and common-space motion, with no default code-jointed limbs. Present the [director proposal board](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/b8-director-proposal-board.md) with a shared cast/style board and causal/contact audit; reuse valid approvals. The [installed B8 workflow](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/b8-installed-workflow.md) exports per-shot `quality_review` with boards/videos, checks the recorded visual review in existing `approve` stages, and supports read-only `validate PROJECT --review REPORT`; no new user approval stage. New projects include their local runtime; require complete semantic captions for narration or a full audio master, check actual font coverage before encoding, and use the [portable local handoff](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/b8-local-delivery.md) with video and folder links. Its dedicated whole-cel renderer and portable 20-second replay support production; inspect each new output against the already established visual standard, since running a renderer alone does not validate that output. Author with actual references, inspect and repair affected shots before delivery, and preserve other styles.
 ## Two modes, one Skill
 
 Use **A · Model Engine（模型引擎）** as the canonical A mode name in Chinese guidance. Recognize “导演模式 / Director” as its previous name. Likewise use **B · Code Engine（代码引擎）** as the canonical B mode name, and recognize “Autopilot / 自动成片” as its previous name; existing `autopilot` file names and commands are unchanged. Keep the Skill name, A style IDs, existing paths and each style's visual and sound identity; the unified A workflow replaces legacy A delivery and fixed-duration rules.
@@ -104,7 +108,7 @@ B6 works best in **portrait (9:16)**. **Sample 1's portrait Eiffel V44 is the st
 
 - **B7 · Pixel Theater:** read [B7](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/b7-pixel-theater.md), inspect both bundled approved full audiovisual references, then use reviewed project-local code with the bundled pixel/ending helpers. For 9:16, also read the [native portrait and short-caption contract](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/b7-native-portrait.md) and inspect its approved internal 10-second reference. Apply the [B7 evidence and actual-film review gate](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/b7-review.md). B7 is not a shared-manifest style or an image-generation fallback; preserve pixel geometry, causal contact/action, semantic captions and story-led sound.
 
-A and B share installation. The [A1–A5 direction](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/a1-a5-direction.md) applies only to A1–A5, and A6–A8 keep dedicated style references. The [unified A workflow](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/mode-execution-boundaries.md#a-unified-workflow) applies to A1–A8. Follow each B style's own production, visuals, captions, voice, pacing and SFX rules. Preserve unrelated styles.
+A and B share installation. Use the [unified A workflow](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/mode-execution-boundaries.md#a-unified-workflow) for A1–A9. **A9 · 方块沙盒风 / Voxel Sandbox:** read [production and acceptance](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/a9-voxel-sandbox.md) first. Follow each B style's visuals, captions, voice, pacing and SFX rules. Preserve unrelated styles.
 
 B1–B6: read the [installed workflow](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/b-style-installed-workflow.md) and run its style/ratio query before production.
 
@@ -116,6 +120,6 @@ All B styles: native **16:9 and 9:16**, under the [dual-format gate](https://git
 
 ## First use and next steps
 
-Read [first-use and stage guidance](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/getting-started.md) after verified installation or on first invocation. Use the conversation/requested guidance language independently of video language or README edition. Reuse choices; do not replay welcome or add approvals. Follow **A5 proactive character guidance** and **Optional A character references** there without changing voice rules.
+Read [first-use and stage guidance](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/getting-started.md) after verified installation or on first invocation. Use the conversation/requested guidance language independently of video language or README edition. Use the [chat style picker](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/style-selection.md) to list styles or resolve names. Reuse choices; skip repeat welcomes and approvals. Follow **A5 proactive character guidance** and **Optional A character references** there without changing voice rules.
 
 Read [optional finishing](https://github.com/kaomei/stickman-video-director/blob/main/skills/directing-stickman-videos/references/thumbnail-publishing-kit.md) after video approval or a packaging request; offer once, never block delivery. See that reference for the optional project credit and when to include a closing GitHub Star invitation.

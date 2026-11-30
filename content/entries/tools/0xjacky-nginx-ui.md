@@ -11,29 +11,29 @@ tags:
   - cron
   - docker
 status: active
-quality_percentile: 71
+quality_percentile: 77
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: 0xJacky/nginx-ui
   official_vendor: false
   license: AGPL-3.0
 signals:
-  stars: 11824
-  last_commit: 2026-11-23T06:54:32Z
-  stars_delta_7d: 34
-  stars_growth_pct: 0.3
-  trending_score: 34.1
-  rank_current: 92
-  rank_delta: -2
+  stars: 11928
+  last_commit: 2026-11-30T05:56:37Z
+  stars_delta_7d: 104
+  stars_growth_pct: 0.9
+  trending_score: 104.91
+  rank_current: 50
+  rank_delta: 42
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 11735
     - 11752
     - 11790
     - 11824
+    - 11928
 language: en
 needs_keys: false
 prerequisites:
@@ -42,7 +42,7 @@ readme_source:
   repo: 0xJacky/nginx-ui
   path: README.md
   branch: dev
-  fetched_at: 2026-11-23T10:31:51.292Z
+  fetched_at: 2026-11-30T11:20:20.453Z
   truncated: false
 type: agent_tool
 tool:
@@ -132,6 +132,16 @@ Your support helps us:
 </a>
 
 Thanks to [JetBrains](https://www.jetbrains.com/?from=nginx-ui) for supporting us with free open source licenses.
+
+### Also by the Author
+
+[uTerm](https://uterm.uozi.com/en/) puts servers, coding agents and your Mac in one app for Mac, iPhone and iPad:
+
+- **Servers**: Ghostty-based SSH terminal, SFTP, commands on several hosts, and port forwarding on Mac.
+- **Coding agents**: continue Claude Code, Codex and Antigravity sessions, and approve Claude's plans in the console.
+- **Remote Mac**: use your Mac's terminals, its desktop or a single window from iPhone or iPad.
+
+Open source under AGPL-3.0. Connecting to hosts and controlling a Mac from iPhone or iPad requires uTerm Pro.
 
 
 ## Stargazers over time

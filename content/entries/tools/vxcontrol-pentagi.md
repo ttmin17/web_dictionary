@@ -14,29 +14,29 @@ tags:
   - anthropic
   - autonomous-agents
 status: active
-quality_percentile: 78
+quality_percentile: 73
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: vxcontrol/pentagi
   official_vendor: false
   license: MIT
 signals:
-  stars: 34835
+  stars: 35309
   last_commit: 2026-11-13T23:40:49Z
-  stars_delta_7d: 598
-  stars_growth_pct: 1.7
-  trending_score: 608.44
-  rank_current: 14
-  rank_delta: 3
+  stars_delta_7d: 474
+  stars_growth_pct: 1.4
+  trending_score: 480.45
+  rank_current: 17
+  rank_delta: -3
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 33388
     - 33749
     - 34237
     - 34835
+    - 35309
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: vxcontrol/pentagi
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:33:40.178Z
+  fetched_at: 2026-11-30T11:21:53.425Z
   truncated: true
 type: agent_tool
 tool:

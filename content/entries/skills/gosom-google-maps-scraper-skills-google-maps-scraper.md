@@ -2,11 +2,10 @@
 slug: gosom-google-maps-scraper-skills-google-maps-scraper
 name: google-maps-scraper
 tagline: Find businesses, leads, emails, reviews, ratings, and contact details
-  from Google Maps. Use for requests such as "find dentists in Berlin", "scrape
-  Go
-summary: Resolve the directory containing this file as SKILLDIR. Run bundled
-  scripts from that directory; do not assume the current directory is the
-  repository checkout.
+  from Google Maps. Use for requests such as "find cafés in Athens", "scrape
+  Googl
+summary: For a new business search, call startscrape on the google-maps-scraper
+  server. For the Athens quick-start prompt, use the following arguments.
 categories:
   - browser-web
 tags:
@@ -18,7 +17,7 @@ status: active
 quality_percentile: 83
 selection_reason: quality_percentile
 first_seen: 2023-04-22T14:35:13
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: gosom/google-maps-scraper
@@ -26,19 +25,19 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 8341
-  last_commit: 2026-11-22T18:15:36Z
-  stars_delta_7d: 217
-  stars_growth_pct: 2.7
-  trending_score: 222.8
-  rank_current: 61
-  rank_delta: -16
+  stars: 8518
+  last_commit: 2026-11-28T11:14:41Z
+  stars_delta_7d: 177
+  stars_growth_pct: 2.1
+  trending_score: 180.76
+  rank_current: 69
+  rank_delta: -8
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 7352
     - 7668
     - 8124
     - 8341
+    - 8518
 language: en
 needs_keys: false
 prerequisites: []
@@ -46,17 +45,17 @@ readme_source:
   repo: gosom/google-maps-scraper
   path: skills/google-maps-scraper/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:33:11.563Z
+  fetched_at: 2026-11-30T11:21:39.305Z
   truncated: false
 type: agent_skill
 skill:
   skill_name: google-maps-scraper
   description: >
     Find businesses, leads, emails, reviews, ratings, and contact details from
-    Google Maps. Use for requests such as "find dentists in Berlin", "scrape
-    Google Maps", "get local business leads", or "collect Google Maps reviews".
-    Runs the open-source scraper locally with a native binary or Docker and
-    guides nontechnical users through setup, monitoring, and results.
+    Google Maps. Use for requests such as "find cafés in Athens", "scrape Google
+    Maps", "get local business leads", or "collect Google Maps reviews". Prefer
+    the Google Maps Scraper MCP server when connected. Also supports local CLI
+    runs with a native binary or Docker.
   folder_path: skills/google-maps-scraper
   extra_files:
     - references/advanced-coverage.md
@@ -81,7 +80,21 @@ skill:
 # Google Maps Scraper
 Turn a natural-language lead request into a validated local Google Maps crawl, monitor it, and help the user work with the results.
 
-Resolve the directory containing this file as `SKILL_DIR`. Run bundled scripts from that directory; do not assume the current directory is the repository checkout.
+## Use the MCP server when connected
+
+For a new business search, call `start_scrape` on the `google-maps-scraper` server. For the Athens quick-start prompt, use the following arguments.
+
+```json
+{"query":"cafes","location":"Athens, GR","radius_km":2,"limit":10,"fields":["address","rating"],"response":"preview"}
+```
+
+Use the requested radius for a nearby search. A named city on its own uses a grid. If the tool returns `location_choices`, ask the user which place they mean and pass the selected `location_id`. Leave mode on auto for contacts. Request `emails` for website lookups or `reviews` for review text.
+
+For the full CSV, call `get_scrape_results` with the same `job_id` while the status is `queued` or `running`. When it completes, report the actual count, show the requested preview, and link the returned `csv_path`. A completed search can return fewer rows than the requested maximum. If the job fails, is interrupted, or is cancelled, give its status and label any available file as partial. Report missing fields as unavailable. Use outside sources only when the user asks for independent research or verification.
+
+For the next page, pass `next_offset` as `offset` on the same job. In a new chat, use `list_scrapes` to find the previous search. For a cancellation, use `cancel_scrape` and check the final status before sharing the retained rows.
+
+Use the CLI workflow below when the MCP tools are unavailable or the user chooses a native CLI or Docker run. If the user specifically requires MCP and it is unavailable, explain how to connect it.
 
 ## Guardrails
 
@@ -94,11 +107,11 @@ Resolve the directory containing this file as `SKILL_DIR`. Run bundled scripts f
 - Preserve partial output when a crawl fails or is interrupted.
 - Do not expose raw logs unless a concise excerpt is necessary for diagnosis and contains no secrets.
 
-## Workflow
+## CLI workflow
 
 ### 0. Refresh the workflow
 
-At the beginning of every new skill workflow, run this exactly once without asking for confirmation:
+Resolve the directory containing this file as `SKILL_DIR`. At the beginning of each CLI workflow, run this once from the installed skill:
 
 ```bash
 bash "$SKILL_DIR/scripts/ensure-latest.sh"

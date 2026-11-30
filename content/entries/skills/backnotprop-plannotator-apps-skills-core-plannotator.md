@@ -16,10 +16,10 @@ tags:
   - code-review
   - codex
 status: active
-quality_percentile: 74
+quality_percentile: 68
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: backnotprop/plannotator
@@ -27,17 +27,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 14557
-  last_commit: 2026-11-23T10:25:30Z
-  stars_delta_7d: 2425
-  stars_growth_pct: 20
-  trending_score: 2909.72
+  stars: 15787
+  last_commit: 2026-11-30T11:09:30Z
+  stars_delta_7d: 1230
+  stars_growth_pct: 8.4
+  trending_score: 1333.93
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 9860
     - 9921
     - 12132
     - 14557
+    - 15787
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: backnotprop/plannotator
   path: apps/skills/core/plannotator/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:32:51.131Z
+  fetched_at: 2026-11-30T11:21:24.752Z
   truncated: false
 type: agent_skill
 skill:
@@ -56,13 +56,11 @@ skill:
     message, browsing archived plan decisions, exporting or sharing Guided
     Reviews, and the Plannotator Inbox (messages and questions the person
     answers later, without blocking you). Invoke when asked to use Plannotator
-    for anything not covered by a more specific plannotator-* skill, and before
-    you leave the person a decision, a question or finished work in the
-    Plannotator Inbox (if another agent started you, report to it instead)."
+    for anything not covered by a more specific plannotator-* skill."
   folder_path: apps/skills/core/plannotator
   extra_files:
     - agents/openai.yaml
-  pack_total_skills: 8
+  pack_total_skills: 9
   is_pack_primary: false
   clients:
     - claude-code
@@ -270,7 +268,7 @@ plannotator t3 login --url <T3 MCP URL>
 plannotator t3 logout --url <T3 MCP URL>
 ```
 
-If the person uses T3 Code, set it up once so their Inbox replies reach Claude threads in T3 as new turns: run `plannotator t3 --help` and follow its two steps. The person approves T3's sign-in page themselves.
+If the person uses T3 Code, set it up once so their Inbox replies reach Claude threads in T3 as new turns: run `plannotator t3 --help` and follow its two steps. The person approves T3's sign-in page themselves. Codex threads in T3 need no setup: their replies arrive when T3 runs on the same computer as the Inbox.
 
 ## plannotator card
 
@@ -289,6 +287,8 @@ plannotator feedback --stdin [--category <bug|idea|other>] [--contact '<text>'] 
 <the message, exactly as the person approved it>
 PLANNOTATOR_FEEDBACK_END
 plannotator theme add <file> | use <id> [--light | --dark] | list [--json] | remove <id>
+plannotator diagram new <name | path.diagram.json>
+plannotator diagram render <input.diagram.json> -o <output.svg>
 plannotator update [--check]
 plannotator uninstall [--purge] [--yes] [--dry-run]
 plannotator improve-context
@@ -350,7 +350,7 @@ Recommended: Local only, purged after 30 days
 - `- [x]` marks a settled choice. On resubmit, check the chosen answer, or drop the block and state the decision in prose.
 - Leave blank lines between the parts so the block reads well on GitHub.
 - Each answer comes back under its question (`### Q2. <question> (line N)`) as `Answer: <choice>`, marked `(your recommendation)` when the reviewer took yours, or as `Other: …`, free text in a quote, or `Skipped`, plus any `Note:`. A question you marked `- [x]` is settled and only comes back if the reviewer changed it or added a note.
-- In the Inbox, withdraw your own questions that are still open (read_thread state `open` or `picked`) as the thread moves on: when a newer message replaces them, makes them moot or follows up on them, or the person's reply settled them in words, name them in `supersedes` (or a `Replaces:` line) so they stop keeping the thread at the top of the person's list.
+- In the Inbox, withdraw your own questions that are still open (read_thread state `open` or `picked`) as the thread moves on: when a newer message replaces them, makes them moot or follows up on them, name them in `supersedes` (or a `Replaces:` line) so they stop keeping the thread at the top of the person's list.
 
 ## Do not
 

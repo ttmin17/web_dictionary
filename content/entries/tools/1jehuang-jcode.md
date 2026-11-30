@@ -13,29 +13,29 @@ tags:
   - claude
   - cli
 status: active
-quality_percentile: 90
+quality_percentile: 89
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: 1jehuang/jcode
   official_vendor: false
   license: MIT
 signals:
-  stars: 21996
-  last_commit: 2026-11-23T09:15:47Z
-  stars_delta_7d: 189
-  stars_growth_pct: 0.9
-  trending_score: 190.64
-  rank_current: 30
-  rank_delta: 9
+  stars: 22169
+  last_commit: 2026-11-30T10:59:27Z
+  stars_delta_7d: 173
+  stars_growth_pct: 0.8
+  trending_score: 174.36
+  rank_current: 35
+  rank_delta: -5
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 21505
     - 21633
     - 21807
     - 21996
+    - 22169
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: 1jehuang/jcode
   path: README.md
   branch: master
-  fetched_at: 2026-11-23T10:33:47.322Z
+  fetched_at: 2026-11-30T11:22:00.227Z
   truncated: false
 type: agent_tool
 tool:
@@ -62,8 +62,8 @@ tool:
 </p>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/jcode-mark-inverse.svg">
-  <img src="https://raw.githubusercontent.com/1jehuang/jcode/master/assets/brand/jcode-mark.svg" alt="jcode halftone donut logo" width="160">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/jcode-mark-dark.png">
+  <img src="https://raw.githubusercontent.com/1jehuang/jcode/master/assets/brand/jcode-mark.png" alt="jcode drafted torus logo" width="160">
 </picture>
 
 # jcode

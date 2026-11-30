@@ -17,26 +17,26 @@ status: active
 quality_percentile: 93
 selection_reason: quality_percentile
 first_seen: 2026-11-02
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: CopilotKit/OpenBot
   official_vendor: false
   license: MIT
 signals:
-  stars: 13254
-  last_commit: 2026-11-23T07:40:05Z
-  stars_delta_7d: 761
-  stars_growth_pct: 6.1
-  trending_score: 807.36
+  stars: 14053
+  last_commit: 2026-11-30T10:57:50Z
+  stars_delta_7d: 799
+  stars_growth_pct: 6
+  trending_score: 847.17
   rank_current: 13
-  rank_delta: -7
+  rank_delta: 0
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 10214
     - 10518
     - 12493
     - 13254
+    - 14053
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: CopilotKit/OpenBot
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:33:43.907Z
+  fetched_at: 2026-11-30T11:21:58.894Z
   truncated: false
 type: agent_tool
 tool:
@@ -226,7 +226,7 @@ OpenBot has three parts. On your laptop, setup runs the backend and Intelligence
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/architecture-overview-dark.svg">
-  <img src="https://raw.githubusercontent.com/CopilotKit/OpenBot/main/docs/assets/architecture-overview-light.svg" alt="Mac, Windows, web, iOS, Android, Slack, and Teams connect to the OpenBot backend. Built-in Bots in the server and your agents on any execution platform share an AG-UI lane. Computer execution uses Kubernetes by default or a compatible sandbox provider; tools use MCP and adapters. CopilotKit Intelligence runs alongside OpenBot on your infrastructure." width="100%">
+  <img src="https://raw.githubusercontent.com/CopilotKit/OpenBot/main/docs/assets/architecture-overview-light.svg" alt="Open-source frontends (web, Mac, Windows, iOS, Android, Slack, Teams, or your own) reach the OpenBot backend through the OpenBot API. Its core includes CopilotKit Intelligence for memory, learning, and governance. Lanes run from the core, each with a built-in option inside the backend and your own outside it: agents (Built-in Bots or your own custom agents, or any agent such as ADK, LangChain, or Claude Agent SDK, hosted on AgentCore, LangSmith, Gemini Agent Runtime, or elsewhere), computers (a virtual machine for every user and bot, or your own sandbox such as Daytona, E2B, or Modal), tools (thousands of built-in connectors, or any MCP server or hub), and vaults (the built-in vault, or 1Password, HashiCorp Vault, or AWS Secrets Manager). More lanes follow the same pattern." width="100%">
 </picture>
 
 | Part | What it does |
@@ -673,6 +673,7 @@ Full reference: [docs/configuration.md](https://github.com/CopilotKit/OpenBot/bl
 | `server`                 | 3001                       | Hono API, CopilotKit runtime, auth, policy, audit, plugins, components, coworkers, and channels. |
 | `agent-computer`         | 4100                       | Chromium plus `/workspace` and browser profile.                                                  |
 | `agent-langgraph-agui`   | 4201 host / 4206 container | The managed Bot: the LangGraph harness the team edition's Risk Analyst runs on.                  |
+| `agent-langgraph-ts`     | 4215                       | The TypeScript LangGraph engine new Bots run on. Compose runs it in every edition.               |
 | `agent-harness`          | 4202 to 4214, per framework | The agent framework picked in OpenBot Desktop setup, behind the `harness` Compose profile.       |
 | `supervisor`             | 4500 host / 4300 container | Creates and manages one computer per person, and one per Isolated Bot.                           |
 | PostgreSQL               | 5432                       | Product data, policy, audit, credentials, grants, channels, and component metadata.              |

@@ -16,10 +16,10 @@ tags:
   - claude-code
   - context-engineering
 status: active
-quality_percentile: 92
+quality_percentile: 91
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: pipeshub-ai/pipeshub-ai
@@ -27,17 +27,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 4147
-  last_commit: 2026-11-23T10:27:14Z
+  stars: 4170
+  last_commit: 2026-11-30T11:15:01Z
   stars_delta_7d: 23
   stars_growth_pct: 0.6
   trending_score: 23.13
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3943
     - 4057
     - 4124
     - 4147
+    - 4170
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: pipeshub-ai/pipeshub-ai
   path: backend/python/app/agents/agent_loop/skills/builtin_packs/file-conversion/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:31:57.241Z
+  fetched_at: 2026-11-30T11:20:30.589Z
   truncated: false
 type: agent_skill
 skill:
@@ -58,7 +58,7 @@ skill:
     attempt one that will silently fail or produce a wrong result.
   folder_path: backend/python/app/agents/agent_loop/skills/builtin_packs/file-conversion
   extra_files: []
-  pack_total_skills: 8
+  pack_total_skills: 11
   is_pack_primary: false
   clients:
     - claude-code
@@ -77,6 +77,7 @@ skill:
 | json (tabular/list-of-records shape) | csv / xlsx | `JSON.parse` → `papaparse.unparse` (csv) / `exceljs` (xlsx) | `pandas.read_json` → `.to_csv` / `.to_excel` |
 | image (png/jpg/webp/etc.) | different image format, resize, basic edits | `sharp` (`.toFormat(...)`, `.resize(...)`) | `Pillow` (`Image.open(...).save(new_path)`) |
 | docx | plain text | — (no solid Node equivalent for structured docx parsing) | `python-docx` / `docx2python` — extract paragraph and table text |
+| pdf | png (one per page) | — | `pypdfium2` — `pdf[i].render(scale=2).to_pil().save(...)`; `office-utils/scripts/check_layout.py` does this for every page |
 | pdf | plain text / csv (tables) | — (no solid Node equivalent for table-aware extraction) | `pdfplumber` — `extract_text()` / `extract_tables()` → build a DataFrame if tabular |
 
 For plain csv/xlsx/json reshuffling, **default to the Node path** (an array of plain objects is the common intermediate, playing the same role `pandas.DataFrame` plays on the Python side) per this environment's Node-first policy — reach for `pandas` only when the conversion needs real data reshaping along the way. docx/pdf extraction and structure-aware parsing have no solid Node equivalent here, so those stay Python regardless of format on the other end.
@@ -89,7 +90,7 @@ These all require a document-rendering engine (LibreOffice) that is not installe
 - `pptx` → `pdf`
 - `doc` (legacy binary Word format) → `docx`
 - `xlsx` → `pdf`
-- Any conversion that requires rendering/rasterizing a document (visual layout to image)
+- Rendering a docx, pptx or xlsx to an image (a PDF's pages can be rendered: see above)
 
 ## Choosing between "extract data" and "convert format"
 

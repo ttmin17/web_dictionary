@@ -14,10 +14,10 @@ tags:
   - ai-pentesting
   - autonomous-agents
 status: active
-quality_percentile: 93
+quality_percentile: 95
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: samugit83/redamon
@@ -25,17 +25,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 3473
-  last_commit: 2026-11-19T19:03:15Z
-  stars_delta_7d: 62
-  stars_growth_pct: 1.8
-  trending_score: 63.13
+  stars: 3545
+  last_commit: 2026-11-29T19:34:20Z
+  stars_delta_7d: 72
+  stars_growth_pct: 2.1
+  trending_score: 73.49
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3298
     - 3340
     - 3411
     - 3473
+    - 3545
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: samugit83/redamon
   path: skills/builtin-agent-skill/SKILL.md
   branch: master
-  fetched_at: 2026-11-23T10:34:22.961Z
+  fetched_at: 2026-11-30T11:22:17.859Z
   truncated: false
 type: agent_skill
 skill:
@@ -61,7 +61,7 @@ skill:
     AIAssistantDrawer.
   folder_path: skills/builtin-agent-skill
   extra_files: []
-  pack_total_skills: 20
+  pack_total_skills: 22
   is_pack_primary: false
   clients:
     - claude-code
@@ -115,6 +115,13 @@ For per-skill tunable defaults, use `project-settings-cascade`.
   with the command in that file's docstring.
 - **NEVER assume existing projects inherit the new skill.** `builtIn` is a strict
   has-key check; existing projects need a jsonb update to `attackSkillConfig`.
+- **NEVER teach a second inbound port.** A person's Kali sandbox takes inbound
+  connections from a target on one port only (their pool port, or 4444 through
+  their own tunnel), and the payload settings block names it: no literal LPORT,
+  no `http.server` on a sandbox port, no JNDI referral server on 1389/1099, no
+  relay or `nc`/`socat` listener on a fixed port, no `ngrok`/`chisel` of the
+  skill's own. `agentic/tests/test_prompts_reverse_ports.py` scans every prompt
+  file for them.
 - **ALWAYS add a registry entry for a per-skill tunable that became a `Project`
   column** in
   [recon_settings/registry.yaml](https://github.com/samugit83/redamon/blob/master/skills/builtin-agent-skill/../../recon_settings/registry.yaml). A test

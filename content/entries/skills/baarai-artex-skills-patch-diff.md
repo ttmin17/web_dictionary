@@ -10,14 +10,14 @@ categories:
   - agent-frameworks
 tags:
   - ai-agents
+  - artex
   - autonomous-agents
   - bug-bounty
-  - docker
 status: active
 quality_percentile: 100
 selection_reason: quality_percentile
 first_seen: 2026-11-23
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: BaaRai/ARTEX
@@ -25,14 +25,15 @@ source:
   official_vendor: false
   license: AGPL-3.0
 signals:
-  stars: 16834
-  last_commit: 2026-11-22T22:01:48Z
-  stars_delta_7d: 2572
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 26311
+  last_commit: 2026-11-30T02:56:55Z
+  stars_delta_7d: 9477
+  stars_growth_pct: 56.3
+  trending_score: 14812.25
+  velocity_source: snapshot_delta
   sparkline_4w:
     - 16834
+    - 26311
 language: en
 needs_keys: false
 prerequisites: []
@@ -40,7 +41,7 @@ readme_source:
   repo: BaaRai/ARTEX
   path: skills/patch-diff/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:33:46.983Z
+  fetched_at: 2026-11-30T11:21:56.782Z
   truncated: false
 type: agent_skill
 skill:
@@ -53,7 +54,7 @@ skill:
     unpatched build."
   folder_path: skills/patch-diff
   extra_files: []
-  pack_total_skills: 11
+  pack_total_skills: 12
   is_pack_primary: false
   clients:
     - claude-code

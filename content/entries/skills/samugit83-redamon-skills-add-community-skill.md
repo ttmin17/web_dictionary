@@ -14,10 +14,10 @@ tags:
   - ai-pentesting
   - autonomous-agents
 status: active
-quality_percentile: 93
+quality_percentile: 95
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: samugit83/redamon
@@ -25,19 +25,19 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 3473
-  last_commit: 2026-11-19T19:03:15Z
-  stars_delta_7d: 62
-  stars_growth_pct: 1.8
-  trending_score: 63.13
-  rank_current: 93
-  rank_delta: -1
+  stars: 3545
+  last_commit: 2026-11-29T19:34:20Z
+  stars_delta_7d: 72
+  stars_growth_pct: 2.1
+  trending_score: 73.49
+  rank_current: 89
+  rank_delta: 4
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3298
     - 3340
     - 3411
     - 3473
+    - 3545
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: samugit83/redamon
   path: skills/add-community-skill/SKILL.md
   branch: master
-  fetched_at: 2026-11-23T10:34:22.960Z
+  fetched_at: 2026-11-30T11:22:17.859Z
   truncated: false
 type: agent_skill
 skill:
@@ -60,7 +60,7 @@ skill:
     README.
   folder_path: skills/add-community-skill
   extra_files: []
-  pack_total_skills: 20
+  pack_total_skills: 22
   is_pack_primary: true
   clients:
     - claude-code
@@ -102,7 +102,8 @@ workflow, that is a Community Chat Skill (different flow).
   endpoint auto-discovers by globbing the directory. Drop the file and it is live
   on the next call. (This is the exception to "agentic/ changes need a rebuild" -
   that applies to baked Python, not the mounted skills dirs.) A skill that needs a
-  NEW kali CLI is not rebuild-free: rebuild kali-sandbox AND agent.
+  NEW kali CLI is not rebuild-free: rebuild the Kali image (`docker compose --profile tools
+  build kali-sandbox`; running sandboxes move to it once their work ends) AND the agent.
 - **NEVER write a description that overlaps a built-in skill.** Imported skills
   compete with built-ins in the Intent Router; a generic or overlapping opening
   paragraph means the classifier never selects it. Make the first paragraph and
@@ -114,9 +115,17 @@ workflow, that is a Community Chat Skill (different flow).
   markdown content is injected verbatim into the system prompt.
 - **Remember it is per-user, not global.** Users import via Global Settings >
   Agent Skills; already-imported users do NOT auto-pick-up new skills (they
-  re-import; duplicates are skipped by name). The same skip means an EDIT to a
-  shipped skill never reaches existing importers: they must delete the old copy
-  and re-import. Say so in the CHANGELOG.
+  re-import; duplicates are skipped by name). An EDIT to a shipped skill reaches
+  existing importers only through that import: it lists their copies whose text
+  differs from the catalog and, when the person confirms, replaces them with the
+  catalog's text (their own edits included). Say so in the CHANGELOG.
+- **One reachable port.** A person's Kali sandbox takes inbound connections from a
+  target on one port only (their pool port, or 4444 through their own tunnel), and
+  the payload settings block names it. Never write a literal LPORT, an
+  `http.server` on a sandbox port, a second inbound port (a JNDI referral server on
+  1389/1099, a relay or `nc`/`socat` listener on a fixed port) or an `ngrok`/`chisel`
+  of the skill's own. `agentic/tests/test_prompts_reverse_ports.py` scans this
+  folder for them.
 
 ---
 

@@ -18,7 +18,7 @@ status: active
 quality_percentile: 69
 selection_reason: quality_percentile
 first_seen: 2026-11-02
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: Vincentwei1021/video-shotcraft
@@ -26,19 +26,19 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 22194
-  last_commit: 2026-11-21T15:08:04Z
-  stars_delta_7d: 1899
-  stars_growth_pct: 9.4
-  trending_score: 2076.69
-  rank_current: 17
-  rank_delta: -3
+  stars: 23706
+  last_commit: 2026-11-29T06:01:37Z
+  stars_delta_7d: 1512
+  stars_growth_pct: 6.8
+  trending_score: 1615.01
+  rank_current: 23
+  rank_delta: -6
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 17181
     - 18034
     - 20295
     - 22194
+    - 23706
 language: zh
 needs_keys: false
 prerequisites: []
@@ -46,7 +46,7 @@ readme_source:
   repo: Vincentwei1021/video-shotcraft
   path: SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:32:46.074Z
+  fetched_at: 2026-11-30T11:21:12.193Z
   truncated: false
 type: agent_skill
 skill:

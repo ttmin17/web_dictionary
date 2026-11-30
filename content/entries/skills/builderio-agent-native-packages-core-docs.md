@@ -18,7 +18,7 @@ status: active
 quality_percentile: 66
 selection_reason: quality_percentile
 first_seen: 2026-11-05
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: BuilderIO/agent-native
@@ -26,19 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 7738
-  last_commit: 2026-11-23T10:28:36Z
-  stars_delta_7d: 27
-  stars_growth_pct: 0.4
-  trending_score: 27.09
-  rank_current: 110
-  rank_delta: -12
+  stars: 7810
+  last_commit: 2026-11-30T11:10:15Z
+  stars_delta_7d: 72
+  stars_growth_pct: 0.9
+  trending_score: 72.67
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 7621
     - 7652
     - 7711
     - 7738
+    - 7810
 language: en
 needs_keys: false
 prerequisites: []
@@ -46,7 +44,7 @@ readme_source:
   repo: BuilderIO/agent-native
   path: packages/core/docs/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:34:30.578Z
+  fetched_at: 2026-11-30T11:22:26.771Z
   truncated: false
 type: agent_skill
 skill:
@@ -64,10 +62,10 @@ skill:
     - content/actions-defining.mdx
     - content/actions-other-surfaces.mdx
     - content/actions-overview.mdx
-    - content/actions-run-context.mdx
-    - content/add-ui-to-your-agent.mdx
-  pack_total_skills: 24
-  is_pack_primary: true
+    - content/actions-package-auth-migration.mdx
+    - content/actions-package-beyond.mdx
+  pack_total_skills: 25
+  is_pack_primary: false
   clients:
     - claude-code
     - codex

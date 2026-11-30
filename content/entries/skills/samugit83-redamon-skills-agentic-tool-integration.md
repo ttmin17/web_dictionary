@@ -14,10 +14,10 @@ tags:
   - ai-pentesting
   - autonomous-agents
 status: active
-quality_percentile: 93
+quality_percentile: 95
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: samugit83/redamon
@@ -25,17 +25,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 3473
-  last_commit: 2026-11-19T19:03:15Z
-  stars_delta_7d: 62
-  stars_growth_pct: 1.8
-  trending_score: 63.13
+  stars: 3545
+  last_commit: 2026-11-29T19:34:20Z
+  stars_delta_7d: 72
+  stars_growth_pct: 2.1
+  trending_score: 73.49
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3298
     - 3340
     - 3411
     - 3473
+    - 3545
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: samugit83/redamon
   path: skills/agentic-tool-integration/SKILL.md
   branch: master
-  fetched_at: 2026-11-23T10:34:22.961Z
+  fetched_at: 2026-11-30T11:22:17.859Z
   truncated: false
 type: agent_skill
 skill:
@@ -59,7 +59,7 @@ skill:
     agentic/project_settings.py, or a new MCP server in mcp/servers/.
   folder_path: skills/agentic-tool-integration
   extra_files: []
-  pack_total_skills: 20
+  pack_total_skills: 22
   is_pack_primary: false
   clients:
     - claude-code
@@ -105,6 +105,14 @@ new attack *skill* (not a tool), use `builtin-agent-skill`.
   [agentic/tools.py](https://github.com/samugit83/redamon/blob/master/skills/agentic-tool-integration/../../agentic/tools.py); `_apply_project_settings()` writes no
   credential. [test_run_credentials_isolation.py](https://github.com/samugit83/redamon/blob/master/skills/agentic-tool-integration/../../agentic/tests/test_run_credentials_isolation.py)
   fails a manager that takes or holds a key.
+- **NEVER reach a Kali tool except through the person's sandbox.** Each person has their
+  own Kali sandbox, and `PhaseAwareToolExecutor.execute()` routes a tool to it only when
+  its name is in `SYSTEM_MCP_TOOL_NAMES` ([agentic/tools.py](https://github.com/samugit83/redamon/blob/master/skills/agentic-tool-integration/../../agentic/tools.py)): the
+  person is the run's actor (`sandbox_router.sandbox_user()`), never the project's owner,
+  and the call goes to that person's instance through
+  [agentic/sandbox_router.py](https://github.com/samugit83/redamon/blob/master/skills/agentic-tool-integration/../../agentic/sandbox_router.py). A system tool missing from
+  the set falls to the shared tool table, which holds user MCP servers only, and is "not
+  found". Never dial a fixed `kali-sandbox` address: none exists.
 - **NEVER edit `execute_tool_node.py` without mirroring it in `execute_plan_node.py`.**
   [execute_tool_node.py](https://github.com/samugit83/redamon/blob/master/skills/agentic-tool-integration/../../agentic/orchestrator_helpers/nodes/execute_tool_node.py)
   (single tool) and [execute_plan_node.py](https://github.com/samugit83/redamon/blob/master/skills/agentic-tool-integration/../../agentic/orchestrator_helpers/nodes/execute_plan_node.py)
@@ -139,7 +147,7 @@ new attack *skill* (not a tool), use `builtin-agent-skill`.
 | --- | --- | --- |
 | **A** kali_shell | tool is in Kali, 300s timeout OK, no parsing | Dockerfile + `kali_shell` description only (no registry entry) |
 | **B** MCP tool on existing server | CLI tool, custom timeout/parsing, fire-and-forget | `@mcp.tool()` in an existing `mcp/servers/*.py` (auto-discovered) + its name in `SYSTEM_MCP_TOOL_NAMES` in `tools.py` |
-| **C** new MCP server | stateful/interactive, own port | new `mcp/servers/*_server.py` + `SERVERS` in [run_servers.py](https://github.com/samugit83/redamon/blob/master/skills/agentic-tool-integration/../../mcp/servers/run_servers.py) + an `MCPServer` entry in `_build_system_mcp_servers()` in [tools.py](https://github.com/samugit83/redamon/blob/master/skills/agentic-tool-integration/../../agentic/tools.py) |
+| **C** new MCP server | stateful/interactive, own port | new `mcp/servers/*_server.py` + `SERVERS` in [run_servers.py](https://github.com/samugit83/redamon/blob/master/skills/agentic-tool-integration/../../mcp/servers/run_servers.py) + a `_SYSTEM_SERVERS` row (id, name, description, read timeout) in [tools.py](https://github.com/samugit83/redamon/blob/master/skills/agentic-tool-integration/../../agentic/tools.py), which `_build_system_mcp_servers(host, token)` turns into that person's server on each sandbox instance + its `id` and port in `PORTS` (the port also in `CONTAINER_ENV_FIXED` and, to gate readiness, `HEALTH_PROBE_PORTS` and that tuple's pin in `tests/test_sandbox_contract.py`) in the two Python contract copies ([agentic/sandbox_contract.py](https://github.com/samugit83/redamon/blob/master/skills/agentic-tool-integration/../../agentic/sandbox_contract.py) and its byte-identical twin in `recon_orchestrator/`), plus the `id` in `SandboxPorts` in [contract.ts](https://github.com/samugit83/redamon/blob/master/skills/agentic-tool-integration/../../webapp/src/lib/sandbox/contract.ts), which no test compares: the URL is `http://<instance host>:<PORTS[id]>/sse`. A variable added to `CONTAINER_ENV_FIXED` drains running sandboxes at the next orchestrator start; changing or renaming one removes them, ending live sessions |
 | **D** API/HTTP tool | external API, key-gated | keyless `ToolManager` class built in `_setup_tools()` ([orchestrator.py](https://github.com/samugit83/redamon/blob/master/skills/agentic-tool-integration/../../agentic/orchestrator.py)) + `_SEARCH_KEY_FIELDS` entry + `elif` dispatch in `tools.py`; the key is read per call |
 
 Naming is uniform across every layer: MCP fn / registry key / phase-map key =

@@ -16,26 +16,26 @@ status: active
 quality_percentile: 93
 selection_reason: quality_percentile
 first_seen: 2026-11-09
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: ruvnet/ruflo
   official_vendor: false
   license: MIT
 signals:
-  stars: 82304
-  last_commit: 2026-11-23T07:27:13Z
-  stars_delta_7d: 462
-  stars_growth_pct: 0.6
-  trending_score: 464.61
-  rank_current: 7
-  rank_delta: 2
+  stars: 82685
+  last_commit: 2026-11-30T09:19:22Z
+  stars_delta_7d: 381
+  stars_growth_pct: 0.5
+  trending_score: 382.76
+  rank_current: 10
+  rank_delta: -3
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 80952
     - 81313
     - 81842
     - 82304
+    - 82685
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: ruvnet/ruflo
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:31:40.696Z
+  fetched_at: 2026-11-30T11:20:12.355Z
   truncated: false
 type: mcp_server
 launch:
@@ -59,13 +59,13 @@ launch:
 
 <div align="center">
 
-<a href="https://cognitum.one/ruPro"><img src="https://raw.githubusercontent.com/ruvnet/ruflo/main/ruflo/assets/ruflo-neon-flicker.gif" alt="Ruflo animated neon sign" width="100%"></a>
+<a href="https://cognitum.one/rupro?utm_source=github&utm_medium=readme&utm_campaign=ruflo-readme-rupro-neon"><img src="https://raw.githubusercontent.com/ruvnet/ruflo/main/ruflo/assets/ruflo-neon-flicker.gif" alt="Ruflo animated neon sign" width="100%"></a>
 
-<a href="https://cognitum.one/rupro"><picture><source media="(max-width: 760px)" srcset="https://raw.githubusercontent.com/ruvnet/ruflo/6f847a38ebc8594c627bd834b967fe0c238a1623/docs/assets/readme/rupro-workspace-mobile.svg"><img src="https://raw.githubusercontent.com/ruvnet/ruflo/c474dba4b590914a585ac95cd7fed7dd1d49b954/docs/assets/readme/rupro-workspace.svg" alt="ruPro workspace tour showing project agents, provider terminals, evidence review and business dashboards" width="100%"></picture></a>
+<a href="https://cognitum.one/rupro?utm_source=github&utm_medium=readme&utm_campaign=ruflo-readme-rupro-workspace"><picture><source media="(max-width: 760px)" srcset="https://raw.githubusercontent.com/ruvnet/ruflo/6f847a38ebc8594c627bd834b967fe0c238a1623/docs/assets/readme/rupro-workspace-mobile.svg"><img src="https://raw.githubusercontent.com/ruvnet/ruflo/c474dba4b590914a585ac95cd7fed7dd1d49b954/docs/assets/readme/rupro-workspace.svg" alt="ruPro workspace tour showing project agents, provider terminals, evidence review and business dashboards" width="100%"></picture></a>
 
 <p align="center">
-<a href="https://cognitum.one/rupro"><img src="https://raw.githubusercontent.com/ruvnet/ruflo/c474dba4b590914a585ac95cd7fed7dd1d49b954/docs/assets/readme/rupro-explore.svg" alt="Explore ruPro" width="300" height="76"></a>
-<a href="https://cognitum.one/#demo=welcome"><img src="https://raw.githubusercontent.com/ruvnet/ruflo/1f421a1dce9634b5dc5960070cd96abaff9aaf08/docs/assets/readme/rupro-demo.svg" alt="Try the interactive demo" width="300" height="76"></a>
+<a href="https://cognitum.one/rupro?utm_source=github&utm_medium=readme&utm_campaign=ruflo-readme-rupro-explore"><img src="https://raw.githubusercontent.com/ruvnet/ruflo/c474dba4b590914a585ac95cd7fed7dd1d49b954/docs/assets/readme/rupro-explore.svg" alt="Explore ruPro" width="300" height="76"></a>
+<a href="https://cognitum.one/?utm_source=github&utm_medium=readme&utm_campaign=ruflo-readme-rupro-demo#demo=welcome"><img src="https://raw.githubusercontent.com/ruvnet/ruflo/1f421a1dce9634b5dc5960070cd96abaff9aaf08/docs/assets/readme/rupro-demo.svg" alt="Try the interactive demo" width="300" height="76"></a>
 </p>
 
 **An agent meta-harness for Claude Code and Codex.**
@@ -85,6 +85,16 @@ launch:
 <a href="https://www.npmjs.com/package/@claude-flow/codex"><img src="https://raw.githubusercontent.com/ruvnet/ruflo/1f421a1dce9634b5dc5960070cd96abaff9aaf08/docs/assets/readme/badges/codex.svg" width="300" height="76" alt="Codex plugin"></a>
 <a href="https://chatgpt.com/plugins/plugin_asdk_app_6ab674ff53c48191bb37040c343e31f3"><img src="https://raw.githubusercontent.com/ruvnet/ruflo/main/docs/assets/readme/badges/chatgpt.svg" width="300" height="76" alt="ChatGPT plugin: RuFlo Federation"></a>
 </p>
+
+</div>
+
+<div align="center">
+
+### ruOS Desktop
+
+<a href="https://ruos.cognitum.one/dashboard/?signup=1&utm_source=github&utm_medium=readme&utm_campaign=ruflo-readme-ruos-banner"><img src="https://raw.githubusercontent.com/ruvnet/ruflo/main/ruflo/assets/ruos-animated.svg" alt="ruOS — A desktop that runs itself. Get ruOS free" width="100%"></a>
+
+**[Get ruOS free →](https://ruos.cognitum.one/dashboard/?signup=1&utm_source=github&utm_medium=readme&utm_campaign=ruflo-readme-ruos-cta)** · Connect it to ChatGPT or Claude via MCP: `https://ruos.cognitum.one/mcp`
 
 </div>
 

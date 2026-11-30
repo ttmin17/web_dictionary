@@ -12,29 +12,29 @@ tags:
   - agent-skills
   - xget
 status: active
-quality_percentile: 67
+quality_percentile: 61
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: xixu-me/xget
   official_vendor: false
   license: AGPL-3.0
 signals:
-  stars: 8214
+  stars: 8219
   last_commit: 2026-11-05T08:47:34Z
-  stars_delta_7d: 0
-  stars_growth_pct: 0
-  trending_score: 0
-  rank_current: 137
-  rank_delta: -5
+  stars_delta_7d: 5
+  stars_growth_pct: 0.1
+  trending_score: 5
+  rank_current: 129
+  rank_delta: 8
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 8212
     - 8215
     - 8219
     - 8214
+    - 8219
 language: en
 needs_keys: false
 prerequisites:
@@ -43,7 +43,7 @@ readme_source:
   repo: xixu-me/xget
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:33:11.516Z
+  fetched_at: 2026-11-30T11:21:39.393Z
   truncated: true
 type: agent_tool
 tool:

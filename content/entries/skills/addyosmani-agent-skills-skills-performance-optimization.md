@@ -18,7 +18,7 @@ status: active
 quality_percentile: 70
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: addyosmani/agent-skills
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 119887
-  last_commit: 2026-11-18T20:06:38Z
-  stars_delta_7d: 1796
-  stars_growth_pct: 1.5
-  trending_score: 1823.31
+  stars: 121489
+  last_commit: 2026-11-24T07:11:17Z
+  stars_delta_7d: 1602
+  stars_growth_pct: 1.3
+  trending_score: 1623.41
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 113397
     - 114287
     - 118091
     - 119887
+    - 121489
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: addyosmani/agent-skills
   path: skills/performance-optimization/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:32:30.625Z
+  fetched_at: 2026-11-30T11:21:00.445Z
   truncated: false
 type: agent_skill
 skill:
@@ -57,6 +57,7 @@ skill:
   folder_path: skills/performance-optimization
   extra_files:
     - references/optimization-patterns.md
+    - references/shared/performance-checklist.md
   pack_total_skills: 25
   is_pack_primary: false
   clients:
@@ -190,7 +191,7 @@ Fix the one thing Step 2 identified, nothing else. The anti-patterns below are t
 - **Unbounded data fetching.** Every list endpoint paginates with a limit and a stable order. [Pattern](https://github.com/addyosmani/agent-skills/blob/main/skills/performance-optimization/references/optimization-patterns.md#unbounded-data-fetching).
 - **Queries that ignore their index.** "Add an index" is the guess; `EXPLAIN ANALYZE` is the measurement. A `Seq Scan` where you expected an index, a `rows=` estimate off by an order of magnitude, and a `Sort` node above the scan each call for a different fix; a bad `rows=` estimate means stale statistics, so run `ANALYZE` rather than adding an index. Index for the shape of the query (equality columns first, then the range or sort column). A plain index will not help a query on a low-selectivity dominant value (a partial index serves the rare value), a leading wildcard (needs trigram or full-text), or a function applied to the column (index the expression, as in `WHERE lower(email) = ?`), and every index taxes every write. Re-run the plan afterwards; an index that did not change it is a revert. [Pattern](https://github.com/addyosmani/agent-skills/blob/main/skills/performance-optimization/references/optimization-patterns.md#queries-that-ignore-their-index).
 - **Connection pool exhaustion.** Signature: *every* endpoint slows at once, time is spent waiting for a connection rather than executing, and the database shows mostly idle sessions. One pool per process, sized so `instances × max` stays under the database's connection ceiling. Bigger is not faster; it relocates the queue to the database where it is harder to see. With unbounded instance counts (serverless, autoscaling), multiplex through a proxy (pgbouncer, RDS Proxy) instead of raising `max`. [Pattern](https://github.com/addyosmani/agent-skills/blob/main/skills/performance-optimization/references/optimization-patterns.md#connection-pool-exhaustion).
-- **Missing caching.** Cache what is expensive to produce and read far more often than it changes; caching an already-fast query adds a network hop and a staleness bug in exchange for nothing. Pick the layer deliberately (in-process, shared, CDN). Every input that changes the response belongs in the key (tenant, locale, permissions, feature flags): a key that omits the viewer is how one user's data gets served to another. Choose one invalidation strategy (TTL, event or tag based, versioned keys) and state the acceptable staleness window explicitly. Guard hot keys against the stampede: serve stale while one request recomputes, or coalesce concurrent misses behind a single in-flight promise. Never cache what must be fresh (balances, permissions, inventory at checkout). [Pattern](https://github.com/addyosmani/agent-skills/blob/main/skills/performance-optimization/references/optimization-patterns.md#missing-caching-backend); request coalescing, write strategies, and negative caching in `../../references/performance-checklist.md`.
+- **Missing caching.** Cache what is expensive to produce and read far more often than it changes; caching an already-fast query adds a network hop and a staleness bug in exchange for nothing. Pick the layer deliberately (in-process, shared, CDN). Every input that changes the response belongs in the key (tenant, locale, permissions, feature flags): a key that omits the viewer is how one user's data gets served to another. Choose one invalidation strategy (TTL, event or tag based, versioned keys) and state the acceptable staleness window explicitly. Guard hot keys against the stampede: serve stale while one request recomputes, or coalesce concurrent misses behind a single in-flight promise. Never cache what must be fresh (balances, permissions, inventory at checkout). [Pattern](https://github.com/addyosmani/agent-skills/blob/main/skills/performance-optimization/references/optimization-patterns.md#missing-caching-backend); request coalescing, write strategies, and negative caching in `references/shared/performance-checklist.md`.
 
 **Frontend**
 
@@ -273,7 +274,7 @@ npx --package=@lhci/cli lhci autorun
 
 ## See Also
 
-For detailed performance checklists, optimization commands, and anti-pattern reference, see `../../references/performance-checklist.md`.
+For detailed performance checklists, optimization commands, and anti-pattern reference, see `references/shared/performance-checklist.md`.
 
 
 ## Common Rationalizations

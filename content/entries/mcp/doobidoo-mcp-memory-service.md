@@ -15,29 +15,29 @@ tags:
   - ai-agents
   - autogen
 status: active
-quality_percentile: 92
+quality_percentile: 91
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: doobidoo/mcp-memory-service
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 2149
-  last_commit: 2026-11-22T17:34:43Z
-  stars_delta_7d: 19
-  stars_growth_pct: 0.9
-  trending_score: 19.17
-  rank_current: 69
-  rank_delta: -15
+  stars: 2170
+  last_commit: 2026-11-29T16:54:42Z
+  stars_delta_7d: 21
+  stars_growth_pct: 1
+  trending_score: 21.21
+  rank_current: 67
+  rank_delta: 2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 2086
     - 2099
     - 2130
     - 2149
+    - 2170
 language: en
 needs_keys: false
 prerequisites:
@@ -47,7 +47,7 @@ readme_source:
   repo: doobidoo/mcp-memory-service
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:32:15.718Z
+  fetched_at: 2026-11-30T11:20:40.925Z
   truncated: false
 type: mcp_server
 launch:

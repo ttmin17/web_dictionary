@@ -18,7 +18,7 @@ status: active
 quality_percentile: 74
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: nexu-io/open-design
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 109072
-  last_commit: 2026-11-23T06:55:40Z
-  stars_delta_7d: 1241
-  stars_growth_pct: 1.2
-  trending_score: 1255.28
+  stars: 110304
+  last_commit: 2026-11-30T03:46:47Z
+  stars_delta_7d: 1232
+  stars_growth_pct: 1.1
+  trending_score: 1245.92
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 106053
     - 106727
     - 107831
     - 109072
+    - 110304
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: nexu-io/open-design
   path: design-templates/html-ppt-obsidian-claude-gradient/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:33:05.877Z
+  fetched_at: 2026-11-30T11:21:34.798Z
   truncated: false
 type: agent_skill
 skill:

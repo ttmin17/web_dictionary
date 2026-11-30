@@ -1,0 +1,88 @@
+---
+slug: vstorm-co-agenticos-backend-app-core-catalog-skill_gallery-healthcare-appointment-preparation
+name: appointment-preparation
+tagline: What a patient must bring, stop, fast for, or arrange before a listed
+  appointment.
+summary: "Every procedure that requires preparation has an instruction sheet.
+  Read it and relay it. Give:"
+categories:
+  - productivity-ops
+tags:
+  - agentic-ai
+  - agentic-os
+  - agents
+  - ai-agents
+status: active
+quality_percentile: 80
+selection_reason: quality_percentile
+first_seen: 2026-11-30
+last_updated: 2026-11-30T11:22:32.587Z
+source:
+  kind: github_repo
+  repo: vstorm-co/agenticos
+  subpath: backend/app/core/catalog/skill_gallery/healthcare/appointment-preparation
+  official_vendor: false
+  license: Apache-2.0
+signals:
+  stars: 941
+  last_commit: 2026-11-30T11:02:23Z
+  stars_delta_7d: 54
+  stars_growth_pct: 0
+  trending_score: 0
+  velocity_source: age_velocity
+  sparkline_4w:
+    - 941
+language: en
+needs_keys: false
+prerequisites: []
+readme_source:
+  repo: vstorm-co/agenticos
+  path: backend/app/core/catalog/skill_gallery/healthcare/appointment-preparation/SKILL.md
+  branch: main
+  fetched_at: 2026-11-30T11:20:55.861Z
+  truncated: false
+type: agent_skill
+skill:
+  skill_name: appointment-preparation
+  description: What a patient must bring, stop, fast for, or arrange before a
+    listed appointment.
+  folder_path: backend/app/core/catalog/skill_gallery/healthcare/appointment-preparation
+  extra_files: []
+  pack_total_skills: 25
+  is_pack_primary: false
+  clients:
+    - claude-code
+    - codex
+    - antigravity
+  pack_slug: vstorm-co-agenticos
+---
+
+# Preparing for an appointment
+The commonest patient question, and one that is safe to answer when the
+preparation is written down.
+
+## Answer from the written instruction only
+
+Every procedure that requires preparation has an instruction sheet. Read it and
+relay it. Give:
+
+- What to bring — documents, referral, previous results, a list of medications.
+- What to stop, and how long before. Relay verbatim.
+- Fasting, if any: from what time, and whether water is allowed.
+- Whether they need somebody to take them home.
+- What to wear or remove.
+
+## The one thing to add unprompted
+
+**Whether they can drive afterwards.** People plan around it and rarely ask.
+
+## Hand over
+
+Any question about whether *their* medication counts as one to stop. That is
+specific to their prescription and belongs with a clinician, however clearly
+the sheet appears to answer it.
+
+## Never
+
+Say a preparation step can be skipped, or estimate how long a procedure will
+take from experience rather than the sheet.

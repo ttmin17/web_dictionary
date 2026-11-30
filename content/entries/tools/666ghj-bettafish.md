@@ -13,29 +13,29 @@ tags:
   - deep-research
   - deep-search
 status: active
-quality_percentile: 59
+quality_percentile: 54
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: 666ghj/BettaFish
   official_vendor: false
   license: GPL-2.0
 signals:
-  stars: 42771
+  stars: 42810
   last_commit: 2026-10-16T03:33:52Z
-  stars_delta_7d: 50
+  stars_delta_7d: 39
   stars_growth_pct: 0.1
-  trending_score: 50.06
-  rank_current: 80
-  rank_delta: -21
+  trending_score: 39.04
+  rank_current: 89
+  rank_delta: -9
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 42592
     - 42611
     - 42721
     - 42771
+    - 42810
 language: zh
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: 666ghj/BettaFish
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:34:23.376Z
+  fetched_at: 2026-11-30T11:22:22.698Z
   truncated: false
 type: agent_tool
 tool:

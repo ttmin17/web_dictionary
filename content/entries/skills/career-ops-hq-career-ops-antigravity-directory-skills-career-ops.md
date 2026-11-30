@@ -18,7 +18,7 @@ status: active
 quality_percentile: 87
 selection_reason: quality_percentile
 first_seen: 2026-11-02
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: career-ops-hq/career-ops
@@ -26,19 +26,19 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 84291
-  last_commit: 2026-11-23T10:28:41Z
-  stars_delta_7d: 1413
-  stars_growth_pct: 1.7
-  trending_score: 1437.09
-  rank_current: 26
-  rank_delta: -6
+  stars: 85636
+  last_commit: 2026-11-30T10:48:58Z
+  stars_delta_7d: 1345
+  stars_growth_pct: 1.6
+  trending_score: 1366.46
+  rank_current: 27
+  rank_delta: -1
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 80344
     - 81293
     - 82878
     - 84291
+    - 85636
 language: en
 needs_keys: false
 prerequisites: []
@@ -46,7 +46,7 @@ readme_source:
   repo: career-ops-hq/career-ops
   path: antigravity-directory/skills/career-ops/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:32:31.713Z
+  fetched_at: 2026-11-30T11:21:01.420Z
   truncated: false
 type: agent_skill
 skill:
@@ -142,10 +142,12 @@ Determine the mode from `$mode`:
 | `expand` | `expand` |
 | `training` | `training` |
 | `project` | `project` |
+| `ideas` | `ideas` |
 | `tracker` | `tracker` |
 | `agent-inbox` | `agent-inbox` |
 | `inbox` | `agent-inbox` |
 | `pipeline` | `pipeline` |
+| `capture` | `capture` |
 | `apply` | `apply` |
 | `scan` | `scan` |
 | `discover` | `discover` |
@@ -256,11 +258,13 @@ Available commands:
   /career-ops expand    → Auto-discover and add missing competencies from profile links
   /career-ops training  → Evaluate course/cert against North Star
   /career-ops project   → Evaluate portfolio project idea
+  /career-ops ideas     → Project & certification ideas (free/paid) for a JD's skill gaps
   /career-ops tracker   → Application status overview
   /career-ops agent-inbox → Queue/drain requests for the next session (data/agent-inbox.md)
   /career-ops apply     → Live application assistant (Playwright from this checkout, does not submit)
   /career-ops scan      → Scan portals and discover new offers
   /career-ops discover  → Resolve a company list to scannable ATS boards + append to portals.yml (zero-token)
+  /career-ops capture   → Record a posting in the inbox, no evaluation (URL + optional JD text)
   /career-ops triage    → Fast first-pass go/no-go score from modes/_brief.md (writes no files)
   /career-ops batch     → Batch processing with parallel workers
   /career-ops patterns  → Analyze rejection patterns and improve targeting
@@ -283,6 +287,8 @@ Or paste a JD directly to run the full pipeline.
 
 After determining the mode, load the necessary files before executing:
 
+**First run.** Before a mode that needs the user's profile (an evaluation, a scan, an application draft, a tracker write), if `node doctor.mjs --json` reports `dataRootError`, stop: onboarding writes nothing to that root, as AGENTS.md → "First Run — Onboarding" sets out. Otherwise, if it reports `onboardingNeeded`, read `modes/_onboarding.md` and complete onboarding first.
+
 If `modes/_custom.md` exists, read it after `modes/_profile.md` and before the selected mode file. It contains user house rules and procedural preferences. It may override workflow/style defaults, but it never adds factual claims about the candidate.
 
 Resolve `language.modes_dir` before applying the path shorthand below. With no setting, use `modes`. With a scalar directory, the English files are the canon and the market files layer on top instead of swapping them in: for every file the mode's section below loads, always read the English version first (the English `modes/_shared.md` and the English `modes/{mode}.md`, when the mode loads them), then read that directory's version of the same file when it provides one. The localized files refine wording, examples and market-specific rules; every English rule the market set does not restate still applies, and when a localized file contradicts an English workflow rule (for example the inbox selection in `modes/pipeline.md`), the English rule wins. This never adds a file the mode's section does not load: `triage` still loads only its mode file. Never run a mode from the localized `_shared.md` alone or improvise its steps. With a list, use only the FIRST entry's evaluation-mode file for Blocks A-F; later entries contribute context, never a competing evaluation file. For every other file the mode's section below loads, read the English version first, then each declared directory's version, every distinct directory exactly once: a declared entry that resolves to the English `modes` directory is already covered by the English read, so never read it twice. A mode whose section loads no `_shared.md` (such as `triage`) still loads only its mode file. User-layer `_profile.md` and `_custom.md` remain under `modes/` in `DATA_ROOT`.
@@ -299,13 +305,17 @@ Run `gambit` here, in the interactive session, never in a worker, even though it
 
 Read `modes/_profile.md` (if exists) + `modes/_custom.md` (if exists) + `modes/{mode}.md`
 
-Applies to: `tracker`, `agent-inbox`, `deep`, `interview-prep`, `interview`, `master-profile`, `regional/eu-swe`, `interview/plan`, `interview/practice`, `interview/debrief`, `latex`, `latex-tex`, `training`, `project`, `patterns`, `titles`, `upskill`, `followup`, `reply-watch`, `outcome`, `cover`, `email`, `proposal`, `add`, `offer-prep`, `discover`, `intake`, `ats`, `calibrate`, `retro`, `expand`, `interview-redflag`, `update`
+Applies to: `tracker`, `agent-inbox`, `deep`, `interview-prep`, `interview`, `master-profile`, `regional/eu-swe`, `interview/plan`, `interview/practice`, `interview/debrief`, `latex`, `latex-tex`, `training`, `project`, `ideas`, `patterns`, `titles`, `upskill`, `followup`, `reply-watch`, `outcome`, `cover`, `email`, `proposal`, `add`, `offer-prep`, `discover`, `intake`, `ats`, `calibrate`, `retro`, `expand`, `interview-redflag`, `update`
 
 ### Modes that load only their mode file
 
 Read `modes/{mode}.md` only. Do not preload `_shared.md`, `_profile.md` or `_custom.md`: the mode file names the one context file it reads and the ones it must not. Values it takes from `config/profile.yml` (`language.output`, `pipeline.triage_threshold`) are resolved here and injected; the mode never reads that file itself.
 
-Applies to: `triage`
+Applies to: `triage`, `capture`
+
+`capture` is deliberately in this group: it records a posting and stops, so
+loading the evaluation context (`oferta.md` alone is ~80 KB) would cost more than
+the whole capture and buy nothing.
 
 ### Modes delegated to subagent
 

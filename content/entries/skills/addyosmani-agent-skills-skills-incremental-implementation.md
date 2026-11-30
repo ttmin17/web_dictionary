@@ -18,7 +18,7 @@ status: active
 quality_percentile: 70
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: addyosmani/agent-skills
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 119887
-  last_commit: 2026-11-18T20:06:38Z
-  stars_delta_7d: 1796
-  stars_growth_pct: 1.5
-  trending_score: 1823.31
+  stars: 121489
+  last_commit: 2026-11-24T07:11:17Z
+  stars_delta_7d: 1602
+  stars_growth_pct: 1.3
+  trending_score: 1623.41
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 113397
     - 114287
     - 118091
     - 119887
+    - 121489
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: addyosmani/agent-skills
   path: skills/incremental-implementation/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:32:30.624Z
+  fetched_at: 2026-11-30T11:21:00.444Z
   truncated: false
 type: agent_skill
 skill:
@@ -55,7 +55,8 @@ skill:
     feature flag, when you're about to write a large amount of code at once, or
     when a task feels too big to land in one step.
   folder_path: skills/incremental-implementation
-  extra_files: []
+  extra_files:
+    - references/shared/definition-of-done.md
   pack_total_skills: 25
   is_pack_primary: false
   clients:
@@ -307,4 +308,4 @@ After completing all increments for a task:
 
 ## See Also
 
-Per-increment verification is the local check. Before declaring a task done, apply the project-wide Definition of Done as the final gate, the standing bar every increment clears regardless of the task. See `../../references/definition-of-done.md`.
+Per-increment verification is the local check. Before declaring a task done, apply the project-wide Definition of Done as the final gate, the standing bar every increment clears regardless of the task. See `references/shared/definition-of-done.md`.

@@ -16,26 +16,26 @@ status: active
 quality_percentile: 99
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: jeecgboot/JeecgBoot
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 48588
+  stars: 48678
   last_commit: 2026-11-11T14:09:01Z
-  stars_delta_7d: 93
+  stars_delta_7d: 90
   stars_growth_pct: 0.2
-  trending_score: 93.18
-  rank_current: 58
-  rank_delta: 5
+  trending_score: 90.17
+  rank_current: 57
+  rank_delta: 1
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 48384
     - 48407
     - 48495
     - 48588
+    - 48678
 language: zh
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: jeecgboot/JeecgBoot
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:32:31.407Z
+  fetched_at: 2026-11-30T11:21:02.404Z
   truncated: false
 type: agent_tool
 tool:

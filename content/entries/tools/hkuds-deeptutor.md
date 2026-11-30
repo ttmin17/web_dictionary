@@ -11,29 +11,29 @@ tags:
   - clawbot
   - cli-tool
 status: active
-quality_percentile: 72
+quality_percentile: 73
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: HKUDS/DeepTutor
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 61772
-  last_commit: 2026-11-23T10:25:53Z
-  stars_delta_7d: 2156
-  stars_growth_pct: 3.6
-  trending_score: 2233.97
+  stars: 64445
+  last_commit: 2026-11-30T11:08:21Z
+  stars_delta_7d: 2673
+  stars_growth_pct: 4.3
+  trending_score: 2788.67
   rank_current: 3
-  rank_delta: 2
+  rank_delta: 0
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 55257
     - 57305
     - 59616
     - 61772
+    - 64445
 language: en
 needs_keys: false
 prerequisites:
@@ -42,7 +42,7 @@ readme_source:
   repo: HKUDS/DeepTutor
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:33:31.592Z
+  fetched_at: 2026-11-30T11:21:48.920Z
   truncated: true
 type: agent_tool
 tool:

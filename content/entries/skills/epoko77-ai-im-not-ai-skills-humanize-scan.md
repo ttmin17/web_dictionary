@@ -14,10 +14,10 @@ tags:
   - claude
   - claude-code
 status: active
-quality_percentile: 67
+quality_percentile: 61
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: epoko77-ai/im-not-ai
@@ -25,15 +25,16 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 6731
-  last_commit: 2026-11-23T06:25:03Z
-  stars_delta_7d: 139
-  stars_growth_pct: 2.1
-  trending_score: 141.93
+  stars: 6850
+  last_commit: 2026-11-23T14:47:55Z
+  stars_delta_7d: 119
+  stars_growth_pct: 1.8
+  trending_score: 121.1
   velocity_source: snapshot_delta
   sparkline_4w:
     - 6592
     - 6731
+    - 6850
 language: en
 needs_keys: false
 prerequisites: []
@@ -41,7 +42,7 @@ readme_source:
   repo: epoko77-ai/im-not-ai
   path: skills/humanize-scan/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:33:12.726Z
+  fetched_at: 2026-11-30T11:21:45.164Z
   truncated: false
 type: agent_skill
 skill:
@@ -85,7 +86,7 @@ $ARGUMENTS
 | **C-11** | 연결어미(-고/-며/-지만/-면서/-아서/-어서) 직후 쉼표 | 쉼표 삭제. **새 쉼표를 만들면 실패** | 쉼표 과다 1.5×, G²=25.5 (KatFish 재현) |
 | **I-4** | 문단이 당위("~해야 한다")로 끝나는 게 2문단+ | 첫 번째만 두고, 나머지는 당위 문장을 문단 앞·중간으로 **이동**. 병합·삭제·서법 치환·명사화 금지 | 3.7× (과업 맞춰도 2.1×), 전 모델 초과 |
 | **E-2** | 같은 종결(특히 `~한다`)이 4문장+ 연속 | 종결어미만 변주. 시제·서법은 그대로 | `~한다` 편중 1.8×, G²=9.5 |
-| **F-5** | "~적 N" 추상 체인(전략적 함의·실천적 기반)이 3회+ | 명사+명사 또는 풀어쓰기("전략 함의") | 1.6× (과업 맞춰도 1.4×), 방향 일관 — 단 모델 분해에서 fable 3.70 < 사람 3.87 |
+| **F-5** | "~적 N" 추상 체인(전략적 함의·실천적 기반)이 3회+ | 풀어쓰기("실천적 기반" → "실천의 기반"). '-적'만 떼는 것은 굳은 두 낱말 합성어일 때만("학술 연구"). 명사가 조사 없이 셋 이상 이어지면 ✗ | 1.6× (과업 맞춰도 1.4×), 방향 일관 — 단 모델 분해에서 fable 3.70 < 사람 3.87 |
 
 ## 이건 일부러 안 본다 (같은 실측이 기각·유보한 것)
 

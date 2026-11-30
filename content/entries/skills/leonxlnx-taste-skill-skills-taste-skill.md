@@ -17,7 +17,7 @@ status: active
 quality_percentile: 63
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: Leonxlnx/taste-skill
@@ -25,19 +25,19 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 120385
-  last_commit: 2026-11-22T20:10:07Z
-  stars_delta_7d: 3924
-  stars_growth_pct: 3.4
-  trending_score: 4056.21
-  rank_current: 7
-  rank_delta: 0
+  stars: 123346
+  last_commit: 2026-11-26T23:58:12Z
+  stars_delta_7d: 2961
+  stars_growth_pct: 2.5
+  trending_score: 3033.83
+  rank_current: 11
+  rank_delta: -4
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 110372
     - 112215
     - 116461
     - 120385
+    - 123346
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: Leonxlnx/taste-skill
   path: skills/taste-skill/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:32:26.525Z
+  fetched_at: 2026-11-30T11:20:56.428Z
   truncated: false
 type: agent_skill
 skill:

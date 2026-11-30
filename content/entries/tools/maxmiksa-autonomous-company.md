@@ -15,26 +15,26 @@ status: active
 quality_percentile: 59
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: MaxMiksa/Autonomous-Company
   official_vendor: false
   license: MIT
 signals:
-  stars: 3212
-  last_commit: 2026-11-20T17:54:46Z
-  stars_delta_7d: 11
-  stars_growth_pct: 0.3
-  trending_score: 11.04
+  stars: 3225
+  last_commit: 2026-11-28T21:02:40Z
+  stars_delta_7d: 13
+  stars_growth_pct: 0.4
+  trending_score: 13.05
   rank_current: 114
-  rank_delta: 14
+  rank_delta: 0
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3189
     - 3195
     - 3201
     - 3212
+    - 3225
 language: en
 needs_keys: false
 prerequisites:
@@ -43,7 +43,7 @@ readme_source:
   repo: MaxMiksa/Autonomous-Company
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:34:16.954Z
+  fetched_at: 2026-11-30T11:22:13.839Z
   truncated: false
 type: agent_tool
 tool:
@@ -153,7 +153,7 @@ See the [Product Center guide](https://github.com/MaxMiksa/Autonomous-Company/bl
 <a id="generated-applications"></a>
 ## 🧩 Generated Applications
 
-The [example catalog](https://github.com/MaxMiksa/Autonomous-Company/blob/main/examples/README.md) contains 22 independently runnable public examples, including 14 newly completed products and selected historical work. Each entry provides startup instructions, limitations and provenance; new local runs continue to write into `projects/`.
+The [example catalog](https://github.com/MaxMiksa/Autonomous-Company/blob/main/examples/README.md) contains 19 independently runnable public examples, including 14 newly completed products and selected historical work. Each entry provides startup instructions, limitations and provenance; new local runs continue to write into `projects/`.
 
 The examples cover professional data review, image delivery, shared meals, travel pacing and family creation. Published copies preserve the original product direction while refining components and repairing real interactions; original reports and unsuccessful conclusions are not rewritten for the showcase.
 

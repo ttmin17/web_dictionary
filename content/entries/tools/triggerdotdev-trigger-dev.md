@@ -13,29 +13,29 @@ tags:
   - automation
   - background-jobs
 status: active
-quality_percentile: 89
+quality_percentile: 88
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: triggerdotdev/trigger.dev
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 16805
-  last_commit: 2026-11-23T10:22:20Z
-  stars_delta_7d: 34
-  stars_growth_pct: 0.2
-  trending_score: 34.07
-  rank_current: 93
-  rank_delta: -2
+  stars: 16851
+  last_commit: 2026-11-30T09:53:03Z
+  stars_delta_7d: 46
+  stars_growth_pct: 0.3
+  trending_score: 46.13
+  rank_current: 83
+  rank_delta: 10
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 16716
     - 16734
     - 16771
     - 16805
+    - 16851
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: triggerdotdev/trigger.dev
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:31:46.527Z
+  fetched_at: 2026-11-30T11:20:18.359Z
   truncated: false
 type: agent_tool
 tool:

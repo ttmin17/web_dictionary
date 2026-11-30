@@ -16,26 +16,26 @@ status: slowing
 quality_percentile: 6
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: ghostwright/phantom
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 1498
+  stars: 1501
   last_commit: 2026-06-16T21:26:09Z
-  stars_delta_7d: 4
-  stars_growth_pct: 0.3
-  trending_score: 4.01
-  rank_current: 101
-  rank_delta: 12
+  stars_delta_7d: 3
+  stars_growth_pct: 0.2
+  trending_score: 3.01
+  rank_current: 100
+  rank_delta: 1
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1488
     - 1492
     - 1494
     - 1498
+    - 1501
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: ghostwright/phantom
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:34:16.909Z
+  fetched_at: 2026-11-30T11:22:13.913Z
   truncated: false
 type: mcp_server
 launch:

@@ -11,29 +11,29 @@ tags:
   - autocad
   - cad
 status: active
-quality_percentile: 64
+quality_percentile: 58
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: wzyn20051216/solidworks-automation-skill
   official_vendor: false
   license: MIT
 signals:
-  stars: 2294
+  stars: 2855
   last_commit: 2026-11-22T01:13:11Z
-  stars_delta_7d: 174
-  stars_growth_pct: 8.2
-  trending_score: 188.28
-  rank_current: 31
-  rank_delta: -3
+  stars_delta_7d: 561
+  stars_growth_pct: 24.5
+  trending_score: 698.19
+  rank_current: 15
+  rank_delta: 16
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1753
     - 1896
     - 2120
     - 2294
+    - 2855
 language: zh
 needs_keys: false
 prerequisites:
@@ -42,7 +42,7 @@ readme_source:
   repo: wzyn20051216/solidworks-automation-skill
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:32:10.582Z
+  fetched_at: 2026-11-30T11:20:36.104Z
   truncated: false
 type: agent_tool
 tool:

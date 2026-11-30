@@ -16,10 +16,10 @@ tags:
   - ai-agents
   - ai-coding-agent
 status: active
-quality_percentile: 56
+quality_percentile: 57
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: miqdadbadjuber/anti-slop
@@ -27,17 +27,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 9903
-  last_commit: 2026-11-21T01:16:39Z
-  stars_delta_7d: 573
-  stars_growth_pct: 6.1
-  trending_score: 608.19
+  stars: 10472
+  last_commit: 2026-11-29T20:20:33Z
+  stars_delta_7d: 569
+  stars_growth_pct: 5.7
+  trending_score: 601.69
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 8287
     - 8716
     - 9330
     - 9903
+    - 10472
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: miqdadbadjuber/anti-slop
   path: skills/antislop-layoutmobile/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:32:57.647Z
+  fetched_at: 2026-11-30T11:21:27.125Z
   truncated: false
 type: agent_skill
 skill:
@@ -55,7 +55,7 @@ skill:
     with the core."
   folder_path: skills/antislop-layoutmobile
   extra_files: []
-  pack_total_skills: 6
+  pack_total_skills: 7
   is_pack_primary: false
   clients:
     - claude-code

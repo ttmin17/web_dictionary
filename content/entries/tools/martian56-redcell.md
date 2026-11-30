@@ -10,27 +10,30 @@ categories:
 tags:
   - ai-agents
   - autonomous-agents
+  - bug-bounty
   - cybersecurity
-  - fastapi
 status: active
-quality_percentile: 41
+quality_percentile: 45
 selection_reason: quality_percentile
 first_seen: 2026-11-23
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: martian56/redcell
   official_vendor: false
   license: MIT
 signals:
-  stars: 417
-  last_commit: 2026-11-18T10:10:25Z
-  stars_delta_7d: 24
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 471
+  last_commit: 2026-11-28T22:40:04Z
+  stars_delta_7d: 54
+  stars_growth_pct: 12.9
+  trending_score: 60.99
+  rank_current: 71
+  rank_delta: null
+  velocity_source: snapshot_delta
   sparkline_4w:
     - 417
+    - 471
 language: en
 needs_keys: false
 prerequisites:
@@ -39,7 +42,7 @@ readme_source:
   repo: martian56/redcell
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:34:23.338Z
+  fetched_at: 2026-11-30T11:22:18.071Z
   truncated: false
 type: agent_tool
 tool:
@@ -178,9 +181,9 @@ cd redcell
 
 The script installs Docker if it is missing, then asks how REDCELL will be reached:
 
-1. **This server directly, no domain** — plain HTTP on the server IP. Good for a quick trial or a private network.
-2. **A domain pointed straight at this server** — Caddy provisions a Let's Encrypt certificate automatically (point an A or AAAA record at the server first) and serves `https://your-domain`.
-3. **A domain behind Cloudflare, Coolify, or another proxy or CDN** — the proxy provides the public HTTPS certificate and forwards to this server. The origin serves both plain HTTP (:80) and a self-signed HTTPS (:443), so it works with a proxy that connects over HTTP or one that accepts the origin's certificate (for Cloudflare, SSL mode Full; Full (strict) needs a Cloudflare Origin Certificate).
+1. **This server directly, no domain** - plain HTTP on the server IP. Good for a quick trial or a private network.
+2. **A domain pointed straight at this server** - Caddy provisions a Let's Encrypt certificate automatically (point an A or AAAA record at the server first) and serves `https://your-domain`.
+3. **A domain behind Cloudflare, Coolify, or another proxy or CDN** - the proxy provides the public HTTPS certificate and forwards to this server. The origin serves both plain HTTP (:80) and a self-signed HTTPS (:443), so it works with a proxy that connects over HTTP or one that accepts the origin's certificate (for Cloudflare, SSL mode Full; Full (strict) needs a Cloudflare Origin Certificate).
 
 It writes your answers to `.env`, pulls the images, and starts the stack. Read the generated admin password with `docker compose logs init-secrets`, then sign in as `admin` and change it. To change how it is reached later, just re-run `./deploy.sh` and pick a different option.
 
@@ -215,14 +218,14 @@ deploy.sh                    interactive self-host deploy
 
 ## Documentation
 
-- [Architecture](https://github.com/martian56/redcell/blob/main/docs/ARCHITECTURE.md) — the components, how a run flows, cross-process coordination.
-- [Hardening & threat model](https://github.com/martian56/redcell/blob/main/docs/HARDENING.md) — deploy safely, secrets, scope, and data retention. Read this before running REDCELL anywhere but your own machine.
-- [Pre-authentication surface](https://github.com/martian56/redcell/blob/main/docs/PRE-AUTH-SURFACE.md) — what an unauthenticated client can observe, and how to keep that minimal.
-- [Cost & token accounting](https://github.com/martian56/redcell/blob/main/docs/COST.md) — how run spend is measured, the price table, and OpenRouter real cost.
-- [Command palette & shortcuts](https://github.com/martian56/redcell/blob/main/docs/SHORTCUTS.md) — Cmd/Ctrl+K to search sessions, servers, and proxies, and keyboard navigation.
-- [Updating](https://github.com/martian56/redcell/blob/main/docs/UPDATING.md) — the in-app Update button and updating from the shell.
-- [Console shell](https://github.com/martian56/redcell/blob/main/docs/APP-SHELL.md) — the sidebar, menus, and dropdown positioning rules.
-- [Form controls](https://github.com/martian56/redcell/blob/main/docs/FORMS.md) — the searchable combobox and when to use it over a native select.
+- [Architecture](https://github.com/martian56/redcell/blob/main/docs/ARCHITECTURE.md) - the components, how a run flows, cross-process coordination.
+- [Hardening & threat model](https://github.com/martian56/redcell/blob/main/docs/HARDENING.md) - deploy safely, secrets, scope, and data retention. Read this before running REDCELL anywhere but your own machine.
+- [Pre-authentication surface](https://github.com/martian56/redcell/blob/main/docs/PRE-AUTH-SURFACE.md) - what an unauthenticated client can observe, and how to keep that minimal.
+- [Cost & token accounting](https://github.com/martian56/redcell/blob/main/docs/COST.md) - how run spend is measured, the price table, and OpenRouter real cost.
+- [Command palette & shortcuts](https://github.com/martian56/redcell/blob/main/docs/SHORTCUTS.md) - Cmd/Ctrl+K to search sessions, servers, and proxies, and keyboard navigation.
+- [Updating](https://github.com/martian56/redcell/blob/main/docs/UPDATING.md) - the in-app Update button and updating from the shell.
+- [Console shell](https://github.com/martian56/redcell/blob/main/docs/APP-SHELL.md) - the sidebar, menus, and dropdown positioning rules.
+- [Form controls](https://github.com/martian56/redcell/blob/main/docs/FORMS.md) - the searchable combobox and when to use it over a native select.
 
 ## Contributing
 

@@ -5,8 +5,8 @@ tagline: "Open-source (AGPL-3.0) PDF takeoff for construction & flooring — the
   first engine an AI agent drives natively over MCP, not bolted on. Rooms
   measured "
 summary: Measure construction plans in your browser, or hand the same engine to
-  your AI agent. Free, open source and local. Nothing uploads, and nobody has to
-  sign up.
+  your AI agent. Free, open source and local. Nothing uploads. Takeoff stays
+  free in the new app launching December 1, with one free login at kentuc...
 categories:
   - media-creative
 tags:
@@ -18,21 +18,24 @@ status: active
 quality_percentile: 80
 selection_reason: quality_percentile
 first_seen: 2026-11-23
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: Kentucky-ai/opentakeoff
   official_vendor: false
   license: AGPL-3.0
 signals:
-  stars: 879
-  last_commit: 2026-11-23T03:23:16Z
-  stars_delta_7d: 38
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 955
+  last_commit: 2026-11-24T16:12:23Z
+  stars_delta_7d: 76
+  stars_growth_pct: 8.6
+  trending_score: 82.57
+  rank_current: 33
+  rank_delta: null
+  velocity_source: snapshot_delta
   sparkline_4w:
     - 879
+    - 955
 language: en
 needs_keys: false
 prerequisites:
@@ -41,7 +44,7 @@ readme_source:
   repo: Kentucky-ai/opentakeoff
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:32:22.136Z
+  fetched_at: 2026-11-30T11:20:51.694Z
   truncated: false
 type: mcp_server
 launch:
@@ -54,12 +57,15 @@ launch:
   confidence: readme
 ---
 
+> [!IMPORTANT]
+> **OpenTakeoff moves to a new, more accurate format on December 1, 2026.** This version is being retired. Your projects import, and takeoff stays free and open source. [Read the upgrade notice](https://github.com/Kentucky-ai/opentakeoff/blob/main/UPGRADE.md) · [Create your login](https://kentucky-ai.com)
+
 <div align="center">
 
 <a href="https://opentakeoff.kentucky-ai.com"><img src="https://raw.githubusercontent.com/Kentucky-ai/opentakeoff/main/docs/img/brand/hero.svg" alt="OpenTakeoff: the scan star beside the wordmark, and an agent tracing two rooms of a floor plan on their wall faces" width="100%"></a>
 
 **Measure construction plans in your browser, or hand the same engine to your AI agent.**<br/>
-Free, open source and local. Nothing uploads, and nobody has to sign up.
+Free, open source and local. Nothing uploads. Takeoff stays free in the new app launching December 1, with one free login at kentucky-ai.com.
 
 [![GitHub stars](https://img.shields.io/github/stars/Kentucky-ai/opentakeoff?style=flat&logo=github&label=stars&color=62d4dc)](https://github.com/Kentucky-ai/opentakeoff/stargazers)
 [![npm](https://img.shields.io/npm/v/opentakeoff-mcp?label=opentakeoff-mcp&color=62d4dc)](https://www.npmjs.com/package/opentakeoff-mcp)

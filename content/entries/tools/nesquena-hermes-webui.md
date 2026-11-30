@@ -14,29 +14,29 @@ tags:
   - hermes-agent
   - nous-research
 status: active
-quality_percentile: 83
+quality_percentile: 82
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: nesquena/hermes-webui
   official_vendor: false
   license: MIT
 signals:
-  stars: 19612
-  last_commit: 2026-11-23T10:00:40Z
-  stars_delta_7d: 71
-  stars_growth_pct: 0.4
-  trending_score: 71.26
-  rank_current: 67
-  rank_delta: -3
+  stars: 19672
+  last_commit: 2026-11-30T11:01:34Z
+  stars_delta_7d: 60
+  stars_growth_pct: 0.3
+  trending_score: 60.18
+  rank_current: 73
+  rank_delta: -6
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 19404
     - 19455
     - 19541
     - 19612
+    - 19672
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: nesquena/hermes-webui
   path: README.md
   branch: master
-  fetched_at: 2026-11-23T10:33:43.948Z
+  fetched_at: 2026-11-30T11:21:56.994Z
   truncated: true
 type: agent_tool
 tool:
@@ -325,6 +325,7 @@ If an AI assistant is helping with install, reinstall, bootstrap, provider setup
 
 ### Profiles
 - Profile chip in the **composer footer** -- dropdown showing all profiles with gateway status and model info
+- The profile dropdown and Tasks follow the installed Agent's profile liveness rules. With marker-aware cores, a named home under `profiles/` needs an identity marker such as `config.yaml` and must not be tombstoned in `profiles/.deleted/<name>`. Older cores without marker support still recognize directory-only named homes and can read their saved jobs. Guarded reads do not create `cron/` directories in rejected homes. The default home and custom `HERMES_HOME` / `HERMES_BASE_HOME` roots remain readable.
 - Gateway status dots (green = running), model info, skill count per profile
 - Profiles management panel -- create, switch, and delete profiles from the sidebar
 - Clone config from active profile on create
@@ -529,6 +530,7 @@ Full list of environment variables:
 | `HERMES_WEBUI_VISIBLE_SESSION_LIMIT` | `20` | Size of the sidebar's interactive recency window (how many recent non-cron/webhook sessions are listed). Also bounds how many delegated subagent children can nest at once, since a child only renders when its row wins a slot in the window — raise it for wide fan-outs. Non-integer or non-positive values fall back to the default. Values above 200 are clamped. Resolved before profile init, so a profile `.env` cannot override it |
 | `HERMES_WEBUI_AGENT_CACHE_MAX` | `25` | Max live agent instances kept warm in the in-memory LRU. Each pins a full conversation transcript, so this is the dominant lever on resident memory — lower it on installs with many long sessions to cap RAM (at the cost of more cold reloads) |
 | `HERMES_WEBUI_SESSIONS_MAX` | `100` | Legacy operator override for the max compact `Session` objects held in the in-memory LRU. Prefer the `webui.sessions_cache_max` key in `config.yaml` (which takes precedence); this env var remains a fallback. Bounds resident memory so long-running installs cannot accumulate every session ever touched and eventually crash (#4765/#2233/#4633). Eviction only ever drops clean, persisted, non-active sessions; an evicted session lazily reloads from its JSON sidecar on next access |
+| `HERMES_WEBUI_MALLOC_ARENA_MAX` | `2` | Linux glibc only: caps the server's malloc arenas at startup so idle per-thread arenas cannot pile up resident memory (#9052). Set a positive integer to change the cap, or `0`/`off`/`false` to keep glibc's default. A `MALLOC_ARENA_MAX` or `GLIBC_TUNABLES=glibc.malloc.arena_max=N` in the launch environment wins. Read at process start, so set it in the launch environment; exec'd child processes keep glibc's default. Native code that allocates from many threads at once can be slower with a small cap; raise it or turn it off if that matters for your setup |
 | `HERMES_WEBUI_RUN_JOURNAL_SWEEP` | *(unset)* | Set to `0`/`false`/`off` to disable the run-journal retention sweep entirely (#7613) |
 | `HERMES_WEBUI_RUN_JOURNAL_RETENTION_TTL_DAYS` | `14` | Runs whose journal file is older than N days are **archived** (compressed into `_run_journal_archive/`, not deleted). `0` disables the age cap. Also settable via `run_journal_retention_ttl_days` in `settings.json` (the env var wins) |
 | `HERMES_WEBUI_RUN_JOURNAL_RETENTION_MAX_RUNS_PER_SESSION` | `40` | Keep at most N newest runs live per session; older runs are archived. `0` disables the count cap (`run_journal_retention_max_runs_per_session` in `settings.json`) |

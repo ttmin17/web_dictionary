@@ -19,7 +19,7 @@ status: active
 quality_percentile: 70
 selection_reason: quality_percentile
 first_seen: 2026-11-23
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: addyosmani/agent-skills
@@ -27,19 +27,19 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 119887
-  last_commit: 2026-11-18T20:06:38Z
-  stars_delta_7d: 1796
-  stars_growth_pct: 1.5
-  trending_score: 1823.31
+  stars: 121489
+  last_commit: 2026-11-24T07:11:17Z
+  stars_delta_7d: 1602
+  stars_growth_pct: 1.3
+  trending_score: 1623.41
   rank_current: 22
-  rank_delta: -13
+  rank_delta: 0
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 113397
     - 114287
     - 118091
     - 119887
+    - 121489
 language: en
 needs_keys: false
 prerequisites: []
@@ -47,7 +47,7 @@ readme_source:
   repo: addyosmani/agent-skills
   path: skills/accessibility-engineering/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:32:30.619Z
+  fetched_at: 2026-11-30T11:21:00.439Z
   truncated: false
 type: agent_skill
 skill:
@@ -58,6 +58,7 @@ skill:
     checking screen reader and contrast issues before shipping.
   folder_path: skills/accessibility-engineering
   extra_files:
+    - references/shared/accessibility-checklist.md
     - scripts/audit-a11y.sh
   pack_total_skills: 25
   is_pack_primary: true
@@ -104,7 +105,7 @@ npx --yes @axe-core/cli@4.13.0 http://localhost:3000 --dir ./a11y-reports --save
 npx --yes pa11y@9.1.1 http://localhost:3000
 ```
 
-For a combined report, run `bash skills/accessibility-engineering/scripts/audit-a11y.sh url <url> --json`. It runs both pinned tools, records their status and versions, and fails rather than reporting a clean result when either tool does not produce a valid report.
+For a combined report, resolve [scripts/audit-a11y.sh](https://github.com/addyosmani/agent-skills/blob/main/skills/accessibility-engineering/scripts/audit-a11y.sh) relative to this skill's directory, then run `bash "<absolute-skill-directory>/scripts/audit-a11y.sh" url <url> --json`. Replace `<absolute-skill-directory>` with the absolute path to the directory containing this loaded `SKILL.md`; a plugin or per-skill install may place it outside the project being audited. It runs both pinned tools, records their status and versions, and fails rather than reporting a clean result when either tool does not produce a valid report.
 
 Review the violations grouped by severity:
 - **Critical** — Blocks screen reader access entirely (missing alt text on info images, empty buttons)
@@ -147,7 +148,7 @@ For each finding, apply the remediation in order:
 2. **Add ARIA as bridge** — If native HTML can't express the pattern, add ARIA attributes
 3. **Test the fix** — Re-run the automated check and manual verification
 
-Apply the accessibility checklist (`../../references/accessibility-checklist.md`) as a minimal baseline.
+Apply the accessibility checklist (`references/shared/accessibility-checklist.md`) as a minimal baseline.
 
 ## Common Rationalizations
 
@@ -177,7 +178,7 @@ Apply the accessibility checklist (`../../references/accessibility-checklist.md`
 
 ## See Also
 
-- `../../references/accessibility-checklist.md` — Quick reference for WCAG 2.2 AA
+- `references/shared/accessibility-checklist.md` — Quick reference for WCAG 2.2 AA
 - `../frontend-ui-engineering/SKILL.md` — Building accessible components from the start
 - `../../agents/accessibility-auditor.md` — Dedicated a11y audit persona for deep reviews
 

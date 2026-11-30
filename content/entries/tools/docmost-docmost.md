@@ -16,26 +16,26 @@ status: active
 quality_percentile: 60
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: docmost/docmost
   official_vendor: false
   license: AGPL-3.0
 signals:
-  stars: 22402
-  last_commit: 2026-11-23T07:00:13Z
-  stars_delta_7d: 57
+  stars: 22465
+  last_commit: 2026-11-29T18:58:24Z
+  stars_delta_7d: 63
   stars_growth_pct: 0.3
-  trending_score: 57.15
-  rank_current: 74
-  rank_delta: -7
+  trending_score: 63.18
+  rank_current: 70
+  rank_delta: 4
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 22230
     - 22267
     - 22345
     - 22402
+    - 22465
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: docmost/docmost
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:33:40.560Z
+  fetched_at: 2026-11-30T11:21:56.981Z
   truncated: false
 type: agent_tool
 tool:

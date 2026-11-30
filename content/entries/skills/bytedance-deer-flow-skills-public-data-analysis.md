@@ -18,7 +18,7 @@ status: active
 quality_percentile: 78
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: bytedance/deer-flow
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 85643
-  last_commit: 2026-11-23T08:02:50Z
-  stars_delta_7d: 254
-  stars_growth_pct: 0.3
-  trending_score: 254.76
+  stars: 85988
+  last_commit: 2026-11-30T10:20:04Z
+  stars_delta_7d: 345
+  stars_growth_pct: 0.4
+  trending_score: 346.39
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 85022
     - 85169
     - 85389
     - 85643
+    - 85988
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: bytedance/deer-flow
   path: skills/public/data-analysis/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:33:39.630Z
+  fetched_at: 2026-11-30T11:21:52.923Z
   truncated: false
 type: agent_skill
 skill:
@@ -195,7 +195,7 @@ NULL END AS ratio`. Finite numbers, nulls, and text such as `'NaN'` remain valid
 
 | Parameter | Required | Description |
 |-----------|----------|-------------|
-| `--files` | Yes | Space-separated paths to Excel/CSV files |
+| `--files` | Yes | Space-separated paths to Excel/CSV files. Quote CSV paths such as `'orders[1].csv'` so the shell passes the literal name. |
 | `--action` | Yes | One of: `inspect`, `query`, `summary` |
 | `--sql` | For `query` | SQL query to execute |
 | `--table` | For `summary` | Table/sheet name to summarize |
@@ -342,6 +342,7 @@ The script automatically caches loaded data to avoid re-parsing files on every c
 
 - On first load, files are parsed into a private DuckDB generation under the system temporary directory (.data-analysis-cache/generations-v1/). Its writer closes before a complete generation and table map become visible together through an atomic manifest replacement
 - The cache key hashes the ordered input basenames and a separate SHA256 digest of each file. Renaming, reordering, or changing inputs creates a new cache; moving unchanged, identically named inputs to another directory preserves reuse. Older flat caches are ignored and rebuilt from source without deleting the old files
+- Missing input paths, unsupported file formats, and CSV import errors stop the command before it exports results or publishes a cache. Earlier caches that may omit an input are rebuilt on demand.
 - Subsequent calls open a complete generation read-only. Overlapping readers can reuse it while another analysis is still running; invalid manifests or damaged databases rebuild from source
 - Cache is transparent — no extra parameters needed
 

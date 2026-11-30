@@ -15,21 +15,24 @@ status: active
 quality_percentile: 49
 selection_reason: quality_percentile
 first_seen: 2026-11-23
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: SanMuzZzZz/LuaN1aoAgent
   official_vendor: false
   license: AGPL-3.0
 signals:
-  stars: 1495
+  stars: 1510
   last_commit: 2026-11-18T05:45:17Z
-  stars_delta_7d: 28
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars_delta_7d: 15
+  stars_growth_pct: 1
+  trending_score: 15.15
+  rank_current: 110
+  rank_delta: null
+  velocity_source: snapshot_delta
   sparkline_4w:
     - 1495
+    - 1510
 language: en
 needs_keys: false
 prerequisites:
@@ -38,7 +41,7 @@ readme_source:
   repo: SanMuzZzZz/LuaN1aoAgent
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:34:16.982Z
+  fetched_at: 2026-11-30T11:22:13.857Z
   truncated: false
 type: agent_tool
 tool:

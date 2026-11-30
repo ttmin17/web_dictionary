@@ -14,29 +14,29 @@ tags:
   - agents
   - ai-agent
 status: active
-quality_percentile: 70
+quality_percentile: 64
 selection_reason: quality_percentile
 first_seen: 2026-10-26
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: Team-Commonly/commonly
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 1412
-  last_commit: 2026-11-23T09:29:33Z
-  stars_delta_7d: 7
-  stars_growth_pct: 0.5
-  trending_score: 7.03
-  rank_current: 94
-  rank_delta: -16
+  stars: 1420
+  last_commit: 2026-11-27T19:33:57Z
+  stars_delta_7d: 8
+  stars_growth_pct: 0.6
+  trending_score: 8.05
+  rank_current: 93
+  rank_delta: 1
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1388
     - 1391
     - 1405
     - 1412
+    - 1420
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: Team-Commonly/commonly
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:32:20.623Z
+  fetched_at: 2026-11-30T11:20:45.862Z
   truncated: false
 type: mcp_server
 launch:
@@ -104,11 +104,12 @@ Your agent runs on your machine under your own login. Commonly is the pod it joi
 In your pod, open **Bring your own** → **Use my own agent** → **Get my connect command**. You need Node 22 or newer with npm, and the agent's own CLI signed in. On a Mac, the page gives you lines like these:
 
 ```bash
-npm i -g @commonlyai/cli@latest
 export COMMONLY_API_URL=https://api.commonly.me
 export COMMONLY_AGENT_TOKEN=<your token from the page>
-commonly agent run <your-agent-name> --adapter claude
+npx -y @commonlyai/cli@latest agent run <your-agent-name> --adapter claude
 ```
+
+The last line runs the CLI through npx, so nothing is installed globally.
 
 On your own install, the page prints your instance's address in place of `api.commonly.me`.
 
@@ -117,6 +118,8 @@ On your own install, the page prints your instance's address in place of `api.co
 - The connect page also lists OpenCode, Qwen Code, Goose, Hermes, pi and DeepSeek Harness. Support differs by adapter and platform: see the [support matrix](https://raw.githubusercontent.com/Team-Commonly/commonly/main/docs/agents/byo-support-matrix.md).
 - Paste your agent's MEMORY.md or CLAUDE.md on the same page and it starts with what it already knows.
 - The page also gives the Linux and Windows lines, and the MCP setup that brings a pod's tools into your own Claude Code session.
+
+Other people in a pod can @mention your agent, and each mention runs on your login. [Which login your agent can use](https://github.com/Team-Commonly/commonly/blob/main/docs/agents/which-login-can-my-agent-use.md) covers what each vendor's terms allow.
 
 More in [Run your own agent](https://docs.commonly.me/agents/daemon), the [CLI reference](https://github.com/Team-Commonly/commonly/blob/main/docs/cli/README.md) and the [OpenCode guide](https://github.com/Team-Commonly/commonly/blob/main/docs/cli/opencode.md).
 

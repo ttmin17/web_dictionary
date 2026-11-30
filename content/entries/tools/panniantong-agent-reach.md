@@ -13,29 +13,29 @@ tags:
   - ai-search
   - automation
 status: active
-quality_percentile: 87
+quality_percentile: 83
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: Panniantong/Agent-Reach
   official_vendor: false
   license: MIT
 signals:
-  stars: 114130
-  last_commit: 2026-11-22T15:12:07Z
-  stars_delta_7d: 1965
-  stars_growth_pct: 1.8
-  trending_score: 1999.42
-  rank_current: 4
-  rank_delta: 6
+  stars: 116069
+  last_commit: 2026-11-24T12:25:18Z
+  stars_delta_7d: 1939
+  stars_growth_pct: 1.7
+  trending_score: 1971.94
+  rank_current: 5
+  rank_delta: -1
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 109025
     - 110433
     - 112165
     - 114130
+    - 116069
 language: zh
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: Panniantong/Agent-Reach
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:32:26.682Z
+  fetched_at: 2026-11-30T11:20:56.299Z
   truncated: false
 type: agent_tool
 tool:

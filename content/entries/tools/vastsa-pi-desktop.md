@@ -16,26 +16,26 @@ status: active
 quality_percentile: 85
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: vastsa/PI-Desktop
   official_vendor: false
   license: LGPL-3.0
 signals:
-  stars: 8161
-  last_commit: 2026-11-23T07:14:00Z
-  stars_delta_7d: 150
-  stars_growth_pct: 1.9
-  trending_score: 152.81
-  rank_current: 39
-  rank_delta: -5
+  stars: 8354
+  last_commit: 2026-11-30T00:52:16Z
+  stars_delta_7d: 193
+  stars_growth_pct: 2.4
+  trending_score: 197.56
+  rank_current: 33
+  rank_delta: 6
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 7707
     - 7815
     - 8011
     - 8161
+    - 8354
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: vastsa/PI-Desktop
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:33:47.394Z
+  fetched_at: 2026-11-30T11:22:00.179Z
   truncated: false
 type: agent_tool
 tool:
@@ -433,6 +433,24 @@ You can:
 * Recover interrupted work whenever possible
 
 **A Session can continue across multiple app launches.**
+
+---
+
+## Continue from your phone
+
+Leave PI-Desktop running and pick up the same work from a phone, tablet, or another computer's browser on the same network.
+
+* Turn on **Settings → System → LAN WebUI** — it is off by default
+* Pair a browser by scanning a QR code or entering a one-time 6-digit code
+* Browse, search, and organize projects and sessions
+* Start a new session, send messages with files or images, queue prompts, or stop generation
+* Use **Attach files** in the composer; up to 5 files, 10 MiB each and 20 MiB per message
+* Switch the model for the next turn and answer the agent's ordinary questions
+* Remove a paired device or turn the service off at any time
+
+In **Settings → System → LAN WebUI → Devices**, turn on **Tool approvals** beside a trusted device. That browser can choose **Allow once** or **Deny** for Bash, Write, and Edit requests in work it started. Plan / Goal approvals stay on Desktop. Using the WebUI never switches the project or session open on Desktop.
+
+> **LAN only.** Traffic uses plain HTTP on your local network. PI-Desktop never opens router ports or sets up a tunnel.
 
 ---
 

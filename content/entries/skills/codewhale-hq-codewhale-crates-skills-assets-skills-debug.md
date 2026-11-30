@@ -16,7 +16,7 @@ status: active
 quality_percentile: 85
 selection_reason: quality_percentile
 first_seen: 2026-11-02
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: codewhale-hq/Codewhale
@@ -24,17 +24,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 41194
-  last_commit: 2026-11-23T10:12:37Z
-  stars_delta_7d: 14
-  stars_growth_pct: 0
-  trending_score: 14
+  stars: 41218
+  last_commit: 2026-11-30T10:57:24Z
+  stars_delta_7d: 24
+  stars_growth_pct: 0.1
+  trending_score: 24.01
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 41158
     - 41160
     - 41180
     - 41194
+    - 41218
 language: en
 needs_keys: false
 prerequisites: []
@@ -42,7 +42,7 @@ readme_source:
   repo: codewhale-hq/Codewhale
   path: crates/skills/assets/skills/debug/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:33:54.541Z
+  fetched_at: 2026-11-30T11:22:04.592Z
   truncated: false
 type: agent_skill
 skill:

@@ -14,29 +14,29 @@ tags:
   - codex
   - google-meet
 status: active
-quality_percentile: 84
+quality_percentile: 91
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: Vexa-ai/vexa
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 3005
-  last_commit: 2026-11-13T08:46:08Z
-  stars_delta_7d: 16
-  stars_growth_pct: 0.5
-  trending_score: 16.09
-  rank_current: 72
-  rank_delta: -11
+  stars: 3026
+  last_commit: 2026-11-29T16:25:38Z
+  stars_delta_7d: 21
+  stars_growth_pct: 0.7
+  trending_score: 21.15
+  rank_current: 68
+  rank_delta: 4
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 2950
     - 2964
     - 2989
     - 3005
+    - 3026
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: Vexa-ai/vexa
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:32:00.517Z
+  fetched_at: 2026-11-30T11:20:35.559Z
   truncated: false
 type: mcp_server
 launch:

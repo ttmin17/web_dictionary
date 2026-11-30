@@ -13,29 +13,29 @@ tags:
   - anthropic
   - chatgpt
 status: active
-quality_percentile: 84
+quality_percentile: 83
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: NousResearch/hermes-agent
   official_vendor: false
   license: MIT
 signals:
-  stars: 265546
-  last_commit: 2026-11-23T10:18:49Z
-  stars_delta_7d: 1796
-  stars_growth_pct: 0.7
-  trending_score: 1808.23
-  rank_current: 6
-  rank_delta: 3
+  stars: 267142
+  last_commit: 2026-11-30T11:16:45Z
+  stars_delta_7d: 1596
+  stars_growth_pct: 0.6
+  trending_score: 1605.59
+  rank_current: 8
+  rank_delta: -2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 260753
     - 261892
     - 263750
     - 265546
+    - 267142
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: NousResearch/hermes-agent
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:32:22.158Z
+  fetched_at: 2026-11-30T11:20:51.792Z
   truncated: false
 type: agent_tool
 tool:

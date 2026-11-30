@@ -13,29 +13,29 @@ tags:
   - embeddings
   - information-retrieval
 status: active
-quality_percentile: 60
+quality_percentile: 66
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: neuml/txtai
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 13719
-  last_commit: 2026-11-23T10:13:30Z
-  stars_delta_7d: 312
-  stars_growth_pct: 2.3
-  trending_score: 319.26
-  rank_current: 20
-  rank_delta: 11
+  stars: 13752
+  last_commit: 2026-11-29T19:00:56Z
+  stars_delta_7d: 33
+  stars_growth_pct: 0.2
+  trending_score: 33.08
+  rank_current: 96
+  rank_delta: -76
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 13065
     - 13190
     - 13407
     - 13719
+    - 13752
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: neuml/txtai
   path: README.md
   branch: master
-  fetched_at: 2026-11-23T10:33:44.055Z
+  fetched_at: 2026-11-30T11:21:59.002Z
   truncated: false
 type: agent_tool
 tool:

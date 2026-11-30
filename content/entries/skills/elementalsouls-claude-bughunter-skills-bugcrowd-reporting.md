@@ -15,10 +15,10 @@ tags:
   - application-security
   - bug-bounty
 status: active
-quality_percentile: 74
+quality_percentile: 75
 selection_reason: quality_percentile
 first_seen: 2026-11-23
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: elementalsouls/Claude-BugHunter
@@ -26,14 +26,15 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 18688
-  last_commit: 2026-11-23T10:16:45Z
-  stars_delta_7d: 648
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 29309
+  last_commit: 2026-11-30T04:30:51Z
+  stars_delta_7d: 10621
+  stars_growth_pct: 56.8
+  trending_score: 16657.26
+  velocity_source: snapshot_delta
   sparkline_4w:
     - 18688
+    - 29309
 language: en
 needs_keys: false
 prerequisites: []
@@ -41,7 +42,7 @@ readme_source:
   repo: elementalsouls/Claude-BugHunter
   path: skills/bugcrowd-reporting/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:32:51.461Z
+  fetched_at: 2026-11-30T11:21:16.133Z
   truncated: false
 type: agent_skill
 skill:
@@ -107,6 +108,14 @@ Never select a VRT that misrepresents the bug just to get a higher default sever
 | State desync on security-sensitive action | Application-Level DoS → Other (with state-desync framing) | Server Security Misconfiguration → Other |
 | Email/SMS pumping on auth-flow endpoint | Server Security Misconfiguration → No Rate Limiting on Form → Email-Triggering / SMS-Triggering | Server Security Misconfiguration → No Rate Limiting on Action |
 | Token brute-force (email-change OTP, password reset) | Broken Authentication → Authentication Bypass → Other | Server Security Misconfiguration → No Rate Limiting on Action |
+| SSRF exposing cloud metadata / internal secrets (169.254.169.254) | Server Security Misconfiguration → Server-Side Request Forgery (SSRF) → Internal Secrets Exposure | Server Security Misconfiguration → Server-Side Request Forgery (SSRF) → Internal Data Exposure |
+| CORS with arbitrary reflected origin and credentials allowed | Server Security Misconfiguration → Unsafe Cross-Origin Resource Sharing | Broken Access Control (BAC) → Other |
+| OAuth state parameter missing or broken (account takeover) | Server Security Misconfiguration → OAuth Misconfiguration → Missing/Broken State Parameter | Server Security Misconfiguration → OAuth Misconfiguration → Account Takeover |
+| IDOR viewing or modifying sensitive user objects (numeric/iterable ID) | Broken Access Control (BAC) → Insecure Direct Object References (IDOR) → Modify/View Sensitive Information (Iterable Object Identifiers) | Broken Access Control (BAC) → Other |
+| Web Cache Deception leaking authenticated account data or PII | Server Security Misconfiguration → Cache Deception | Sensitive Data Exposure → PII Leakage / Disclosure of Secrets → Non-Corporate User |
+| Password reset poisoning via Host header injection | Sensitive Data Exposure → Weak Password Reset Implementation → Token Leakage via Host Header Poisoning | Server Security Misconfiguration → Other |
+| Blind SSRF via webhook or document conversion service | Server-Side Request Forgery (SSRF) → External - DNS Query Only | Server-Side Request Forgery (SSRF) → External - Low impact |
+| Stored XSS in administrative portal leading to privilege elevation | Cross-Site Scripting (XSS) → Stored → Privileged User to Privilege Elevation | Cross-Site Scripting (XSS) → Stored → Non-Privileged User to Anyone |
 
 ### 1.4 If no good VRT exists
 

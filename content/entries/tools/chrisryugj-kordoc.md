@@ -6,7 +6,7 @@ tagline: 📄 한국 공문서를 AI가 읽고 쓰게 합니다. HWP·HWPX·PDF�
   documents for
 summary: "- 📊 PDF 공개 벤치 종합 0.965: opendataloader-bench 200문서, 공개
   리더보드(2026-09-29 기록) 12개 파서보다 높은 점수(4.24.50 측정). 측정 조건 - 🇰🇷 한국 공문서 표 구조 100%:
-  원본 HWPX 2,424문서의 보이는 표 10,342개 전부 구조 일치. 검증 결과 - 🧩 Claude 플러그인 디렉터리 게시: 설치
+  원본 HWPX 2,424문서의 보이는 표 10,344개 전부 구조 일치. 검증 결과 - 🧩 Claude 플러그인 디렉터리 게시: 설치
   1,700건..."
 categories:
   - media-creative
@@ -16,29 +16,29 @@ tags:
   - document-parser
   - docx
 status: active
-quality_percentile: 88
+quality_percentile: 91
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: chrisryugj/kordoc
   official_vendor: false
   license: MIT
 signals:
-  stars: 3111
-  last_commit: 2026-11-23T09:44:58Z
-  stars_delta_7d: 111
-  stars_growth_pct: 3.7
-  trending_score: 115.11
-  rank_current: 50
-  rank_delta: 27
+  stars: 3177
+  last_commit: 2026-11-30T09:40:23Z
+  stars_delta_7d: 66
+  stars_growth_pct: 2.1
+  trending_score: 67.4
+  rank_current: 67
+  rank_delta: -17
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 2924
     - 2943
     - 3000
     - 3111
+    - 3177
 language: en
 needs_keys: false
 prerequisites:
@@ -47,7 +47,7 @@ readme_source:
   repo: chrisryugj/kordoc
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:32:00.739Z
+  fetched_at: 2026-11-30T11:20:35.550Z
   truncated: false
 type: agent_tool
 tool:
@@ -77,7 +77,7 @@ tool:
 
 > *대한민국에서 둘째가라면 서러울 문서지옥. 거기서 7년 버틴 공무원이 만들었습니다.*
 
-한국 공문서를 AI가 읽고 쓸 수 있게 합니다. HWP 3.x·5.x, HWPX, HWPML, PDF, XLS·XLSX, DOCX, PPTX, 이미지(PNG·JPG·WebP·TIFF·GIF·BMP·AVIF·HEIC·PCX)를 Markdown과 구조화 데이터로 바꾸고, Markdown에서 HWPX·HWP 공문서를 만듭니다. 라이브러리·CLI·MCP 서버로 씁니다.
+한국 공문서를 AI가 읽고 쓸 수 있게 합니다. HWP 3.x·5.x, HWPX, HWPML, PDF, XLS·XLSX, DOCX, PPTX, 이미지(PNG·JPG·WebP·TIFF·GIF·BMP·AVIF·HEIC·PCX)를 Markdown과 구조화 데이터로 바꾸고, Markdown에서 HWPX·HWP 공문서를 만듭니다. 라이브러리·CLI·HTTP API·MCP 서버로 씁니다.
 
 [English](https://raw.githubusercontent.com/chrisryugj/kordoc/main/README-EN.md) · [상세 사용법](https://github.com/chrisryugj/kordoc/blob/main/docs/usage.md) · [벤치마크](https://github.com/chrisryugj/kordoc/blob/main/docs/benchmarks.md) · [변경 이력](https://github.com/chrisryugj/kordoc/blob/main/CHANGELOG.md)
 
@@ -86,7 +86,7 @@ tool:
 <sub>같은 법령 별표 한 건을 HWP·HWPX·PDF·스캔 이미지로 넣은 실제 출력입니다. 네 경우 모두 병합 칸(`rowspan`·`colspan`)을 같은 짜임의 표로 읽습니다. 스캔 이미지는 OCR이 자동으로 켜집니다.</sub>
 
 - 📊 **PDF 공개 벤치 종합 0.965**: opendataloader-bench 200문서, 공개 리더보드(2026-09-29 기록) 12개 파서보다 높은 점수(4.24.50 측정). [측정 조건](https://github.com/chrisryugj/kordoc/blob/main/docs/benchmarks.md#pdf--markdown--opendataloader-bench)
-- 🇰🇷 **한국 공문서 표 구조 100%**: 원본 HWPX 2,424문서의 보이는 표 **10,342개 전부 구조 일치**. [검증 결과](#검증-결과)
+- 🇰🇷 **한국 공문서 표 구조 100%**: 원본 HWPX 2,424문서의 보이는 표 **10,344개 전부 구조 일치**. [검증 결과](#검증-결과)
 - 🧩 **Claude 플러그인 디렉터리 게시**: 설치 **1,700건 이상**(2026. 11. 14. 집계). 공식 MCP 레지스트리에도 등록돼 있습니다.
 
 쓸모 있었다면 GitHub ⭐ 하나 눌러주세요. 다른 사람이 이 도구를 찾는 데 도움이 됩니다.
@@ -162,14 +162,14 @@ await writeFile("보고서.hwpx", Buffer.from(hwpx))
 
 ## 주요 기능
 
-- **읽기**: 문서 → Markdown·IR·쪽별 본문·RAG 청크, 로컬 OCR(손글씨 인식 포함), 그림 속 QR 값(`--qr-codes`), 그림 형식 통일(`--image-format png|webp`)
+- **읽기**: 문서 → Markdown·IR·쪽별 본문·RAG 청크, 로컬 OCR(손글씨 인식 포함), 그림 속 QR 값(`--qr-codes`), 그림 형식 통일(`--image-format png|webp`), 차트 값은 표로·SmartArt는 목록으로(`--charts`, HWP·HWPX·DOCX·PPTX·XLSX)
 - **비교·편집**: 블록·셀 단위 비교, HWPX·HWP 서식 보존 패치, 견본 서식 그대로 새 내용 쓰기
 - **작성**: Markdown → HWPX·HWP(HWP는 `npm install @rhwp/core` 뒤 `-o 문서.hwp`), 공문서 프리셋·부서 서식 견본(`--template`)·보고서 PDF 모양 따르기(`--layout`), 목차 쪽 번호, 표·수식·차트
 - **변환**: HWP 5.x → HWPX 서식 그대로(글꼴·문단 모양·표·그림·도형·수식·머리말·각주·차트, 배포용·변경 추적 문서 포함). PDF·DOCX 등은 `-o 문서.hwpx`로 읽은 내용을 HWPX로
 - **[기관팩](https://github.com/chrisryugj/kordoc/blob/main/docs/agency-pack.md)**: 우리 기관 문서 몇 건으로 서식 묶음(`.kpack`)을 만들어 그 서식대로 새 문서 작성
 - **양식**: 필드·누름틀 채우기, 표준 기안문 2종, 도장 날인
 - **검수**: 표기법·공공언어, 구성·AI 문체 게이트, 예산 산출근거 검산, 열린 문서 블록 단위 검수(`lint-blocks`)
-- **보기·보안**: HWPX·HWP 미리보기·영역 추출, 개인정보 마스킹
+- **보기·보안**: HWPX·HWP 미리보기·영역 추출, 개인정보 마스킹(인명·주소는 학습 모델 opt-in `--model`)
 
 서식 보존 패치용 Markdown은 `--keep-layout-tables`로 추출합니다. 적용하지 못한 편집은 건너뛴 사유로 보고합니다. [서식 보존 편집](https://github.com/chrisryugj/kordoc/blob/main/docs/usage.md#서식-보존-편집) · [CLI 전체](https://github.com/chrisryugj/kordoc/blob/main/docs/usage.md#-cli)
 
@@ -179,8 +179,8 @@ await writeFile("보고서.hwpx", Buffer.from(hwpx))
 
 | 대상 | 규모 | 결과 |
 | --- | --- | --- |
-| HWPX | 2,424문서 · 10,342표 | 표 구조 일치 **10,342/10,342 · 100%** |
-| HWP 5.x ↔ HWPX | 1,130쌍 · 4,315표 | 짝 문서의 표 구조 일치 **100%** |
+| HWPX | 2,424문서 · 10,344표 | 표 구조 일치 **10,344/10,344 · 100%** |
+| HWP 5.x ↔ HWPX | 1,130쌍 · 4,314표 | 짝 문서의 표 구조 일치 **100%** |
 | HWP 5.x → HWPX<br>변환 | 한글 저장 짝 264쌍 (속성 대조 232쌍) | 속성 일치 **99.21%** · 완전 일치 **69/232** · 글 **264/264** · 한글 화면 대조 80문서 |
 | PDF 글 | 744쌍 | 글자 재현율 **99.887%** · 정확도 **99.685%** · 읽기 순서 **99.398%** · 어절 F1 **99.131%** |
 | PDF 표 | 708쌍 · 2,331표 | 표 탐지 **99.83%** · 구조 일치 **98.24%** · 칸 F1 **0.9919** |
@@ -197,15 +197,15 @@ await writeFile("보고서.hwpx", Buffer.from(hwpx))
 
 ## 최근 업데이트
 
-최신 배포: **[4.25.4](https://github.com/chrisryugj/kordoc/releases/tag/v4.25.4)** · 2026-11-23
+최신 배포: **[4.25.34](https://github.com/chrisryugj/kordoc/releases/tag/v4.25.34)** · 2026-11-30
 
 | 버전 | 바뀐 점 | 실측 변화 |
 | --- | --- | --- |
-| 4.25.4 | OCR 줄마다 상위 읽기 후보와 확률을 받는 `ocrLineCandidates`, OCR이 읽은 페이지를 이미지로 받는 `pageImages` 옵션을 더했습니다(@VerifiedIdiot). `fill 서식.hwp -o 결과.hwp`가 HWPX를 `.hwp` 이름으로 쓰던 문제를 고쳐 HWP 5.x로 저장합니다(#229, @seojaehong) | 두 옵션을 끄면 스캔 PNG 2장·스캔 PDF 1개의 출력이 4.25.3과 바이트까지 같음 · 기울인 스캔 1쪽 151줄 중 150줄에 후보, 페이지 이미지 크기 = 줄 좌표 기준 크기 · 시험 5,233개 실패 0 |
-| 4.25.3 | PDF `ocr`에 함수(OcrProvider)를 주면 본문 쪽의 차트·그림을 OCR하지 않던 문제를 고쳤습니다(#225). 그림 영역만 잘라 함수에 넘기고, 결과는 그림 자리에 넣습니다. 표 칸 안 그림이면 그 칸에 넣습니다(#226, @circlebig) | 점수 5,465·PDF 글 744·ODL 200(OCR 켬·끔)·OCR 56·견고성 54·별표 544 문서별 변화 **0** · 신고 PDF 차트 칸에 결과가 들어감 · `ocrRec: "handwriting"` 손글씨 rec v1.2.0(손글씨 기호 줄 39.7% → 97.3%, @VerifiedIdiot), 기본 OCR 출력 그대로 |
-| 4.25.2 | `parse-worker`가 입력 파일을 비동기로 읽어, 큰 파일을 읽는 동안에도 워커가 신호와 출력을 처리합니다(#224). 백신이 수식 변환 파일을 잘못 잡을 때의 예외 등록 방법을 설치 문제 해결에 적었습니다(#223) | 150MB 입력에서 함수가 돌아오기까지 동기 구간 14ms → **0ms** · 파서 출력 무변 |
-| 4.25.1 | `generate --layout`을 `--plain`과 함께 주거나 MCP에서 프리셋 없이 `layout_path`를 주면 PDF 모양을 버리고 범용 HWPX를 만들던 것을, 이제 파일을 만들기 전에 오류로 알립니다(#217, @LimePencil) | 잘못된 두 조합은 PDF를 읽거나 파일을 쓰기 전에 멈춤(CLI·MCP 진입점 시험) · 파서·생성 엔진 무변 |
-| 4.25.0 | `measure`로 PDF의 모양을 재고 `generate --layout`으로 보고서에 적용합니다. 보고서·계획서 목차에 쪽 번호를 넣고 Windows 한컴 자동화를 끌 수 있습니다 | 한컴에서 연 9쪽 견본의 장 4개와 붙임 쪽 번호가 모두 일치했습니다 |
+| 4.25.34 | 이미지 OCR 이 크게 기울거나 돌려 찍은 사진(영수증 등)을 −90°~90° 범위에서 바로 세우고, 배경 위 사진은 글자 영역만 잘라 읽고, 거꾸로 찍은 사진도 바로 읽습니다. `KORDOC_ORT_PROVIDERS=auto` 로 OCR·수식·PII 모델을 GPU 에서 돌립니다(#256) | 영수증 사진 값 적중 49.1% → **100%**(처음 15조건 평균, CER .5022 → .0660) · 20조건 모두 60/60 · 30°·45°·180° 0% → **100%** · OCR 강건성 11조건·KoOCR 869장 변화 0 · CUDA 쪽당 12.4초 → 4.3초 |
+| 4.25.33 | HWPX·HWP 5.x 가 칸 영역(cellzone) 테두리를 읽어 한/글 화면의 바깥 틀 안 행을 표로 남깁니다(보이는 표 정답도 같은 정의). PDF 선 격자 병합 칸이 겹쳐 같은 글을 두 칸이 나눠 갖던 것, 칸 꺾인 줄 잇기가 글머리·글꼴 바뀌는 줄을 잇던 것을 고쳤습니다. HWP patch 가 끝 빈 열 잘린 표 뒤 표들의 칸도 고칩니다. `kordoc serve` HTTP 서버(#254), `imagePlacement: "flow"` 칸 안 그림, `pageImages` 색 순서(#251), `watch` 재저장(#252) | HWPX 보이는 표 10,344 → **10,344**(일치 100%) · PDF 표 exact 2문서 +1 · PDF 커버리지 .99803 → **.99806**(9문서 상승) · HWP patch 칸 고침 반영 872 → **912**(1,058곳)·표 매핑 실패 12 → **0** · ODL 055 .98339 → .98383 · 받은 하락 2: 156775701 일러두기 상자(PDF 쪽 테두리), kats UML 영역 재현율 −0.00002 |
+| 4.25.32 | HWP 5.x patch 가 표 행(병합 표 포함)과 새 제목·강조 든 새 문단을 넣습니다. PDF 틀·표 칸에서 칸 폭에 밀려 꺾인 줄을 한 문단으로 잇고, 별표 분수 가로줄 ━ 을 되살립니다. HWP 3.x 큰 표 칸 합쳐짐과 사적 기호 7개, HWPX 밀린 행 주소를 고쳤습니다 | HWP 표 행 더하기 138·빼기 138(150문서, rhwp 로 모두 열림) · 병합 표 행 더하기 99 · PDF 문장 중간 끊김 612 → **104**(원문 대조 1,102문서) · 칸 안 원문에 없는 줄바꿈 4,866 → **1,627** · 별표 글 재현율 0.914 → **1**(가축분뇨법 [별표 1]) · score·formats·roundtrip·annex·gen·PDF 글·표·ODL 하락 0 |
+| 4.25.31 | HWP 5.x patch 가 본문 문단과 강제 줄바꿈 든 칸 줄도 더하고 뺍니다. 대형 문서 patch 정렬이 정확해졌습니다(Myers). DOCX 메모·미주, XLSX·XLS 칸 메모, XLSX·PPTX 링크, XLS·XLSX 글상자 글을 읽습니다. `parse()` 결과를 그대로 넣어도 그림 칸이 건너뛰지 않습니다 | HWP 본문 문단 더하기 158·빼기 145(200문서) · 칸 줄 편집 92 → **98** · 메모 0 → **89**(XLSX 20·XLS 69, XLS 는 변환 정답과 69/69) · 링크 0 → **185** · 그대로 넣은 보고서 건너뜀 68 → **0** · score·formats·roundtrip·annex·gen 하락 0 |
+| 4.25.30 | HWP 5.x patch 가 표 칸 줄(문단)을 더하고 뺍니다(#249). 새 줄은 앞 문단 모양으로 새 문단이 되고, 칸 문단 수·마지막 문단 표시를 맞춥니다 | HWP 칸 줄 추가: 건너뜀 → **제자리 반영** · 코퍼스 HWP 5.x 92건 재파싱 일치 92·rhwp 로 열림 92 · 시험 5,418개 실패 0 |
 
 이전 버전과 상세 내용은 [변경 이력](https://github.com/chrisryugj/kordoc/blob/main/CHANGELOG.md)에 있습니다.
 
@@ -224,10 +224,11 @@ await writeFile("보고서.hwpx", Buffer.from(hwpx))
 `--format chunks`가 제목 경로를 붙인 구조 청크와 독립 표 청크를 냅니다. 표를 HTML 없이 받으려면 `--table-format gfm`(API는 `tableFormat: "gfm"`)을 씁니다. Python·Java에서는 [Python SDK](https://github.com/chrisryugj/kordoc/blob/main/sdk/python/README.md)·[Java SDK](https://github.com/chrisryugj/kordoc/blob/main/sdk/java/README.md)로 부릅니다.
 
 **Q. OCR 줄 좌표나 다른 모델이 필요하면?**
-`--ocr --ocr-lines --format json`이 줄별 상자·신뢰도를 내고(`--ocr-line-candidates 3`이면 줄마다 상위 읽기 후보와 확률도), `--ocr-det`·`--ocr-det-long-side`로 검출 모델과 해상도를, `--ocr-rec handwriting|auto`로 손글씨 인식 모델을 고릅니다. `--page-images png`는 OCR 경로가 읽은 페이지를 이미지로 함께 냅니다. [OCR 줄·모델 선택](https://github.com/chrisryugj/kordoc/blob/main/docs/usage.md#ocr-줄모델-선택)
+`--ocr --ocr-lines --format json`이 줄별 상자·신뢰도를 내고(`--ocr-line-candidates 3`이면 줄마다 상위 읽기 후보와 확률도, `--ocr-chars 3`이면 글자마다 신뢰도·상자·대안도), `--ocr-det`·`--ocr-det-long-side`로 검출 모델과 해상도를, `--ocr-rec handwriting|auto`로 손글씨 인식 모델을 고릅니다. `--page-images png`는 OCR 경로가 읽은 페이지를 이미지로 함께 냅니다. [OCR 줄·모델 선택](https://github.com/chrisryugj/kordoc/blob/main/docs/usage.md#ocr-줄모델-선택)
 
 ## 문서·보안
 
+- Node.js 24.15 이상에서 `kordoc serve`로 단건 파싱과 비동기 작업을 실행합니다. [HTTP API 사용법](https://github.com/chrisryugj/kordoc/blob/main/docs/http-api.md)
 - [상세 사용법](https://github.com/chrisryugj/kordoc/blob/main/docs/usage.md): 전체 CLI·MCP 도구·API·지원 포맷
 - [Java SDK](https://github.com/chrisryugj/kordoc/blob/main/sdk/java/README.md) · [Python SDK](https://github.com/chrisryugj/kordoc/blob/main/sdk/python/README.md): 상주 엔진 워커로 Java·Python 시스템에서 파싱 ([워커 프로토콜](https://github.com/chrisryugj/kordoc/blob/main/docs/parse-worker-protocol.md))
 - [공문서 생성 가이드](https://github.com/chrisryugj/kordoc/blob/main/docs/gongmunseo-engine-spec.md) · [아키텍처](https://github.com/chrisryugj/kordoc/blob/main/docs/architecture.md)

@@ -14,10 +14,10 @@ tags:
   - claude-code
   - context-engineering
 status: active
-quality_percentile: 92
+quality_percentile: 91
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: pipeshub-ai/pipeshub-ai
@@ -25,17 +25,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 4147
-  last_commit: 2026-11-23T10:27:14Z
+  stars: 4170
+  last_commit: 2026-11-30T11:15:01Z
   stars_delta_7d: 23
   stars_growth_pct: 0.6
   trending_score: 23.13
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3943
     - 4057
     - 4124
     - 4147
+    - 4170
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: pipeshub-ai/pipeshub-ai
   path: backend/python/app/agents/agent_loop/skills/builtin_packs/data-visualization/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:31:57.241Z
+  fetched_at: 2026-11-30T11:20:30.589Z
   truncated: false
 type: agent_skill
 skill:
@@ -55,7 +55,7 @@ skill:
     library to reach for. Pair with data-analysis for the underlying data prep.
   folder_path: backend/python/app/agents/agent_loop/skills/builtin_packs/data-visualization
   extra_files: []
-  pack_total_skills: 8
+  pack_total_skills: 11
   is_pack_primary: false
   clients:
     - claude-code

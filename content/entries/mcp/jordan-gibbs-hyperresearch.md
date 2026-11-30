@@ -14,29 +14,29 @@ tags:
   - citations
   - claude-code
 status: active
-quality_percentile: 58
+quality_percentile: 54
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: jordan-gibbs/hyperresearch
   official_vendor: false
   license: MIT
 signals:
-  stars: 5020
+  stars: 5188
   last_commit: 2026-11-21T21:29:51Z
-  stars_delta_7d: 205
-  stars_growth_pct: 4.3
-  trending_score: 213.73
-  rank_current: 14
-  rank_delta: -2
+  stars_delta_7d: 168
+  stars_growth_pct: 3.3
+  trending_score: 173.62
+  rank_current: 19
+  rank_delta: -5
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 4402
     - 4445
     - 4815
     - 5020
+    - 5188
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: jordan-gibbs/hyperresearch
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:31:54.833Z
+  fetched_at: 2026-11-30T11:20:27.688Z
   truncated: false
 type: mcp_server
 launch:

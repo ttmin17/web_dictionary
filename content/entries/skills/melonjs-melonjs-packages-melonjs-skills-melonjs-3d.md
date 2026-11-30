@@ -16,7 +16,7 @@ status: active
 quality_percentile: 61
 selection_reason: quality_percentile
 first_seen: 2026-10-26
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: melonjs/melonJS
@@ -24,17 +24,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 6517
-  last_commit: 2026-11-23T09:46:31Z
-  stars_delta_7d: 11
-  stars_growth_pct: 0.2
-  trending_score: 11.02
+  stars: 6536
+  last_commit: 2026-11-29T17:39:51Z
+  stars_delta_7d: 19
+  stars_growth_pct: 0.3
+  trending_score: 19.06
   velocity_source: snapshot_delta
   sparkline_4w:
     - 6442
-    - 6442
     - 6506
     - 6517
+    - 6536
 language: en
 needs_keys: false
 prerequisites: []
@@ -42,7 +42,7 @@ readme_source:
   repo: melonjs/melonJS
   path: packages/melonjs/skills/melonjs-3d/SKILL.md
   branch: master
-  fetched_at: 2026-11-23T10:33:16.173Z
+  fetched_at: 2026-11-30T11:21:48.441Z
   truncated: true
 type: agent_skill
 skill:

@@ -15,29 +15,29 @@ tags:
   - aec
   - agent-skills
 status: active
-quality_percentile: 95
+quality_percentile: 92
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: pascalorg/editor
   official_vendor: false
   license: MIT
 signals:
-  stars: 25689
-  last_commit: 2026-11-22T23:36:22Z
-  stars_delta_7d: 153
-  stars_growth_pct: 0.6
-  trending_score: 153.92
-  rank_current: 38
-  rank_delta: 14
+  stars: 25898
+  last_commit: 2026-11-28T06:46:10Z
+  stars_delta_7d: 209
+  stars_growth_pct: 0.8
+  trending_score: 210.7
+  rank_current: 31
+  rank_delta: 7
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 25337
     - 25407
     - 25536
     - 25689
+    - 25898
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: pascalorg/editor
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:31:41.546Z
+  fetched_at: 2026-11-30T11:20:13.166Z
   truncated: false
 type: agent_tool
 tool:
@@ -127,8 +127,8 @@ pascal mcp setup claude
 ```
 
 Or install the plugin, which bundles the skills, the local `pascal` server, and a hosted
-`pascal-hosted` server that prompts for an optional Pascal API key and stores it in the OS
-keychain (leave it empty to stay local-only):
+`pascal-hosted` server that signs in through Pascal's browser OAuth flow from `/mcp`, with no
+API key (leave it unauthenticated to stay local-only):
 
 ```text
 /plugin marketplace add pascalorg/editor
@@ -186,7 +186,8 @@ Register the local server (this runs `codex mcp add pascal -- pascal mcp connect
 pascal mcp setup codex
 ```
 
-Or install the plugin, which adds the skills and the same local server:
+Or install the plugin, which adds the skills and the same local server. Pascal's hosted OAuth
+sign-in does not accept the Codex client, so the plugin does not add the hosted server:
 
 ```bash
 codex plugin marketplace add pascalorg/editor

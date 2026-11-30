@@ -14,29 +14,29 @@ tags:
   - all-in-one
   - coding-agent
 status: active
-quality_percentile: 72
+quality_percentile: 66
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: PurpleDoubleD/locally-uncensored
   official_vendor: false
   license: AGPL-3.0
 signals:
-  stars: 4612
-  last_commit: 2026-11-23T07:15:45Z
-  stars_delta_7d: 319
-  stars_growth_pct: 7.4
-  trending_score: 342.7
-  rank_current: 19
-  rank_delta: -6
+  stars: 4804
+  last_commit: 2026-11-24T23:18:10Z
+  stars_delta_7d: 192
+  stars_growth_pct: 4.2
+  trending_score: 199.99
+  rank_current: 32
+  rank_delta: -13
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3354
     - 3618
     - 4293
     - 4612
+    - 4804
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: PurpleDoubleD/locally-uncensored
   path: README.md
   branch: master
-  fetched_at: 2026-11-23T10:33:54.933Z
+  fetched_at: 2026-11-30T11:22:04.913Z
   truncated: false
 type: agent_tool
 tool:

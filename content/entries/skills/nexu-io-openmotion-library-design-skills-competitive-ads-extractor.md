@@ -14,10 +14,10 @@ tags:
   - animation
   - claude-code
 status: active
-quality_percentile: 91
+quality_percentile: 90
 selection_reason: quality_percentile
 first_seen: 2026-11-23
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: nexu-io/openmotion
@@ -25,15 +25,16 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 15562
-  last_commit: 2026-11-23T10:25:43Z
-  stars_delta_7d: 5546
-  stars_growth_pct: 55.4
-  trending_score: 8616.9
+  stars: 17736
+  last_commit: 2026-11-30T11:03:57Z
+  stars_delta_7d: 2174
+  stars_growth_pct: 14
+  trending_score: 2477.71
   velocity_source: snapshot_delta
   sparkline_4w:
     - 10016
     - 15562
+    - 17736
 language: en
 needs_keys: false
 prerequisites: []
@@ -41,7 +42,7 @@ readme_source:
   repo: nexu-io/openmotion
   path: library/design/skills/competitive-ads-extractor/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:32:51.766Z
+  fetched_at: 2026-11-30T11:21:20.700Z
   truncated: false
 type: agent_skill
 skill:

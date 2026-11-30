@@ -12,10 +12,10 @@ tags:
   - berkshire-hathaway
   - charlie-munger
 status: active
-quality_percentile: 94
+quality_percentile: 93
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: xbtlin/ai-berkshire
@@ -23,17 +23,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 17222
-  last_commit: 2026-11-21T17:50:41Z
+  stars: 17294
+  last_commit: 2026-11-27T15:52:20Z
   stars_delta_7d: 72
   stars_growth_pct: 0.4
   trending_score: 72.3
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 17019
     - 17066
     - 17150
     - 17222
+    - 17294
 language: zh
 needs_keys: false
 prerequisites: []
@@ -41,7 +41,7 @@ readme_source:
   repo: xbtlin/ai-berkshire
   path: codex-skills/dyp-ask/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:32:51.336Z
+  fetched_at: 2026-11-30T11:21:21.083Z
   truncated: false
 type: agent_skill
 skill:

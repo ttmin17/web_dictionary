@@ -15,29 +15,29 @@ tags:
   - chinese
   - emotion-recognition
 status: active
-quality_percentile: 77
+quality_percentile: 72
 selection_reason: quality_percentile
 first_seen: 2022-11-24T02:28:11
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: modelscope/FunASR
   official_vendor: false
   license: MIT
 signals:
-  stars: 21105
-  last_commit: 2026-11-23T10:15:03Z
-  stars_delta_7d: 63
+  stars: 21174
+  last_commit: 2026-11-28T23:08:28Z
+  stars_delta_7d: 69
   stars_growth_pct: 0.3
-  trending_score: 63.19
-  rank_current: 37
-  rank_delta: -5
+  trending_score: 69.23
+  rank_current: 40
+  rank_delta: -3
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 20947
     - 20973
     - 21042
     - 21105
+    - 21174
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: modelscope/FunASR
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:31:41.556Z
+  fetched_at: 2026-11-30T11:20:13.107Z
   truncated: false
 type: mcp_server
 launch:
@@ -421,7 +421,8 @@ recordings with the same evaluation scope.
 ## What's new
 
 - **MOSS-Transcribe-Diarize** brings long-form ASR, timestamps, and anonymous speaker labels to FunASR services, Docker, Kubernetes, vLLM/SGLang workflows, and FunClip. [Deploy MOSS ->](https://github.com/modelscope/FunASR/blob/main/docs/moss_transcribe_diarize.md)
-- **FunASR 1.4.28** preserves each utterance's feature length in mixed-length Whisper frontend batches and keeps symbol-token timestamps aligned in core sentence postprocessing. [#3918](https://github.com/modelscope/FunASR/pull/3918), [#3929](https://github.com/modelscope/FunASR/pull/3929). `python -m pip install -U "funasr==1.4.28"`. This root-package release does not update standalone ONNX or Torch packages. [Release and verification scope ->](https://github.com/modelscope/FunASR/releases/tag/v1.4.28)
+- **FunASR 1.4.29** preserves SenseVoice event deduplication across text segments and restores one timestamp per token when a final CIF frame must fire multiple times. [#3931](https://github.com/modelscope/FunASR/pull/3931), [#3935](https://github.com/modelscope/FunASR/pull/3935). `python -m pip install -U "funasr==1.4.29"`. This root-package release does not update standalone ONNX, Torch, or WebSocket runtime packages. [Release and verification scope ->](https://github.com/modelscope/FunASR/releases/tag/v1.4.29)
+  **FunASR 1.4.28** preserves each utterance's feature length in mixed-length Whisper frontend batches and keeps symbol-token timestamps aligned in core sentence postprocessing. [#3918](https://github.com/modelscope/FunASR/pull/3918), [#3929](https://github.com/modelscope/FunASR/pull/3929). `python -m pip install -U "funasr==1.4.28"`. This root-package release does not update standalone ONNX or Torch packages. [Release and verification scope ->](https://github.com/modelscope/FunASR/releases/tag/v1.4.28)
   **FunASR 1.4.27** accepts int16 and multichannel NumPy audio arrays, handles zero-duration VAD results, preserves sentence timestamp output when punctuation is absent, and skips blank segmentation-dictionary lines. [#3890](https://github.com/modelscope/FunASR/pull/3890), [#3891](https://github.com/modelscope/FunASR/pull/3891), [#3896](https://github.com/modelscope/FunASR/pull/3896), [#3898](https://github.com/modelscope/FunASR/pull/3898), [#3903](https://github.com/modelscope/FunASR/pull/3903). `python -m pip install -U "funasr==1.4.27"`. [Release and verification scope ->](https://github.com/modelscope/FunASR/releases/tag/v1.4.27)
   **FunASR 1.4.26** preserves word spaces between English/Korean VAD segments and returns plain text for HTTP `response_format=text`. [#3874](https://github.com/modelscope/FunASR/pull/3874), [#3883](https://github.com/modelscope/FunASR/pull/3883). `python -m pip install -U "funasr==1.4.26"`. [Release / 验证范围](https://github.com/modelscope/FunASR/releases/tag/v1.4.26)
   **FunASR 1.4.25** restores Python 3.12 boolean argument parsing without `distutils` and preserves normalized error messages; removes synthetic leading spaces from Latin sentence timestamps while preserving boundaries and raw text. [Fix #3863](https://github.com/modelscope/FunASR/pull/3863), [fix #3866](https://github.com/modelscope/FunASR/pull/3866). Install with `python -m pip install -U "funasr==1.4.25"`. [Release and verification scope ->](https://github.com/modelscope/FunASR/releases/tag/v1.4.25)

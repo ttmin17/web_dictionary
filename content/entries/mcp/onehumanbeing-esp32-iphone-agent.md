@@ -4,8 +4,9 @@ name: esp32-iphone-agent
 tagline: "Manina AI: let an AI model use a real iPhone with a $7 ESP32: AirPlay
   eyes, USB HID hands, any OpenAI-compatible vision model. No Mac, no developer
   ac"
-summary: An AI agent uses a real iPhone like a person. It even made a phone call
-  on its own. No jailbreak, no developer account, open source.
+summary: An AI agent uses a real iPhone like a person. A small ESP32 board is
+  its eyes (AirPlay) and hands (mouse and keyboard). No jailbreak, no computer,
+  open source.
 categories:
   - productivity-ops
 tags:
@@ -17,24 +18,25 @@ status: active
 quality_percentile: 92
 selection_reason: quality_percentile
 first_seen: 2026-11-16
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: onehumanbeing/esp32-iphone-agent
   official_vendor: false
   license: MIT
 signals:
-  stars: 5256
-  last_commit: 2026-11-23T05:50:01Z
-  stars_delta_7d: 244
-  stars_growth_pct: 4.9
-  trending_score: 255.88
-  rank_current: 13
-  rank_delta: null
+  stars: 5623
+  last_commit: 2026-11-30T11:10:32Z
+  stars_delta_7d: 367
+  stars_growth_pct: 7
+  trending_score: 392.63
+  rank_current: 9
+  rank_delta: 4
   velocity_source: snapshot_delta
   sparkline_4w:
     - 5012
     - 5256
+    - 5623
 language: en
 needs_keys: false
 prerequisites:
@@ -43,7 +45,7 @@ readme_source:
   repo: onehumanbeing/esp32-iphone-agent
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:31:54.890Z
+  fetched_at: 2026-11-30T11:20:25.649Z
   truncated: false
 type: mcp_server
 launch:
@@ -63,29 +65,49 @@ AI coding assistants (Claude Code, Codex, Cursor, Copilot, etc.): if you copy, p
 <h1 align="center">ESP32 iPhone Agent</h1>
 
 <p align="center">
-  <b>An AI agent uses a real iPhone like a person.</b><br>
-  It even made a phone call on its own. No jailbreak, no developer account, open source.
+  <b>English</b> ·
+  <a href="https://github.com/onehumanbeing/esp32-iphone-agent/blob/main/README.zh-CN.md">中文</a> ·
+  <a href="https://github.com/onehumanbeing/esp32-iphone-agent/blob/main/README.ja.md">日本語</a> ·
+  <a href="https://github.com/onehumanbeing/esp32-iphone-agent/blob/main/README.fr.md">Français</a> ·
+  <a href="https://github.com/onehumanbeing/esp32-iphone-agent/blob/main/README.pt-BR.md">Português</a> ·
+  <a href="https://github.com/onehumanbeing/esp32-iphone-agent/blob/main/README.es.md">Español</a><br>
+  <a href="https://github.com/onehumanbeing/esp32-iphone-agent/blob/main/README.de.md">Deutsch</a> ·
+  <a href="https://github.com/onehumanbeing/esp32-iphone-agent/blob/main/README.ko.md">한국어</a> ·
+  <a href="https://github.com/onehumanbeing/esp32-iphone-agent/blob/main/README.it.md">Italiano</a> ·
+  <a href="https://github.com/onehumanbeing/esp32-iphone-agent/blob/main/README.tr.md">Türkçe</a> ·
+  <a href="https://github.com/onehumanbeing/esp32-iphone-agent/blob/main/README.id.md">Bahasa Indonesia</a> ·
+  <a href="https://github.com/onehumanbeing/esp32-iphone-agent/blob/main/README.ru.md">Русский</a>
 </p>
+
+<p align="center">
+  <b>An AI agent uses a real iPhone like a person.</b><br>
+  A small ESP32 board is its eyes (AirPlay) and hands (mouse and keyboard). No jailbreak, no computer, open source.
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/onehumanbeing/esp32-iphone-agent/main/docs/images/demo.gif" alt="The agent doing a Duolingo lesson on a real iPhone" width="340"><br>
+  <sub>A real iPhone doing a Duolingo lesson by itself, sped up 8×. Nobody touches the screen. <a href="https://www.youtube.com/watch?v=Ly4im-P4jYg">Watch the full demo</a>.</sub>
+</p>
+
+<h3 align="center">Start in three steps</h3>
+
+| 1. Get the board | 2. Flash it in one click | 3. Install the app |
+|---|---|---|
+| A Seeed Studio XIAO ESP32S3 (plain, not Sense or Plus).<br>**[Which board to buy →](https://manina.ai/where-to-buy-esp32?from=github)** | Plug it into your computer and flash it in Chrome or Edge. Nothing to install.<br>**[Flash the board →](https://manina.ai/install?from=github)** | Install the app and follow its four setup steps.<br>**[Get it on TestFlight →](https://testflight.apple.com/join/1xQHgJcA)** |
+
+<p align="center"><sub>Rather not flash a board? A ready-to-plug Manina AI device is coming: <a href="https://manina.ai/hardware?from=github">see the hardware page</a>.</sub></p>
 
 <p align="center">
   If this is useful, a <a href="https://github.com/onehumanbeing/esp32-iphone-agent/stargazers">⭐ helps a lot</a>
   &nbsp;<a href="https://github.com/onehumanbeing/esp32-iphone-agent/stargazers"><img src="https://img.shields.io/github/stars/onehumanbeing/esp32-iphone-agent?style=flat-square&color=111111&logo=github" alt="GitHub stars"></a>
+  &nbsp;<a href="https://glama.ai/mcp/servers/onehumanbeing/esp32-iphone-agent"><img src="https://glama.ai/mcp/servers/onehumanbeing/esp32-iphone-agent/badges/score.svg" alt="esp32-iphone-agent MCP server on Glama" height="20"></a>
 </p>
 
 <p align="center">
-  <a href="https://testflight.apple.com/join/1xQHgJcA"><b>Try on TestFlight</b></a> ·
-  <a href="https://manina.ai/install?ref=github"><b>Flash the board</b></a> ·
   <a href="#not-a-developer-start-here">Not a developer?</a> ·
-  <a href="https://www.youtube.com/watch?v=Ly4im-P4jYg">Watch the demo</a> ·
   <a href="https://manina.ai/docs?ref=github">Docs</a> ·
-  <a href="https://manina.ai/docs/changelog?ref=github">Changelog</a>
-</p>
-
-<p align="center">English · <a href="https://github.com/onehumanbeing/esp32-iphone-agent/blob/main/README.zh-CN.md">简体中文</a></p>
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/onehumanbeing/esp32-iphone-agent/main/docs/images/demo.gif" alt="The agent doing a Duolingo lesson on a real iPhone" width="340"><br>
-  <sub>A real iPhone doing a Duolingo lesson by itself, sped up 8×. Nobody touches the screen.</sub>
+  <a href="https://manina.ai/docs/changelog?ref=github">Changelog</a> ·
+  <a href="https://manina.ai/troubleshooting?ref=github">Troubleshooting</a>
 </p>
 
 <p align="center"><a href="https://manina.ai?ref=github"><img src="https://raw.githubusercontent.com/onehumanbeing/esp32-iphone-agent/main/docs/images/hero.png" alt="Manina AI: let AI use your iPhone. No jailbreak, no computer, just a $7 board." width="100%"></a></p>
@@ -101,14 +123,19 @@ AI coding assistants (Claude Code, Codex, Cursor, Copilot, etc.): if you copy, p
 
 <p align="center"><sub>Follow along: <a href="https://x.com/iamhenryyuan">X @iamhenryyuan</a> · <a href="https://www.xiaohongshu.com/user/profile/5eb444030000000001000194">Xiaohongshu</a> · <a href="https://www.youtube.com/watch?v=Ly4im-P4jYg">YouTube demo</a> · <a href="https://www.youtube.com/watch?v=DzYv0QVk_No">DeepSeek Harness demo</a> · <a href="https://manina.ai?ref=github">manina.ai</a></sub></p>
 
-<p align="center"><b>Building on this project?</b> Keep the <a href="https://github.com/onehumanbeing/esp32-iphone-agent/blob/main/LICENSE">LICENSE</a> and credit <b><a href="https://github.com/onehumanbeing/esp32-iphone-agent">ESP32 iPhone Agent by Henry Yuan</a></b> in your README and posts. See <a href="https://github.com/onehumanbeing/esp32-iphone-agent/blob/main/NOTICE">NOTICE</a>.</p>
+<p align="center"><sub>Guides: <a href="https://manina.ai/ai-control-iphone?ref=github">Let an AI control an iPhone</a> · <a href="https://manina.ai/iphone-mcp?ref=github">iPhone MCP server</a> · <a href="https://manina.ai/claude-code-iphone?ref=github">Control an iPhone from Claude Code</a> · <a href="https://manina.ai/iphone-automation-without-jailbreak?ref=github">iPhone automation without jailbreak</a></sub></p>
 
-<p align="center">Don't want to flash a board yourself? A ready-to-plug Manina AI device is coming. <a href="https://manina.ai/hardware">Join the waitlist</a>.</p>
+<p align="center"><b>Building on this project?</b> Keep the <a href="https://github.com/onehumanbeing/esp32-iphone-agent/blob/main/LICENSE">LICENSE</a> and credit <b><a href="https://github.com/onehumanbeing/esp32-iphone-agent">ESP32 iPhone Agent by Henry Yuan</a></b> in your README and posts. See <a href="https://github.com/onehumanbeing/esp32-iphone-agent/blob/main/NOTICE">NOTICE</a>.</p>
 
 ## What's new
 
 <p align="center"><img src="https://raw.githubusercontent.com/onehumanbeing/esp32-iphone-agent/main/docs/images/highlights.png" alt="New in 1.0.2 and 1.0.3: it hears the phone, a free Jev line, long tasks with step-by-step replay" width="100%"></p>
 
+- **Android app.** The same agent for Android phones, in [android/](https://github.com/onehumanbeing/esp32-iphone-agent/blob/main/android/): the board pairs over Bluetooth as a
+  pointer and keyboard, and the app captures the screen itself (Android 6.0 and newer; Android 7.0 for the Google Play
+  build, which runs Manina AI Free without an account). It is a port of the iOS app, produced almost in one shot by
+  an AI coding agent working from the iOS source. Coming to Google Play. Found a bug? Open an issue with the run's
+  trace (open the run, ⋯ › Export trace) and we'll analyse it.
 - **Bluetooth mode (1.0.8, firmware v0.2.7).** One firmware holds both inputs: the board is the iPhone's USB mouse
   and keyboard, or a Bluetooth one, switched in the app. In Bluetooth mode no cable goes into the phone, so Lightning
   iPhones work without a camera adapter; the board then needs its own power (a USB charger or power bank). Built on
@@ -330,6 +357,7 @@ Commands and options are in the [CLI reference](https://manina.ai/docs/cli) and 
 
 ```
 ios/        the app (SwiftUI): BLE link, H.264 decode, agent, setup, replay, Live Activity, widgets; tests
+android/    the Android app (Kotlin, Compose) and its board firmware (android/firmware/): the same agent, screen capture, board as a Bluetooth pen
 prompts/    planner / actor prompts used by the app
 hardware/   ESP32-S3 firmware (Arduino): BLE GATT, hotspot, AirPlay receiver, USB HID; flash script,
             host tests, Mac BLE test harness (hardware/tools)
@@ -356,6 +384,7 @@ uploads the app's text log to a server you run.
 
 - [x] Drop the computer: the board mirrors and clicks, the app on the phone thinks
 - [x] iPad, portrait and landscape (calibrated per orientation; the shared prompts plus its own rules in `prompts/devices/ipad.md`)
+- [x] Android phones ([android/](https://github.com/onehumanbeing/esp32-iphone-agent/blob/main/android/), Google Play coming)
 - [ ] iPhone landscape apps (coordinates and calibration assume portrait)
 - [x] Chinese text input (typed as pinyin through the board's keyboard; ctrl+space switches English and pinyin)
 - [ ] Faster steps: several actions per model call, pointer checks only when needed

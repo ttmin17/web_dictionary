@@ -16,26 +16,26 @@ status: active
 quality_percentile: 67
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: CloakHQ/CloakBrowser
   official_vendor: false
   license: MIT
 signals:
-  stars: 33038
-  last_commit: 2026-11-22T20:13:04Z
-  stars_delta_7d: 120
-  stars_growth_pct: 0.4
-  trending_score: 120.44
-  rank_current: 47
-  rank_delta: 6
+  stars: 34593
+  last_commit: 2026-11-29T20:13:27Z
+  stars_delta_7d: 1555
+  stars_growth_pct: 4.7
+  trending_score: 1628.19
+  rank_current: 6
+  rank_delta: 41
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 32727
     - 32790
     - 32918
     - 33038
+    - 34593
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: CloakHQ/CloakBrowser
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:33:40.107Z
+  fetched_at: 2026-11-30T11:21:53.430Z
   truncated: true
 type: agent_tool
 tool:
@@ -1075,6 +1075,9 @@ b3 = pw.chromium.connect_over_cdp(
     "http://localhost:9222?fingerprint=33333"
     "&proxy=http://proxy:8080&geoip=true"
 )
+
+# No proxy: geoip=true uses the machine's own public IP
+b4 = pw.chromium.connect_over_cdp("http://localhost:9222?fingerprint=44444&geoip=true")
 ```
 
 Supported query params: `fingerprint`, `timezone`, `locale`, `platform`, `platform-version`, `gpu-vendor`, `hardware-concurrency`, `device-memory`, `screen-width`, `screen-height`, `proxy`, `geoip`. Same seed reuses the same process (first connection's params win). No seed = shared default process (backward compatible).

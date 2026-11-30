@@ -13,10 +13,10 @@ tags:
   - ai-skill
   - china-stocks
 status: active
-quality_percentile: 74
+quality_percentile: 86
 selection_reason: quality_percentile
 first_seen: 2026-05-11T01:08:15
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: simonlin1212/a-stock-data
@@ -24,19 +24,19 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 11987
-  last_commit: 2026-11-03T23:52:13Z
-  stars_delta_7d: 135
-  stars_growth_pct: 1.1
-  trending_score: 136.54
-  rank_current: 76
-  rank_delta: -19
+  stars: 12128
+  last_commit: 2026-11-28T15:13:45Z
+  stars_delta_7d: 141
+  stars_growth_pct: 1.2
+  trending_score: 142.66
+  rank_current: 77
+  rank_delta: -1
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 11525
     - 11618
     - 11852
     - 11987
+    - 12128
 language: zh
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: simonlin1212/a-stock-data
   path: SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:32:52.092Z
+  fetched_at: 2026-11-30T11:21:21.693Z
   truncated: true
 type: agent_skill
 skill:
@@ -75,9 +75,15 @@ skill:
 > 
 > 作者：Simon 林 · X [@linsizhen](https://x.com/linsizhen) · 邮箱：simonlin0423@gmail.com
 
-# A股全栈数据工具包 V3.10.4
+# A股全栈数据工具包 V3.10.5
 
 十五层数据架构，87 个能力端点（82 主端点 + 5 备胎）、34 个来源。V3.10 新增的 2 个入口于 2026-09-22 实测，V3.9 新增的 25 个入口于 2026-09-20 实测；旧端点的验证日期见各章节。覆盖主板/创业板/科创板/ST，北交所覆盖依端点而异；已有备胎的数据可按「备用源速查」降级。
+
+> **V3.10.5（逐笔不再重发、缺笔，2026-11-28 · #66）：** 入口数、来源数不变。§1.4 `tencent_ticks()` 换用腾讯成交明细接口 `getMingxiV2`：
+> 腾讯后台的当日明细不止一份、分笔略有不同，原来 70 笔一页的接口各页混着取，页与页之间会重发几笔、又缺几笔；
+> 现在每批只在整秒分界处按内容和上一批接上（分界那一秒整秒比对），`seq` 改为本次从 0 起重新编的号（腾讯那一份本身缺的号照样空着；两次调用笔数可能差几笔），
+> 明细的交易日与行情快照对不上时报错。§11.6 `macro_calendar()` 收下见闻没评级（importance 0）的条目，
+> `min_importance` 可传 0；默认仍是 1，筛掉没评级的条目。
 
 > **V3.10.4（基金复权修复，2026-11-04 · #64）：** 入口数、来源数不变，个股的返回值不变。§1.6 `sina_adjust_factor()` / `apply_adjust()`：
 > 基金（ETF / LOF）原来只读新浪的 `f`（基金恒为 1），复权等于没做；现在补读 `s`（累计份额折算比例）和 `u`（累计每份分红），

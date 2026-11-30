@@ -2,7 +2,7 @@
 slug: miqdadbadjuber-anti-slop-skills-antislop-code
 name: antislop-code
 tagline: "Code comment hygiene for AI coding agents: remove generic AI-slop
-  comments, keep the valuable ones, never touch the code."
+  comments, keep the valuable ones, never touch the code. Load with the core."
 summary: "- Load together with antislop.md whenever the task touches code
   comments. The core holds the mechanism (the purpose test, the three tiers, the
   Delivery Gate); this skill holds comment-specific depth. - Every entry has..."
@@ -14,10 +14,10 @@ tags:
   - ai-agents
   - ai-coding-agent
 status: active
-quality_percentile: 56
+quality_percentile: 57
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: miqdadbadjuber/anti-slop
@@ -25,19 +25,19 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 9903
-  last_commit: 2026-11-21T01:16:39Z
-  stars_delta_7d: 573
-  stars_growth_pct: 6.1
-  trending_score: 608.19
-  rank_current: 41
-  rank_delta: -4
+  stars: 10472
+  last_commit: 2026-11-29T20:20:33Z
+  stars_delta_7d: 569
+  stars_growth_pct: 5.7
+  trending_score: 601.69
+  rank_current: 42
+  rank_delta: -1
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 8287
     - 8716
     - 9330
     - 9903
+    - 10472
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,16 +45,16 @@ readme_source:
   repo: miqdadbadjuber/anti-slop
   path: skills/antislop-code/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:32:57.646Z
+  fetched_at: 2026-11-30T11:21:27.124Z
   truncated: false
 type: agent_skill
 skill:
   skill_name: antislop-code
   description: "Code comment hygiene for AI coding agents: remove generic AI-slop
-    comments, keep the valuable ones, never touch the code."
+    comments, keep the valuable ones, never touch the code. Load with the core."
   folder_path: skills/antislop-code
   extra_files: []
-  pack_total_skills: 6
+  pack_total_skills: 7
   is_pack_primary: true
   clients:
     - claude-code

@@ -19,7 +19,7 @@ status: active
 quality_percentile: 97
 selection_reason: official_vendor
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: google/agents-cli
@@ -27,17 +27,17 @@ source:
   official_vendor: true
   license: Apache-2.0
 signals:
-  stars: 6395
-  last_commit: 2026-11-17T18:14:03Z
-  stars_delta_7d: 36
-  stars_growth_pct: 0.6
-  trending_score: 36.2
+  stars: 6464
+  last_commit: 2026-11-24T18:35:07Z
+  stars_delta_7d: 69
+  stars_growth_pct: 1.1
+  trending_score: 69.74
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 6304
     - 6325
     - 6359
     - 6395
+    - 6464
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: google/agents-cli
   path: skills/google-agents-cli-deploy/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:33:59.535Z
+  fetched_at: 2026-11-30T11:22:02.403Z
   truncated: false
 type: agent_skill
 skill:
@@ -194,6 +194,7 @@ agents-cli infra single-project --apply
 | `--clear-labels` | Remove all resource labels (Cloud Run keeps its reserved `created-by` label). Combine with `--labels` to replace the label set; the clear is applied first. Cannot be combined with `--remove-labels`. | Agent Runtime, Cloud Run |
 | `--framework` | Framework the deployed container implements (defaults to `framework:` in `agents-cli-manifest.yaml`, which the template sets; `google-adk` when absent). Sets `agent_framework` on the deployment, which picks the Google Cloud console playground and the runtime contract the deployment declares. The API owns the accepted values ([reference](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.reasoningEngines#ReasoningEngineSpec)) | Agent Runtime |
 | `--iap` | Enable Identity-Aware Proxy | Cloud Run |
+| `--ingress` | `all` (default), `internal` or `internal-and-cloud-load-balancing`. Use an internal value when the org policy `constraints/run.allowedIngress` rejects `all`; the `run.app` URL then answers only from the VPC (see `references/cloud-run.md`) | Cloud Run |
 | `--image` | Prebuilt container image URI (skips source build). On Agent Runtime the image must be in Artifact Registry and readable by the Agent Runtime service agent (`roles/artifactregistry.reader`); can't be combined with `--build-args` | All |
 | `--no-wait` | Start deployment and return immediately | Agent Runtime, Cloud Run |
 | `--status` | Check the status of a pending `--no-wait` deployment | Agent Runtime, Cloud Run |

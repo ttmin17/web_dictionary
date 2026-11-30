@@ -16,23 +16,25 @@ status: active
 quality_percentile: 44
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: bgauryy/octocode
   official_vendor: false
   license: MIT
 signals:
-  stars: 966
-  last_commit: 2026-11-23T07:06:16Z
-  stars_delta_7d: 13
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 969
+  last_commit: 2026-11-30T10:26:46Z
+  stars_delta_7d: 3
+  stars_growth_pct: 0.3
+  trending_score: 3.01
+  rank_current: 133
+  rank_delta: null
+  velocity_source: snapshot_delta
   sparkline_4w:
     - 958
-    - 958
     - 966
+    - 969
 language: en
 needs_keys: false
 prerequisites:
@@ -41,7 +43,7 @@ readme_source:
   repo: bgauryy/octocode
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:32:21.235Z
+  fetched_at: 2026-11-30T11:20:51.515Z
   truncated: false
 type: agent_tool
 tool:

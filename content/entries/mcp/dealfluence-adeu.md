@@ -15,29 +15,29 @@ tags:
   - docx-converter
   - gemini-cli-extension
 status: active
-quality_percentile: 20
+quality_percentile: 19
 selection_reason: quality_percentile
 first_seen: 2026-11-02
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: dealfluence/adeu
   official_vendor: false
   license: MIT
 signals:
-  stars: 174
-  last_commit: 2026-11-22T14:11:58Z
-  stars_delta_7d: 4
-  stars_growth_pct: 2.4
-  trending_score: 4.06
-  rank_current: 99
-  rank_delta: 21
+  stars: 175
+  last_commit: 2026-11-29T08:44:21Z
+  stars_delta_7d: 1
+  stars_growth_pct: 0.6
+  trending_score: 1
+  rank_current: 112
+  rank_delta: -13
   velocity_source: snapshot_delta
   sparkline_4w:
     - 170
     - 170
-    - 170
     - 174
+    - 175
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: dealfluence/adeu
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:34:44.414Z
+  fetched_at: 2026-11-30T11:22:31.018Z
   truncated: false
 type: mcp_server
 launch:

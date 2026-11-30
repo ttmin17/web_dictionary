@@ -13,29 +13,29 @@ tags:
   - ai-assistant
   - anthropic
 status: active
-quality_percentile: 53
+quality_percentile: 54
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: gptme/gptme
   official_vendor: false
   license: MIT
 signals:
-  stars: 4492
-  last_commit: 2026-11-23T10:11:47Z
-  stars_delta_7d: 10
-  stars_growth_pct: 0.2
-  trending_score: 10.02
-  rank_current: 118
-  rank_delta: -4
+  stars: 4498
+  last_commit: 2026-11-30T10:57:50Z
+  stars_delta_7d: 6
+  stars_growth_pct: 0.1
+  trending_score: 6.01
+  rank_current: 126
+  rank_delta: -8
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 4469
     - 4470
     - 4482
     - 4492
+    - 4498
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: gptme/gptme
   path: README.md
   branch: master
-  fetched_at: 2026-11-23T10:34:11.398Z
+  fetched_at: 2026-11-30T11:22:13.911Z
   truncated: false
 type: agent_tool
 tool:
@@ -94,7 +94,7 @@ tool:
     <img src="https://github.com/gptme/gptme/actions/workflows/docs.yml/badge.svg" alt="Docs Build Status" />
   </a>
   <a href="https://codecov.io/gh/gptme/gptme">
-    <img src="https://codecov.io/gh/gptme/gptme/graph/badge.svg?token=DYAYJ8EF41" alt="Codecov" />
+    <img src="https://codecov.io/gh/gptme/gptme/graph/badge.svg?token=DYAYJ8EF41&flag=no-api" alt="Codecov" />
   </a>
   <br>
   <a href="https://pypi.org/project/gptme/">

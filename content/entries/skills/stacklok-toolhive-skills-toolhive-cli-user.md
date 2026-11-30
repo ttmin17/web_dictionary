@@ -15,10 +15,10 @@ tags:
   - golang
   - kubernetes
 status: active
-quality_percentile: 81
+quality_percentile: 80
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: stacklok/toolhive
@@ -26,19 +26,19 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 2352
-  last_commit: 2026-11-23T09:57:04Z
-  stars_delta_7d: 10
-  stars_growth_pct: 0.4
-  trending_score: 10.04
-  rank_current: 124
-  rank_delta: 2
+  stars: 2363
+  last_commit: 2026-11-30T11:05:55Z
+  stars_delta_7d: 11
+  stars_growth_pct: 0.5
+  trending_score: 11.05
+  rank_current: 123
+  rank_delta: 1
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 2325
     - 2329
     - 2342
     - 2352
+    - 2363
 language: en
 needs_keys: false
 prerequisites: []
@@ -46,7 +46,7 @@ readme_source:
   repo: stacklok/toolhive
   path: skills/toolhive-cli-user/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:32:10.667Z
+  fetched_at: 2026-11-30T11:20:40.715Z
   truncated: false
 type: agent_skill
 skill:
@@ -329,7 +329,7 @@ For tool invocation patterns (file args, stdin, JSON output, error handling), se
 | Container can't reach localhost | Bridge network isolation | Use `host.docker.internal` (Docker Desktop), `host.containers.internal` (Podman), `172.17.0.1` (Linux) |
 | Port already in use | Another server on same port | Use `--proxy-port <different-port>` |
 | Permission denied on volume | Mount path or profile issue | Check volume mount paths and permission profiles (`--permission-profile`) |
-| Container runtime not found | No runtime or socket issue | Run `thv runtime check`; override socket with `TOOLHIVE_PODMAN_SOCKET`, `TOOLHIVE_COLIMA_SOCKET`, or `TOOLHIVE_DOCKER_SOCKET` |
+| Container runtime not found | No runtime or socket issue | Run `thv runtime check`; override socket with `TOOLHIVE_PODMAN_SOCKET`, `TOOLHIVE_COLIMA_SOCKET`, or `TOOLHIVE_DOCKER_SOCKET`, or persist it under `container_runtime` in `~/.config/toolhive/config.yaml` |
 | Secret operation fails | Provider not configured | Run `thv secret setup` first |
 | Image pull fails | Network or auth issue | Check network connectivity; for private registries, ensure credentials are configured |
 | Remote auth token expired | OAuth token lifetime exceeded | Restart the server (`thv restart`) to trigger fresh authentication |

@@ -13,29 +13,29 @@ tags:
   - claude
   - claude-code
 status: active
-quality_percentile: 77
+quality_percentile: 76
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: 54yyyu/zotero-mcp
   official_vendor: false
   license: MIT
 signals:
-  stars: 6033
-  last_commit: 2026-11-19T15:33:10Z
-  stars_delta_7d: 102
-  stars_growth_pct: 1.7
-  trending_score: 103.75
-  rank_current: 24
-  rank_delta: -1
+  stars: 6128
+  last_commit: 2026-11-24T17:28:03Z
+  stars_delta_7d: 95
+  stars_growth_pct: 1.6
+  trending_score: 96.5
+  rank_current: 28
+  rank_delta: -4
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 5754
     - 5816
     - 5931
     - 6033
+    - 6128
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: 54yyyu/zotero-mcp
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:31:54.843Z
+  fetched_at: 2026-11-30T11:20:25.592Z
   truncated: false
 type: mcp_server
 launch:
@@ -166,7 +166,8 @@ Teach the agent to drive `zotero-cli` (the cheaper route, see [below](#mcp-serve
 zotero-mcp install-skill
 ```
 
-Or use the MCP server: for Claude Code, add the same `mcpServers` entry as above to `~/.claude.json`.
+To use the MCP server with Claude Code, add the same `mcpServers` entry as above to `~/.claude.json`.
+For Codex and the ChatGPT desktop app, see the [local stdio setup](https://github.com/54yyyu/zotero-mcp/blob/main/docs/getting-started.md#integrating-with-the-chatgpt-desktop-app-and-codex).
 
 </details>
 

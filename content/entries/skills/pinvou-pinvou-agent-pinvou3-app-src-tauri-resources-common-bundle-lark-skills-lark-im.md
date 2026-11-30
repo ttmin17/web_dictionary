@@ -17,7 +17,7 @@ status: active
 quality_percentile: 82
 selection_reason: quality_percentile
 first_seen: 2026-11-16
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: Pinvou/pinvou-agent
@@ -25,15 +25,16 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 3045
-  last_commit: 2026-11-23T10:16:25Z
-  stars_delta_7d: 11
-  stars_growth_pct: 0.4
-  trending_score: 11.04
+  stars: 3048
+  last_commit: 2026-11-30T10:14:38Z
+  stars_delta_7d: 3
+  stars_growth_pct: 0.1
+  trending_score: 3
   velocity_source: snapshot_delta
   sparkline_4w:
     - 3034
     - 3045
+    - 3048
 language: en
 needs_keys: false
 prerequisites: []
@@ -41,7 +42,7 @@ readme_source:
   repo: Pinvou/pinvou-agent
   path: pinvou3-app/src-tauri/resources/common/bundle/lark-skills/lark-im/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:34:03.395Z
+  fetched_at: 2026-11-30T11:22:09.551Z
   truncated: false
 type: agent_skill
 skill:

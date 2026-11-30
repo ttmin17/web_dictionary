@@ -13,27 +13,28 @@ tags:
   - electronics
   - hardware
 status: active
-quality_percentile: 84
+quality_percentile: 80
 selection_reason: quality_percentile
 first_seen: 2026-11-16
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: mixelpixx/KiCAD-MCP-Server
   official_vendor: false
   license: MIT
 signals:
-  stars: 3502
-  last_commit: 2026-11-22T15:25:30Z
-  stars_delta_7d: 128
-  stars_growth_pct: 3.8
-  trending_score: 132.86
-  rank_current: 23
-  rank_delta: null
+  stars: 3640
+  last_commit: 2026-11-29T03:55:01Z
+  stars_delta_7d: 138
+  stars_growth_pct: 3.9
+  trending_score: 143.44
+  rank_current: 21
+  rank_delta: 2
   velocity_source: snapshot_delta
   sparkline_4w:
     - 3374
     - 3502
+    - 3640
 language: en
 needs_keys: false
 prerequisites:
@@ -42,7 +43,7 @@ readme_source:
   repo: mixelpixx/KiCAD-MCP-Server
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:31:56.016Z
+  fetched_at: 2026-11-30T11:20:30.761Z
   truncated: true
 type: mcp_server
 launch:
@@ -99,8 +100,8 @@ The [Model Context Protocol](https://modelcontextprotocol.io/) is an open standa
 
 **Key Capabilities:**
 
-- 261 tools registered, every one of them indexed for keyword discovery
-- 261 tools across 21 categories with JSON Schema validation
+- 263 tools registered, every one of them indexed for keyword discovery
+- 263 tools across 21 categories with JSON Schema validation
 - Keyword tool discovery via `search_tools` / `get_category_tools`
 - Optional toolboxes: start with a 37-tool core and open the rest by category,
   to save context and stay under client tool limits
@@ -333,10 +334,16 @@ disables only the schematic tools that need it (#389, @AmirF194).
 
 ### GUI driver, opt-in
 
-Eleven tools drive KiCad's live GUI: menus, toolbars, dialogs and
+Twelve tools drive KiCad's live GUI: menus, toolbars, dialogs and
 action-plugin buttons (#333, @rossvonfange). Nothing is installed until you run
 `install_gui_driver`, and the helper listens only when
 `KICAD_GUI_DRIVER_ENABLE=1` is set, on 127.0.0.1, with a per-session token.
+Run `uninstall_gui_driver` to remove the deployed helper (restart KiCad for a
+loaded helper to go away), or delete
+`<kicad-data>/<ver>/3rdparty/plugins/com_github_rossvonfange_kicad-gui-driver/`
+by hand. For a complete clean-up, also delete the session token file
+`gui_driver_<port>.token` (in `~/.local/share/kicad/` on Linux,
+`%APPDATA%\kicad\` on Windows, `~/Library/Preferences/kicad/` on macOS).
 
 ### KiCad 10, IPC and Freerouting
 
@@ -359,7 +366,7 @@ sheet: about ten times faster on KiCad's demo projects, with identical results
 
 ### New tools
 
-- **GUI driver**: the eleven tools above.
+- **GUI driver**: the twelve tools above.
 - **Digi-Key**: `digikey_search_parts`, `digikey_check_library_availability`,
   `digikey_test_connection` (#368, @karu2003).
 - **`set_net_color`** (#375, @JMcordobamendez).
@@ -932,10 +939,10 @@ Access project state without executing tools:
 
 ## Available Tools
 
-The server exposes every tool directly, so your assistant can call any of them without a discovery step -- just ask for what you want to accomplish. All **261 tools** are also indexed into 21 functional categories, so `search_tools` and `get_category_tools` can find one by keyword, and each category doubles as a [toolbox](#toolboxes).
+The server exposes every tool directly, so your assistant can call any of them without a discovery step -- just ask for what you want to accomplish. All **263 tools** are also indexed into 21 functional categories, so `search_tools` and `get_category_tools` can find one by keyword, and each category doubles as a [toolbox](#toolboxes).
 
 The lists below are a curated tour of the most useful tools, not the full set.
-For the complete, generated reference of all 261 tools -- including how each one
+For the complete, generated reference of all 263 tools -- including how each one
 is discovered -- see [Tool Inventory](https://github.com/mixelpixx/KiCAD-MCP-Server/blob/main/docs/TOOL_INVENTORY.md).
 For a worked example of per-variant DNP, field overrides and BOM export, see
 [KiCad 10 design variants](https://github.com/mixelpixx/KiCAD-MCP-Server/blob/main/docs/DESIGN_VARIANTS.md).
@@ -1262,46 +1269,5 @@ The default configuration path is
 `${XDG_CONFIG_HOME:-~/.config}/Claude/claude_desktop_config.json`. Use
 `--claude-config PATH` for a client using the same JSON format or a nonstandard location, and set
 `KICAD_PYTHON=/path/to/python3` if KiCad's Python cannot be detected automatically.
-
-### Windows 10/11
-
-**Automated Setup (Recommended):**
-
-```powershell
-git clone --branch stable https://github.com/mixelpixx/KiCAD-MCP-Server.git
-cd KiCAD-MCP-Server
-.\setup-windows.ps1
-```
-
-The script will:
-
-- Detect KiCAD installations, including both machine-wide installs under
-  `C:\Program Files\KiCad` and per-user installs under
-  `%LOCALAPPDATA%\Programs\KiCad`
-- Verify prerequisites
-- Install dependencies
-- Build project
-- Generate configuration
-- Run diagnostics
-
-**Manual Setup:**
-See [Platform Guide](https://github.com/mixelpixx/KiCAD-MCP-Server/blob/main/docs/PLATFORM_GUIDE.md) for detailed instructions, and
-[Windows Troubleshooting](https://github.com/mixelpixx/KiCAD-MCP-Server/blob/main/docs/WINDOWS_TROUBLESHOOTING.md) if setup fails.
-
-### macOS
-
-**Important:** On macOS, use KiCAD's bundled Python to ensure proper access to the `pcbnew` module.
-
-#### Manual Setup
-
-```bash
-# Install KiCAD 9.0 from kicad.org/download/macos
-
-# Install Node.js
-brew install node@20
-
-# Clone repository
-git clone --branch stable https://github.com/mixelpixx/KiCAD-MCP-Server.git
-cd KiCAD-MCP-Server
 
 *(README truncated for display. [Read the full README on GitHub](https://github.com/mixelpixx/KiCAD-MCP-Server)).*

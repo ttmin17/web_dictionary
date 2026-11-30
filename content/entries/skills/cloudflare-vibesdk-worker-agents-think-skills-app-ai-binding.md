@@ -17,7 +17,7 @@ status: active
 quality_percentile: 98
 selection_reason: official_vendor
 first_seen: 2026-10-26
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: cloudflare/vibesdk
@@ -25,19 +25,19 @@ source:
   official_vendor: true
   license: MIT
 signals:
-  stars: 5485
+  stars: 5492
   last_commit: 2026-10-22T01:20:01Z
-  stars_delta_7d: 9
-  stars_growth_pct: 0.2
-  trending_score: 9.01
-  rank_current: 126
-  rank_delta: 1
+  stars_delta_7d: 7
+  stars_growth_pct: 0.1
+  trending_score: 7.01
+  rank_current: 129
+  rank_delta: -3
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 5458
     - 5463
     - 5476
     - 5485
+    - 5492
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: cloudflare/vibesdk
   path: worker/agents/think/skills/app-ai-binding/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:33:56.428Z
+  fetched_at: 2026-11-30T11:22:05.636Z
   truncated: false
 type: agent_skill
 skill:

@@ -18,7 +18,7 @@ status: active
 quality_percentile: 63
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: stablyai/orca
@@ -26,19 +26,19 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 133739
-  last_commit: 2026-11-23T10:28:17Z
-  stars_delta_7d: 7583
-  stars_growth_pct: 6
-  trending_score: 8038.8
+  stars: 146418
+  last_commit: 2026-11-30T11:16:54Z
+  stars_delta_7d: 12679
+  stars_growth_pct: 9.5
+  trending_score: 13881.02
   rank_current: 3
-  rank_delta: -2
+  rank_delta: 0
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 116163
     - 119733
     - 126156
     - 133739
+    - 146418
 language: en
 needs_keys: false
 prerequisites: []
@@ -46,7 +46,7 @@ readme_source:
   repo: stablyai/orca
   path: resources/native-chat-visuals/skills/orca-chat-visuals/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:32:24.368Z
+  fetched_at: 2026-11-30T11:20:58.961Z
   truncated: false
 type: agent_skill
 skill:

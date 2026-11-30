@@ -15,10 +15,10 @@ tags:
   - code-review
   - codex
 status: active
-quality_percentile: 74
+quality_percentile: 68
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: backnotprop/plannotator
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 14557
-  last_commit: 2026-11-23T10:25:30Z
-  stars_delta_7d: 2425
-  stars_growth_pct: 20
-  trending_score: 2909.72
+  stars: 15787
+  last_commit: 2026-11-30T11:09:30Z
+  stars_delta_7d: 1230
+  stars_growth_pct: 8.4
+  trending_score: 1333.93
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 9860
     - 9921
     - 12132
     - 14557
+    - 15787
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: backnotprop/plannotator
   path: apps/skills/extra/plannotator-visual-explainer/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:32:51.132Z
+  fetched_at: 2026-11-30T11:21:24.753Z
   truncated: false
 type: agent_skill
 skill:
@@ -63,7 +63,7 @@ skill:
     - references/pr-components.md
     - references/svg-patterns.md
     - references/theme-override.md
-  pack_total_skills: 8
+  pack_total_skills: 9
   is_pack_primary: false
   clients:
     - claude-code

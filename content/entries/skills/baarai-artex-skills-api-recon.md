@@ -8,14 +8,14 @@ categories:
   - security-auth
 tags:
   - ai-agents
+  - artex
   - autonomous-agents
   - bug-bounty
-  - docker
 status: active
 quality_percentile: 100
 selection_reason: quality_percentile
 first_seen: 2026-11-23
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: BaaRai/ARTEX
@@ -23,14 +23,17 @@ source:
   official_vendor: false
   license: AGPL-3.0
 signals:
-  stars: 16834
-  last_commit: 2026-11-22T22:01:48Z
-  stars_delta_7d: 2572
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 26311
+  last_commit: 2026-11-30T02:56:55Z
+  stars_delta_7d: 9477
+  stars_growth_pct: 56.3
+  trending_score: 14812.25
+  rank_current: 2
+  rank_delta: null
+  velocity_source: snapshot_delta
   sparkline_4w:
     - 16834
+    - 26311
 language: en
 needs_keys: false
 prerequisites: []
@@ -38,7 +41,7 @@ readme_source:
   repo: BaaRai/ARTEX
   path: skills/api-recon/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:33:46.982Z
+  fetched_at: 2026-11-30T11:21:56.781Z
   truncated: false
 type: agent_skill
 skill:
@@ -55,7 +58,8 @@ skill:
     - scripts/preload.js
     - scripts/runtime_harvest.js
     - scripts/spider_mpa.py
-  pack_total_skills: 11
+    - wordlists/api.txt
+  pack_total_skills: 12
   is_pack_primary: true
   clients:
     - claude-code

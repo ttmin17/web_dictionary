@@ -3,10 +3,9 @@ slug: software-mansion-argent
 name: argent
 tagline: MCP server for AI agents to control, debug and profile iOS simulators,
   Android emulators, MacOS apps and TVs. Made by Software Mansion.
-summary: Argent gives your AI assistant direct control of iOS simulators,
-  Android emulators and devices, TVs (Apple TV, Android TV, Fire TV),
-  Electron/Chromium apps and native Mac apps. Tap a button, profile a screen,
-  reproduc...
+summary: Argent is an MCP server, CLI and agent skills that let AI coding agents
+  (Claude Code, Codex, Cursor and others) control iOS simulators, Android
+  emulators and devices, TVs (Apple TV, Android TV, Fire TV), Electron/Chro...
 categories:
   - productivity-ops
 tags:
@@ -18,36 +17,43 @@ status: active
 quality_percentile: 53
 selection_reason: quality_percentile
 first_seen: 2026-11-23
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: software-mansion/argent
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 3226
-  last_commit: 2026-11-23T10:19:03Z
-  stars_delta_7d: 83
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 3270
+  last_commit: 2026-11-30T11:12:09Z
+  stars_delta_7d: 44
+  stars_growth_pct: 1.4
+  trending_score: 44.6
+  rank_current: 51
+  rank_delta: null
+  velocity_source: snapshot_delta
   sparkline_4w:
     - 3226
+    - 3270
 language: en
 needs_keys: false
-prerequisites: []
+prerequisites:
+  - Node.js >= 18
 readme_source:
   repo: software-mansion/argent
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:32:00.652Z
+  fetched_at: 2026-11-30T11:20:30.804Z
   truncated: false
 type: mcp_server
 launch:
   transport: stdio
-  args: []
+  command: npx
+  args:
+    - -y
+    - "@swmansion/argent@latest"
   env_vars: []
-  confidence: none
+  confidence: readme
 ---
 
 <br/>
@@ -55,11 +61,13 @@ launch:
 
 <p align="center"><b>English</b> | <a href="https://github.com/software-mansion/argent/blob/main/README.ja.md">日本語</a> | <a href="https://github.com/software-mansion/argent/blob/main/README.zh-CN.md">简体中文</a></p>
 
+<p align="center"><a href="https://glama.ai/mcp/servers/software-mansion/argent"><img alt="software-mansion/argent MCP server" src="https://glama.ai/mcp/servers/software-mansion/argent/badges/score.svg" /></a></p>
+
 [![Ad](https://swm-delivery.com/www/images/zone-gh-argent-1?n=1)](https://swm-delivery.com/www/delivery/ck-slug.php?zoneid=zone-gh-argent-1&n=1)
 [![Ad](https://swm-delivery.com/www/images/zone-gh-argent-2?n=1)](https://swm-delivery.com/www/delivery/ck-slug.php?zoneid=zone-gh-argent-2&n=1)
 [![Ad](https://swm-delivery.com/www/images/zone-gh-argent-3?n=1)](https://swm-delivery.com/www/delivery/ck-slug.php?zoneid=zone-gh-argent-3&n=1)
 
-**[Argent](https://argent.swmansion.com)** gives your AI assistant direct control of iOS simulators, Android emulators and devices, TVs (Apple TV, Android TV, Fire TV), Electron/Chromium apps and native Mac apps. Tap a button, profile a screen, reproduce a bug - without leaving the CLI.
+**[Argent](https://argent.swmansion.com)** is an MCP server, CLI and agent skills that let AI coding agents (Claude Code, Codex, Cursor and others) control iOS simulators, Android emulators and devices, TVs (Apple TV, Android TV, Fire TV), Electron/Chromium apps and native Mac apps. Tap a button, profile a screen, reproduce a bug - without leaving the CLI.
 
 ```bash
 npx @swmansion/argent@latest init  # pnpm: pnpm dlx @swmansion/argent@latest init

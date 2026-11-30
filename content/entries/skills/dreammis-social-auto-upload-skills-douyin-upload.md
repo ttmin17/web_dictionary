@@ -13,10 +13,10 @@ tags:
   - douyin
   - tiktok
 status: active
-quality_percentile: 73
+quality_percentile: 68
 selection_reason: quality_percentile
 first_seen: 2026-10-26
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: dreammis/social-auto-upload
@@ -24,16 +24,16 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 16838
-  last_commit: 2026-11-23T09:53:17Z
-  stars_delta_7d: 109
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 17130
+  last_commit: 2026-11-27T03:07:43Z
+  stars_delta_7d: 292
+  stars_growth_pct: 1.7
+  trending_score: 297.06
+  velocity_source: snapshot_delta
   sparkline_4w:
-    - 16145
     - 16351
     - 16838
+    - 17130
 language: zh
 needs_keys: false
 prerequisites: []
@@ -41,7 +41,7 @@ readme_source:
   repo: dreammis/social-auto-upload
   path: skills/douyin-upload/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:33:09.488Z
+  fetched_at: 2026-11-30T11:21:38.601Z
   truncated: false
 type: agent_skill
 skill:
@@ -57,7 +57,7 @@ skill:
     - scripts/examples/douyin_cli_template.py
     - scripts/examples/douyin_commands.ps1
     - scripts/examples/douyin_commands.sh
-  pack_total_skills: 18
+  pack_total_skills: 19
   is_pack_primary: false
   clients:
     - claude-code
@@ -107,6 +107,16 @@ skill:
 - 当用户只需要确认 cookie 状态时，使用 `check`
 - 当用户要发布视频时，使用 `upload-video`
 - 当用户要发布图文时，使用 `upload-note`
+
+## 仅填写、不发布
+
+`sau douyin upload-video` 和 `sau douyin upload-note` 会立即发布或定时发布，不提供“只填写表单”模式。
+
+- 用户明确要求发布时，继续使用上述 `sau` 命令。
+- 用户只要求准备发布表单、停在最终发布前供人工检查时，不要执行上述发布命令；可选择独立第三方项目 [douyin-fill](https://github.com/huiguyy/douyin-fill)。
+- 用户意图不明确时，先确认目标是“仅填写”还是“发布”。
+
+该替代项目不随本仓库安装，也不是 `sau douyin` 子命令。支持的内容类型、安装方式和限制以其文档为准。仅填写完成后只能报告“已填写，待人工确认”，不能报告“已发布”。
 
 ## 执行前检查
 

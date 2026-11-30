@@ -15,26 +15,26 @@ status: active
 quality_percentile: 90
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: QwenLM/qwen-code
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 30885
-  last_commit: 2026-11-23T10:28:52Z
-  stars_delta_7d: 310
-  stars_growth_pct: 1
-  trending_score: 313.14
-  rank_current: 12
+  stars: 31050
+  last_commit: 2026-11-30T11:16:12Z
+  stars_delta_7d: 165
+  stars_growth_pct: 0.5
+  trending_score: 165.88
+  rank_current: 20
   rank_delta: -8
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 29023
     - 29122
     - 30575
     - 30885
+    - 31050
 language: en
 needs_keys: false
 prerequisites:
@@ -43,7 +43,7 @@ readme_source:
   repo: QwenLM/qwen-code
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:33:47.393Z
+  fetched_at: 2026-11-30T11:22:00.195Z
   truncated: false
 type: mcp_server
 launch:

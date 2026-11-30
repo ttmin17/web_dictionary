@@ -3,8 +3,8 @@ slug: assafelovic-gpt-researcher
 name: gpt-researcher
 tagline: An autonomous agent that conducts deep research on any data using any
   LLM providers
-summary: GPT Researcher the first open deep research agent designed for both web
-  and local research on any given task.
+summary: GPT Researcher is the first open deep research agent designed for both
+  web and local research on any given task.
 categories:
   - domain-research
 tags:
@@ -13,29 +13,29 @@ tags:
   - llms
   - python
 status: active
-quality_percentile: 95
+quality_percentile: 94
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: assafelovic/gpt-researcher
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 30873
-  last_commit: 2026-11-22T20:36:30Z
-  stars_delta_7d: 155
-  stars_growth_pct: 0.5
-  trending_score: 155.78
-  rank_current: 37
-  rank_delta: 17
+  stars: 31001
+  last_commit: 2026-11-28T18:34:39Z
+  stars_delta_7d: 128
+  stars_growth_pct: 0.4
+  trending_score: 128.53
+  rank_current: 45
+  rank_delta: -8
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 30498
     - 30594
     - 30718
     - 30873
+    - 31001
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: assafelovic/gpt-researcher
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:31:41.460Z
+  fetched_at: 2026-11-30T11:20:13.120Z
   truncated: false
 type: agent_tool
 tool:
@@ -86,7 +86,7 @@ tool:
 
 # 🔎 GPT Researcher
 
-**GPT Researcher the first open deep research agent designed for both web and local research on any given task.** 
+**GPT Researcher is the first open deep research agent designed for both web and local research on any given task.** 
 
 The agent produces detailed, factual, and unbiased research reports with citations. GPT Researcher provides a full suite of customization options to create tailor made and domain specific research agents. GPT Researcher goes well beyond RAG: planner and execution agents break each task into research questions, [decision models](#-smart-context-filtering-with-jev) keep only the context that is actually useful for answering them, [multi-agent](#-multi-agent-assistant) workflows coordinate specialized agents from planning to publication, and [recursive deep research](#-deep-research) explores a topic in both breadth and depth. Research runs in parallel, which keeps it fast, stable and reliable, and reduces misinformation.
 
@@ -150,12 +150,14 @@ Steps:
 - 🔍 JavaScript-enabled web scraping.
 - 📂 Maintains memory and context throughout research.
 - 📄 Export reports to PDF, Word, and other formats.
+- 💰 About $0.08 and a minute per research report with the default models, with every run's cost tracked ([cost breakdown](https://docs.gptr.dev/docs/gpt-researcher/gptr/costs)).
 
 ## 📖 Documentation
 
 See the [Documentation](https://docs.gptr.dev/docs/gpt-researcher/getting-started) for:
 - Installation and setup guides
 - Configuration and customization options
+- [Costs](https://docs.gptr.dev/docs/gpt-researcher/gptr/costs) per report type and how to lower them
 - How-To examples
 - Full API references
 
@@ -285,8 +287,8 @@ GPT Researcher now includes Deep Research - an advanced recursive research workf
 - 🌳 Tree-like exploration with configurable depth and breadth
 - ⚡️ Concurrent processing for faster results
 - 🤝 Smart context management across research branches
-- ⏱️ Takes ~8 minutes per deep research
-- 💰 Costs ~$1.30 per deep research with the default models and settings
+- ⏱️ Takes ~7–12 minutes per deep research
+- 💰 Costs ~$1.30 per deep research with the default models and settings ([cost breakdown](https://docs.gptr.dev/docs/gpt-researcher/gptr/costs))
 
 [Learn more about Deep Research](https://docs.gptr.dev/docs/gpt-researcher/gptr/deep_research) in our documentation.
 

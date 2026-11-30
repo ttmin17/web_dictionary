@@ -14,10 +14,10 @@ tags:
   - anthropic
   - chatgpt
 status: active
-quality_percentile: 91
+quality_percentile: 86
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: decolua/9router
@@ -25,17 +25,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 32765
+  stars: 33018
   last_commit: 2026-11-23T02:16:30Z
-  stars_delta_7d: 268
+  stars_delta_7d: 253
   stars_growth_pct: 0.8
-  trending_score: 270.21
+  trending_score: 254.95
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 31971
     - 32162
     - 32497
     - 32765
+    - 33018
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: decolua/9router
   path: skills/9router-web-search/SKILL.md
   branch: master
-  fetched_at: 2026-11-23T10:32:42.950Z
+  fetched_at: 2026-11-30T11:21:08.971Z
   truncated: false
 type: agent_skill
 skill:

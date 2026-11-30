@@ -17,26 +17,26 @@ status: active
 quality_percentile: 77
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: ChromeDevTools/chrome-devtools-mcp
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 58937
-  last_commit: 2026-11-23T10:17:44Z
-  stars_delta_7d: 1626
-  stars_growth_pct: 2.8
-  trending_score: 1672.13
-  rank_current: 2
-  rank_delta: 1
+  stars: 59898
+  last_commit: 2026-11-30T11:07:41Z
+  stars_delta_7d: 961
+  stars_growth_pct: 1.6
+  trending_score: 976.67
+  rank_current: 4
+  rank_delta: -2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 54828
     - 55005
     - 57311
     - 58937
+    - 59898
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: ChromeDevTools/chrome-devtools-mcp
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:31:40.665Z
+  fetched_at: 2026-11-30T11:20:12.357Z
   truncated: false
 type: mcp_server
 launch:
@@ -189,6 +189,7 @@ The package includes [skills](https://github.com/ChromeDevTools/chrome-devtools-
 A plugin installs the MCP server and all skills, including the CLI skill:
 
 - **Claude Code:** Run `/plugin marketplace add ChromeDevTools/chrome-devtools-mcp`, then `/plugin install chrome-devtools-mcp@chrome-devtools-plugins`.
+- **Codex:** Run `codex plugin marketplace add ChromeDevTools/chrome-devtools-mcp`, then `codex plugin add chrome-devtools-mcp@chrome-devtools-plugins`.
 - **Copilot / VS Code:** Run **Chat: Install Plugin From Source** and enter `ChromeDevTools/chrome-devtools-mcp`.
 - **Gemini CLI:** Run `gemini extensions install --auto-update https://github.com/ChromeDevTools/chrome-devtools-mcp`.
 
@@ -234,7 +235,7 @@ For basic browser tasks only, the `--slim` flag exposes a reduced set of tools. 
 
 ## Advanced Usage
 
-For advanced features such as handling concurrent sessions, persistent user data directories, using a custom or non-standard browser path (`--executablePath`), connecting to a running Chrome instance instead of starting a new one, or debugging on Android, see our [Advanced Usage Guide][advanced-usage-guide].
+For advanced features such as handling concurrent sessions, persistent user data directories, using a custom or non-standard browser path (`--executablePath`), enabling Chrome Built-in AI APIs in automated sessions, connecting to a running Chrome instance instead of starting a new one, or debugging on Android, see our [Advanced Usage Guide][advanced-usage-guide].
 
 ## Integrating as a browser subagent
 

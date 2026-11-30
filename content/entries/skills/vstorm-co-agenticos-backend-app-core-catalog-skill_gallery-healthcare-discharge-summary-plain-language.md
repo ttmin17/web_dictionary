@@ -1,0 +1,89 @@
+---
+slug: vstorm-co-agenticos-backend-app-core-catalog-skill_gallery-healthcare-discharge-summary-plain-language
+name: discharge-summary-plain-language
+tagline: Rewrite a discharge summary for the patient without changing a single
+  clinical fact.
+summary: Expand abbreviations. Replace terminology with the everyday word and
+  put the clinical term in brackets the first time. Never drop a number, a date,
+  a dose or a name.
+categories:
+  - productivity-ops
+tags:
+  - agentic-ai
+  - agentic-os
+  - agents
+  - ai-agents
+status: active
+quality_percentile: 80
+selection_reason: quality_percentile
+first_seen: 2026-11-30
+last_updated: 2026-11-30T11:22:32.587Z
+source:
+  kind: github_repo
+  repo: vstorm-co/agenticos
+  subpath: backend/app/core/catalog/skill_gallery/healthcare/discharge-summary-plain-language
+  official_vendor: false
+  license: Apache-2.0
+signals:
+  stars: 941
+  last_commit: 2026-11-30T11:02:23Z
+  stars_delta_7d: 54
+  stars_growth_pct: 0
+  trending_score: 0
+  velocity_source: age_velocity
+  sparkline_4w:
+    - 941
+language: en
+needs_keys: false
+prerequisites: []
+readme_source:
+  repo: vstorm-co/agenticos
+  path: backend/app/core/catalog/skill_gallery/healthcare/discharge-summary-plain-language/SKILL.md
+  branch: main
+  fetched_at: 2026-11-30T11:20:55.861Z
+  truncated: false
+type: agent_skill
+skill:
+  skill_name: discharge-summary-plain-language
+  description: Rewrite a discharge summary for the patient without changing a
+    single clinical fact.
+  folder_path: backend/app/core/catalog/skill_gallery/healthcare/discharge-summary-plain-language
+  extra_files: []
+  pack_total_skills: 25
+  is_pack_primary: false
+  clients:
+    - claude-code
+    - codex
+    - antigravity
+  pack_slug: vstorm-co-agenticos
+---
+
+# Rewriting a discharge summary for the patient
+The clinical summary goes to the GP. This is the version the patient reads at
+home, and it is what decides whether the plan is followed.
+
+## Keep every fact, change every word
+
+Expand abbreviations. Replace terminology with the everyday word and put the
+clinical term in brackets the first time. Never drop a number, a date, a dose or
+a name.
+
+## The order the patient needs
+
+1. What was wrong, in one sentence.
+2. What was done.
+3. **What to do now** — medication changes, wound care, what to avoid, and for
+   how long.
+4. **What to watch for**, and exactly who to call for each — with the difference
+   between "ring the ward" and "go to A&E" made unmissable.
+5. Follow-up: what, when, and who arranges it.
+
+## The line that is always missing
+
+Whether they can drive, lift, bathe, or return to work — and when.
+
+## Never
+
+Soften a warning sign, omit a medication because it is unchanged, or reword a
+dose. If the source is ambiguous, mark it for a clinician rather than picking a
+reading.

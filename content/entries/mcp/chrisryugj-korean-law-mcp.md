@@ -13,29 +13,29 @@ tags:
   - claude
   - claude-desktop
 status: active
-quality_percentile: 92
+quality_percentile: 94
 selection_reason: quality_percentile
 first_seen: 2025-12-19T11:03:22
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: chrisryugj/korean-law-mcp
   official_vendor: false
   license: MIT
 signals:
-  stars: 2922
-  last_commit: 2026-11-21T04:43:07Z
-  stars_delta_7d: 43
-  stars_growth_pct: 1.5
-  trending_score: 43.64
-  rank_current: 47
-  rank_delta: 11
+  stars: 2948
+  last_commit: 2026-11-30T04:39:25Z
+  stars_delta_7d: 26
+  stars_growth_pct: 0.9
+  trending_score: 26.23
+  rank_current: 64
+  rank_delta: -17
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 2842
     - 2850
     - 2879
     - 2922
+    - 2948
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: chrisryugj/korean-law-mcp
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:32:00.923Z
+  fetched_at: 2026-11-30T11:20:35.549Z
   truncated: false
 type: mcp_server
 launch:
@@ -317,12 +317,12 @@ korean-law help search_law                 # 도구별 도움말
 
 | 기능 | 이렇게 물으면 | 하는 일 |
 |------|---------------|---------|
-| `verify_citations` | AI가 쓴 법률 답변 붙여 넣기 | 인용 조문·판례를 법제처 DB와 대조: 실존 ✓ / 없음 ✗(존재 범위 제시) / 제목 불일치 `[CONTENT_MISMATCH]` / 폐지 `⌛ REPEALED` |
+| `verify_citations` | AI가 쓴 법률 답변 붙여 넣기 | 인용 조문·판례를 법제처 DB와 대조: 실존 ✓ / 없음 ✗(존재 범위 제시) / 제목 불일치 `[CONTENT_MISMATCH]` / 삭제 조문 `[DELETED]` / 형량·금액 불일치 `[NUMBER_MISMATCH]` / 폐지 `⌛ REPEALED` |
 | `cite_check` | 「2007다27670 아직 유효해?」 | 그 사건번호를 인용한 후속 판례를 본문 검색으로 거슬러 찾고, 전원합의체의 변경·폐기 선언(「…변경하기로 한다」)을 감지 |
 | `applicable_law` | 「2023.5.10 당시 도로교통법 제44조」 | 기준일 시행 버전(MST) 특정 → 그 시점 조문 → 현행 비교 → 이후 개정 부칙의 적용례·경과조치 발췌. 옛 법령명·고시도 처리 |
 | `impact_map` | 「민법 제103조 인용한 판례」 | 판례·헌재·해석례·행정심판·자치법규 역방향 탐색 + 인용 법령 정방향 + mermaid 그래프 |
 | `amendment_table` | 개정할 조문 전문 붙여 넣기 | 신·구조문대비표: 현행을 자동으로 대조해 바뀐 곳 밑줄, 같은 부분 `----`, `(생  략)`·`<신  설>`. 로컬 실행은 한글(.hwpx) 저장 |
-| `time_travel` | 「개인정보보호법 2020-01-01 vs 2025-11-01」 | 두 시점 본문을 조문 단위로 비교: 추가(+)·삭제(-)·변경(△) |
+| `time_travel` | 「개인정보보호법 2020-01-01 vs 2025-11-01」 | 두 시점 본문을 조문 단위로 비교: 추가(+)·삭제(-)·변경(△). `date` 하나만 주면 그날 시행된 개정 전후를 비교 |
 | `action_plan` | 「전세금 못 받았어」 | 상황 진단 → 권리·구제수단 → 신청기관·기한 → 필요서류·양식 → 주의할 점, 5단계 안내 |
 | `ordinance_radar` | 「광진구 주차장 조례」 | 조례 제1조(목적)에서 근거 상위법을 찾아 상위법 현행 시행일과 조례 시행일을 대조하고 정비 검토 대상 표시 |
 
@@ -377,7 +377,7 @@ korean-law help search_law                 # 도구별 도움말
 | `law_system` | 법체계 분석(3단 비교, 위임 구조) | `delegation`: 위임입법 감시 / `impact`: 영향도 분석 |
 | `action_basis` | 처분 근거 확인(허가·인가·처분) | `penalty`: 처분·벌칙 기준 종합 |
 | `dispute_prep` | 쟁송 대비(불복·소송·심판) | `domain`: tax/labor/privacy/competition |
-| `amendment_track` | 개정 추적(신구 대조, 연혁) | `timeline`: 시계열 타임라인 / `time_travel`: 두 시점 자동 비교 |
+| `amendment_track` | 개정 추적(신구 대조, 연혁) | `timeline`: 시계열 타임라인 / `time_travel`: 두 시점 자동 비교(`date`: 그날 개정 전후) |
 | `ordinance_compare` | 조례 비교(상위법 → 전국 조례) | `compliance`: 상위법 적합성 검증 |
 | `procedure_detail` | 절차·비용·서식 안내 | `manual`: 공무원 처리 매뉴얼 |
 | `document_review` | 계약서·약관 리스크 분석(`text` 필수) | 없음 |
@@ -386,7 +386,7 @@ korean-law help search_law                 # 도구별 도움말
 
 | mode | 설명 | 필수 파라미터 |
 |------|------|-------------|
-| `verify_citations` | LLM 환각 방지: 인용 조문·판례 실존과 조문 제목 일치 검증 | `text` |
+| `verify_citations` | LLM 환각 방지: 인용 조문·판례 실존, 조문 제목 일치, 삭제 조문, 인용 문장의 형량·금액이 조문과 맞는지 검증 | `text` |
 | `cite_check` | 판례 생사 확인: 후속 인용 역추적 + 변경·폐기 감지(한국형 Citator) | `caseNumber` |
 | `applicable_law` | 행위시법 판단: 시점 적용 버전 + 부칙 경과규정 발췌. 옛 법령명·행정규칙(고시)도 | `lawName`, `date` |
 | `impact_map` | 조문 영향 그래프: 인용 판례·해석·자치법규 역방향 탐색 + mermaid | `lawName`, `jo` |
@@ -421,16 +421,16 @@ korean-law help search_law                 # 도구별 도움말
 
 ## 최근 업데이트
 
-현재 버전 **v4.15.25**. 수치는 모두 [CHANGELOG](https://github.com/chrisryugj/korean-law-mcp/blob/main/CHANGELOG.md)의 실측 기록에서 옮겼습니다.
+현재 버전 **v4.15.37**. 수치는 모두 [CHANGELOG](https://github.com/chrisryugj/korean-law-mcp/blob/main/CHANGELOG.md)의 실측 기록에서 옮겼습니다.
 
 | 버전 | 바뀐 점 | 변화 |
 |------|---------|------|
-| 4.15.25 | `get_law_text`: 조문 번호 없이 본문만 있는 법령(단문 대통령령 등)의 본문이 빠지고 정상 응답처럼 끝나던 문제를 고쳤습니다(#185). 본문으로 바꾼 것이 없으면 `[EMPTY_BODY]`로 알립니다 | 실측 「이자제한법 제2조제1항의 최고이자율에 관한 규정」 본문 출력 · 재현 테스트 3건 |
-| 4.15.24 | 원격 서버: 본인 키 없이 공용 한도를 쓸 때 접속 IP마다 몫(공개 서버 분당 60회)을 둡니다. IP 하나가 공용 한도를 혼자 다 쓰면 그 IP만 기다리게 하고 다른 사용자는 그대로 씁니다 | 실측 1분 1,146건 IP 재현 테스트 |
-| 4.15.23 | 인용 검증: 항으로 나뉘지 않은 조문(민법 제750조 등)에 붙인 「제2항」을 ⚠ 대신 ✗로 판정하고, 「제1항」은 조문 번호만 쓰라고 안내합니다 | 재현 테스트 5건 |
-| 4.15.22 | 행정안전부 법령해석 `mois`(지방세 유권해석)와 중앙부처 1차 해석 `ministry`(39개 부처, `options.ministry`)를 더했습니다(#182). 지방세 해석 질문은 국세청 대신 행안부로 보냅니다 | 도메인 21 → 23 |
-| 4.15.21 | 대비표: 쉼표 붙은 후단 삭제 `<후단 삭제>`, 번호만 밀린 호·목 「(현행 제2호와 같음)」, 현행보다 긴 「(현행과 같음)」 범위를 바로잡았습니다(#181) | 재현 테스트 3건 |
-| 4.15.20 | 대비표 개정안 칸: 개정 부분이 마침표 바로 앞에서 끝나고 단서·후단이 신설되면 마침표가 「-」로 바뀌던 문제를 고쳤습니다(#180) | 건축법 제79조⑤ 재현 테스트 |
+| 4.15.37 | 별표가 아주 큰 행정규칙 하나를 읽느라 서버가 1분 넘게 멈추던 것을 고쳤습니다. 행정규칙 본문은 필요한 항목만 한 번 훑어 읽습니다 | 같은 행정규칙 21.7초 → 0.03초 |
+| 4.15.36 | 키 없이 쓰는 공용 키에 접속 IP별 하루 몫을 두었습니다. 한 IP가 하루 내내 보내 공용 키 하루 상한을 혼자 다 쓰던 것을 막고, claude.ai 커넥터처럼 여러 사용자가 같은 IP로 오는 곳은 뺍니다 | 운영 서버 공용 키 하루 상한 43,200건이 17시간 만에 참 → IP별 몫 |
+| 4.15.35 | 판례 검색에 검색어와 참조 법령을 함께 주면 법제처가 둘을 섞어 엉뚱한 판례를 내던 것을 고쳤습니다. 참조 법령만 법제처에 넘기고 검색어는 받아 온 사건명에서 거릅니다 | 「해고」+근로기준법 1970년 판례 1건 → 해고 사건 **3건** · 근로기준법만 3,141건(법제처 law-mcp 와 같은 건수·같은 앞 3건) |
+| 4.15.34 | 판례 검색의 참조 법령(`refLaw`)과 판례 본문의 법원(`court`), 개정 추적의 `date`(그날 시행된 개정 전후 비교), 법령 검색 `page`, 긴 법령 목차의 `offset`·`limit`, 조례 전 조문(`full`)을 더했습니다 | 법제처 law-mcp 대조에서 남은 인자 차이 6건 반영 |
+| 4.15.33 | 조례 정비 레이더의 조별 대조를 옛 판 본문 비교에서 오늘 시행본의 개정·삭제 표시 비교로 바꿨습니다. 법령당 전문 한 번이면 되고 「못 봄」이 없어졌습니다 | 광진구 주차장 조례 인용 36건 중 바뀜 **5건**(주차장법 제12조제6항 2026. 2. 27. 삭제 포함) · 못 봄 16 → **0** |
+| 4.15.32 | 조례 본문의 맨 「시행규칙 제N조」를 근거법 시행규칙으로 읽고, 기준일을 항마다 그 항의 개정 표시로 잡습니다 | 광진구 주차장 조례 제15조 「시행규칙 제6조제5항」 대조 |
 
 이전 버전 전체 내역은 [CHANGELOG.md](https://github.com/chrisryugj/korean-law-mcp/blob/main/CHANGELOG.md)에 있습니다. 대표 이정표:
 

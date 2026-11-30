@@ -13,10 +13,10 @@ tags:
   - ai-agents
   - aiagents
 status: active
-quality_percentile: 96
+quality_percentile: 95
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: ComposioHQ/composio
@@ -24,19 +24,19 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 31251
-  last_commit: 2026-11-23T06:58:29Z
-  stars_delta_7d: 157
-  stars_growth_pct: 0.5
-  trending_score: 157.79
-  rank_current: 69
-  rank_delta: 15
+  stars: 31380
+  last_commit: 2026-11-30T11:06:35Z
+  stars_delta_7d: 129
+  stars_growth_pct: 0.4
+  trending_score: 129.53
+  rank_current: 78
+  rank_delta: -9
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 30937
     - 30993
     - 31094
     - 31251
+    - 31380
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: ComposioHQ/composio
   path: skills/composio/SKILL.md
   branch: next
-  fetched_at: 2026-11-23T10:33:39.985Z
+  fetched_at: 2026-11-30T11:21:54.663Z
   truncated: false
 type: agent_skill
 skill:
@@ -119,7 +119,7 @@ Do not turn an explanation, documentation lookup, or narrow bug fix into onboard
 1. Establish the product before choosing credentials, URLs, SDKs, or commands.
 2. Treat dashboard onboarding as a context, not the skill's identity. When the developer arrives with an existing `COMPOSIO_API_KEY` from Getting Started, use it and never create, rotate, replace, print, or request it in chat. Do not run `composio dev init` in that path.
 3. For a general first-time Platform setup with no dashboard credential handoff, follow the current setup path in the Platform guide.
-4. Reuse an existing Composio credential first: a `COMPOSIO_API_KEY`, a saved CLI login, or a saved agent identity. Only when the task needs Composio, no credential exists, and no human is available to log in, follow [Authenticate an unattended agent](https://docs.composio.dev/docs/agent-setup/unattended-authentication) and run `composio login --agent`. A mention of Composio is not a reason to create an account, and an agent account does not authorize anyone's apps.
+4. Use an existing `COMPOSIO_API_KEY` for SDK or API calls. For CLI commands, use a saved login or an existing `COMPOSIO_USER_API_KEY`. Headless `composio login` can also reuse a saved READY agent identity. If the task requires a credential you lack, ask a human to run `composio login` for CLI access or provide a project key through the environment for SDK or API access. See [Authenticate an unattended agent](https://docs.composio.dev/docs/agent-setup/unattended-authentication).
 5. Never invent toolkit or tool slugs. Discover them at runtime or with the CLI.
 6. Do not build a provider OAuth flow. Composio returns a Connect Link when authentication is needed.
 7. Use sessions for new Platform integrations. For auth-only use with tools the developer already owns, follow [managed authentication for your own tools](https://docs.composio.dev/docs/authentication/managed-auth-for-custom-tools.md): Connect Link + Proxy Execute, without fetching catalog tools. Preserve the application's existing user identity and agent architecture.

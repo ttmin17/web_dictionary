@@ -14,10 +14,10 @@ tags:
   - agent-management
   - agent-platform
 status: active
-quality_percentile: 65
+quality_percentile: 59
 selection_reason: official_vendor
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: microsoft/Sico
@@ -26,7 +26,7 @@ source:
   license: MIT
 signals:
   stars: 284
-  last_commit: 2026-11-22T22:22:01Z
+  last_commit: 2026-11-26T06:34:37Z
   stars_delta_7d: 0
   stars_growth_pct: 0
   trending_score: 0
@@ -43,7 +43,7 @@ readme_source:
   repo: microsoft/Sico
   path: labs/AgentStream/exgentic/misc/skills/add-benchmark/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:34:39.492Z
+  fetched_at: 2026-11-30T11:22:31.361Z
   truncated: false
 type: agent_skill
 skill:

@@ -14,29 +14,29 @@ tags:
   - embedded
   - faiss
 status: active
-quality_percentile: 61
+quality_percentile: 57
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: alibaba/zvec
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 16280
-  last_commit: 2026-11-23T02:44:14Z
-  stars_delta_7d: 32
+  stars: 16306
+  last_commit: 2026-11-27T05:47:26Z
+  stars_delta_7d: 26
   stars_growth_pct: 0.2
-  trending_score: 32.06
-  rank_current: 94
-  rank_delta: 0
+  trending_score: 26.04
+  rank_current: 102
+  rank_delta: -8
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 16188
     - 16215
     - 16248
     - 16280
+    - 16306
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: alibaba/zvec
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:33:06.693Z
+  fetched_at: 2026-11-30T11:21:35.638Z
   truncated: false
 type: agent_tool
 tool:

@@ -1,8 +1,11 @@
 ---
 slug: zenstory-ai-drama-skills-skills-short-drama-assets
 name: short-drama-assets
-tagline: Agent skill from zenstory-ai/drama-skills
-summary: Agent skill from zenstory-ai/drama-skills
+tagline: 从短剧剧本拆解并维护人物、造型、场景、道具、角色声线设定及跨场连戏锁，写入《视觉设定.md》。用于“拆角色/场景/道具”“做视觉设定”“判断沿用或新造型”“更新造型状态与声线”；不写图片或视频提示词，不负责跨文档审查或媒体生成。
+summary: 1. 定年代与读视觉方向：读取当前剧本与项目视觉方向；在 《视觉设定.md》 顶部写明 - 制作形态： 与 -
+  时代背景：（尚未写明年代时按剧本里的设备、传播渠道、制服或年份提炼，依据不足标待创作者拍板），器物制式不与年代设定冲突，合理的日常物理旧化质感正常保留（见
+  视觉设定拆解指南）。 2.
+  顺场盘点与归属定性：逐场盘点出镜人物、场景与戏用道具，归为沿用旧设定、新增造型/状态、新建条目或待创作者拍板（指代含糊处列候选待拍板，不硬...
 categories:
   - media-creative
 tags:
@@ -11,10 +14,10 @@ tags:
   - ai-video
   - aigc
 status: active
-quality_percentile: 79
+quality_percentile: 74
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: zenstory-ai/drama-skills
@@ -22,30 +25,30 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 4816
-  last_commit: 2026-11-22T07:28:17Z
-  stars_delta_7d: 489
-  stars_growth_pct: 11.3
-  trending_score: 544.26
+  stars: 5237
+  last_commit: 2026-11-27T17:43:05Z
+  stars_delta_7d: 421
+  stars_growth_pct: 8.7
+  trending_score: 457.8
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3812
     - 3980
     - 4327
     - 4816
-language: en
+    - 5237
+language: zh
 needs_keys: false
 prerequisites: []
 readme_source:
   repo: zenstory-ai/drama-skills
   path: skills/short-drama-assets/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:33:31.056Z
+  fetched_at: 2026-11-30T11:21:46.115Z
   truncated: false
 type: agent_skill
 skill:
   skill_name: short-drama-assets
-  description: Agent skill from zenstory-ai/drama-skills
+  description: 从短剧剧本拆解并维护人物、造型、场景、道具、角色声线设定及跨场连戏锁，写入《视觉设定.md》。用于“拆角色/场景/道具”“做视觉设定”“判断沿用或新造型”“更新造型状态与声线”；不写图片或视频提示词，不负责跨文档审查或媒体生成。
   folder_path: skills/short-drama-assets
   extra_files:
     - agents/openai.yaml
@@ -68,19 +71,19 @@ skill:
 ## 快速开始
 
 ```text
-用 $short-drama-assets 从 EP001 剧本拆完人物、造型、地点、道具和本集状态
+使用 short-drama-assets 技能，从 EP001 剧本拆完人物、造型、地点、道具和本集状态
 ```
 
 ## 工作流
 
 1. **定年代与读视觉方向**：读取当前剧本与项目视觉方向；在 `《视觉设定.md》` 顶部写明 `- 制作形态：<画风形态与画幅>` 与 `- 时代背景：`（尚未写明年代时按剧本里的设备、传播渠道、制服或年份提炼，依据不足标待创作者拍板），器物制式不与年代设定冲突，合理的日常物理旧化质感正常保留（见 [视觉设定拆解指南](https://github.com/zenstory-ai/drama-skills/blob/main/skills/short-drama-assets/references/asset-design-guide.md)）。
 2. **顺场盘点与归属定性**：逐场盘点出镜人物、场景与戏用道具，归为沿用旧设定、新增造型/状态、新建条目或待创作者拍板（指代含糊处列候选待拍板，不硬猜；普通环境陈设与仅台词提及项不建档）。
-3. **分层写清外观与状态**：每个条目先写跨场不变的 `- 外观特征：`，再在 `- 本集状态：` 记清阶段变化、原因与起止场次（跨多场持续或需单出参考图的换装单立 `造型` 条目；拄拐、手铐等持续限制行动的随身绑定写明起止场次；带字道具明确字迹处理方式）。不在 `视觉设定.md` 里反向回填下游 `SHOT-...` / `IMG-...` 台账。
+3. **分层写清外观与状态**：每个条目先写跨场不变的 `- 外观特征：`，再在 `- 本集状态：` 记清阶段变化、原因与起止场次（跨多场持续或需单出参考图的换装单立 `造型` 条目；拄拐、手铐等持续限制行动的随身绑定写明起止场次；带字道具明确字迹处理方式）。不在 `视觉设定.md` 里回头抄录分镜 `SHOT-...` 或生图 `IMG-...` 编号列表。
 4. **按需填写声线、跨语言名称与连戏锁**：
    - `- 角色声线：` / `- 声音参考：`：无发声台词角色免填；**一旦本集启用 `- 角色声线：`，《视觉设定.md》中所有在《剧本.md》有发声台词（含对白、`[VO]`、`[OS]`）的 `人物` 条目均须填写非空且不为 `无` 的 `- 角色声线：`**（主要发声角色细写音域质地与发声特征，次要配角简写音色语气即可，见 [角色声线与配音设定](https://github.com/zenstory-ai/drama-skills/blob/main/skills/short-drama-assets/references/voice-direction.md)）。
-   - `- 提示词名称：`：提示词与条目标题同语种时免填（仅易与普通环境词重名误判的条目填 `无`）；存在跨语种差异（如中文标题配外文提示词）时，`人物` 条目必填（正文点名写一致拼写，从不点名写 `无`），`造型` / `地点` / `道具` 仅在正文实际点名时填写。
+   - `- 提示词名称：`：提示词与条目标题同语种时免填（仅易与普通环境词重名误判的条目填 `无`）；存在跨语种差异（如中文标题配外文提示词）时，建议为正文实际点名的 `人物`（及按需 `造型` / `地点` / `道具`）写一致拼写（从不点名写 `无`；跨语种人物缺项时脚本仅输出软 `WARNING` 提醒复核，不作硬阻断）。
    - `- 连戏锁：`：对跨镜反复出现、画偏即穿帮的不变外观按需加锁（服装锁挂在 `造型` 条目下写 `镜头：入画`），`锁定词` 用于静态设定图、首帧与未由参考图锁住该外观的视频提示词（见 [跨场连戏与连戏锁指南](https://github.com/zenstory-ai/drama-skills/blob/main/skills/short-drama-assets/references/continuity-and-locks.md)）。
-5. **整集一次收束**：整集请求一次拆完整集，在回复末尾集中汇总新建/换装拆分决定、跨集结束状态与待创作者拍板的含混指代，不在《视觉设定.md》文末追加汇总小节。
+5. **整集一次拆完**：整集拆解请求一次写完整集，在回复末尾集中汇总新建/换装拆分决定、跨集结束状态与待创作者拍板的含混指代，不在《视觉设定.md》文末追加汇总小节。
 
 ## 按需查阅
 
@@ -91,4 +94,4 @@ skill:
 
 ## 完成标准
 
-所有明确出场均已定性并写入 `剧集/<EP>/视觉设定.md`，固定 `外观特征` 与可变 `本集状态` 边界清晰。完成后可转 `$short-drama` 做局部或整集格式校验；图片提示词、分镜、审查和生产不自动启动。
+所有明确出场均已定性并写入 `剧集/<EP>/视觉设定.md`，固定 `外观特征` 与可变 `本集状态` 边界清晰。完成后可移交 `short-drama` 技能做局部或整集格式校验；图片提示词、分镜、审查和生产不自动启动。

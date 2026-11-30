@@ -3,7 +3,7 @@ slug: he-yufeng-corecoder
 name: CoreCoder
 tagline: Minimal AI coding agent (~1,000 lines of Python) inspired by Claude
   Code. Works with any LLM. Think NanoGPT for coding agents. Formerly NanoCoder.
-summary: "The nanoGPT of coding agents. A 1.5k-line engine inside 3,492 readable
+summary: "The nanoGPT of coding agents. A 1.7k-line engine inside 3,820 readable
   lines of pure Python: understand how a coding agent actually works, then fork
   your own."
 categories:
@@ -17,26 +17,26 @@ status: active
 quality_percentile: 78
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: he-yufeng/CoreCoder
   official_vendor: false
   license: MIT
 signals:
-  stars: 1949
-  last_commit: 2026-11-23T07:59:23Z
-  stars_delta_7d: 29
-  stars_growth_pct: 1.5
-  trending_score: 29.44
-  rank_current: 98
+  stars: 1984
+  last_commit: 2026-11-30T02:26:40Z
+  stars_delta_7d: 35
+  stars_growth_pct: 1.8
+  trending_score: 35.63
+  rank_current: 92
   rank_delta: 6
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1889
     - 1900
     - 1920
     - 1949
+    - 1984
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: he-yufeng/CoreCoder
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:34:03.869Z
+  fetched_at: 2026-11-30T11:22:09.938Z
   truncated: false
 type: agent_tool
 tool:
@@ -69,7 +69,7 @@ tool:
 
 # CoreCoder
 
-**The nanoGPT of coding agents. A 1.5k-line engine inside 3,492 readable lines of pure Python: understand how a coding agent actually works, then fork your own.**
+**The nanoGPT of coding agents. A 1.7k-line engine inside 3,820 readable lines of pure Python: understand how a coding agent actually works, then fork your own.**
 
 *learn from it · fork it · ship something better*
 
@@ -79,7 +79,7 @@ tool:
 [![Python](https://img.shields.io/badge/python-3.10+-blue)](https://python.org)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](https://raw.githubusercontent.com/he-yufeng/CoreCoder/main/LICENSE)
 [![Tests](https://github.com/he-yufeng/CoreCoder/actions/workflows/ci.yml/badge.svg)](https://github.com/he-yufeng/CoreCoder/actions)
-[![engine](https://img.shields.io/badge/engine-1532_LoC-blue)](https://raw.githubusercontent.com/he-yufeng/CoreCoder/main/article/00-index_EN.md)
+[![engine](https://img.shields.io/badge/engine-1708_LoC-blue)](https://raw.githubusercontent.com/he-yufeng/CoreCoder/main/article/00-index_EN.md)
 [![essays](https://img.shields.io/badge/source--reading-8_bilingual-orange)](https://raw.githubusercontent.com/he-yufeng/CoreCoder/main/article/00-index_EN.md)
 
 </div>
@@ -92,7 +92,7 @@ tool:
 
 | | CoreCoder | Claude Code | aider | nanoGPT |
 |---|---|---|---|---|
-| Lines of code | ~1,532 engine / 3,492 total | hundreds of thousands (closed) | tens of thousands of Python | ~600 (two files) |
+| Lines of code | ~1,708 engine / 3,820 total | hundreds of thousands (closed) | tens of thousands of Python | ~600 (two files) |
 | Time to read it all | one afternoon | can't (closed) | a few days of slogging | one afternoon |
 | Breakpoint, change, rerun? | yes, every line | no | yes, but there's a lot | yes |
 | What it's for | understand one, then fork your own | production coding assistant | terminal pair-programming | minimal GPT for teaching |
@@ -103,9 +103,9 @@ The nanoGPT column is there as a reference point: minimal, readable, but it teac
 
 I've always felt coding agents get talked about as if they were arcane. Strip a tool like Claude Code or Cursor all the way down and the core is a `while` loop wrapped around a large model, plus seven or eight tools that let it actually do things. The hard part was never the loop; it's everything the loop has to cope with once it meets the real world. CoreCoder is the minimal version that writes that core out honestly.
 
-The engine (loop, model interface, context, tools, sessions) is 1,532 lines once you drop blank lines and comments. Counting the outer CLI, config and packaging too, the whole package is 26 files: 3,492 physical lines, 2,900 net, every one short enough to read in a single sitting. The growth since the original 1,161-line snapshot went into visible features: plan mode, hooks and checkpoints, each documented below.
+The engine (loop, model interface, context, tools, sessions) is 1,708 lines once you drop blank lines and comments. Counting the outer CLI, config and packaging too, the whole package is 26 files: 3,820 physical lines, 3,206 net, every one short enough to read in a single sitting. The growth since the original 1,161-line snapshot went into visible features: plan mode, hooks and checkpoints, each documented below.
 
-And it really runs: reads and writes files, executes shell, spawns sub-agents, compacts context in three tiers, and tells you the tokens and dollars a run burned whenever you ask. Anything that would mutate your disk or run a command stops for your consent first. The suite has 422 offline tests and an opt-in live smoke test. But the point of it running isn't to become your daily driver. It runs so the walkthrough can't lie: a reference that shows how an agent works has to actually work.
+And it really runs: reads and writes files, executes shell, spawns sub-agents, compacts context in three tiers, and tells you the tokens and dollars a run burned whenever you ask. Anything that would mutate your disk or run a command stops for your consent first. The offline suite runs on Linux, macOS and Windows, with a separate opt-in live smoke test. But the point of it running isn't to become your daily driver. It runs so the walkthrough can't lie: a reference that shows how an agent works has to actually work.
 
 The code came out of a public teardown: open analyses have already exposed a lot of the load-bearing architecture inside production agents like Claude Code. I took the most essential layer and rewrote it honestly, in as little code as I could. So reading CoreCoder is roughly like reading a runnable, annotated take on how that kind of agent works, except it's only a minimal reimplementation, sitting right there on your machine for you to take apart and change.
 
@@ -141,6 +141,8 @@ Give it a model and a key and it goes. It speaks the OpenAI-compatible API by de
 
 On a 400 that names `temperature`, CoreCoder retries without it so the provider can apply its supported default. This includes Kimi's unquoted rejection; no `CORECODER_TEMPERATURE` override is needed.
 
+For a provider-side outage, set an ordered fallback chain such as `CORECODER_FALLBACK_MODELS=gpt-5.4-mini,deepseek-chat`. Models after the first must use the same configured provider; LiteLLM accepts its usual cross-provider model strings. CoreCoder switches only after create-time transient retries are exhausted. It never hides a 400 by switching models, and never replays a stream that already started through another model. The CLI names the selected fallback on stderr. Token cost is charged against the model that actually served each response.
+
 Kimi, Qwen and the like are the same two variables; for providers that don't even offer an OpenAI-compatible endpoint, the optional LiteLLM backend (`pip install "corecoder[litellm]"`) routes to a hundred-plus of them. The third essay goes into this in detail. Thinking models are first-class too: deepseek-reasoner, kimi-k3 and friends stream their chain-of-thought, and CoreCoder shows it dimmed as it works. Plain answers keep reasoning out of the conversation history, while Kimi and DeepSeek tool-call turns carry `reasoning_content` into the next request as their thinking protocols require. The key can be `export`ed directly or dropped into a `.env` at the project root, which is loaded on startup. Then:
 
 Smoke-tested end to end (read the file, edit it, run it, report back) against DeepSeek, Qwen3 and Kimi K2 via a single OpenRouter-compatible endpoint; each completed the full loop. One note for one-shot scripts: `-p` refuses mutating tools unless you pass `--yes`, by design.
@@ -157,17 +159,17 @@ Laid out flat, the whole project is this big. Skim it before you clone and you'l
 ```
 corecoder/
 ├── agent.py        agent loop + parallel tool exec       240 lines   ← start here
-├── llm.py          streaming client + retry + cost        364 lines
-├── context.py      three-tier context compaction          251 lines
-├── session.py      save / resume + path-traversal guard   101 lines
+├── llm.py          streaming client + retry + cost        407 lines
+├── context.py      context compaction and usage estimate  288 lines
+├── session.py      save / resume / fork / export          213 lines
 ├── permissions.py  consent for mutating tools              81 lines
 ├── hooks.py        Pre/PostToolUse shell hooks             87 lines
 ├── shell.py        POSIX shell routing (Git Bash on Windows) 61 lines
 ├── mcp.py          MCP tools, resources, prompt templates  413 lines
 ├── mcp_http.py     remote Streamable HTTP transport       229 lines
 ├── prompt.py       system prompt                           41 lines
-├── cli.py          REPL + slash commands + one-shot       404 lines
-├── config.py       env-var config                          55 lines
+├── cli.py          REPL + slash commands + one-shot       534 lines
+├── config.py       env-var config                          61 lines
 ├── checkpoints.py  /undo snapshot and restore              125 lines
 ├── demo.py         offline end-to-end demo                 101 lines
 └── tools/
@@ -259,7 +261,7 @@ I also wrote a bilingual source-reading series, one intro plus eight parts, each
 
 Once you understand it, the natural next step is to fork. Getting started doesn't take much:
 
-- **Swap in a model you actually use.** It's the two env vars from above; `llm.py` (364 lines) is the entry point for all provider adaptation.
+- **Swap in a model you actually use.** It's the two env vars from above; `llm.py` (407 lines) is the entry point for all provider adaptation.
 - **Add a tool of your own.** Write a new file against the tool base class in `tools/base.py` (32 lines): run tests, fetch a page, call an LSP, whatever. The end of the second essay walks you through your first one by hand.
 - **Rewrite the system prompt.** `prompt.py` is all of 41 lines; change one line and you'll watch the agent's temperament shift. It's the cheapest "change one thing, see a result" in the whole project.
 - **Import it as a library.** The top level exports `Agent`, `LLM`, and `Config`, ready to embed in your own program:
@@ -274,7 +276,7 @@ print(Agent(llm=llm).chat("find every TODO comment in this project and list them
 Going deeper, the directions are out in the open too. None of the following is in CoreCoder, by design, not because it's unfinished. Flip it around and each one is an entry point you can carry into a real tool of your own:
 
 - **The dangerous-command blocking in bash is just a regex blacklist.** It guards against slips, not a security sandbox. Facing untrusted input means reaching for seccomp or container isolation. This is the hardest of the four; it goes all the way down to the syscall and isolation layer.
-- **Retry is only exponential backoff.** No fallback model, no hard dollar budget. Follow `llm.py` down and add a fallback model chain plus a stop-on-over-budget gate; the change stays mostly inside that one file.
+- **Retry and opt-in fallback stay in the provider layer.** There is still no hard dollar budget. Follow `llm.py` down and add a stop-on-over-budget gate without moving policy into the agent loop.
 - **Agent teams join before returning.** Named workers already run concurrently with isolated contexts; asynchronous background jobs, streaming progress and role-specific tool presets remain open extension points rather than another orchestration layer to add by default.
 - **No RAG or resource subscriptions.** MCP text references and prompt templates are fetched on demand; CoreCoder does not build a retrieval index or run a background synchronization loop. Retrieval-based code location for big repos is still open.
 
@@ -288,6 +290,7 @@ Inside the REPL, `/help` lists everything; these are the ones you'll reach for:
 /model <name>    switch model
 /compact         compact the context by hand
 /tokens          token usage and cost estimate
+/context         current context estimate and compaction thresholds
 /diff            files changed this session
 /undo            revert the most recent file change
 /plan            toggle plan mode (read-only, then a plan to approve)
@@ -296,7 +299,35 @@ Inside the REPL, `/help` lists everything; these are the ones you'll reach for:
 quit / exit      exit (Ctrl+C cancels the current round)
 ```
 
-Run `corecoder --list-sessions` from the terminal to find the ID of a saved conversation before you resume it with `corecoder -r ID`. It shows the same model, save time and short prompt preview as `/sessions`, without loading provider settings or requiring an API key.
+Run `corecoder --list-sessions` to find a saved conversation. It shows the same model, save time and short prompt preview as `/sessions`, and skips files it cannot read. For one ID, `corecoder --inspect-session ID` checks the archive and prints its model, time, message count and retained user turn count without showing the conversation. Neither command needs an API key. Use `corecoder -r ID` to continue; it checks the archive before contacting any provider or MCP server. A save only replaces the archive after the new file is complete. If the write fails, the last complete save is still there.
+
+If the session is no longer in the recent list, try `corecoder --list-sessions "release checklist"`. By default it looks in the ID, model name or the same short preview, ignoring case, and shows up to 20 matches.
+
+If you remember a line from later in the conversation, use `corecoder --list-sessions "release checklist" --search-content`. This searches the user and assistant text still in each save, not tool output, hidden fields or generated summaries. It lists up to 20 matching saves with the first retained user prompt as a short preview, not the matching message. It works offline and combines with `--here` and `--json`.
+
+For scripts, add `--json` to `--list-sessions`. The command writes an array of `id`, `model`, `saved_at` and `preview` records to stdout, or `[]` when nothing matches. The search, preview and 20-result limit are the same as the text view.
+
+When you switch between checkouts, run `corecoder --list-sessions --here` or type `/sessions --here` inside CoreCoder. `/save` records the directory where you started the REPL, not the last directory a shell tool visited. `--here` matches that exact directory before taking the first 20 results, and works with a search query and `--json`. Older saves without a directory still appear in the unfiltered list. Forks keep the original directory, and resuming a session never changes your working directory.
+
+Use `corecoder --inspect-session ID --json` for one archive with no message text or preview. It returns one object with `id`, `model`, `saved_at`, `stored_messages` and `retained_turns`. Stored messages include any compaction summary and its acknowledgement; retained turns count only the user prompts you can still fork from. Missing or invalid archives exit with status 1 and leave stdout empty.
+
+When a long session is close to compaction, `/context` shows what is taking room: dialogue, the saved summary, tool calls, tool results, and other message text. It shows the current local budget and the thresholds at which CoreCoder considers each compaction step. These are estimates for the message buffer, not billed tokens or the size of the full provider request. They exclude the injected system prompt, current task list, tool definitions, and protocol overhead. `/tokens` still shows accumulated provider usage.
+
+Run `corecoder --inspect-session ID --context --json` to check a saved buffer offline. It adds a `context` object with the estimates and a count of non-text message bodies that were left out. It does not show the message bodies or infer a budget for an old save. Without `--context`, the JSON fields are unchanged.
+
+To review a conversation without resuming it, run `corecoder --export-session ID > dialogue.md`. The UTF-8 Markdown includes retained user and assistant text in order. It leaves out internal summaries and structured tool data, does not change the archive, and needs no API key. Compacted turns are not recovered, and the text is not redacted.
+
+To try the last prompt again without showing the model the first attempt, check the turn count and fork just before that prompt. If the original has three retained turns:
+
+```bash
+corecoder --inspect-session ORIGINAL_ID
+corecoder --fork-session ORIGINAL_ID --before-turn 3
+corecoder --resume NEW_ID
+```
+
+Use the ID printed by the second command. The fork itself is offline and leaves the original untouched. Turn numbers start at 1 in the saved history and exclude the compaction summary. The fork keeps that summary and the messages before the chosen prompt. It cannot recover turns that were compacted away, undo file changes or rerun earlier tools. Creating the new archive requires a filesystem that supports hard links.
+
+Can't remember which saved branch you want to resume? Run `corecoder --compare-sessions ORIGINAL_ID NEW_ID`. It prints how many stored messages the two histories share at the start, how many remain on each side, and where the messages first differ if neither history has ended. It does not print message text or tool results, change either archive, or call a provider. It compares what was actually saved, including any summary; a common prefix is not proof that one branch came from the other.
 
 Session IDs are sanitized to safe characters before they become filenames, every archive lands under `~/.corecoder/sessions`, and a malicious session name can't traverse out. Undo history persists the same way: checkpoints land in `~/.corecoder/checkpoints.json`, so `/undo` still reaches back after a restart. Each checkpoint also records the bytes the edit produced; if the file changed again by hand or through bash, `/undo` keeps the newer work and the checkpoint instead of overwriting it. The cost estimate behind `/tokens` reads a built-in price table, and `~/.corecoder/pricing.json` overrides any entry in it, so a new model or a moved price lands without waiting for a release.
 

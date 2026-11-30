@@ -18,26 +18,26 @@ status: active
 quality_percentile: 62
 selection_reason: quality_percentile
 first_seen: 2026-10-26
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: onlook-dev/onlook
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 27810
-  last_commit: 2026-11-21T02:01:17Z
-  stars_delta_7d: 585
-  stars_growth_pct: 2.1
-  trending_score: 597.57
-  rank_current: 15
-  rank_delta: 53
+  stars: 28084
+  last_commit: 2026-11-29T01:45:50Z
+  stars_delta_7d: 274
+  stars_growth_pct: 1
+  trending_score: 276.7
+  rank_current: 21
+  rank_delta: -6
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 27120
     - 27147
     - 27225
     - 27810
+    - 28084
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: onlook-dev/onlook
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:32:41.703Z
+  fetched_at: 2026-11-30T11:21:12.212Z
   truncated: false
 type: agent_tool
 tool:
@@ -131,7 +131,7 @@ open-source alternative to Figma, V0, Replit Agent, Base 44, Webflow, etc.
 🖥️ [Download the Desktop App](https://www.onlook.com/install) (Recommended) – The fastest way to get started with Onlook.
 
 * macOS (Apple Silicon · Intel x64) → [Download](https://www.onlook.com/install)
-* Windows – Coming soon. Join the [Windows waitlist here](https://www.onlook.com/waitlist?os=windows) and be emailed when we have updates.
+* Windows (x64) → [Download](https://www.onlook.com/install)
 * Linux – No Linux artifact is published and we're still gauging demand for Linux. Join the [Linux waitlist here](https://www.onlook.com/waitlist?os=linux) and be emailed when we have updates. 
 
 🧑‍💻 Build from source – [SOURCE_BUILD.md](https://raw.githubusercontent.com/onlook-dev/onlook/main/SOURCE_BUILD.md) covers building and running Onlook on a Mac. No Onlook account or cloud keys needed.

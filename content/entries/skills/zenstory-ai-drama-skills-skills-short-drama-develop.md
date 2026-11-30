@@ -2,8 +2,7 @@
 slug: zenstory-ai-drama-skills-skills-short-drama-develop
 name: short-drama-develop
 tagline: 将短剧/漫剧点子、梗概、已拆解的原著材料或多集完整剧本整理为改编方案、立项简报、导演阐述、核心冲突设定与分集大纲。用户说“开发短剧”“做故事设定/分集规划”“写导演阐述”“从多集剧本补分集大纲”时使用；不含长篇拆书、项目配置或单集写作。
-summary: 本技能可独立运行；若已安装 short-drama 技能且处于项目内，可交由其读取全局配置或写入已确认的节奏与制作配置。开发阶段职责与规则
-  说明本环节职责范围、画风/制作形态要求与 STY- 规则表，无需读取其他技能的文件。
+summary: 为多集完整剧本建立精确分集字节索引，或校验已编写的 episode-map.jsonl 结构与原著章节映射：
 categories:
   - media-creative
 tags:
@@ -12,10 +11,10 @@ tags:
   - ai-video
   - aigc
 status: active
-quality_percentile: 79
+quality_percentile: 74
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: zenstory-ai/drama-skills
@@ -23,17 +22,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 4816
-  last_commit: 2026-11-22T07:28:17Z
-  stars_delta_7d: 489
-  stars_growth_pct: 11.3
-  trending_score: 544.26
+  stars: 5237
+  last_commit: 2026-11-27T17:43:05Z
+  stars_delta_7d: 421
+  stars_growth_pct: 8.7
+  trending_score: 457.8
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3812
     - 3980
     - 4327
     - 4816
+    - 5237
 language: zh
 needs_keys: false
 prerequisites: []
@@ -41,7 +40,7 @@ readme_source:
   repo: zenstory-ai/drama-skills
   path: skills/short-drama-develop/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:33:31.056Z
+  fetched_at: 2026-11-30T11:21:46.115Z
   truncated: false
 type: agent_skill
 skill:
@@ -75,10 +74,11 @@ skill:
 
 > 下文命令中 `<SKILL_DIR>` 指本 `SKILL.md` 所在目录，`<PYTHON>` 指 Python 3.9+ 解释器（Unix/macOS 用 `python3`，Windows 用 `py -3` 或 `python`）。
 
-为多集完整剧本建立精确分集字节索引：
+为多集完整剧本建立精确分集字节索引，或校验已编写的 `episode-map.jsonl` 结构与原著章节映射：
 
 ```bash
 <PYTHON> "<SKILL_DIR>/scripts/episode_intake.py" index <多集完整剧本> --out <episode-intake-index.json>
+<PYTHON> "<SKILL_DIR>/scripts/episode_intake.py" check-map <episode-map.jsonl> [--novel-index <_index.json>]
 ```
 
 > **无终端 / 无 Python 兜底**：若当前对话环境不支持执行本地脚本，故事开发、简报编写、单集/多集分集大纲规划均可直接在对话中完成；多集来稿由用户按集或分批粘贴正文即可逐批梳理分集大纲，无需强求脚本切片。
@@ -118,7 +118,7 @@ skill:
 
 ### 4. 自检并交接
 
-提交前核对：集号与伏笔埋收编号前后一致、未定项已标明；每次冲突升级带来实质处境变化；改编项目保住原著核心人物立场与主线脉络，重要新增项已单列说明。需要独立审稿结论时调用 `short-drama-review` 技能；需要起草全剧视听总纲或拆解对标材料时读 [director-brief-craft.md](https://github.com/zenstory-ai/drama-skills/blob/main/skills/short-drama-develop/references/director-brief-craft.md)。
+提交前核对：集号与伏笔埋收编号前后一致、未定项已标明；每次冲突升级带来实质处境变化；改编项目保住原著核心人物立场与主线脉络，重要新增项已单列说明。已编写 `episode-map.jsonl` 时，可运行 `<PYTHON> "<SKILL_DIR>/scripts/episode_intake.py" check-map <episode-map.jsonl> [--novel-index <_index.json>]` 做确定性语法、集号唯一递增、12 个核心键及可选原著章节区间核对（结构错误阻断，空字段或区间越界仅软提醒）。需要独立审稿结论时调用 `short-drama-review` 技能；需要起草全剧视听总纲或拆解对标材料时读 [director-brief-craft.md](https://github.com/zenstory-ai/drama-skills/blob/main/skills/short-drama-develop/references/director-brief-craft.md)。
 
 ## 产物与边界
 

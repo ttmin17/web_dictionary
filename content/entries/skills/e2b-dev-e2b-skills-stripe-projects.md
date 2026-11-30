@@ -18,7 +18,7 @@ status: active
 quality_percentile: 66
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: e2b-dev/E2B
@@ -26,19 +26,19 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 14978
-  last_commit: 2026-11-23T07:11:47Z
-  stars_delta_7d: 91
+  stars: 15073
+  last_commit: 2026-11-30T10:59:49Z
+  stars_delta_7d: 95
   stars_growth_pct: 0.6
-  trending_score: 91.56
-  rank_current: 87
-  rank_delta: -7
+  trending_score: 95.6
+  rank_current: 85
+  rank_delta: 2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 14721
     - 14776
     - 14887
     - 14978
+    - 15073
 language: en
 needs_keys: false
 prerequisites: []
@@ -46,7 +46,7 @@ readme_source:
   repo: e2b-dev/E2B
   path: skills/stripe-projects/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:33:44.053Z
+  fetched_at: 2026-11-30T11:21:57.128Z
   truncated: false
 type: agent_skill
 skill:

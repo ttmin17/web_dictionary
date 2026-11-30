@@ -3,7 +3,10 @@ slug: backnotprop-plannotator-apps-skills-claude-plannotator-inbox
 name: inbox
 tagline: Open the Plannotator Inbox in the browser (starting it if needed), say
   its address, and learn how to use the Inbox for the rest of the session.
-summary: "!plannotator inbox --open"
+summary: 1. Run the command. It opens the Inbox in the person's browser,
+  starting it in the background when it is not running, prints the address and
+  returns at once. The first time, it also turns the Inbox on and connects
+  the...
 categories:
   - productivity-ops
 tags:
@@ -12,10 +15,10 @@ tags:
   - code-review
   - codex
 status: active
-quality_percentile: 74
+quality_percentile: 68
 selection_reason: quality_percentile
 first_seen: 2026-11-02
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: backnotprop/plannotator
@@ -23,17 +26,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 14557
-  last_commit: 2026-11-23T10:25:30Z
-  stars_delta_7d: 2425
-  stars_growth_pct: 20
-  trending_score: 2909.72
+  stars: 15787
+  last_commit: 2026-11-30T11:09:30Z
+  stars_delta_7d: 1230
+  stars_growth_pct: 8.4
+  trending_score: 1333.93
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 9860
     - 9921
     - 12132
     - 14557
+    - 15787
 language: en
 needs_keys: false
 prerequisites: []
@@ -41,7 +44,7 @@ readme_source:
   repo: backnotprop/plannotator
   path: apps/skills/claude/plannotator-inbox/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:32:51.130Z
+  fetched_at: 2026-11-30T11:21:24.751Z
   truncated: false
 type: agent_skill
 skill:
@@ -50,7 +53,7 @@ skill:
     say its address, and learn how to use the Inbox for the rest of the session.
   folder_path: apps/skills/claude/plannotator-inbox
   extra_files: []
-  pack_total_skills: 8
+  pack_total_skills: 9
   is_pack_primary: false
   clients:
     - claude-code
@@ -60,9 +63,23 @@ skill:
 ---
 
 # Plannotator Inbox
-## Inbox address
+Use this skill when the person wants their Plannotator Inbox (they closed its tab, or ask where it is), or wants you to use it.
 
-!`plannotator inbox --open`
+Run:
+
+```bash
+plannotator inbox --open
+```
+
+Behavior:
+
+1. Run the command. It opens the Inbox in the person's browser, starting it in the background when it is not running, prints the address and returns at once. The first time, it also turns the Inbox on and connects the agents it finds, within half a minute.
+2. Tell the person the address in one sentence. When it also says no browser opened (a remote session), pass on how it says to reach the Inbox.
+3. If it fails, tell them what it says. `Unknown inbox option: --open` means their Plannotator is older than this command: they can update with `plannotator update`, or run `plannotator inbox` in a terminal.
+
+Run the command yourself rather than telling the person to run it.
+
+If the person typed `off` or `on` after the command, run `plannotator inbox off` or `plannotator inbox on` instead, tell them the first line it prints and follow the second.
 
 ## Using the Inbox
 
@@ -78,8 +95,6 @@ The Plannotator Inbox is one window on this computer where you leave the person 
 - Before your first send, run `plannotator inbox --help` and read it: every field, the full question syntax, and how to connect the MCP server.
 - The `plannotator` skill, where you have it, has more.
 
-## Your task
-
-The output above is the Plannotator Inbox's address; it opened in the person's browser unless the output says why not. Tell them the address in one sentence, with that reason when there is one. If the output is an error, tell them what it says; `Unknown inbox option: --open` means their Plannotator is older than this command (update with `plannotator update`, or run `plannotator inbox` in a terminal).
+## After the address
 
 This command starts no new work and resumes none: do anything else the person asked in the same message, otherwise stop there. For the rest of this session, use the Inbox as above: for a decision the person is not here to make, and to hand over long work you finished.

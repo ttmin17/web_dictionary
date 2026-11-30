@@ -13,29 +13,29 @@ tags:
   - ai-agent
   - ai-assistant
 status: active
-quality_percentile: 58
+quality_percentile: 65
 selection_reason: quality_percentile
 first_seen: 2026-11-02
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: PM-Shawn/Abu-Cowork
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 424
-  last_commit: 2026-11-13T15:14:50Z
-  stars_delta_7d: 3
-  stars_growth_pct: 0.7
-  trending_score: 3.02
-  rank_current: 132
-  rank_delta: 3
+  stars: 426
+  last_commit: 2026-11-29T16:11:55Z
+  stars_delta_7d: 2
+  stars_growth_pct: 0.5
+  trending_score: 2.01
+  rank_current: 134
+  rank_delta: -2
   velocity_source: snapshot_delta
   sparkline_4w:
     - 419
-    - 419
     - 421
     - 424
+    - 426
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: PM-Shawn/Abu-Cowork
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:34:38.955Z
+  fetched_at: 2026-11-30T11:22:27.510Z
   truncated: false
 type: agent_tool
 tool:

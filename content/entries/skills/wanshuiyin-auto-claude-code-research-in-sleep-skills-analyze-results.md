@@ -4,9 +4,8 @@ name: analyze-results
 tagline: 'Analyze ML experiment results, compute statistics, generate comparison
   tables and insights. Use when user says "analyze results", "compare", or needs
   '
-summary: Analyze ML experiment results, compute statistics, generate comparison
-  tables and insights. Use when user says "analyze results", "compare", or needs
-  to interpret experimental data.
+summary: If the finding changes a conclusion in the project notes or experiment
+  report, propose the corresponding update.
 categories:
   - domain-research
 tags:
@@ -15,10 +14,10 @@ tags:
   - aris
   - autonomous-agent
 status: active
-quality_percentile: 85
+quality_percentile: 89
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: wanshuiyin/Auto-claude-code-research-in-sleep
@@ -26,17 +25,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 19641
-  last_commit: 2026-11-19T10:40:49Z
-  stars_delta_7d: 363
-  stars_growth_pct: 1.9
-  trending_score: 369.84
+  stars: 20156
+  last_commit: 2026-11-29T18:04:35Z
+  stars_delta_7d: 515
+  stars_growth_pct: 2.6
+  trending_score: 528.5
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 18704
     - 18911
     - 19278
     - 19641
+    - 20156
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +43,7 @@ readme_source:
   repo: wanshuiyin/Auto-claude-code-research-in-sleep
   path: skills/analyze-results/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:31:50.632Z
+  fetched_at: 2026-11-30T11:20:17.684Z
   truncated: false
 type: agent_skill
 skill:
@@ -73,31 +72,15 @@ Find all relevant JSON/CSV result files:
 - Check `figures/`, `results/`, or project-specific output directories
 - Parse JSON results into structured data
 
-### Step 2: Build Comparison Table
-Organize results by:
-- **Independent variables**: model type, hyperparameters, data config
-- **Dependent variables**: primary metric (e.g., perplexity, accuracy, loss), secondary metrics
-- **Delta vs baseline**: always compute relative improvement
+### Step 2: Read the measurements in context
+Identify the metric, units and run conditions. For comparisons, align the dataset and settings and show both values. Report a difference in the metric’s units (percentage points for rates). Use relative change when the baseline and metric make the ratio meaningful.
 
 ### Step 3: Statistical Analysis
 - If multiple seeds: report mean +/- std, check reproducibility
 - If sweeping a parameter: identify trends (monotonic, U-shaped, plateau)
 - Flag outliers or suspicious results
 
-### Step 4: Generate Insights
-For each finding, structure as:
-1. **Observation**: what the data shows (with numbers)
-2. **Interpretation**: why this might be happening
-3. **Implication**: what this means for the research question
-4. **Next step**: what experiment would test the interpretation
+### Step 4: Answer the research question
+Lead with the measured result and identify the file or run it came from. Use a table when comparing configurations or seeds. Distinguish a measured trend from a proposed explanation. Suggest a follow-up experiment when it would resolve a question the data leaves open.
 
-### Step 5: Update Documentation
-If findings are significant:
-- Propose updates to project notes or experiment reports
-- Draft a concise finding statement (1-2 sentences)
-
-## Output Format
-Always include:
-1. Raw data table
-2. Key findings (numbered, concise)
-3. Suggested next experiments (if any)
+If the finding changes a conclusion in the project notes or experiment report, propose the corresponding update.

@@ -14,10 +14,10 @@ tags:
   - ai-pentesting
   - autonomous-agents
 status: active
-quality_percentile: 93
+quality_percentile: 95
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: samugit83/redamon
@@ -25,17 +25,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 3473
-  last_commit: 2026-11-19T19:03:15Z
-  stars_delta_7d: 62
-  stars_growth_pct: 1.8
-  trending_score: 63.13
+  stars: 3545
+  last_commit: 2026-11-29T19:34:20Z
+  stars_delta_7d: 72
+  stars_growth_pct: 2.1
+  trending_score: 73.49
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3298
     - 3340
     - 3411
     - 3473
+    - 3545
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: samugit83/redamon
   path: skills/priority-board-triage/SKILL.md
   branch: master
-  fetched_at: 2026-11-23T10:34:22.962Z
+  fetched_at: 2026-11-30T11:22:17.860Z
   truncated: false
 type: agent_skill
 skill:
@@ -54,12 +54,13 @@ skill:
     layer. A writer that sets a final score itself, or touches another layer,
     silently undoes a review or a person's verdict at the next run. Trigger:
     editing agentic/cypherfix_triage/ (score_model, layers, evidence,
-    orchestrator, finding_ops, prompts/review.py); editing triage_mixin.py;
-    editing webapp/src/lib/triage/, the /api/triage routes, the Triage board
-    components, or the MCP triage tools (triageTools.ts, verdictTools.ts).
+    fact_queries, orchestrator, finding_ops, prompts/review.py); editing
+    triage_mixin.py; editing webapp/src/lib/triage/, the /api/triage routes, the
+    Triage board components, or the MCP triage tools (triageTools.ts,
+    verdictTools.ts).
   folder_path: skills/priority-board-triage
   extra_files: []
-  pack_total_skills: 20
+  pack_total_skills: 22
   is_pack_primary: false
   clients:
     - claude-code
@@ -112,6 +113,17 @@ For the Cypher itself, also follow `graph-db-writes`; for a new MCP tool,
   on the finding's HOST. Reading it lifted every finding on a compromised host
   to T1 "proven" at its next rescore. (The mute guards' `_PROVEN` does read it,
   on purpose: refusing a mute on a compromised host is the safe direction.)
+- **An agent finding (`source: 'agent'`) is proven only by its own `agent_proven`.**
+  `_LIVE_PROOF`, `_PROVEN` and the rule sweep's `g_agent`
+  ([guards.py](https://github.com/samugit83/redamon/blob/master/skills/priority-board-triage/../../graph_db/node_filters/guards.py)) all carry the
+  `PROVEN_CYPHER` arm of [agent_vulnerability.py](https://github.com/samugit83/redamon/blob/master/skills/priority-board-triage/../../graph_db/agent_vulnerability.py),
+  equal to `is_proven` (`_LIVE_PROOF` and `_PROVEN`:
+  [test_fix_triage_proof_mirror.py](https://github.com/samugit83/redamon/blob/master/skills/priority-board-triage/../../tests/test_fix_triage_proof_mirror.py); guards.py's
+  `AGENT_PROVEN` copy: [test_node_filters_engine.py](https://github.com/samugit83/redamon/blob/master/skills/priority-board-triage/../../tests/test_node_filters_engine.py)):
+  without it a verdict drops a demonstrated agent finding out of T1, and a mute
+  hides it. `is_proven` never proves one through `proven_cve_ids`, which is built
+  from the same agent's claims. `agent_proven` is base data the agent's writer
+  owns (monotonic): no triage writer sets or clears it.
 - **An `app` decision is never changed or reset over MCP** (`decided_in_app`).
   Only the owner's own `app`-channel decisions teach a detector's prior
   (`coalesce(triage_verdict_by, user_id)` is the owner, in
@@ -142,8 +154,10 @@ For the Cypher itself, also follow `graph-db-writes`; for a new MCP tool,
   `tooling/scripts/triage_eval.py`.
 - **An AI review never removes a finding from a deliverable.** The report,
   Insights and the MCP analytics count through `reportable.ts`: only a person's
-  `likely_noise` (with `triage_source = 'human'`) or a resolved state takes a
-  finding out of their numbers. A reviewer reads target-controlled text, so its
+  `likely_noise` (with `triage_source = 'human'`), a person's `duplicate` (the
+  board's "Same as" on an agent finding, whose recon finding is counted instead)
+  or a resolved state takes a finding out of their numbers. A reviewer reads
+  target-controlled text, so its
   `false_positive` stays counted and is labelled. The same holds for a finding's
   disposition (`disposition.ts`, built on `reportable.ts`): an AI false positive
   is a `candidate` with a blocker, never `excluded` and never `reportable`.

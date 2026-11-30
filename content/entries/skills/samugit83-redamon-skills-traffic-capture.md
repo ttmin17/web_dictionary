@@ -13,10 +13,10 @@ tags:
   - ai-pentesting
   - autonomous-agents
 status: active
-quality_percentile: 93
+quality_percentile: 95
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: samugit83/redamon
@@ -24,17 +24,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 3473
-  last_commit: 2026-11-19T19:03:15Z
-  stars_delta_7d: 62
-  stars_growth_pct: 1.8
-  trending_score: 63.13
+  stars: 3545
+  last_commit: 2026-11-29T19:34:20Z
+  stars_delta_7d: 72
+  stars_growth_pct: 2.1
+  trending_score: 73.49
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3298
     - 3340
     - 3411
     - 3473
+    - 3545
 language: en
 needs_keys: false
 prerequisites: []
@@ -42,7 +42,7 @@ readme_source:
   repo: samugit83/redamon
   path: skills/traffic-capture/SKILL.md
   branch: master
-  fetched_at: 2026-11-23T10:34:22.964Z
+  fetched_at: 2026-11-30T11:22:17.861Z
   truncated: false
 type: agent_skill
 skill:
@@ -56,7 +56,7 @@ skill:
     denylist; wiring an agent tool that replays captured traffic.
   folder_path: skills/traffic-capture
   extra_files: []
-  pack_total_skills: 20
+  pack_total_skills: 22
   is_pack_primary: false
   clients:
     - claude-code
@@ -81,6 +81,13 @@ The one-line "route every egress through the guard" rule is in the capture_proxy
   to an internal address (or re-resolves after a check) is the SSRF/DNS-rebinding
   case. See [scanners/capture_proxy/egress.py](https://github.com/samugit83/redamon/blob/master/skills/traffic-capture/../../scanners/capture_proxy/egress.py) (the block
   conditions operate on the resolved IP).
+- **NEVER check an egress rule only in `request`.** mitmproxy dials from
+  `server_connect` alone, and a CONNECT tunnel, raw TCP, the DNS layer and a body
+  large enough to stream all reach the upstream without a `request` hook first:
+  keep every upstream dial behind `server_connect`, take anything off a request in
+  `requestheaders`, and never set `flow.server_conn.address` in `request`. The
+  proxy serves every person's Kali sandbox on that sandbox's network, so the
+  sandbox pool `10.214.0.0/16` stays in its always-on denylist.
 - **NEVER build a replay/fuzz target from unvalidated LLM output and send it
   straight out.** The replay path is a new egress path; it must pass the same
   `EgressPolicy` guard as captured traffic, or the agent can be steered into an
@@ -99,7 +106,7 @@ The one-line "route every egress through the guard" rule is in the capture_proxy
 
 | Stage | File | Note |
 | --- | --- | --- |
-| intercept | [capture_addon.py](https://github.com/samugit83/redamon/blob/master/skills/traffic-capture/../../scanners/capture_proxy/capture_addon.py) | mitmproxy addon; request/response hooks |
+| intercept | [capture_addon.py](https://github.com/samugit83/redamon/blob/master/skills/traffic-capture/../../scanners/capture_proxy/capture_addon.py) | mitmproxy addon. `requestheaders` takes the tag off and checks every name the client gives (each Host header, `:authority`) before a large body can stream; `request` checks the request; `server_connect` checks the real target of every upstream dial (CONNECT tunnels, raw TCP and the DNS layer included) against the same rules and pins the dial to the checked IP; `response` records |
 | egress guard | [egress.py](https://github.com/samugit83/redamon/blob/master/skills/traffic-capture/../../scanners/capture_proxy/egress.py) | resolved-IP denylist + `EgressPolicy` toggles; the SSRF backstop |
 | ingest | [ingest_worker.py](https://github.com/samugit83/redamon/blob/master/skills/traffic-capture/../../scanners/capture_proxy/ingest_worker.py) | tails the spool -> Postgres; off the scan path |
 

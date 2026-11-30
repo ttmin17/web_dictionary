@@ -13,26 +13,26 @@ status: active
 quality_percentile: 65
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: upstash/context7
   official_vendor: false
   license: MIT
 signals:
-  stars: 65312
-  last_commit: 2026-11-23T10:00:39Z
-  stars_delta_7d: 416
+  stars: 65676
+  last_commit: 2026-11-28T20:11:19Z
+  stars_delta_7d: 364
   stars_growth_pct: 0.6
-  trending_score: 418.67
-  rank_current: 9
-  rank_delta: 2
+  trending_score: 366.03
+  rank_current: 11
+  rank_delta: -2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 64230
     - 64402
     - 64896
     - 65312
+    - 65676
 language: en
 needs_keys: false
 prerequisites:
@@ -41,7 +41,7 @@ readme_source:
   repo: upstash/context7
   path: README.md
   branch: master
-  fetched_at: 2026-11-23T10:31:40.659Z
+  fetched_at: 2026-11-30T11:20:12.332Z
   truncated: false
 type: mcp_server
 launch:

@@ -15,10 +15,10 @@ tags:
   - aris
   - autonomous-agent
 status: active
-quality_percentile: 85
+quality_percentile: 89
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: wanshuiyin/Auto-claude-code-research-in-sleep
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 19641
-  last_commit: 2026-11-19T10:40:49Z
-  stars_delta_7d: 363
-  stars_growth_pct: 1.9
-  trending_score: 369.84
+  stars: 20156
+  last_commit: 2026-11-29T18:04:35Z
+  stars_delta_7d: 515
+  stars_growth_pct: 2.6
+  trending_score: 528.5
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 18704
     - 18911
     - 19278
     - 19641
+    - 20156
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: wanshuiyin/Auto-claude-code-research-in-sleep
   path: skills/formula-derivation/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:31:50.645Z
+  fetched_at: 2026-11-30T11:20:17.694Z
   truncated: false
 type: agent_skill
 skill:
@@ -218,7 +218,6 @@ The derivation package must include:
 - derivation map
 - main derivation steps
 - remarks / interpretations
-- boundaries and non-claims
 
 Writing rules:
 - do not hide gaps with words like "clearly", "obviously", or "similarly"
@@ -236,7 +235,7 @@ Before finishing the target derivation file, verify:
 - each formula step is correctly labeled as identity / proposition / approximation / interpretation
 - the derivation does not silently switch objects
 - special cases and general cases still belong to one theory line
-- boundaries and non-claims are stated
+- the conclusion states its range of validity; any unresolved step is identified
 
 If the derivation still lacks a coherent object, stable assumptions, or an honest path from premises to result, downgrade the status and write a blocker report instead of forcing a clean story.
 
@@ -277,18 +276,14 @@ Step 2. ...
 
 ## Remarks and Interpretation
 - ...
-
-## Boundaries and Non-Claims
-- ...
-
-## Open Risks
-- ...
 ```
+
+State each condition where the argument uses it. Add an `Open Risks` section only when a specific unresolved issue remains.
 
 ## Output Modes
 
 ### If the derivation is coherent as stated
-Write the full structure above with a clean derivation package.
+Finish with the result under the stated assumptions.
 
 ### If the notes are close but not coherent yet
 Write:
@@ -341,5 +336,4 @@ After writing the target derivation file, respond briefly with:
 - Separate assumptions, identities, propositions, approximations, and interpretations.
 - Keep one invariant object across special and general cases whenever possible.
 - Treat simplified constant-parameter cases as analysis slices, not as the conceptual main object.
-- If uncertainty remains, mark it explicitly in `Open Risks`; do not hide it in polished prose.
 - Coherence matters more than elegance.

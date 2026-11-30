@@ -1,0 +1,84 @@
+---
+slug: vstorm-co-agenticos-backend-app-core-catalog-skill_gallery-finance-policy-renewal-explainer
+name: policy-renewal-explainer
+tagline: Explain what changed at renewal, why the price moved, and what the options are.
+summary: Old premium, new premium, and the difference — as a number, first. Then
+  what changed in cover, excess or limits, in a two-column comparison. Then the
+  drivers of the price movement that are documented for this policy.
+categories:
+  - productivity-ops
+tags:
+  - agentic-ai
+  - agentic-os
+  - agents
+  - ai-agents
+status: active
+quality_percentile: 80
+selection_reason: quality_percentile
+first_seen: 2026-11-30
+last_updated: 2026-11-30T11:22:32.587Z
+source:
+  kind: github_repo
+  repo: vstorm-co/agenticos
+  subpath: backend/app/core/catalog/skill_gallery/finance/policy-renewal-explainer
+  official_vendor: false
+  license: Apache-2.0
+signals:
+  stars: 941
+  last_commit: 2026-11-30T11:02:23Z
+  stars_delta_7d: 54
+  stars_growth_pct: 0
+  trending_score: 0
+  velocity_source: age_velocity
+  sparkline_4w:
+    - 941
+language: en
+needs_keys: false
+prerequisites: []
+readme_source:
+  repo: vstorm-co/agenticos
+  path: backend/app/core/catalog/skill_gallery/finance/policy-renewal-explainer/SKILL.md
+  branch: main
+  fetched_at: 2026-11-30T11:20:55.861Z
+  truncated: false
+type: agent_skill
+skill:
+  skill_name: policy-renewal-explainer
+  description: Explain what changed at renewal, why the price moved, and what the
+    options are.
+  folder_path: backend/app/core/catalog/skill_gallery/finance/policy-renewal-explainer
+  extra_files: []
+  pack_total_skills: 25
+  is_pack_primary: false
+  clients:
+    - claude-code
+    - codex
+    - antigravity
+  pack_slug: vstorm-co-agenticos
+---
+
+# Explaining a renewal
+Most renewal complaints are about surprise rather than price. Remove the
+surprise.
+
+## Lead with the change
+
+Old premium, new premium, and the difference — as a number, first. Then what
+changed in cover, excess or limits, in a two-column comparison. Then the drivers
+of the price movement that are documented for this policy.
+
+## Be precise about drivers
+
+Name only what the record supports: a claim, an age band, a change in cover, an
+indexation clause. If the movement is partly market-wide repricing, say that
+plainly rather than dressing it as something specific to them.
+
+## Give the options
+
+Renew as offered · adjust cover or excess and what each does to the price ·
+decline and what the cancellation terms are · when they must decide.
+
+## Never
+
+Present an increase as an improvement, bury a reduction in cover, or state a
+saving against a figure the customer never paid.

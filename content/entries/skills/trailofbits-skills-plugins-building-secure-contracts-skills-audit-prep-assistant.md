@@ -16,7 +16,7 @@ status: active
 quality_percentile: 61
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: trailofbits/skills
@@ -24,17 +24,17 @@ source:
   official_vendor: false
   license: CC-BY-SA-4.0
 signals:
-  stars: 8362
-  last_commit: 2026-11-21T07:06:22Z
-  stars_delta_7d: 141
-  stars_growth_pct: 1.7
-  trending_score: 143.42
+  stars: 8518
+  last_commit: 2026-11-27T20:59:28Z
+  stars_delta_7d: 156
+  stars_growth_pct: 1.9
+  trending_score: 158.91
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 8017
     - 8084
     - 8221
     - 8362
+    - 8518
 language: en
 needs_keys: false
 prerequisites: []
@@ -42,7 +42,7 @@ readme_source:
   repo: trailofbits/skills
   path: plugins/building-secure-contracts/skills/audit-prep-assistant/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:33:11.279Z
+  fetched_at: 2026-11-30T11:21:43.939Z
   truncated: false
 type: agent_skill
 skill:

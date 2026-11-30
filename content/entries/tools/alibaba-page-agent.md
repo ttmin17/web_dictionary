@@ -12,29 +12,29 @@ tags:
   - javascript
   - typescript
 status: active
-quality_percentile: 83
+quality_percentile: 82
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: alibaba/page-agent
   official_vendor: false
   license: MIT
 signals:
-  stars: 29743
-  last_commit: 2026-11-18T12:13:03Z
-  stars_delta_7d: 49
-  stars_growth_pct: 0.2
-  trending_score: 49.08
-  rank_current: 81
-  rank_delta: 7
+  stars: 29779
+  last_commit: 2026-11-23T19:06:12Z
+  stars_delta_7d: 36
+  stars_growth_pct: 0.1
+  trending_score: 36.04
+  rank_current: 91
+  rank_delta: -10
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 29635
     - 29651
     - 29694
     - 29743
+    - 29779
 language: en
 needs_keys: false
 prerequisites:
@@ -43,7 +43,7 @@ readme_source:
   repo: alibaba/page-agent
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:33:39.920Z
+  fetched_at: 2026-11-30T11:21:54.652Z
   truncated: false
 type: agent_tool
 tool:

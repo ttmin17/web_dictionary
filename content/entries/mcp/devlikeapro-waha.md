@@ -17,26 +17,26 @@ status: active
 quality_percentile: 98
 selection_reason: quality_percentile
 first_seen: 2020-10-20T08:49:48
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: devlikeapro/waha
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 7904
-  last_commit: 2026-11-11T08:55:12Z
-  stars_delta_7d: 72
-  stars_growth_pct: 0.9
-  trending_score: 72.66
-  rank_current: 35
-  rank_delta: 8
+  stars: 7959
+  last_commit: 2026-11-26T03:05:02Z
+  stars_delta_7d: 55
+  stars_growth_pct: 0.7
+  trending_score: 55.38
+  rank_current: 44
+  rank_delta: -9
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 7747
     - 7780
     - 7832
     - 7904
+    - 7959
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: devlikeapro/waha
   path: README.md
   branch: core
-  fetched_at: 2026-11-23T10:31:52.612Z
+  fetched_at: 2026-11-30T11:20:25.243Z
   truncated: false
 type: mcp_server
 launch:

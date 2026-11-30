@@ -13,29 +13,29 @@ tags:
   - tag-non-production
   - xcode
 status: active
-quality_percentile: 65
+quality_percentile: 71
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: getsentry/MobileBuildMCP
   official_vendor: false
   license: MIT
 signals:
-  stars: 6597
-  last_commit: 2026-11-19T03:33:58Z
-  stars_delta_7d: 20
-  stars_growth_pct: 0.3
-  trending_score: 20.06
-  rank_current: 68
-  rank_delta: -4
+  stars: 6613
+  last_commit: 2026-11-30T03:38:16Z
+  stars_delta_7d: 16
+  stars_growth_pct: 0.2
+  trending_score: 16.04
+  rank_current: 75
+  rank_delta: -7
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 6543
     - 6553
     - 6577
     - 6597
+    - 6613
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: getsentry/MobileBuildMCP
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:31:52.589Z
+  fetched_at: 2026-11-30T11:20:25.267Z
   truncated: false
 type: mcp_server
 launch:

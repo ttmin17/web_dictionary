@@ -2,8 +2,8 @@
 slug: yizhiyanhua-ai-fireworks-tech-graph
 name: fireworks-tech-graph
 tagline: Create precise SVG technical diagrams, export PNG or offline HTML, and
-  animate supported semantic SVGs to GIF. Use for architecture, UML, agent,
-  cloud
+  animate supported semantic SVGs to GIF. Import and export Draw.io and
+  Excalidra
 summary: Resolve the directory containing this file as SKILLROOT. Use
   ${CLAUDESKILLDIR} in Claude Code or the absolute directory in Codex's loaded
   skill metadata. Do not assume cwd or a previous shell variable persists.
@@ -15,10 +15,10 @@ tags:
   - developer-tools
   - diagrams
 status: active
-quality_percentile: 56
+quality_percentile: 62
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-05T13:14:07.410Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: yizhiyanhua-ai/fireworks-tech-graph
@@ -26,18 +26,14 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 11942
-  last_commit: 2026-10-21T07:23:02Z
-  stars_delta_7d: 103
-  stars_growth_pct: 0.9
-  trending_score: 103.9
-  rank_current: 94
-  rank_delta: null
-  velocity_source: snapshot_delta
+  stars: 12103
+  last_commit: 2026-11-26T07:37:08Z
+  stars_delta_7d: 346
+  stars_growth_pct: 0
+  trending_score: 0
+  velocity_source: age_velocity
   sparkline_4w:
-    - 11699
-    - 11839
-    - 11942
+    - 12103
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,15 +41,16 @@ readme_source:
   repo: yizhiyanhua-ai/fireworks-tech-graph
   path: SKILL.md
   branch: main
-  fetched_at: 2026-11-05T13:12:47.311Z
+  fetched_at: 2026-11-30T11:21:21.566Z
   truncated: false
 type: agent_skill
 skill:
   skill_name: fireworks-tech-graph
   description: Create precise SVG technical diagrams, export PNG or offline HTML,
-    and animate supported semantic SVGs to GIF. Use for architecture, UML,
-    agent, cloud or workflow diagrams; not photos, raster art or statistical
-    charts.
+    and animate supported semantic SVGs to GIF. Import and export Draw.io and
+    Excalidraw, embed screenshot references, and update diagrams from reviewed
+    Git diffs. Use for architecture, UML, agent, cloud or workflow diagrams; not
+    photos, raster art or statistical charts.
   folder_path: .
   extra_files:
     - .github/FUNDING.yml
@@ -130,6 +127,34 @@ geometry and composition. Inspect the report's typography and palette scope;
 heuristic text widths do not replace inspecting the actual rendered font.
 Use [visual quality guidance](https://github.com/yizhiyanhua-ai/fireworks-tech-graph/blob/main/references/visual-quality.md) for readability and
 style-specific refinements. Keep one semantic connector per business edge.
+
+If `render` fails before producing an SVG, inspect its JSON `diagnostic` and the
+failure report written by `--report`. Routing diagnostics name the edge, endpoints,
+ports and candidate blockers, including container headers. See
+[layout diagnostics](https://github.com/yizhiyanhua-ai/fireworks-tech-graph/blob/main/references/diagram-layout-reference.md#routing-failure-diagnostics).
+
+## Editable diagrams and architecture changes
+
+- For a native editable deliverable, produce or reuse Fireworks JSON, then run
+  `render architecture graph.json diagram.drawio` or use `.excalidraw`.
+  Use `convert` to keep the source layout and apply the target format's supported
+  label, style, and connector mapping. For Excalidraw, use `--require-quality`
+  when export must fail on a label-layout warning.
+- For an existing Draw.io or Excalidraw file, import it with `convert` or pass it
+  directly to `render`. Report import warnings. Select a Draw.io page explicitly
+  when a file has multiple pages.
+- For a screenshot, use `convert` for a pixel-preserving PNG, SVG, Draw.io or
+  Excalidraw reference. If editable shapes are requested, draft a Fireworks JSON
+  graph from visible evidence. Flag ambiguous labels and connectors, compare the
+  draft against the screenshot, then validate, render and review the editable output.
+- For a PR update, start from the maintained Fireworks JSON. Inspect the pinned
+  base/head Git diff and only propose supported changes. Reuse stable IDs; attach
+  exact source references to changed shapes and connectors. Use `update` with a
+  review report and highlight any evidence still needing review. The command
+  verifies reference locations; it cannot infer that a source line proves a
+  particular architectural relationship.
+
+See [interop and PR updates](https://github.com/yizhiyanhua-ai/fireworks-tech-graph/blob/main/docs/INTERCHANGE.md) for commands and scope.
 
 ## Additional outputs
 

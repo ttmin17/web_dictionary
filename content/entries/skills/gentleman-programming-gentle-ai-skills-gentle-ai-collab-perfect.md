@@ -18,7 +18,7 @@ status: active
 quality_percentile: 86
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: Gentleman-Programming/gentle-ai
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 9487
-  last_commit: 2026-11-22T10:54:18Z
-  stars_delta_7d: 250
-  stars_growth_pct: 2.7
-  trending_score: 256.77
+  stars: 9668
+  last_commit: 2026-11-30T05:27:16Z
+  stars_delta_7d: 181
+  stars_growth_pct: 1.9
+  trending_score: 184.45
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 8335
     - 8636
     - 9237
     - 9487
+    - 9668
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: Gentleman-Programming/gentle-ai
   path: skills/gentle-ai-collab-perfect/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:33:10.875Z
+  fetched_at: 2026-11-30T11:21:43.413Z
   truncated: false
 type: agent_skill
 skill:

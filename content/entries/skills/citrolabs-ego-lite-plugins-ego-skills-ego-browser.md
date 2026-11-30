@@ -17,7 +17,7 @@ status: active
 quality_percentile: 62
 selection_reason: quality_percentile
 first_seen: 2026-11-05
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: citrolabs/ego-lite
@@ -25,17 +25,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 24106
-  last_commit: 2026-11-23T10:13:20Z
-  stars_delta_7d: 1060
-  stars_growth_pct: 4.6
-  trending_score: 1108.75
+  stars: 25039
+  last_commit: 2026-11-30T04:28:09Z
+  stars_delta_7d: 933
+  stars_growth_pct: 3.9
+  trending_score: 969.11
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 21747
     - 22231
     - 23046
     - 24106
+    - 25039
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: citrolabs/ego-lite
   path: plugins/ego/skills/ego-browser/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:32:46.435Z
+  fetched_at: 2026-11-30T11:21:12.502Z
   truncated: false
 type: agent_skill
 skill:

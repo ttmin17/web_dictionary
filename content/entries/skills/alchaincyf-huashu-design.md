@@ -12,10 +12,10 @@ tags:
   - animation
   - claude-code
 status: active
-quality_percentile: 74
+quality_percentile: 69
 selection_reason: quality_percentile
 first_seen: 2026-10-26
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: alchaincyf/huashu-design
@@ -23,19 +23,19 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 30592
+  stars: 31293
   last_commit: 2026-11-23T06:13:20Z
-  stars_delta_7d: 966
-  stars_growth_pct: 3.3
-  trending_score: 997.5
-  rank_current: 31
-  rank_delta: 9
+  stars_delta_7d: 701
+  stars_growth_pct: 2.3
+  trending_score: 717.06
+  rank_current: 39
+  rank_delta: -8
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 28764
     - 29025
     - 29626
     - 30592
+    - 31293
 language: zh
 needs_keys: false
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: alchaincyf/huashu-design
   path: SKILL.md
   branch: master
-  fetched_at: 2026-11-23T10:32:41.535Z
+  fetched_at: 2026-11-30T11:21:07.379Z
   truncated: false
 type: agent_skill
 skill:

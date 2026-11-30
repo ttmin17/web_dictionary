@@ -17,26 +17,26 @@ status: active
 quality_percentile: 45
 selection_reason: quality_percentile
 first_seen: 2026-10-26
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: DemonDamon/AgenticX
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 1170
-  last_commit: 2026-11-23T07:56:10Z
-  stars_delta_7d: 68
-  stars_growth_pct: 6.2
-  trending_score: 72.2
-  rank_current: 66
-  rank_delta: 3
+  stars: 1284
+  last_commit: 2026-11-30T03:14:00Z
+  stars_delta_7d: 114
+  stars_growth_pct: 9.7
+  trending_score: 125.11
+  rank_current: 46
+  rank_delta: 20
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 971
     - 1029
     - 1102
     - 1170
+    - 1284
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: DemonDamon/AgenticX
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:34:38.965Z
+  fetched_at: 2026-11-30T11:22:27.600Z
   truncated: false
 type: agent_tool
 tool:

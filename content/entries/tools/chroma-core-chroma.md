@@ -14,26 +14,26 @@ status: active
 quality_percentile: 51
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: chroma-core/chroma
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 29731
-  last_commit: 2026-11-20T21:09:35Z
-  stars_delta_7d: 37
-  stars_growth_pct: 0.1
-  trending_score: 37.05
-  rank_current: 90
-  rank_delta: 2
+  stars: 29806
+  last_commit: 2026-11-28T02:53:25Z
+  stars_delta_7d: 75
+  stars_growth_pct: 0.3
+  trending_score: 75.19
+  rank_current: 64
+  rank_delta: 26
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 29643
     - 29657
     - 29694
     - 29731
+    - 29806
 language: en
 needs_keys: false
 prerequisites:
@@ -42,7 +42,7 @@ readme_source:
   repo: chroma-core/chroma
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:33:39.932Z
+  fetched_at: 2026-11-30T11:21:54.653Z
   truncated: false
 type: agent_tool
 tool:

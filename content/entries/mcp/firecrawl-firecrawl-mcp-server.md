@@ -18,26 +18,26 @@ status: active
 quality_percentile: 92
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: firecrawl/firecrawl-mcp-server
   official_vendor: false
   license: MIT
 signals:
-  stars: 7886
-  last_commit: 2026-11-22T18:44:17Z
-  stars_delta_7d: 50
-  stars_growth_pct: 0.6
-  trending_score: 50.32
-  rank_current: 43
-  rank_delta: 2
+  stars: 7955
+  last_commit: 2026-11-30T11:07:16Z
+  stars_delta_7d: 69
+  stars_growth_pct: 0.9
+  trending_score: 69.6
+  rank_current: 39
+  rank_delta: 4
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 7765
     - 7785
     - 7836
     - 7886
+    - 7955
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: firecrawl/firecrawl-mcp-server
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:31:52.585Z
+  fetched_at: 2026-11-30T11:20:25.374Z
   truncated: true
 type: mcp_server
 launch:

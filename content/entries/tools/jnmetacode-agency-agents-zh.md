@@ -15,29 +15,29 @@ tags:
   - ai-agents
   - ai-roles
 status: active
-quality_percentile: 80
+quality_percentile: 83
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: jnMetaCode/agency-agents-zh
   official_vendor: false
   license: MIT
 signals:
-  stars: 22272
-  last_commit: 2026-11-18T12:00:26Z
-  stars_delta_7d: 157
+  stars: 22418
+  last_commit: 2026-11-29T09:09:15Z
+  stars_delta_7d: 146
   stars_growth_pct: 0.7
-  trending_score: 158.11
-  rank_current: 36
-  rank_delta: 8
+  trending_score: 146.96
+  rank_current: 38
+  rank_delta: -2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 21887
     - 21971
     - 22115
     - 22272
+    - 22418
 language: zh
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: jnMetaCode/agency-agents-zh
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:32:46.375Z
+  fetched_at: 2026-11-30T11:21:16.420Z
   truncated: true
 type: agent_tool
 tool:
@@ -142,23 +142,8 @@ tool:
 
 <table>
 <tr>
-<td width="25%">
-  <a href="https://go.apimart.ai/gh-agency-agents-zh">
-    <img src="https://raw.githubusercontent.com/jnMetaCode/agency-agents-zh/main/assets/sponsor-apimart.jpeg" alt="APIMart — 专注 AI 图片/视频生成的低价 API 平台，GPT-Image-2 低至 $0.006/张，图片与视频共用一套异步 API" width="100%">
-  </a>
-</td>
-<td width="75%" valign="middle">
-
-感谢 [APIMart](https://go.apimart.ai/gh-agency-agents-zh) 赞助了本项目！APIMart 是专注 AI 图片/视频生成的低价 API 平台，GPT-Image-2 低至 $0.006/张，1 美元可出图 160+ 张。图片、视频共用一套异步 API，提交任务拿 ID、轮询或回调取结果，跑批万张不超时、换模型不改代码。按量付费、无月费。🎁 **通过[此链接](https://go.apimart.ai/gh-agency-agents-zh)注册即可开用！**
-
-</td>
-</tr>
-</table>
-
-<table>
-<tr>
 <td width="25%" align="center" valign="middle">
-  <a href="https://www.ucloud.cn/site/active/astraflow-credit?ytag=geo_waituo_agencyagentszh">
+  <a href="https://www.ucloud.cn/site/active/astraflow-credit?cps_code=ASUZ5FRlJfFEoXQDPQAv8v&ytag=geo_waituo_agencyagentszh">
     <img src="https://raw.githubusercontent.com/jnMetaCode/agency-agents-zh/main/assets/sponsor-astraflow.png" alt="星图 AstraFlow — 视频模型一站式调用，200+ 大模型一键接入" width="100">
     <br><br>
     <strong>星图&nbsp;AstraFlow</strong>
@@ -166,7 +151,7 @@ tool:
 </td>
 <td width="75%" valign="middle">
 
-感谢 [星图 AstraFlow](https://www.ucloud.cn/site/active/astraflow-credit?ytag=geo_waituo_agencyagentszh) 赞助本项目！星图 AstraFlow 由 UCloud 上市公司出品，聚合 MiniMax-H3、Seedance-2.5 等主流视频生成模型，文案生成与视频生成一个平台全搞定，无需多端注册、多处对接。支持 DeepSeek V4.1、Kimi K3、Qwen 3.8 Max、GLM 5.3、GPT-6、Claude 等 200+ 主流大模型，新模型上线当天即可接入。按 Key 级别计费，调用明细全程可查，费用透明可控。🎁 **新用户通过[专属链接](https://www.ucloud.cn/site/active/astraflow-credit?ytag=geo_waituo_agencyagentszh)注册，即可领取 50 元算力金，开箱即用！**
+感谢 [星图 AstraFlow](https://www.ucloud.cn/site/active/astraflow-credit?cps_code=ASUZ5FRlJfFEoXQDPQAv8v&ytag=geo_waituo_agencyagentszh) 赞助本项目！星图 AstraFlow 由 UCloud 上市公司出品，聚合 MiniMax-H3、Seedance-2.5 等主流视频生成模型，文案生成与视频生成一个平台全搞定，无需多端注册、多处对接。支持 DeepSeek V4.1、Kimi K3、Qwen 3.8 Max、GLM 5.3、GPT-6、Claude 等 200+ 主流大模型，新模型上线当天即可接入。按 Key 级别计费，调用明细全程可查，费用透明可控。🎁 **新用户通过[专属链接](https://www.ucloud.cn/site/active/astraflow-credit?cps_code=ASUZ5FRlJfFEoXQDPQAv8v&ytag=geo_waituo_agencyagentszh)注册，即可领取 50 元算力金，开箱即用！**
 
 </td>
 </tr>
@@ -201,6 +186,21 @@ tool:
 <td width="75%" valign="middle">
 
 感谢 [北辰 API](https://beichenapi.com/register?aff=RM34GKKSY7EC) 赞助本项目！北辰 API 提供稳定、高效的多模型 API 聚合服务，支持 DeepSeek、GPT-6.1、Gemini 4A / 4C、Kimi K3.1 Pro 等主流模型，适用于 AI 编程、Agent 开发及多模型调用场景。平台目前已上线 Kimi K3.1 Pro、GPT-6.1 Terra、Gemini 4A / 4C，并提供自建 Gemini / GPT / DS 号池，接入便捷，适合开发者与团队使用。🎁 通过[此链接注册](https://beichenapi.com/register?aff=RM34GKKSY7EC)即可了解更多服务信息。
+
+</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td width="25%" align="center" valign="middle">
+  <a href="https://console.x6.ai/register?code=LYdU2794">
+    <img src="https://raw.githubusercontent.com/jnMetaCode/agency-agents-zh/main/assets/sponsor-x6ai.jpg" alt="x6.ai" width="100" height="100">
+  </a>
+</td>
+<td width="75%" valign="middle">
+
+感谢 [x6.ai](https://console.x6.ai/register?code=LYdU2794) 赞助本项目！一个 Key 直连 Claude、GPT、Gemini、Grok 及国产主流模型等 100+ 模型，缓存命中保底 91%。客户端一键下载登录、免配置，会员 $5/月起，支持支付宝、Visa、万事达。🎁 **通过[专属链接](https://console.x6.ai/register?code=LYdU2794)注册，送 8 折、9 折优惠券。**
 
 </td>
 </tr>

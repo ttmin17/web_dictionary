@@ -16,26 +16,26 @@ status: active
 quality_percentile: 48
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: Manavarya09/design-extract
   official_vendor: false
   license: MIT
 signals:
-  stars: 5193
-  last_commit: 2026-11-18T06:41:01Z
-  stars_delta_7d: 84
-  stars_growth_pct: 1.6
-  trending_score: 85.38
-  rank_current: 27
-  rank_delta: -7
+  stars: 5241
+  last_commit: 2026-11-25T07:52:15Z
+  stars_delta_7d: 48
+  stars_growth_pct: 0.9
+  trending_score: 48.44
+  rank_current: 49
+  rank_delta: -22
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 4739
     - 4967
     - 5109
     - 5193
+    - 5241
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: Manavarya09/design-extract
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:31:54.885Z
+  fetched_at: 2026-11-30T11:20:27.731Z
   truncated: false
 type: mcp_server
 launch:

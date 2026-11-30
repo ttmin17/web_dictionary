@@ -17,7 +17,7 @@ status: active
 quality_percentile: 63
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: JuliusBrussee/caveman
@@ -25,17 +25,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 122268
-  last_commit: 2026-11-23T05:09:14Z
-  stars_delta_7d: 1695
-  stars_growth_pct: 1.4
-  trending_score: 1718.83
+  stars: 123816
+  last_commit: 2026-11-30T06:19:05Z
+  stars_delta_7d: 1548
+  stars_growth_pct: 1.3
+  trending_score: 1567.6
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 117655
     - 118474
     - 120573
     - 122268
+    - 123816
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: JuliusBrussee/caveman
   path: plugins/caveman/skills/caveman/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:32:26.194Z
+  fetched_at: 2026-11-30T11:21:00.112Z
   truncated: false
 type: agent_skill
 skill:

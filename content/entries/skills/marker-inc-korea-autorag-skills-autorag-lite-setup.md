@@ -19,7 +19,7 @@ status: active
 quality_percentile: 81
 selection_reason: quality_percentile
 first_seen: 2026-11-16
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: Marker-Inc-Korea/AutoRAG
@@ -27,15 +27,16 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 6239
-  last_commit: 2026-11-23T09:54:37Z
-  stars_delta_7d: 365
-  stars_growth_pct: 6.2
-  trending_score: 387.68
+  stars: 6177
+  last_commit: 2026-11-30T09:28:24Z
+  stars_delta_7d: 0
+  stars_growth_pct: 0
+  trending_score: 0
   velocity_source: snapshot_delta
   sparkline_4w:
     - 5874
     - 6239
+    - 6177
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +44,7 @@ readme_source:
   repo: Marker-Inc-Korea/AutoRAG
   path: skills/autorag-lite-setup/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:31:54.638Z
+  fetched_at: 2026-11-30T11:20:27.504Z
   truncated: false
 type: agent_skill
 skill:
@@ -196,7 +197,7 @@ Datasource skills belong in trusted config.
 
 Config keys may be builtin template names (`kakao`, `whatsapp`, `telegram`,
 `slack`, `discord`, `clawgallery`, `notion`, `github`,
-`mailcrawl`, `obsidian`, `rss`, `lark`, `hister`, `wombat`) or connection
+`mailcrawl`, `obsidian`, `rss`, `lark`, `nogon`, `wombat`) or connection
 aliases with `"type": "<template>"`. Unknown names are skipped with an
 `unknown-datasource-skill` warning; they do not fail config resolution.
 `scope` narrows a query to a sub-path as ordinary filtering. Tags are
@@ -205,23 +206,23 @@ select configured connections before retrieval; discover their IDs with
 `autorag.datasources.list`. Store only env-var names such as `tokenEnv` or
 `apiKeyEnv`, never credential values.
 
-### Browser history (Hister) and the shared embedding model
+### Browser history (Nogon) and the shared embedding model
 
-`hister` needs a separately installed, always-running Hister server (AGPL-3.0, never
-bundled by AutoRAG). Run `autorag setup --format json` and read the `hister` object
+`nogon` needs a separately installed, always-running Nogon server (AGPL-3.0, never
+bundled by AutoRAG). Run `autorag setup --format json` and read the `nogon` object
 (`installed`, `running`, `embedding`); each problem carries the exact command to run:
-`brew install hister`, `brew services start hister`, then install the Hister browser
+`brew install nogon`, `brew services start nogon`, then install the Nogon browser
 extension in the user's browser.
 
-Hister embeds with its own `semantic_search` config, so it must use the same model as
+Nogon embeds with its own `semantic_search` config, so it must use the same model as
 AutoRAG (the `inl serve` daemon, `Qwen/Qwen3-Embedding-0.6B`, 1024 dimensions) or
-its vectors stop lining up without any error. `autorag setup --sync-hister` copies the
-shared settings into Hister's `config.yml` (backup kept), restarts the service, waits
-for it, and runs `hister reindex` when needed; it is idempotent, and it refuses a
+its vectors stop lining up without any error. `autorag setup --sync-nogon` copies the
+shared settings into Nogon's `config.yml` (backup kept), restarts the service, waits
+for it, and runs `nogon reindex` when needed; it is idempotent, and it refuses a
 remote or in-process backend. Re-run it after restarting the `inl serve` daemon
-(its port changes). Verify with `hister doctor`: `server.index.embeddings` must be `ok`.
-Install a skip list in Hister's `rules.json` before importing past history, because the
-importer re-downloads URLs without the browser's cookies (docs/datasources/hister.md).
+(its port changes). Verify with `nogon doctor`: `server.index.embeddings` must be `ok`.
+Install a skip list in Nogon's `rules.json` before importing past history, because the
+importer re-downloads URLs without the browser's cookies (docs/datasources/nogon.md).
 
 ## Build and refresh indexes
 

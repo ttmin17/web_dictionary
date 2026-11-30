@@ -13,29 +13,29 @@ tags:
   - agentic-rag
   - agents
 status: active
-quality_percentile: 94
+quality_percentile: 93
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: deepset-ai/haystack
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 27082
-  last_commit: 2026-11-23T08:54:29Z
-  stars_delta_7d: 68
-  stars_growth_pct: 0.3
-  trending_score: 68.17
-  rank_current: 69
-  rank_delta: 2
+  stars: 27133
+  last_commit: 2026-11-30T09:55:31Z
+  stars_delta_7d: 51
+  stars_growth_pct: 0.2
+  trending_score: 51.1
+  rank_current: 80
+  rank_delta: -11
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 26930
     - 26945
     - 27014
     - 27082
+    - 27133
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: deepset-ai/haystack
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:33:40.557Z
+  fetched_at: 2026-11-30T11:21:54.713Z
   truncated: false
 type: agent_tool
 tool:

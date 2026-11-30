@@ -14,10 +14,10 @@ tags:
   - ai-pentesting
   - autonomous-agents
 status: active
-quality_percentile: 93
+quality_percentile: 95
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: samugit83/redamon
@@ -25,17 +25,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 3473
-  last_commit: 2026-11-19T19:03:15Z
-  stars_delta_7d: 62
-  stars_growth_pct: 1.8
-  trending_score: 63.13
+  stars: 3545
+  last_commit: 2026-11-29T19:34:20Z
+  stars_delta_7d: 72
+  stars_growth_pct: 2.1
+  trending_score: 73.49
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3298
     - 3340
     - 3411
     - 3473
+    - 3545
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: samugit83/redamon
   path: skills/orchestrator-container-spawn/SKILL.md
   branch: master
-  fetched_at: 2026-11-23T10:34:22.962Z
+  fetched_at: 2026-11-30T11:22:17.860Z
   truncated: false
 type: agent_skill
 skill:
@@ -58,7 +58,7 @@ skill:
     cap_drop, security_opt, or a bind mount for a spawned container.
   folder_path: skills/orchestrator-container-spawn
   extra_files: []
-  pack_total_skills: 20
+  pack_total_skills: 22
   is_pack_primary: false
   clients:
     - claude-code
@@ -158,7 +158,13 @@ For the no-`env_file` knob rule, see the recon_orchestrator
   restart an orphan only has its labels. Run labels are advisory (a compromised
   recon container can write any label), which is why the broker-owned label is
   always part of the filter (`_run_tool_containers` in
-  [container_manager.py](https://github.com/samugit83/redamon/blob/master/skills/orchestrator-container-spawn/../../recon_orchestrator/container_manager.py)).
+  [container_manager.py](https://github.com/samugit83/redamon/blob/master/skills/orchestrator-container-spawn/../../recon_orchestrator/container_manager.py)). The
+  broker also scopes each caller to the run its `X-Redamon-Run` header names: a
+  listing shows, and a verb on an existing container reaches, only broker-owned
+  containers carrying exactly that run's three labels (`caller_run` and
+  `container_run` in [broker.py](https://github.com/samugit83/redamon/blob/master/skills/orchestrator-container-spawn/../../services/docker_broker/broker.py)). The
+  header is a claim, not a proof, so this scope stops one run reaching another by
+  mistake or by a listing; it is no tenant boundary.
   Changing `recon/entrypoint.sh` needs a recon IMAGE rebuild: it is COPY-baked to
   `/app/entrypoint.sh`, outside the `/app/recon` source mount.
 

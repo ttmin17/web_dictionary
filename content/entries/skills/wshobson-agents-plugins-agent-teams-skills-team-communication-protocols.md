@@ -18,7 +18,7 @@ status: active
 quality_percentile: 91
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: wshobson/agents
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 42821
-  last_commit: 2026-11-23T01:08:36Z
-  stars_delta_7d: 256
+  stars: 43084
+  last_commit: 2026-11-30T01:08:36Z
+  stars_delta_7d: 263
   stars_growth_pct: 0.6
-  trending_score: 257.54
+  trending_score: 264.62
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 42229
     - 42342
     - 42565
     - 42821
+    - 43084
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: wshobson/agents
   path: plugins/agent-teams/skills/team-communication-protocols/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:32:41.369Z
+  fetched_at: 2026-11-30T11:21:06.557Z
   truncated: false
 type: agent_skill
 skill:

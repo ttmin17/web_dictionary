@@ -13,29 +13,29 @@ tags:
   - anthropic
   - anti-bot-bypass
 status: active
-quality_percentile: 53
+quality_percentile: 54
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: vibheksoni/stealth-browser-mcp
   official_vendor: false
   license: MIT
 signals:
-  stars: 3387
-  last_commit: 2026-11-20T05:36:46Z
-  stars_delta_7d: 21
-  stars_growth_pct: 0.6
-  trending_score: 21.13
-  rank_current: 66
-  rank_delta: 13
+  stars: 3400
+  last_commit: 2026-11-23T16:22:34Z
+  stars_delta_7d: 13
+  stars_growth_pct: 0.4
+  trending_score: 13.05
+  rank_current: 82
+  rank_delta: -16
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3335
     - 3352
     - 3366
     - 3387
+    - 3400
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: vibheksoni/stealth-browser-mcp
   path: README.md
   branch: master
-  fetched_at: 2026-11-23T10:31:56.052Z
+  fetched_at: 2026-11-30T11:20:30.784Z
   truncated: false
 type: mcp_server
 launch:

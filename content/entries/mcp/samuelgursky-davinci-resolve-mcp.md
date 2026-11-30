@@ -16,26 +16,26 @@ status: active
 quality_percentile: 65
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: samuelgursky/davinci-resolve-mcp
   official_vendor: false
   license: MIT
 signals:
-  stars: 4302
-  last_commit: 2026-11-23T03:56:56Z
-  stars_delta_7d: 178
-  stars_growth_pct: 4.3
-  trending_score: 185.68
-  rank_current: 17
-  rank_delta: 5
+  stars: 4505
+  last_commit: 2026-11-30T00:42:16Z
+  stars_delta_7d: 203
+  stars_growth_pct: 4.7
+  trending_score: 212.58
+  rank_current: 16
+  rank_delta: 1
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3944
     - 4007
     - 4124
     - 4302
+    - 4505
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: samuelgursky/davinci-resolve-mcp
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:31:55.139Z
+  fetched_at: 2026-11-30T11:20:27.742Z
   truncated: false
 type: mcp_server
 launch:
@@ -60,7 +60,7 @@ launch:
 # DaVinci Resolve MCP Server
 English | [简体中文](https://github.com/samuelgursky/davinci-resolve-mcp/blob/main/README.zh-CN.md) | [繁體中文](https://github.com/samuelgursky/davinci-resolve-mcp/blob/main/README.zh-TW.md)
 
-[![Version](https://img.shields.io/badge/version-5.4.0-blue.svg)](https://github.com/samuelgursky/davinci-resolve-mcp/releases)
+[![Version](https://img.shields.io/badge/version-5.7.6-blue.svg)](https://github.com/samuelgursky/davinci-resolve-mcp/releases)
 [![npm](https://img.shields.io/npm/v/davinci-resolve-mcp.svg?label=npm&color=CB3837)](https://www.npmjs.com/package/davinci-resolve-mcp)
 [![API Coverage](https://img.shields.io/badge/API%20Coverage-100%25-brightgreen.svg)](https://raw.githubusercontent.com/samuelgursky/davinci-resolve-mcp/main/docs/reference/api-coverage.md)
 [![Tools](https://img.shields.io/badge/MCP%20Tools-37%20(390%20full)-blue.svg)](#server-modes)

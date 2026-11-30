@@ -14,29 +14,29 @@ tags:
   - ai-agent
   - cli
 status: active
-quality_percentile: 20
+quality_percentile: 19
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: jin-bo/agentao
   official_vendor: false
   license: MIT
 signals:
-  stars: 314
-  last_commit: 2026-11-23T06:43:23Z
-  stars_delta_7d: 1
-  stars_growth_pct: 0.3
-  trending_score: 1
-  rank_current: 112
-  rank_delta: -8
+  stars: 316
+  last_commit: 2026-11-23T15:24:27Z
+  stars_delta_7d: 2
+  stars_growth_pct: 0.6
+  trending_score: 2.01
+  rank_current: 104
+  rank_delta: 8
   velocity_source: snapshot_delta
   sparkline_4w:
     - 310
-    - 310
     - 313
     - 314
+    - 316
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: jin-bo/agentao
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:34:38.915Z
+  fetched_at: 2026-11-30T11:22:27.510Z
   truncated: false
 type: mcp_server
 launch:
@@ -154,7 +154,7 @@ First commands once the REPL is up:
 /help       Every slash command + tools the agent has
 /status     Model, mode, tokens, active skills
 /model      Switch model on the current provider
-/mode       Switch permission mode (read-only · workspace-write · full-access · plan)
+/mode       Switch permission mode (read-only · workspace-write · full-access)
 /plan       Enter plan mode (read-only thinking with .agentao/plan.md)
 /memory     Inspect persistent memory
 /mcp list   MCP server status
@@ -188,8 +188,9 @@ How this compares with the Claude Agent SDK, the OpenAI Agents SDK and Strands �
 | **Memory** | SQLite-backed persistent memory with two scopes (user / project), automatic recall, jieba 中文 segmentation | [CLI ch. 6](https://github.com/jin-bo/agentao/blob/main/developer-guide/en/cli/6-memory.md) |
 | **Skills** | Auto-discovered from `skills/`, GitHub-installable (`agentao skill install owner/repo[:path][@ref]`), plus `/crystallize` workflow | [CLI ch. 5](https://github.com/jin-bo/agentao/blob/main/developer-guide/en/cli/5-skills-crystallize.md) |
 | **Protocols** | MCP (stdio / Streamable HTTP / SSE) for tools · ACP (stdio JSON-RPC) for full agents · plugin lifecycle | [CLI ch. 8](https://github.com/jin-bo/agentao/blob/main/developer-guide/en/cli/8-mcp-acp-plugins.md) |
+| **Sessions** | Saved after every turn · `/sessions` resume, rename and clone · `agentao --resume` | [CLI ch. 11](https://github.com/jin-bo/agentao/blob/main/developer-guide/en/cli/11-sessions-agents.md) |
 | **Sub-agents** | Built-in `codebase-investigator` / `generalist` · custom `.agentao/agents/<name>.md` · foreground/background dashboard | [CLI ch. 11](https://github.com/jin-bo/agentao/blob/main/developer-guide/en/cli/11-sessions-agents.md) |
-| **Replay & Output** | JSONL session recordings under `.agentao/replays/` · markdown-toggle · `/copy` last reply | [CLI ch. 9](https://github.com/jin-bo/agentao/blob/main/developer-guide/en/cli/9-replay-output.md) |
+| **Replay & Output** | JSONL session recordings under `.agentao/replays/` · markdown-toggle · `/copy` last reply · `/export` a conversation to Markdown | [CLI ch. 9](https://github.com/jin-bo/agentao/blob/main/developer-guide/en/cli/9-replay-output.md) |
 | **Embedding** | `Agentao(...)` constructor · `events()` stream · `active_permissions()` · capability injection · ACP Pydantic schemas | [DG Part 2](https://agentao.cn/en/part-2/) · [Part 4](https://agentao.cn/en/part-4/) |
 
 ---

@@ -15,29 +15,29 @@ tags:
   - ghidra-extension
   - java
 status: active
-quality_percentile: 71
+quality_percentile: 77
 selection_reason: quality_percentile
 first_seen: 2025-08-30T06:40:03
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: bethington/ghidra-mcp
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 6327
-  last_commit: 2026-11-20T08:57:02Z
-  stars_delta_7d: 83
-  stars_growth_pct: 1.3
-  trending_score: 84.1
-  rank_current: 28
-  rank_delta: 2
+  stars: 6400
+  last_commit: 2026-11-28T09:07:39Z
+  stars_delta_7d: 73
+  stars_growth_pct: 1.2
+  trending_score: 73.84
+  rank_current: 37
+  rank_delta: -9
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 6126
     - 6173
     - 6244
     - 6327
+    - 6400
 language: en
 needs_keys: false
 prerequisites:
@@ -47,7 +47,7 @@ readme_source:
   repo: bethington/ghidra-mcp
   path: README.md
   branch: dev
-  fetched_at: 2026-11-23T10:31:52.689Z
+  fetched_at: 2026-11-30T11:20:25.699Z
   truncated: true
 type: mcp_server
 launch:
@@ -72,6 +72,11 @@ Every [release](https://github.com/bethington/ghidra-mcp/releases) ships the two
 pieces you need: the Ghidra extension (`GhidraMCP-<version>.zip`) and the MCP
 bridge (`ghidra_mcp_bridge-<version>-py3-none-any.whl`).
 
+> **You need both.** The extension serves HTTP from inside Ghidra; the bridge is
+> the MCP server your AI client talks to. The bridge is current and supported.
+> There is no native MCP server yet: one that needs no bridge is planned in
+> [#114](https://github.com/bethington/ghidra-mcp/issues/114) and has not shipped.
+
 1. **Install the prerequisites:** [Ghidra 12.2](https://github.com/NationalSecurityAgency/ghidra/releases),
    Java 25 and [uv](https://docs.astral.sh/uv/getting-started/installation/).
    The extension only loads in the exact Ghidra version it was built for.
@@ -83,13 +88,13 @@ bridge (`ghidra_mcp_bridge-<version>-py3-none-any.whl`).
 
    ```bash
    curl http://127.0.0.1:8089/check_connection
-   # {"status": "ok", "server_kind": "gui", "version": "7.0.0"}
+   # {"status": "ok", "server_kind": "gui", "version": "7.1.0"}
    ```
 
 4. **Install the bridge** (copy the wheel's link from the same release page):
 
    ```bash
-   uv tool install https://github.com/bethington/ghidra-mcp/releases/download/v7.0.0/ghidra_mcp_bridge-7.0.0-py3-none-any.whl
+   uv tool install https://github.com/bethington/ghidra-mcp/releases/download/v7.1.0/ghidra_mcp_bridge-7.1.0-py3-none-any.whl
    ```
 
 5. **Point your MCP client at it**, using the absolute path (`which
@@ -205,7 +210,7 @@ for you.
 
 - **Java 25 LTS** (OpenJDK recommended)
 - **Apache Maven 3.9+** for the `python -m tools.setup` commands below (Maven is their default backend). Not needed if you build with the committed Gradle wrapper instead — see step 6
-- **Ghidra 12.2** (or compatible version)
+- **Ghidra 12.2**
 - **Python 3.10+** with [uv](https://docs.astral.sh/uv/) (recommended) or pip + venv
 
 > Shared Ghidra Server users: Ghidra 12.2 clients enforce TLS server
@@ -313,7 +318,7 @@ for you.
 2. **Install system prerequisites** (if not already installed):
 
    ```bash
-   sudo apt update && sudo apt install -y openjdk-21-jdk maven python3 python3-pip python3-venv curl jq unzip
+   sudo apt update && sudo apt install -y openjdk-25-jdk maven python3 python3-pip python3-venv curl jq unzip
    ```
 
    > **Debian/Kali/Ubuntu 23.04+ note (PEP 668):** these distros mark the system
@@ -754,7 +759,7 @@ Screenshots of every step: [docs/INSTALL_GUI.md](https://github.com/bethington/g
 ```bash
 # Quick health check
 curl http://127.0.0.1:8089/check_connection
-# Expected: {"status": "ok", "server_kind": "gui", "version": "7.0.0", "program": "<name>"}
+# Expected: {"status": "ok", "server_kind": "gui", "version": "7.1.0", "program": "<name>"}
 # ("program" appears only while a program is current)
 
 # Fuller health: build details, uptime, open program count, HTTP pool, memory
@@ -1199,27 +1204,5 @@ Available on the standalone headless server (`GhidraMCPHeadlessServer`).
 - `set_comment` - Set a listing comment of a given kind (plate/pre/eol/post/repeatable) at ANY address, including data addresses
 
 ### Analysis
-
-- `analyze_control_flow` - Analyze control flow
-- `analyze_data_region` - Analyze data region
-- `analyze_dataflow` - Trace value propagation through a function (PCode graph, forward/backward)
-- `analyze_for_documentation` - Composite RE documentation analysis (decompile + classify + variables + completeness); decompiled_code is stamped with language_id + variant, and withheld if a supplied variant= contradicts the program
-- `analyze_function_complete` - Comprehensive single-call function analysis
-- `analyze_function_completeness` - Analyze documentation completeness
-- `apply_documentation` - Apply documentation to ONE function (fields at the top level) OR MANY (entries=[{address, ...}, ...])
-- `configure_analyzer` - Configure an analysis plugin
-- `detect_array_bounds` - Detect array bounds
-- `find_code_gaps` - Find gaps of undefined bytes between functions in executable memory
-- `find_dead_code` - Find dead code
-- `find_next_undefined_function` - Find next undefined function
-- `find_similar_functions` - Find similar functions
-- `get_field_access_context` - Get field access context
-- `get_function_pcode` - Dump raw P-code for a function (issue #192)
-- `inspect_memory_content` - Inspect memory bytes
-- `list_analyzers` - List available analysis plugins
-- `partition_program` - Group a program's functions into compartments so you can decide which regions to ignore before reading any of them — on a driver DLL the two library compartments were 42% of the binary and identifiable from their referenced strings alone
-- `run_analysis` - Run auto-analysis on the current program
-- `search_byte_patterns` - Search for byte patterns
-- `search_instructions` - Search for instructions by mnemonic and/or operand substring
 
 *(README truncated for display. [Read the full README on GitHub](https://github.com/bethington/ghidra-mcp)).*

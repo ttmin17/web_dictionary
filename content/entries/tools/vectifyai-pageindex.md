@@ -15,26 +15,26 @@ status: active
 quality_percentile: 67
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: VectifyAI/PageIndex
   official_vendor: false
   license: MIT
 signals:
-  stars: 40760
-  last_commit: 2026-11-21T09:27:39Z
-  stars_delta_7d: 311
-  stars_growth_pct: 0.8
-  trending_score: 313.39
-  rank_current: 23
-  rank_delta: 14
+  stars: 40850
+  last_commit: 2026-11-30T08:49:34Z
+  stars_delta_7d: 90
+  stars_growth_pct: 0.2
+  trending_score: 90.2
+  rank_current: 56
+  rank_delta: -33
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 40010
     - 40269
     - 40449
     - 40760
+    - 40850
 language: en
 needs_keys: false
 prerequisites:
@@ -43,7 +43,7 @@ readme_source:
   repo: VectifyAI/PageIndex
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:33:40.021Z
+  fetched_at: 2026-11-30T11:21:53.283Z
   truncated: false
 type: agent_tool
 tool:

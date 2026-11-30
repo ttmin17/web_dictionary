@@ -14,29 +14,29 @@ tags:
   - com-automation
   - conditional-formatting
 status: active
-quality_percentile: 36
+quality_percentile: 37
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: sbroenne/mcp-server-excel
   official_vendor: false
   license: MIT
 signals:
-  stars: 935
-  last_commit: 2026-11-22T09:43:54Z
-  stars_delta_7d: 39
-  stars_growth_pct: 4.4
-  trending_score: 40.7
-  rank_current: 51
-  rank_delta: 8
+  stars: 971
+  last_commit: 2026-11-29T10:19:26Z
+  stars_delta_7d: 36
+  stars_growth_pct: 3.9
+  trending_score: 37.39
+  rank_current: 56
+  rank_delta: -5
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 847
     - 868
     - 896
     - 935
+    - 971
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: sbroenne/mcp-server-excel
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:32:21.450Z
+  fetched_at: 2026-11-30T11:20:51.412Z
   truncated: false
 type: mcp_server
 launch:

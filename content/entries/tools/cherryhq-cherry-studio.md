@@ -16,26 +16,26 @@ status: active
 quality_percentile: 86
 selection_reason: quality_percentile
 first_seen: 2026-11-09
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: CherryHQ/cherry-studio
   official_vendor: false
   license: AGPL-3.0
 signals:
-  stars: 53779
-  last_commit: 2026-11-23T10:20:11Z
-  stars_delta_7d: 224
+  stars: 53990
+  last_commit: 2026-11-30T11:13:32Z
+  stars_delta_7d: 211
   stars_growth_pct: 0.4
-  trending_score: 224.94
-  rank_current: 26
-  rank_delta: 9
+  trending_score: 211.83
+  rank_current: 30
+  rank_delta: -4
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 53277
     - 53360
     - 53555
     - 53779
+    - 53990
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: CherryHQ/cherry-studio
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:33:01.846Z
+  fetched_at: 2026-11-30T11:21:35.946Z
   truncated: false
 type: agent_tool
 tool:
@@ -157,7 +157,7 @@ Cherry Studio is an AI workstation for Windows, macOS, and Linux. Chat with mult
 - 🎨 Generate and edit images with supported image models.
 - 🔤 Translate text and documents, and use quick translation from other apps.
 - 🔍 Search the web, read pages, and find content across your conversations and knowledge bases.
-- 🧩 Open web-based tools through Mini Apps, or use the API Gateway to connect other applications to your configured models.
+- 🧩 Open web-based tools through Mini Apps, or use the Unified Gateway to connect other applications to your configured models.
 
 ## Voice & Workspace
 

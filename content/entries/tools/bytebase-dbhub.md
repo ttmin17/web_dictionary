@@ -14,29 +14,29 @@ tags:
   - claude-ai
   - claude-code
 status: active
-quality_percentile: 76
+quality_percentile: 71
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: bytebase/dbhub
   official_vendor: false
   license: MIT
 signals:
-  stars: 3949
-  last_commit: 2026-11-21T16:52:52Z
-  stars_delta_7d: 91
-  stars_growth_pct: 2.4
-  trending_score: 93.15
-  rank_current: 59
-  rank_delta: 28
+  stars: 4024
+  last_commit: 2026-11-25T09:41:22Z
+  stars_delta_7d: 75
+  stars_growth_pct: 1.9
+  trending_score: 76.42
+  rank_current: 62
+  rank_delta: -3
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3791
     - 3814
     - 3858
     - 3949
+    - 4024
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: bytebase/dbhub
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:31:56.020Z
+  fetched_at: 2026-11-30T11:20:28.672Z
   truncated: false
 type: agent_tool
 tool:
@@ -79,6 +79,10 @@ tool:
   <img src="https://raw.githubusercontent.com/bytebase/dbhub/main/docs/images/logo/full-light.svg" width="75%" alt="DBHub Logo">
 </picture>
 </a>
+</p>
+
+<p align="center">
+<a href="https://glama.ai/mcp/servers/bytebase/dbhub"><img src="https://glama.ai/mcp/servers/bytebase/dbhub/badges/score.svg" alt="bytebase/dbhub MCP server on Glama" /></a>
 </p>
 
 ```bash

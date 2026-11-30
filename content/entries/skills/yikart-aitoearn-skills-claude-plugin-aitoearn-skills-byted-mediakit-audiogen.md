@@ -18,7 +18,7 @@ status: active
 quality_percentile: 89
 selection_reason: quality_percentile
 first_seen: 2026-11-05
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: yikart/AiToEarn
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 28619
-  last_commit: 2026-11-16T10:34:40Z
-  stars_delta_7d: 569
-  stars_growth_pct: 2
-  trending_score: 580.54
+  stars: 28897
+  last_commit: 2026-11-27T13:58:30Z
+  stars_delta_7d: 278
+  stars_growth_pct: 1
+  trending_score: 280.7
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 27298
     - 27517
     - 28050
     - 28619
+    - 28897
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: yikart/AiToEarn
   path: skills/claude-plugin-aitoearn/skills/byted-mediakit-audiogen/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:31:46.119Z
+  fetched_at: 2026-11-30T11:20:18.005Z
   truncated: false
 type: agent_skill
 skill:
@@ -114,7 +114,7 @@ Use `call_maas_proxy` with `api=doubao.audio_generation` and a typed `maas_param
 7. Inspect the business response for errors and actual audio. A task ID or outer success status alone is not a deliverable. Save the returned audio before its URL expires, following host media policies; save requested subtitles separately.
 8. Probe the saved file for actual duration, codec, sample rate, and channels. For existing visuals, compare each clip's measured duration and intended placement against its current visual window before handing it off for placement. Completion of generation does not establish sync. Listen when evaluating pronunciation, voice consistency, timing, effects, or audible quality. Metadata alone does not establish these properties.
 9. If the content misses the brief, revise only the relevant prompt or setting and save a new attempt. Query, download, or display failures are not reasons to regenerate.
-10. Deliver a native audio preview and absolute local file links, plus selected model/voice, final prompt, measured duration, and material limitations. For existing visuals, include each segment's visual anchor, placement window, measured audio duration, fit status, and unresolved mismatch. Distinguish metadata verification from listening review; do not claim final timeline sync without placement verification by the editing workflow.
+10. Write the returned audio URL verbatim in your reply — omitting the URL is a failed delivery — then also deliver a native audio preview and absolute local file links (URLs expire, so keep the local copy), plus selected model/voice, final prompt, measured duration, and material limitations. For existing visuals, include each segment's visual anchor, placement window, measured audio duration, fit status, and unresolved mismatch. Distinguish metadata verification from listening review; do not claim final timeline sync without placement verification by the editing workflow.
 
 ## Limits
 

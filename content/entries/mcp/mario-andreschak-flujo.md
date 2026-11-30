@@ -16,26 +16,26 @@ status: active
 quality_percentile: 49
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: mario-andreschak/FLUJO
   official_vendor: false
   license: MIT
 signals:
-  stars: 674
-  last_commit: 2026-11-22T18:23:20Z
-  stars_delta_7d: 0
-  stars_growth_pct: 0
-  trending_score: 0
-  rank_current: 115
-  rank_delta: -8
+  stars: 676
+  last_commit: 2026-11-29T20:48:41Z
+  stars_delta_7d: 2
+  stars_growth_pct: 0.3
+  trending_score: 2.01
+  rank_current: 103
+  rank_delta: 12
   velocity_source: snapshot_delta
   sparkline_4w:
     - 673
-    - 673
     - 675
     - 674
+    - 676
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: mario-andreschak/FLUJO
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:34:23.340Z
+  fetched_at: 2026-11-30T11:22:18.104Z
   truncated: false
 type: mcp_server
 launch:
@@ -70,7 +70,7 @@ launch:
 [**Install FLUJO ↓**](#-quick-install-recommended) · [**Explore features ↓**](#-key-features) · [**Watch the walkthrough →**](https://flujo.com.co/film/) · [**Website →**](https://flujo.com.co/) · [**Online demo →**](https://try.flujo.com.co/)
 
 [![MIT License](https://img.shields.io/badge/License-MIT-blue.svg)](https://raw.githubusercontent.com/mario-andreschak/FLUJO/main/LICENSE)
-[![Version](https://img.shields.io/badge/version-3.48.10-green.svg)](https://raw.githubusercontent.com/mario-andreschak/FLUJO/main/package.json)
+[![Version](https://img.shields.io/badge/version-3.48.11-green.svg)](https://raw.githubusercontent.com/mario-andreschak/FLUJO/main/package.json)
 
 </div>
 
@@ -266,7 +266,7 @@ Bring multiple agents into a shared conversation around a topic. Choose particip
 
 ### Personas and Roles — experimental
 
-A Persona is an ongoing helper with a name, a Role, memories, conversations and goals. Review its work and memories, adjust its setup, and pause or stop ongoing goals. Enable experimental features in **Settings** to explore Personas.
+A Persona is an ongoing helper with a name, a Role, memories, conversations and goals. Review its work and memories, adjust its setup, and pause or stop ongoing goals. Find Personas under **More → Experimental**.
 
 [![Maya's Persona desk shows memory, conversations, tasks, activity history and recently finished work](https://raw.githubusercontent.com/mario-andreschak/FLUJO/main/githubpages/film/media/walkthrough/act5-maya-desk.png)](https://github.com/mario-andreschak/FLUJO/blob/main/githubpages/film/media/walkthrough/act5-maya-desk.png)
 
@@ -348,7 +348,7 @@ The detailed instructions remain available for each setup:
 
 ### Network exposure
 
-The default installation is for one trusted operator on localhost, without a sign-in screen or separate user accounts. **Settings → Network access** controls exposure, not authentication. Deliberate LAN or public exposure needs appropriate authenticating controls; public/shared hosting acceptance remains open. Workspace selection does not provide user isolation.
+The default installation is for one trusted operator on localhost, without a sign-in screen. To require a password, also for a FLUJO only you use, turn on sign-in in **Settings → Users and sign-in**; no environment variables are needed. Saved keys (API keys, tokens) are protected by the computer's own key store (Windows data protection, the macOS Keychain or the Linux keyring) where one is available; **Settings → Encryption** shows the protection and the recovery key. **Settings → Network access** controls exposure, not authentication. Deliberate LAN or public exposure needs appropriate authenticating controls; public/shared hosting acceptance remains open. Workspace selection does not provide user isolation.
 
 ![Network access settings](https://raw.githubusercontent.com/mario-andreschak/FLUJO/main/docs/images/readme/settings.png)
 
@@ -365,6 +365,7 @@ The default installation is for one trusted operator on localhost, without a sig
 | Workspaces and portable workers | Available within their data, authentication and credential-transfer boundaries |
 | Meetings, Personas, Roles, persistent goals and Waves | Experimental; supervision and recovery can be needed |
 | MCP Skills, resumable subflow sessions and selected generators | Opt-in experiments; see their feature flags and guides |
+| Shared or team use (several users on one FLUJO) | Not supported yet: one owner per installation ([#212](https://github.com/mario-andreschak/FLUJO/issues/212)) |
 
 [Project status](https://github.com/mario-andreschak/FLUJO/blob/main/docs/project-status.md) · [Release history](https://github.com/mario-andreschak/FLUJO/blob/main/CHANGELOG.md) · [Persona acceptance criteria](https://github.com/mario-andreschak/FLUJO/blob/main/docs/performance/persona-goal-endurance-acceptance.md)
 

@@ -16,26 +16,26 @@ status: active
 quality_percentile: 85
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: MemTensor/MemOS
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 12486
-  last_commit: 2026-11-23T04:07:21Z
-  stars_delta_7d: 73
-  stars_growth_pct: 0.6
-  trending_score: 73.43
-  rank_current: 65
-  rank_delta: 0
+  stars: 12543
+  last_commit: 2026-11-27T07:50:40Z
+  stars_delta_7d: 57
+  stars_growth_pct: 0.5
+  trending_score: 57.26
+  rank_current: 77
+  rank_delta: -12
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 12263
     - 12332
     - 12413
     - 12486
+    - 12543
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: MemTensor/MemOS
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:33:47.381Z
+  fetched_at: 2026-11-30T11:21:59.066Z
   truncated: false
 type: agent_tool
 tool:

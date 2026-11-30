@@ -16,25 +16,26 @@ status: active
 quality_percentile: 38
 selection_reason: quality_percentile
 first_seen: 2026-11-09
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: INSANE0777/Awwwards-mcp
   official_vendor: false
   license: MIT
 signals:
-  stars: 918
-  last_commit: 2026-11-23T10:28:16Z
-  stars_delta_7d: 131
-  stars_growth_pct: 16.6
-  trending_score: 152.81
-  rank_current: 20
-  rank_delta: -7
+  stars: 998
+  last_commit: 2026-11-28T08:30:51Z
+  stars_delta_7d: 80
+  stars_growth_pct: 8.7
+  trending_score: 86.97
+  rank_current: 31
+  rank_delta: -11
   velocity_source: snapshot_delta
   sparkline_4w:
     - 525
     - 787
     - 918
+    - 998
 language: en
 needs_keys: false
 prerequisites:
@@ -43,7 +44,7 @@ readme_source:
   repo: INSANE0777/Awwwards-mcp
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:34:10.942Z
+  fetched_at: 2026-11-30T11:22:13.497Z
   truncated: true
 type: mcp_server
 launch:

@@ -17,7 +17,7 @@ status: active
 quality_percentile: 61
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: mvschwarz/openrig
@@ -25,17 +25,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 8953
-  last_commit: 2026-11-23T09:59:08Z
-  stars_delta_7d: 86
-  stars_growth_pct: 1
-  trending_score: 86.83
+  stars: 9014
+  last_commit: 2026-11-30T11:15:11Z
+  stars_delta_7d: 61
+  stars_growth_pct: 0.7
+  trending_score: 61.42
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 8648
     - 8774
     - 8867
     - 8953
+    - 9014
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: mvschwarz/openrig
   path: packages/daemon/specs/agents/shared/skills/core/cross-host-rig-commands/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:33:11.056Z
+  fetched_at: 2026-11-30T11:21:43.799Z
   truncated: false
 type: agent_skill
 skill:
@@ -90,7 +90,15 @@ The registry requires a hosts array, unique non-empty ids and a supported
 transport. SSH needs a non-empty target; user and notes are optional. HTTP needs
 a URL and accepts at most one of bearer_env or bearer_file. Omitting both is
 valid for a tokenless target. A configured but unavailable bearer is a permission
-failure, not anonymous fallback. Host ids also have reserved-name validation;
+failure, not anonymous fallback. The default scoped launch filters the bearer
+variables named by a readable, parseable `hosts.yaml` from inherited values. If
+the registry can't be read or parsed, its bearer variables aren't excluded by
+this filter. With `terminal.inherit_tmux_environment` on, OpenRig skips the
+scoped environment, so credential variables already in tmux's environment can
+reach a seat. For a seat that runs cross-host `rig` commands, point that host's
+entry at a `bearer_file` readable by the process sending the command. Don't put
+the token itself in the seat's `env:`: spec values travel with exports and
+bundles. Host ids also have reserved-name validation;
 use the actual validator's error rather than inventing an alias that collides.
 
 ## Address the intended operation

@@ -16,26 +16,26 @@ status: active
 quality_percentile: 87
 selection_reason: quality_percentile
 first_seen: 2026-11-02
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: heygen-com/hyperframes
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 88574
-  last_commit: 2026-11-23T10:28:31Z
-  stars_delta_7d: 3659
-  stars_growth_pct: 4.3
-  trending_score: 3816.67
+  stars: 93011
+  last_commit: 2026-11-30T11:14:32Z
+  stars_delta_7d: 4437
+  stars_growth_pct: 5
+  trending_score: 4659.27
   rank_current: 1
   rank_delta: 0
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 79284
     - 81316
     - 84915
     - 88574
+    - 93011
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: heygen-com/hyperframes
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:32:26.743Z
+  fetched_at: 2026-11-30T11:21:01.077Z
   truncated: false
 type: mcp_server
 launch:
@@ -69,7 +69,7 @@ launch:
   <a href="https://www.npmjs.com/package/hyperframes"><img src="https://img.shields.io/npm/v/hyperframes.svg?style=flat" alt="npm version"></a>
   <a href="https://www.npmjs.com/package/hyperframes"><img src="https://img.shields.io/npm/dm/hyperframes.svg?style=flat" alt="npm downloads"></a>
   <a href="https://github.com/heygen-com/hyperframes/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-blue.svg" alt="License"></a>
-  <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%3E%3D22-brightgreen" alt="Node.js"></a>
+  <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%3E%3D22.19-brightgreen" alt="Node.js"></a>
   <a href="https://discord.gg/fzbdWyjphr"><img src="https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white" alt="Discord"></a>
 </p>
 
@@ -88,7 +88,7 @@ launch:
   <a href="https://www.youtube.com/@HyperFrames_Official">YouTube</a>
 </p>
 
-<p align="center"><a href="https://hyperframes.studio/studio/download?src=github-readme-hero"><picture><source type="image/avif" srcset="https://static.heygen.ai/hyperframes-oss/readme/2026-11/hero-studio-intro-26s-v3.avif"><img src="https://static.heygen.ai/hyperframes-oss/readme/2026-11/hero-studio-intro-v1.webp" width="800" alt="HyperFrames Studio, the AI video editor: ask for a launch video, get an editable project, then mark one word and the agent changes just that"></picture></a></p>
+<p align="center"><a href="https://static.heygen.ai/hyperframes-oss/site/studio-launch-nib-sf-audio.mp4"><picture><source type="image/avif" srcset="https://static.heygen.ai/hyperframes-oss/readme/2026-11/hero-studio-intro-26s-v3.avif"><img src="https://static.heygen.ai/hyperframes-oss/readme/2026-11/hero-studio-intro-v1.webp" width="800" alt="HyperFrames Studio, the AI video editor: ask for a launch video, get an editable project, then mark one word and the agent changes just that"></picture></a></p>
 
 HyperFrames is HeyGen's AI video editor for people and agents. Describe a video, bring your own footage, or remake a video you love, and get a real project you can change down to the frame: ask for a bigger title, a faster cut or new captions, and it changes just that.
 
@@ -170,7 +170,7 @@ npx hyperframes preview      # live preview in the browser
 npx hyperframes render       # render to MP4
 ```
 
-Requirements: Node.js 22+ and FFmpeg. Render in the cloud with `hyperframes cloud render`, or on your own [AWS Lambda](https://hyperframes.heygen.com/deploy/aws-lambda?utm_source=github&utm_medium=readme).
+Requirements: Node.js 22.19+ and FFmpeg. Render in the cloud with `hyperframes cloud render`, or on your own [AWS Lambda](https://hyperframes.heygen.com/deploy/aws-lambda?utm_source=github&utm_medium=readme).
 
 <details>
 <summary>Skill install options, updates and the core set (full details)</summary>

@@ -18,26 +18,26 @@ status: active
 quality_percentile: 81
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: lemonade-sdk/lemonade
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 6267
-  last_commit: 2026-11-23T09:02:51Z
-  stars_delta_7d: 45
-  stars_growth_pct: 0.7
-  trending_score: 45.33
-  rank_current: 86
-  rank_delta: -11
+  stars: 6302
+  last_commit: 2026-11-30T10:55:21Z
+  stars_delta_7d: 35
+  stars_growth_pct: 0.6
+  trending_score: 35.2
+  rank_current: 93
+  rank_delta: -7
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 6111
     - 6157
     - 6222
     - 6267
+    - 6302
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: lemonade-sdk/lemonade
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:31:52.698Z
+  fetched_at: 2026-11-30T11:20:25.596Z
   truncated: false
 type: agent_tool
 tool:
@@ -206,7 +206,7 @@ Lemonade supports multiple inference engines for LLM, speech, TTS, and image gen
   </thead>
   <tbody>
     <tr>
-      <td rowspan="16"><strong>Text generation</strong></td>
+      <td rowspan="17"><strong>Text generation</strong></td>
       <td rowspan="8"><code>llamacpp</code></td>
       <td><code>system</code></td>
       <td><code>x86_64</code>/ARM64 CPU, GPU</td>
@@ -252,6 +252,12 @@ Lemonade supports multiple inference engines for LLM, speech, TTS, and image gen
       <td><code>hrx</code>†</td>
       <td>AMD GPUs (gfx1100, gfx1151)</td>
       <td>Linux</td>
+    </tr>
+    <tr>
+      <td rowspan="1"><code>loom</code></td>
+      <td><code>hrx</code>†</td>
+      <td>AMD Strix Halo (gfx1151), Radeon gfx1201 32 GB (AI PRO R9700), Radeon gfx1201 16 GB (RX 9070 XT, RX 9070)</td>
+      <td>Windows, Linux</td>
     </tr>
     <tr>
       <td rowspan="1"><code>flm</code></td>

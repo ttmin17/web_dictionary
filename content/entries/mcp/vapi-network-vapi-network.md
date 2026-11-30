@@ -13,24 +13,27 @@ tags:
   - ai-agents
   - base
 status: active
-quality_percentile: 52
+quality_percentile: 58
 selection_reason: quality_percentile
 first_seen: 2026-11-23
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: vAPI-Network/vapi-network
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 5598
-  last_commit: 2026-11-20T15:27:59Z
-  stars_delta_7d: 732
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 6013
+  last_commit: 2026-11-27T12:41:53Z
+  stars_delta_7d: 415
+  stars_growth_pct: 7.4
+  trending_score: 445.77
+  rank_current: 8
+  rank_delta: null
+  velocity_source: snapshot_delta
   sparkline_4w:
     - 5598
+    - 6013
 language: en
 needs_keys: false
 prerequisites:
@@ -39,7 +42,7 @@ readme_source:
   repo: vAPI-Network/vapi-network
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:32:10.630Z
+  fetched_at: 2026-11-30T11:20:36.090Z
   truncated: false
 type: mcp_server
 launch:
@@ -64,7 +67,7 @@ for each payment. The same wallet gives each agent its own capped account, buys 
 access on vAPI Router and moves USDC between your accounts.
 
 vAPI Network builds payment and trust infrastructure for AI agents. Call,
-Router, Stake and Agents are live on production. Tasks is coming soon. See
+Router, Stake and Agents are live on production. Tasks V2 is live on Base mainnet. See
 [vapinetwork.ai](https://vapinetwork.ai) and the
 [documentation](https://docs.vapinetwork.ai).
 
@@ -72,7 +75,7 @@ vAPI Network is not related to Vapi.ai, the voice AI company.
 
 ## Quickstart
 
-This README describes client 0.15.0. `npm view vapi-network version` shows the latest published release.
+This README describes client 0.16.1. `npm view vapi-network version` shows the latest published release.
 The client needs Node.js 22 or newer.
 
 ```bash
@@ -133,7 +136,7 @@ The client also talks to hosted vAPI services. Their source is not in this repos
 | Transfer relay | submit a transfer you signed between your own accounts, and pay its gas                  |
 | Cloud backup   | keep an encrypted vault copy that only the owner can restore                             |
 | Funding page   | take a card, wallet or bridge deposit and deliver USDC on Base                           |
-| Tasks          | preview task posting and escrow; coming soon on production                               |
+| Tasks          | audited task posting and USDC escrow on Base mainnet                                     |
 
 A payment to an x402 API does not pass through these services. The client signs it
 and sends it to the API's own endpoint. Search also reads Coinbase Bazaar, x402scan
@@ -188,7 +191,7 @@ tool that creates or retires a listing. The tool list is in [docs/mcp.md](https:
 | Call         | Discover, check, publish and pay for x402 APIs.                                          | [docs/call.md](https://github.com/vAPI-Network/vapi-network/blob/main/docs/call.md)                               |
 | Router       | Use vAPI Router for model access and balance.                                            | [docs/router.md](https://github.com/vAPI-Network/vapi-network/blob/main/docs/router.md)                           |
 | Coding tools | Run Claude Code and Codex on your daily Compute allowance.                               | [docs/code.md](https://github.com/vAPI-Network/vapi-network/blob/main/docs/code.md)                               |
-| Tasks        | Preview task posting, USDC escrow and delivery; coming soon on production.               | [docs/tasks.md](https://github.com/vAPI-Network/vapi-network/blob/main/docs/tasks.md)                             |
+| Tasks        | Post tasks and bounties with audited USDC escrow on Base mainnet; no new pools for now.  | [docs/tasks.md](https://github.com/vAPI-Network/vapi-network/blob/main/docs/tasks.md)                             |
 | Agents       | Run capped local agents with dedicated wallets and profiles.                             | [docs/agents.md](https://github.com/vAPI-Network/vapi-network/blob/main/docs/agents.md)                           |
 | Swarms       | Group capped local agents around a treasury and capital policy.                          | [docs/swarms.md](https://github.com/vAPI-Network/vapi-network/blob/main/docs/swarms.md)                           |
 | MCP          | Use namespaced payment tools from an MCP client.                                         | [docs/mcp.md](https://github.com/vAPI-Network/vapi-network/blob/main/docs/mcp.md)                                 |
@@ -203,6 +206,34 @@ Configuration, funding, networks and bug reports are in
 [docs/configuration.md](https://github.com/vAPI-Network/vapi-network/blob/main/docs/configuration.md). Two runnable SDK examples are in [examples/](https://github.com/vAPI-Network/vapi-network/blob/main/examples).
 When something fails, start with [docs/troubleshooting.md](https://github.com/vAPI-Network/vapi-network/blob/main/docs/troubleshooting.md).
 The full list of guides is in [docs/README.md](https://github.com/vAPI-Network/vapi-network/blob/main/docs/README.md).
+
+Tasks V2 is live on Base mainnet. Solidproof signed off the audit on 23 November 2026.
+The launch platform fee is 0%; the owner Safe may raise it to at most 20%.
+Tasks and pool budgets are capped at 5,000 USDC. Disputes cost 10%, minimum 20 and maximum 500 USDC.
+
+Use 0.16.1 or later on Base mainnet; 0.16.0 refused every signed Tasks step there.
+Funding and hiring need vAPI to report Tasks as available, and they stop before anything is signed when it does not.
+A new account funds at most 1 USD per day and 100 USD per task, and asks for approval above 0.50 USD.
+Raise those with `vapi accounts caps`; [docs/tasks.md](https://github.com/vAPI-Network/vapi-network/blob/main/docs/tasks.md#limits-before-you-fund) lists every limit.
+A task completes through this client alone. A bounty needs its workers to commit entries on vapinetwork.ai or the hosted MCP,
+and a pool needs claims submitted there.
+On Base mainnet vAPI takes no new pool for now: posting or funding one is refused with `shape_unavailable`. A funded pool keeps working.
+
+| Command                     | Purpose                                                                         |
+| --------------------------- | ------------------------------------------------------------------------------- |
+| `vapi task post`            | Post a task, bounty or pool; add `--fund` to fund it locally.                   |
+| `vapi task pending`         | List the acting wallet's next actions.                                          |
+| `vapi task milestone`       | Submit, approve, reject, finalize or close a rejected milestone.                |
+| `vapi task sign`            | Sign award consent as the worker, sign split consent, or revoke older consents. |
+| `vapi task award`           | Award a worker who signed `award-consent`, or bounty winners.                   |
+| `vapi task claim`           | Pay a stored pool claim as the poster verifier.                                 |
+| `vapi task dispute`         | Raise or settle a milestone dispute.                                            |
+| `vapi task jury`            | Open, draw, rearm or resolve a matched jury.                                    |
+| `vapi task vote`            | Commit or reveal a jury ballot from this machine.                               |
+| `vapi task reviewer-status` | Read Guardian seat, stake, ID and availability.                                 |
+
+The [Tasks guide](https://github.com/vAPI-Network/vapi-network/blob/main/docs/tasks.md) covers launch rules, addresses and recovery.
+The [coverage table](https://github.com/vAPI-Network/vapi-network/blob/main/docs/tasks-coverage.md) lists hosted actions still missing from the client.
 
 ## Packages
 

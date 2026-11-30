@@ -14,29 +14,29 @@ tags:
   - ai-coding-assistant
   - antigravity
 status: active
-quality_percentile: 88
+quality_percentile: 87
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: awslabs/cli-agent-orchestrator
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 1641
-  last_commit: 2026-11-23T08:13:34Z
-  stars_delta_7d: 78
-  stars_growth_pct: 5
-  trending_score: 81.89
-  rank_current: 29
-  rank_delta: 24
+  stars: 1769
+  last_commit: 2026-11-30T09:48:49Z
+  stars_delta_7d: 128
+  stars_growth_pct: 7.8
+  trending_score: 137.98
+  rank_current: 22
+  rank_delta: 7
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1516
     - 1532
     - 1563
     - 1641
+    - 1769
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: awslabs/cli-agent-orchestrator
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:32:20.605Z
+  fetched_at: 2026-11-30T11:20:45.856Z
   truncated: false
 type: mcp_server
 launch:
@@ -215,6 +215,8 @@ provider override while keeping the same sequence.
 - [Kubernetes deployment](https://github.com/awslabs/cli-agent-orchestrator/blob/main/examples/cao-clusters/kubernetes/eks/README.md): run a supervisor and worker fleet on
   Amazon EKS, with shared workspace, per-pod state, and credential delivery.
 - [Updating CAO](https://github.com/awslabs/cli-agent-orchestrator/blob/main/docs/updating.md): update an installed uv tool.
+- [Remote CLI reference](https://github.com/awslabs/cli-agent-orchestrator/blob/main/docs/remote-cli.md): local Remote CAO registration
+  and read-only prerequisite checks.
 - [Remote CAO](https://github.com/awslabs/cli-agent-orchestrator/blob/main/docs/remote.md): run CAO on one always-on EC2 box and reach it from your laptop.
 
 ### Configure and integrate

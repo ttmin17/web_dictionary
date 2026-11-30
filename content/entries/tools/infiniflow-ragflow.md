@@ -17,26 +17,26 @@ status: active
 quality_percentile: 73
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: infiniflow/ragflow
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 94583
-  last_commit: 2026-11-23T10:28:01Z
-  stars_delta_7d: 353
+  stars: 94934
+  last_commit: 2026-11-30T11:16:03Z
+  stars_delta_7d: 351
   stars_growth_pct: 0.4
-  trending_score: 354.32
-  rank_current: 18
-  rank_delta: 1
+  trending_score: 352.3
+  rank_current: 20
+  rank_delta: -2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 93584
     - 93820
     - 94230
     - 94583
+    - 94934
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: infiniflow/ragflow
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:33:16.554Z
+  fetched_at: 2026-11-30T11:21:48.787Z
   truncated: false
 type: agent_tool
 tool:

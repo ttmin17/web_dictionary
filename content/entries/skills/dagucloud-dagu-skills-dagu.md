@@ -18,7 +18,7 @@ status: active
 quality_percentile: 76
 selection_reason: quality_percentile
 first_seen: 2022-04-22T13:00:42
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: dagucloud/dagu
@@ -26,19 +26,17 @@ source:
   official_vendor: false
   license: GPL-3.0
 signals:
-  stars: 4648
-  last_commit: 2026-11-23T10:28:10Z
-  stars_delta_7d: 33
-  stars_growth_pct: 0.7
-  trending_score: 33.24
-  rank_current: 105
-  rank_delta: -1
+  stars: 4722
+  last_commit: 2026-11-30T11:04:49Z
+  stars_delta_7d: 74
+  stars_growth_pct: 1.6
+  trending_score: 75.18
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 4549
     - 4568
     - 4615
     - 4648
+    - 4722
 language: en
 needs_keys: false
 prerequisites: []
@@ -46,7 +44,7 @@ readme_source:
   repo: dagucloud/dagu
   path: skills/dagu/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:31:55.103Z
+  fetched_at: 2026-11-30T11:20:27.900Z
   truncated: false
 type: agent_skill
 skill:
@@ -60,14 +58,16 @@ skill:
   extra_files:
     - references/build.md
     - references/cli.md
+    - references/coming-from-ansible.md
+    - references/coming-from-rundeck.md
     - references/context.md
     - references/dagu-action.md
     - references/file-dependencies.md
     - references/harnesses.md
     - references/server-operations.md
     - references/steptypes.md
-  pack_total_skills: 1
-  is_pack_primary: true
+  pack_total_skills: 2
+  is_pack_primary: false
   clients:
     - claude-code
     - codex
@@ -284,9 +284,11 @@ Load only the file you need:
 
 - `references/steptypes.md` when choosing an action or checking action-specific behavior such as `human.task`, `dag.run`, `parallel`, `git.worktree.*`, `jq.filter`, `js.run`, `file.*`, `xlsx.*`, `state.*`, `template.render`, `chat.completion`, `browser.*`, or `computer.*`
 - `references/dagu-action.md` when creating a reusable `dagu-action.yaml` package or checking action input/output schema behavior
-- `references/cli.md` when choosing or using Dagu CLI commands, including workflow inspection, execution, and cleanup operations, and browser sessions for building a browser step on a site you have not seen
+- `references/cli.md` when choosing or using Dagu CLI commands, including workflow inspection, execution, and cleanup operations, writing or running workflow tests (`*.test.yaml` files and `dagu test`), and browser sessions for building a browser step on a site you have not seen
 - `references/server-operations.md` when the task targets a running Dagu server: reading or changing DAGs, starting, stopping or retrying runs, or checking run status and logs through MCP, REST, or a remote context
 - `references/context.md` when using `${context.*}` metadata references or declared step `outputs:`
 - `references/build.md` when creating or troubleshooting a `type: build` file workflow, path references, reuse decisions, or `--no-reuse`
 - `references/file-dependencies.md` when a DAG needs scripts, configuration, or other files from its working directory
 - `references/harnesses.md` only when the DAG invokes external CLI harnesses through `harness.run`
+- `references/coming-from-rundeck.md` when moving Rundeck nodes, node filters, or jobs that dispatch to nodes to Dagu inventories and steps with `nodes`
+- `references/coming-from-ansible.md` when moving Ansible inventories, plays, `serial`, `forks`, or `--limit` to Dagu inventories and steps with `nodes`

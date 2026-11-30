@@ -12,29 +12,29 @@ tags:
   - embodied-ai
   - esp32
 status: active
-quality_percentile: 97
+quality_percentile: 96
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: huangjunsen0406/py-xiaozhi
   official_vendor: false
   license: MIT
 signals:
-  stars: 3560
-  last_commit: 2026-11-23T02:24:11Z
-  stars_delta_7d: 8
-  stars_growth_pct: 0.2
-  trending_score: 8.02
-  rank_current: 123
-  rank_delta: 10
+  stars: 3570
+  last_commit: 2026-11-28T11:49:11Z
+  stars_delta_7d: 10
+  stars_growth_pct: 0.3
+  trending_score: 10.03
+  rank_current: 119
+  rank_delta: 4
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3541
     - 3548
     - 3552
     - 3560
+    - 3570
 language: en
 needs_keys: false
 prerequisites:
@@ -43,7 +43,7 @@ readme_source:
   repo: huangjunsen0406/py-xiaozhi
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:31:55.990Z
+  fetched_at: 2026-11-30T11:20:30.771Z
   truncated: false
 type: agent_tool
 tool:
@@ -143,9 +143,11 @@ py-xiaozhi is a lightweight, cross-platform multi-modal AI interaction framework
 
 - **Real-time Voice AI** — Opus codec with auto frame detection (RFC 6716 TOC parsing), async streaming, sub-20ms latency
 - **Multi-modal Vision** — Camera capture + vision-language model integration for image understanding and scene perception
-- **MCP Tool Ecosystem** — Modular JSON-RPC 2.0 tool server: music player, camera, screenshot, app management, weather, volume control
+- **MCP Tool & Plugin Ecosystem** — Modular JSON-RPC 2.0 tool server with built-in camera, screenshot, app management, weather, and volume tools; import external ZIP/folder plugins (music, radio, podcast, HA, etc.) right from Settings
+- **Decoupled Media Foundation** — Source-agnostic `MediaPlayer` over `AudioMixer` + FFmpeg `AudioDecoder` with automatic TTS audio focus and built-in cross-platform WebRTC APM echo cancellation
 - **Cross-platform Deployment** — Windows 10+ / macOS 10.15+ / Linux (x86_64 & ARM), optimized for Raspberry Pi and edge boards
 - **Multiple UI Modes** — PySide6 + QML GUI / TUI / GPIO, adapting to desktop, headless server, and embedded environments
+- **Multi-language UI (Hot-Switch)** — Built-in Simplified Chinese (`zh_CN`), English (`en_US`), and Vietnamese (`vi_VN`) across GUI, TUI, and activation flows, with zero-restart live switching and `XIAOZHI_LANG` override
 - **Offline Wake Word** — Sherpa-ONNX based on-device keyword spotting with custom wake word support
 - **IoT & Embodied AI Ready** — GPIO interface for robotics control, hardware actuation, and sensor integration
 - **WebSocket / MQTT** — Dual protocol communication with WSS/TLS encrypted transmission and auto-reconnection
@@ -209,7 +211,7 @@ not a separate device state.
 
 - **Async First**: Full system asynchronous architecture, avoiding blocking operations
 - **Memory Management**: Smart caching, garbage collection
-- **Audio Optimization**: 5ms low-latency processing, queue management, streaming transmission
+- **Audio Optimization**: Low-latency streaming pipeline with multi-track `AudioMixer`, SoXR resampling, and built-in WebRTC APM AEC
 - **Concurrency Control**: Task pool management, semaphore control, thread safety
 
 ### Security Mechanisms
@@ -228,15 +230,19 @@ py-xiaozhi/
 ├── main.py                     # Application entry point
 ├── src/
 │   ├── activation/             # Device activation
-│   ├── audio_codecs/           # Audio codecs
-│   ├── audio_processing/       # Wake word detection
+│   ├── audio_codecs/           # Audio codecs, multi-track AudioMixer, FFmpeg AudioDecoder
+│   ├── audio_processing/       # Built-in WebRTC APM AEC & wake word detection
 │   ├── bootstrap/              # Application bootstrap & dependency injection
 │   ├── constants/              # Constants
 │   ├── core/                   # Core infrastructure (event bus, state management, task management, etc.)
+│   ├── i18n/                   # Pure-stdlib i18n engine & zh_CN / en_US / vi_VN locale catalogs
 │   ├── logging/                # Logging subsystem
-│   ├── mcp/                    # MCP tool system
+│   ├── mcp/                    # MCP tool system & external plugin host
 │   │   ├── mcp_server.py       # MCP server
-│   │   └── tools/              # Tool modules (music/camera/screenshot/app/weather/volume)
+│   │   ├── plugins/            # External plugin loader, ZIP installer, subprocess RPC, MediaPlayerFacade
+│   │   └── tools/              # Built-in tools (camera/screenshot/app/weather/volume/media)
+│   ├── media/                  # Source-agnostic MediaPlayer & autonomous TTS Audio Focus
+│   ├── notifications/          # One-way server notification playback & subtitles
 │   ├── plugins/                # Plugin system (audio, UI, MCP, wake word, shortcuts)
 │   ├── protocols/              # Communication protocols (WebSocket/MQTT)
 │   ├── ui/                     # User interface
@@ -289,6 +295,9 @@ python main.py --mode tui
 # Specify communication protocol
 python main.py --protocol websocket  # WebSocket (default)
 python main.py --protocol mqtt       # MQTT protocol
+
+# Override UI language (auto / zh_CN / en_US / vi_VN)
+XIAOZHI_LANG=en_US python main.py
 ```
 
 ### Entry points and verification

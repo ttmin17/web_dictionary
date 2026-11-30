@@ -18,7 +18,7 @@ status: active
 quality_percentile: 78
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: bytedance/deer-flow
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 85643
-  last_commit: 2026-11-23T08:02:50Z
-  stars_delta_7d: 254
-  stars_growth_pct: 0.3
-  trending_score: 254.76
+  stars: 85988
+  last_commit: 2026-11-30T10:20:04Z
+  stars_delta_7d: 345
+  stars_growth_pct: 0.4
+  trending_score: 346.39
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 85022
     - 85169
     - 85389
     - 85643
+    - 85988
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: bytedance/deer-flow
   path: skills/public/image-generation/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:33:39.631Z
+  fetched_at: 2026-11-30T11:21:52.924Z
   truncated: false
 type: agent_skill
 skill:
@@ -101,7 +101,7 @@ Call the Python script:
 python /mnt/skills/public/image-generation/scripts/generate.py \
   --prompt-file /mnt/user-data/workspace/prompt-file.json \
   --reference-images /path/to/ref1.jpg /path/to/ref2.png \
-  --output-file /mnt/user-data/outputs/generated-image.jpg
+  --output-file /mnt/user-data/outputs/generated-image.jpg \
   --aspect-ratio 16:9
 ```
 
@@ -221,6 +221,9 @@ Gemini image data is base64-decoded before the output directory or
 file is created. If decoding fails, an existing output image is preserved and no
 empty output file is left behind.
 
+The OpenAI-compatible path rejects an empty download or an empty data URL before
+the output directory or file is created, so an existing image is preserved too.
+
 The legacy MiniMax `/v1/image_generation` writer opens the destination before
 decoding. If decoding fails, it can leave an empty file or erase an existing
 image. Use a fresh `--output-file` path when you need to keep the previous image.
@@ -252,15 +255,25 @@ For scenarios where visual accuracy is critical, **use the `image_search` tool f
 
 This approach significantly improves generation quality by providing the model with concrete visual guidance rather than relying solely on text descriptions.
 
-## Providers (Gemini / MiniMax / OpenAI-compatible)
+## Providers (Gemini / MiniMax / OpenAI-compatible / BytePlus Agent Plan)
 
 This skill auto-selects the provider by environment variables (no CLI change):
 
 - `GEMINI_API_KEY` set → use Gemini (default, unchanged).
 - Otherwise, `MINIMAX_API_KEY` set → use MiniMax (`/v1/image_generation`, model `image-01`).
 - Otherwise, `IMAGE_GENERATION_API_KEY` set → use an OpenAI-compatible Images API.
-- Force one explicitly with `IMAGE_GENERATION_PROVIDER=gemini|minimax|openai`.
-  `openai-compatible` is also accepted as an alias for `openai`.
+- Otherwise, `BYTEPLUS_AGENTPLAN_API_KEY` set → use BytePlus Agent Plan Seedream (`/api/plan/v3/images/generations`, default model `dola-seedream-5.0-pro`; also powers `ppt-generation` slide decks with the same key).
+- Force one explicitly with `IMAGE_GENERATION_PROVIDER=gemini|minimax|openai|byteplus_agentplan`.
+  `openai-compatible` is accepted as an alias for `openai`; `byteplus`, `byteplus-agentplan`, and `seedream` are accepted as aliases for `byteplus_agentplan`.
+  If the selected provider's key is missing, the CLI names it on stderr and exits with status 1.
+
+BytePlus Agent Plan settings:
+
+- `BYTEPLUS_AGENTPLAN_API_KEY` (required; available on all Personal and Enterprise Agent Plan tiers)
+- `BYTEPLUS_AGENTPLAN_BASE_URL` (default `https://ark.ap-southeast.bytepluses.com/api/plan/v3`)
+- `BYTEPLUS_AGENTPLAN_IMAGE_MODEL` (default `dola-seedream-5.0-pro`; also supports `dola-seedream-5.5` and `dola-seedream-5.0-flash`)
+- `BYTEPLUS_AGENTPLAN_IMAGE_SIZE` (optional fixed-size override such as `2K` or `2048x2048`; by default maps `--aspect-ratio` across `1:1`, `16:9`, `9:16`, `4:3`, `3:4`, `3:2`, `2:3`, and `21:9` to Seedream 2K dimensions and rejects unmapped ratios explicitly)
+- The full structured JSON prompt is forwarded intact (preserving `style`, `composition`, `negative_prompt`, and slide instructions), and `output_format` matches the destination suffix (`.jpg`/`.jpeg` requests `jpeg`; other extensions request `png`). Every response is decoded and validated (container + pixel load) in memory — converting mismatched codecs when needed — before opening the destination file, preserving any existing output on invalid, truncated, or failed responses. Reference images passed via `--reference-images` are sent as data URLs in the JSON `image` field of `POST {base_url}/images/generations` (single string for one image, list for multiple images).
 
 OpenAI-compatible settings:
 
@@ -298,8 +311,9 @@ the same structured JSON regardless of which provider is active. MiniMax `image-
 consumes a single text string, so the MiniMax path itself sends only the JSON `prompt`
 field (the other fields such as `style` / `composition` / `negative_prompt` apply to the
 Gemini path) and enables `prompt_optimizer` so MiniMax expands it server-side. MiniMax
-caps that prompt at 1500 characters; if the `prompt` field is longer, the script returns
-an error instead of calling the API. The Gemini path receives the full structured JSON.
+accepts prompts up to 1500 characters. For longer prompts, the CLI reports the length
+limit on stderr and exits with status 1 before contacting MiniMax or writing the image.
+The Gemini path receives the full structured JSON.
 
 ## Notes
 

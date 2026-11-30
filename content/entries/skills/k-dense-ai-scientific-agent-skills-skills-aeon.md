@@ -19,7 +19,7 @@ status: active
 quality_percentile: 68
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: K-Dense-AI/scientific-agent-skills
@@ -27,17 +27,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 58168
-  last_commit: 2026-11-23T09:18:27Z
-  stars_delta_7d: 784
+  stars: 59008
+  last_commit: 2026-11-30T09:18:39Z
+  stars_delta_7d: 840
   stars_growth_pct: 1.4
-  trending_score: 794.71
+  trending_score: 852.13
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 56183
     - 56545
     - 57384
     - 58168
+    - 59008
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: K-Dense-AI/scientific-agent-skills
   path: skills/aeon/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:33:06.307Z
+  fetched_at: 2026-11-30T11:21:35.314Z
   truncated: false
 type: agent_skill
 skill:

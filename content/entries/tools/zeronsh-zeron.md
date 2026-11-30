@@ -17,26 +17,26 @@ status: active
 quality_percentile: 50
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: zeronsh/zeron
   official_vendor: false
   license: MIT
 signals:
-  stars: 3736
-  last_commit: 2026-11-23T08:00:24Z
-  stars_delta_7d: 47
-  stars_growth_pct: 1.3
-  trending_score: 47.6
-  rank_current: 82
-  rank_delta: -50
+  stars: 3793
+  last_commit: 2026-11-29T17:51:44Z
+  stars_delta_7d: 57
+  stars_growth_pct: 1.5
+  trending_score: 57.87
+  rank_current: 74
+  rank_delta: 8
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3454
     - 3482
     - 3689
     - 3736
+    - 3793
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: zeronsh/zeron
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:33:54.850Z
+  fetched_at: 2026-11-30T11:22:04.871Z
   truncated: false
 type: agent_tool
 tool:

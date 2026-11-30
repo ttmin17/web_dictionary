@@ -15,27 +15,28 @@ tags:
   - algorithmic-trading
   - bloomberg-terminal
 status: active
-quality_percentile: 78
+quality_percentile: 73
 selection_reason: quality_percentile
 first_seen: 2026-11-16
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: Fincept-Corporation/FinceptTerminal
   official_vendor: false
   license: AGPL-3.0
 signals:
-  stars: 34110
+  stars: 34376
   last_commit: 2026-11-19T10:39:29Z
-  stars_delta_7d: 236
-  stars_growth_pct: 0.7
-  trending_score: 237.64
-  rank_current: 25
-  rank_delta: null
+  stars_delta_7d: 266
+  stars_growth_pct: 0.8
+  trending_score: 268.07
+  rank_current: 23
+  rank_delta: 2
   velocity_source: snapshot_delta
   sparkline_4w:
     - 33874
     - 34110
+    - 34376
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +45,7 @@ readme_source:
   repo: Fincept-Corporation/FinceptTerminal
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:33:39.989Z
+  fetched_at: 2026-11-30T11:21:53.279Z
   truncated: false
 type: agent_tool
 tool:

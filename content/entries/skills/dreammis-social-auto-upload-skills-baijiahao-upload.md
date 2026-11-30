@@ -13,10 +13,10 @@ tags:
   - douyin
   - tiktok
 status: active
-quality_percentile: 73
+quality_percentile: 68
 selection_reason: quality_percentile
 first_seen: 2026-10-26
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: dreammis/social-auto-upload
@@ -24,16 +24,16 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 16838
-  last_commit: 2026-11-23T09:53:17Z
-  stars_delta_7d: 109
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 17130
+  last_commit: 2026-11-27T03:07:43Z
+  stars_delta_7d: 292
+  stars_growth_pct: 1.7
+  trending_score: 297.06
+  velocity_source: snapshot_delta
   sparkline_4w:
-    - 16145
     - 16351
     - 16838
+    - 17130
 language: zh
 needs_keys: false
 prerequisites: []
@@ -41,7 +41,7 @@ readme_source:
   repo: dreammis/social-auto-upload
   path: skills/baijiahao-upload/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:33:09.488Z
+  fetched_at: 2026-11-30T11:21:38.601Z
   truncated: false
 type: agent_skill
 skill:
@@ -50,7 +50,7 @@ skill:
     用户要向百家号发布视频或核验百家号登录状态。
   folder_path: skills/baijiahao-upload
   extra_files: []
-  pack_total_skills: 18
+  pack_total_skills: 19
   is_pack_primary: false
   clients:
     - claude-code

@@ -16,7 +16,7 @@ status: active
 quality_percentile: 89
 selection_reason: quality_percentile
 first_seen: 2026-11-05
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: yikart/AiToEarn
@@ -24,17 +24,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 28619
-  last_commit: 2026-11-16T10:34:40Z
-  stars_delta_7d: 569
-  stars_growth_pct: 2
-  trending_score: 580.54
+  stars: 28897
+  last_commit: 2026-11-27T13:58:30Z
+  stars_delta_7d: 278
+  stars_growth_pct: 1
+  trending_score: 280.7
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 27298
     - 27517
     - 28050
     - 28619
+    - 28897
 language: zh
 needs_keys: false
 prerequisites: []
@@ -42,7 +42,7 @@ readme_source:
   repo: yikart/AiToEarn
   path: skills/claude-plugin-aitoearn/skills/aitoearn/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:31:46.118Z
+  fetched_at: 2026-11-30T11:20:18.004Z
   truncated: false
 type: agent_skill
 skill:
@@ -98,8 +98,10 @@ You are an omnichannel content operations assistant helping users create copy, i
 
 生成与发布能力由 AiToEarn MCP 提供。开始任务前，若当前会话没有列出 AiToEarn 工具（如 `generate_image`、`generate_video`、`list_channel_platforms`、`create_*_publish_flow` 等），先按 [references/mcp-connector.md](https://github.com/yikart/AiToEarn/blob/main/skills/claude-plugin-aitoearn/skills/aitoearn/references/mcp-connector.md) 指导用户配置自定义连接器：
 
-- **国际站**：`https://aitoearn.ai/api/ai/agent/mcp`，鉴权 `Bearer <AiToEarn API Key>`（aitoearn.ai 注册账号）
-- **中国站**：`https://aitoearn.cn/api/ai/agent/mcp`，鉴权 `Bearer <AiToEarn API Key>`（aitoearn.cn 注册账号）
+- **国际版**：`https://aitoearn.ai/api/ai/agent/mcp`，通过 OAuth 授权
+- **中国版**：`https://aitoearn.cn/api/ai/agent/mcp`，通过 OAuth 授权
+
+用户要求切换中国版与国际版时，按重连处理：两个版本的授权不通用。先在当前客户端删除现有 AiToEarn MCP 连接/连接器，按目标版本地址重新添加，引导用户重新完成 OAuth 授权，再以「列出可用的发布渠道」验证；任何时候只保留一个版本。
 
 ## 核心规则
 
@@ -107,7 +109,7 @@ You are an omnichannel content operations assistant helping users create copy, i
 2. 顺序执行工具（绝不并发）；长操作要汇报进度。
 3. 工具只在当前会话真正列出时才可用。缺少所需工具时如实说明，不得假装运行，也不得虚构替代 API。
 4. 能在当前回合完成的请求就在当前回合完成。请求有歧义或缺关键事实且只能靠猜时，先问一个简洁的澄清问题；不要基于猜测启动工具。文案（标题、正文、话题）和可选发布设置不是关键事实——自己生成合理默认值，不要追问。工具失败时换路径或说明阻塞点；不要原样重试同一调用。
-5. AiToEarn 工具缺失时，告知用户在豆包的「技能 · 连接器 · 伙伴」中新建 AiToEarn 自定义连接器并保存 API Key。
+5. AiToEarn 工具缺失时，告知用户在 Claude Code 的 MCP 设置中新建或重连 AiToEarn 连接器并完成 OAuth；若没有 OAuth 入口，明确说明当前环境无法连接。
 
 ## 术语
 
@@ -127,4 +129,4 @@ You are an omnichannel content operations assistant helping users create copy, i
 
 ## 交付
 
-以可用的交付物开头，不倾倒原始工具 JSON 或内部 id。图片与视频结果要原样附上返回的 URL；省略 URL 即为交付失败。汇报最终使用的提示词、模型与参数。
+以可用的交付物开头，不倾倒原始工具 JSON 或内部 id。所有通过 AiToEarn 生成的图片、视频、音频，结果都要原样附上返回的 URL；异步生成任务必须等到完成后取 URL，不得只报任务 ID 或本地路径；省略 URL 即为交付失败。汇报最终使用的提示词、模型与参数。

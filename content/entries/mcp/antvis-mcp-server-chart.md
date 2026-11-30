@@ -13,30 +13,30 @@ tags:
   - llm
   - skills
   - visualization
-status: active
-quality_percentile: 22
+status: slowing
+quality_percentile: 21
 selection_reason: quality_percentile
 first_seen: 2025-04-25T09:10:06
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: antvis/mcp-server-chart
   official_vendor: false
   license: MIT
 signals:
-  stars: 4422
+  stars: 4423
   last_commit: 2026-08-27T01:50:14Z
-  stars_delta_7d: 4
-  stars_growth_pct: 0.1
-  trending_score: 4
-  rank_current: 104
-  rank_delta: 7
+  stars_delta_7d: 1
+  stars_growth_pct: 0
+  trending_score: 1
+  rank_current: 108
+  rank_delta: -4
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 4414
     - 4416
     - 4418
     - 4422
+    - 4423
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: antvis/mcp-server-chart
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:31:55.050Z
+  fetched_at: 2026-11-30T11:20:28.662Z
   truncated: false
 type: mcp_server
 launch:

@@ -19,7 +19,7 @@ status: active
 quality_percentile: 70
 selection_reason: quality_percentile
 first_seen: 2025-08-31T20:50:03
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: thedotmack/claude-mem
@@ -27,19 +27,19 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 119184
-  last_commit: 2026-11-23T05:09:45Z
-  stars_delta_7d: 1688
-  stars_growth_pct: 1.4
-  trending_score: 1712.25
+  stars: 120752
+  last_commit: 2026-11-30T00:44:01Z
+  stars_delta_7d: 1568
+  stars_growth_pct: 1.3
+  trending_score: 1588.63
   rank_current: 24
-  rank_delta: -8
+  rank_delta: 0
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 113294
     - 115108
     - 117496
     - 119184
+    - 120752
 language: en
 needs_keys: false
 prerequisites: []
@@ -47,7 +47,7 @@ readme_source:
   repo: thedotmack/claude-mem
   path: claude-mem-cursor/skills/agent-cost-report/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:32:30.502Z
+  fetched_at: 2026-11-30T11:21:00.672Z
   truncated: false
 type: agent_skill
 skill:

@@ -14,10 +14,10 @@ tags:
   - claude
   - claude-code
 status: active
-quality_percentile: 69
+quality_percentile: 62
 selection_reason: quality_percentile
 first_seen: 2026-04-06T07:37:02
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: KKKKhazix/khazix-skills
@@ -25,19 +25,19 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 22471
+  stars: 22700
   last_commit: 2026-11-18T12:51:25Z
-  stars_delta_7d: 177
-  stars_growth_pct: 0.8
-  trending_score: 178.41
-  rank_current: 67
-  rank_delta: -3
+  stars_delta_7d: 229
+  stars_growth_pct: 1
+  trending_score: 231.33
+  rank_current: 65
+  rank_delta: 2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 21991
     - 22096
     - 22294
     - 22471
+    - 22700
 language: zh
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: KKKKhazix/khazix-skills
   path: aihot/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:32:46.811Z
+  fetched_at: 2026-11-30T11:21:17.241Z
   truncated: false
 type: agent_skill
 skill:

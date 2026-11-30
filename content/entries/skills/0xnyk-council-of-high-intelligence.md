@@ -14,10 +14,10 @@ tags:
   - codex
   - decision-making
 status: active
-quality_percentile: 56
+quality_percentile: 57
 selection_reason: quality_percentile
 first_seen: 2026-03-02T08:47:09
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: 0xNyk/council-of-high-intelligence
@@ -25,18 +25,16 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 4853
-  last_commit: 2026-11-16T05:21:37Z
-  stars_delta_7d: 32
-  stars_growth_pct: 0.7
-  trending_score: 32.21
-  rank_current: 112
-  rank_delta: null
-  velocity_source: snapshot_delta
+  stars: 4933
+  last_commit: 2026-11-30T05:23:37Z
+  stars_delta_7d: 126
+  stars_growth_pct: 0
+  trending_score: 0
+  velocity_source: age_velocity
   sparkline_4w:
-    - 4708
     - 4821
     - 4853
+    - 4933
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +42,7 @@ readme_source:
   repo: 0xNyk/council-of-high-intelligence
   path: SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:16:12.391Z
+  fetched_at: 2026-11-30T11:21:30.876Z
   truncated: false
 type: agent_skill
 skill:

@@ -16,7 +16,7 @@ status: active
 quality_percentile: 61
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: mvschwarz/openrig
@@ -24,17 +24,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 8953
-  last_commit: 2026-11-23T09:59:08Z
-  stars_delta_7d: 86
-  stars_growth_pct: 1
-  trending_score: 86.83
+  stars: 9014
+  last_commit: 2026-11-30T11:15:11Z
+  stars_delta_7d: 61
+  stars_growth_pct: 0.7
+  trending_score: 61.42
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 8648
     - 8774
     - 8867
     - 8953
+    - 9014
 language: en
 needs_keys: false
 prerequisites: []
@@ -42,7 +42,7 @@ readme_source:
   repo: mvschwarz/openrig
   path: packages/daemon/assets/plugins/openrig-core/skills/openrig-user/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:33:11.053Z
+  fetched_at: 2026-11-30T11:21:43.797Z
   truncated: true
 type: agent_skill
 skill:
@@ -84,6 +84,14 @@ constraint-induced circumvention: under goal pressure, agents build shadow trans
 credentials, and weaker proof instead of the direct authorized path. Keep only explicitly stated
 external or irreversible boundaries — public push / PR / publish, and destruction of canonical data.
 
+## Running `rig` in Claude Code's Bash tool
+
+Run one plain `rig` command per Bash tool call, without shell variable assignments, command
+substitutions (`$(...)`) or loops. Put queue-row text in a file and pass `--body-file` with its
+literal absolute path. A compound command can stop at a permission prompt even when `Bash(rig:*)`
+is allowed, with nobody at the seat to answer. Prepare the file in a separate tool call, then run
+the `rig` command by itself. The send and queue examples below show this shape.
+
 ## Coordination primitives — when to use which
 
 Three coordination surfaces, used together for forward-momentum work. Internalize this
@@ -94,7 +102,9 @@ on first read — it shapes every turn you take in a rig.
 Use when you need to ask a quick question or give a teammate context that does not
 carry handoff semantics. **NOT for durable work.** NOT for state that must survive
 across turns. The message lands in the target's pane; there is no durable queue
-record. The CLI prints `Sent to ...` (and `Verified: yes/no` with `--verify`); read
+record. The CLI prints `Sent to ...`, or `Typed into <seat>, unconfirmed: …` when it can't confirm a
+Claude Code seat took it (and `Verified: yes/no` with `--verify`). For an unconfirmed one, look with
+`rig capture <seat>` before any resend (below); otherwise read
 the receipt and move on.
 
 Example:
@@ -937,18 +947,30 @@ queue-side surface, not `rig send`.
 
 `--verify` delivery outcomes (v0.3.3+):
 - `delivered` — text + Enter both succeeded and capture re-confirmed the body landed.
-- `rendered-unconfirmed` — text + Enter both succeeded but capture could not re-confirm the body (TUI redraw race or scroll). The message landed; the post-send re-check could not prove it. Treat as landed-but-unconfirmable, NOT failure.
+- `rendered-unconfirmed` — text + Enter both succeeded but capture could not re-confirm the body (TUI redraw race or scroll). The message landed; the post-send re-check could not prove it. Treat as landed-but-unconfirmable, NOT failure. A Claude seat's send whose result says `submission: "unconfirmed"` (printed as `Typed into …, unconfirmed`) may not have landed: it can still be in the input box, or lost. Look with `rig capture` before any resend.
 - `failed` — the send transport itself failed.
 
 The legacy `Verified: yes/no` line is preserved verbatim (parser/test
 compatibility). A new `Delivery: <outcome>` line carries the named outcome
 above.
 
+A typed message to a Claude Code seat, with or without `--verify`, is also confirmed on Claude's
+own report that it took the prompt (#14). The JSON result's `submission` says `reported` (with
+`verified: true`, except under `transport.verify_input_box` with `--verify`, whose own rule
+decides) or `unconfirmed` (the reason is in `warning`). An unconfirmed plain send reads `outcome: "rendered-unconfirmed"`. So does a `--verify` send, unless its own check verified that the text left the input box; then it reads `delivered`. If the first Enter never reached Claude, OpenRig pressed Enter again on
+its own message, at most twice, and the warning says so. An unconfirmed send, with or without `--verify`, prints
+`Typed into <seat>, unconfirmed: OpenRig couldn't confirm the agent took it.` instead of
+`Sent to <seat>`. A plain one still exits 0. The message may be there, so look with `rig capture` before
+any resend. `ownPasteSubmitted: true` means OpenRig first submitted its own earlier message that
+was still in that seat's input box. A seat whose hooks don't report has no `submission` field,
+unless OpenRig's own text was still in its input box after the retries (then `unconfirmed`).
+
 Observed operator nuance for `--verify`:
 - `Sent to ...` + `Verified: yes` (`Delivery: delivered`) = strong positive delivery evidence.
 - `Sent to ...` + `Verified: no` + `Delivery: rendered-unconfirmed` = the message landed; capture could not re-prove it. Don't blind-retry — check reply / `rig capture` / transcript before sending again.
 - `Sent to ...` + `Verified: no` + `Delivery: failed` = send-transport failure.
-- no `Sent to ...` line or a hard error = send failure.
+- `Typed into ..., unconfirmed` = a Claude seat may not have taken it. It can be in the input box, taken without a report, or lost. Check with `rig capture <session>` before any resend.
+- no `Sent to ...` or `Typed into ...` line, or a hard error = send failure.
 
 When you get `Verified: no`, do not immediately retry blindly. First check one of:
 - a direct reply from the target
@@ -1062,28 +1084,10 @@ rig auth list --runtime codex            # saved profiles
 rig auth save <profile> --runtime codex  # snapshot the auth FILE (mode-guarded), never echoes contents
 rig auth switch <profile> --runtime codex
 rig auth validate <profile> --runtime codex
+rig auth sign-out --runtime codex [--profile <p>] [--codex-home <home>]  # remove that login's matching auth.json and auth-profiles/*.json from one home (not the OS keyring; can end incomplete, exit 1); revokes nothing at OpenAI
 rig auth seats … --runtime codex         # seat -> profile registry (metadata only; NOT proof of a live account)
 ```
 
 **Hard secret boundary:** no token value is ever printed, logged, queued, streamed, or committed; status/validate report presence/mode/login-state only; seat labels are metadata, not live-account proof. MVP is `--runtime codex`; other runtimes use the same surface with a different `--runtime`, never a parallel command.
-
-### Give a seat its own Claude or Codex account
-
-A runtime's login lives in its home: Claude Code's in its config dir (`CLAUDE_CONFIG_DIR`, default `~/.claude`), Codex's
-in `CODEX_HOME` (default `~/.codex`). A seat that names its own home in `env:` runs on that home's login.
-
-1. **Prepare the home once, natively,** in a terminal: `CLAUDE_CONFIG_DIR=/abs/path claude`, then `/login`; or
-   `CODEX_HOME=/abs/path codex login`. The person signs in; never copy credential files between homes.
-2. **Name it in the member's `env:`** in `rig.yaml`, not with `rig up --env`, which leaves these two out
-   (`CLAUDE_CONFIG_DIR: /abs/path` or `CODEX_HOME: /abs/path`), or in
-   the rig's `env:` for every seat of that runtime. The member's value wins. It must be an absolute path: any other
-   value is reported and ignored, and the seat keeps the daemon's home.
-3. **It takes effect at the seat's next launch** (a fresh launch, restore or handover); a running seat keeps the home
-   it started with. A conversation saved under the old home doesn't resume from the new one.
-4. **Check it:** `rig seat status <seat>` shows the home and where it came from, and `rig provider status` lists it as
-   the seat's configured account. Both say what's configured, not which login a running session holds.
-
-Seats may share a home. OpenRig writes its own settings (Codex hooks, managed `config.toml` and plugin; Claude's
-first-run trust settings) into the seat's home.
 
 *(README truncated for display. [Read the full README on GitHub](https://github.com/mvschwarz/openrig)).*

@@ -14,26 +14,22 @@ status: active
 quality_percentile: 45
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-09T09:28:46.976Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: promptise-com/Foundry
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 895
-  last_commit: 2026-11-08T10:33:04Z
-  stars_delta_7d: 1
-  stars_growth_pct: 0.1
-  trending_score: 1
-  rank_current: 132
-  rank_delta: 6
-  velocity_source: snapshot_delta
+  stars: 897
+  last_commit: 2026-11-29T14:26:52Z
+  stars_delta_7d: 14
+  stars_growth_pct: 0
+  trending_score: 0
+  velocity_source: age_velocity
   sparkline_4w:
-    - 874
-    - 892
-    - 894
     - 895
+    - 897
 language: en
 needs_keys: false
 prerequisites:
@@ -42,7 +38,7 @@ readme_source:
   repo: promptise-com/Foundry
   path: README.md
   branch: main
-  fetched_at: 2026-11-09T09:28:31.409Z
+  fetched_at: 2026-11-30T11:22:18.081Z
   truncated: false
 type: agent_tool
 tool:

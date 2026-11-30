@@ -18,7 +18,7 @@ status: active
 quality_percentile: 59
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: lofcz/LLMTornado
@@ -27,15 +27,15 @@ source:
   license: MIT
 signals:
   stars: 656
-  last_commit: 2026-11-23T02:13:36Z
-  stars_delta_7d: 2
-  stars_growth_pct: 0.3
-  trending_score: 2.01
+  last_commit: 2026-11-25T02:39:53Z
+  stars_delta_7d: 0
+  stars_growth_pct: 0
+  trending_score: 0
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 651
     - 652
     - 654
+    - 656
     - 656
 language: en
 needs_keys: false
@@ -44,7 +44,7 @@ readme_source:
   repo: lofcz/LLMTornado
   path: src/LlmTornado.Demo/Static/Files/Skills/llmtornado-tutorial-generator/SKILL.md
   branch: master
-  fetched_at: 2026-11-23T10:34:44.039Z
+  fetched_at: 2026-11-30T11:22:30.800Z
   truncated: false
 type: agent_skill
 skill:

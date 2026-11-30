@@ -15,29 +15,29 @@ tags:
   - alert-triage
   - blue-team
 status: active
-quality_percentile: 88
+quality_percentile: 87
 selection_reason: quality_percentile
 first_seen: 2026-05-02T03:30:19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: beenuar/AiSOC
   official_vendor: false
-  license: MIT
+  license: AGPL-3.0
 signals:
-  stars: 7481
-  last_commit: 2026-11-23T08:21:03Z
-  stars_delta_7d: 0
-  stars_growth_pct: 0
-  trending_score: 0
-  rank_current: 138
-  rank_delta: -126
+  stars: 8587
+  last_commit: 2026-11-30T08:49:35Z
+  stars_delta_7d: 1106
+  stars_growth_pct: 14.8
+  trending_score: 1269.51
+  rank_current: 10
+  rank_delta: 128
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 7350
     - 6844
     - 7901
     - 7481
+    - 8587
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: beenuar/AiSOC
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:32:05.912Z
+  fetched_at: 2026-11-30T11:20:35.796Z
   truncated: false
 type: agent_tool
 tool:
@@ -65,7 +65,7 @@ tool:
 
 **An open-source, self-hostable AI Security Operations Center.** It ingests your security telemetry, detects and correlates threats, investigates them with AI agents whose reasoning is fully auditable, and proposes responses a human approves.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-22c55e.svg?style=flat-square)](https://opensource.org/licenses/MIT) [![Version](https://img.shields.io/badge/version-23.6.1-f59e0b?style=flat-square)](https://raw.githubusercontent.com/beenuar/AiSOC/main/CHANGELOG.md) [![CI](https://img.shields.io/github/actions/workflow/status/beenuar/AiSOC/ci.yml?branch=main&label=CI&style=flat-square)](https://github.com/beenuar/AiSOC/actions/workflows/ci.yml)
+[![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-22c55e.svg?style=flat-square)](https://raw.githubusercontent.com/beenuar/AiSOC/main/LICENSE) [![Version](https://img.shields.io/badge/version-24.0.0-f59e0b?style=flat-square)](https://raw.githubusercontent.com/beenuar/AiSOC/main/CHANGELOG.md) [![CI](https://img.shields.io/github/actions/workflow/status/beenuar/AiSOC/ci.yml?branch=main&label=CI&style=flat-square)](https://github.com/beenuar/AiSOC/actions/workflows/ci.yml)
 [![CodeQL](https://img.shields.io/github/actions/workflow/status/beenuar/AiSOC/codeql.yml?branch=main&label=CodeQL&style=flat-square)](https://github.com/beenuar/AiSOC/actions/workflows/codeql.yml) [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/beenuar/AiSOC/badge)](https://securityscorecards.dev/viewer/?uri=github.com/beenuar/AiSOC) [![Technical Guide](https://img.shields.io/badge/Technical%20Guide-28%20page%20PDF-dc2626?style=flat-square)](https://raw.githubusercontent.com/beenuar/AiSOC/main/apps/web/public/papers/aisoc-technical-guide.pdf)
 
 **[Technical Guide (PDF)](https://raw.githubusercontent.com/beenuar/AiSOC/main/apps/web/public/papers/aisoc-technical-guide.pdf)** · [Docs](https://beenuar.github.io/AiSOC/) · [Architecture](https://raw.githubusercontent.com/beenuar/AiSOC/main/docs/architecture/README.md) · [What actually works](https://github.com/beenuar/AiSOC/blob/main/docs/audit/REPOSITORY_REALITY.md) · [Discussions](https://github.com/beenuar/AiSOC/discussions)
@@ -76,10 +76,17 @@ tool:
 
 ## What AiSOC does
 
-Telemetry arrives from your security tools. AiSOC normalizes it, runs the 2966 executable rules of
-its 7408-rule library, groups what fires into incidents, investigates each one with an AI agent whose
-every prompt and tool call is recorded, and proposes an action. New threat intelligence re-sweeps the
-history you already collected, and a human approves before anything reaches a vendor.
+Telemetry arrives from your security tools. AiSOC normalizes it, runs the 3026 executable rules of its 7408-rule library, groups
+what fires into incidents, investigates each one with an AI agent whose every prompt and tool call is recorded, and proposes an
+action. New threat intelligence re-sweeps the history you already collected, and a human approves before anything reaches a
+vendor.
+
+## Star History
+
+<a href="https://www.star-history.com:2096/?repos=beenuar%2FAiSOC&type=date&legend=bottom-right"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=beenuar/AiSOC&type=date&theme=dark&legend=bottom-right" />
+  <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=beenuar/AiSOC&type=date&legend=bottom-right" />
+</picture></a>
 
 ## What it looks like running
 
@@ -109,18 +116,16 @@ The [Technical Guide](https://raw.githubusercontent.com/beenuar/AiSOC/main/apps/
 
 Needs Docker Compose v2 with **8 GB memory and 20 GB free disk in the Docker VM**, plus `python3` (3.9+) and `bash`; `make doctor` checks all of it and [Installation](https://beenuar.github.io/AiSOC/docs/installation#requirements) says what each number was measured against. The first run downloads a ~2 GB model into a volume only `make clean` clears.
 
-`make up` also creates `.env` and generates the **sixteen** secrets in it — the credential vault, the
-session signing key, five service-to-service credentials and four datastore passwords — then creates an
-administrator and prints its password, generated on your machine, shown once and stored nowhere. Lost
-it? `make bootstrap ARGS=--reset-password` mints another.
+`make up` also creates `.env` and generates the **sixteen** secrets in it — the credential vault, the session signing key, five
+service-to-service credentials and four datastore passwords — then creates an administrator and prints its password, generated
+on your machine, shown once and stored nowhere. Lost it? `make bootstrap ARGS=--reset-password` mints another.
 
 **A port already in use does not stop the install.** AiSOC publishes on a free one, names what held the
-old one, and moves the console address with it: 64 seconds to a signed-in console on a bare clone with
-5432 and 11434 both taken.
+old one, and moves the console address with it: 64 seconds to a signed-in console on a bare clone with 5432 and 11434 both
+taken.
 
-Then **prove it works**. `make smoke` posts one real event to the ingest API and follows it through
-Kafka, detection, correlation and Postgres, then reads the alert back out of the public API. Every
-stage reports PASS or FAIL:
+Then **prove it works**. `make smoke` posts one real event to the ingest API and follows it through Kafka, detection,
+correlation and Postgres, then reads the alert back out of the public API. Every stage reports PASS or FAIL:
 
 ```
 $ make smoke
@@ -129,11 +134,10 @@ $ make smoke
 PASS: 10/10 stages
 ```
 
-Sign in at the address `make up` printed. A tenant with nothing connected lands on a **setup
-wizard** rather than an all-zero dashboard, and its state is read from your own data so it stays
-right if you connect a source through the API. The spec is
-[`docs/openapi.yaml`](https://github.com/beenuar/AiSOC/blob/main/docs/openapi.yaml) — interactive docs are off in this production-class stack.
-Stuck? `make doctor`, which on a host where you have not run `make up` yet says exactly that.
+Sign in at the address `make up` printed. A tenant with nothing connected lands on a **setup wizard** rather than an all-zero
+dashboard, and its state is read from your own data so it stays right if you connect a source through the API. The spec is
+[`docs/openapi.yaml`](https://github.com/beenuar/AiSOC/blob/main/docs/openapi.yaml) — interactive docs are off in this production-class stack. Stuck? `make doctor`, which
+on a host where you have not run `make up` yet says exactly that.
 
 Press **Load sample data** in the wizard. Five scenarios take the same ingest path a real connector uses — not inserted rows — so watching them become alerts means watching the pipeline work. They span low to critical on purpose, because a first run where everything is a crisis teaches you nothing about how triage separates signal from routine. They are attributed to `AiSOC` in the source column, refuse to load into a tenant that already has real alerts, and do **not** mark setup complete. ([what each step proves](https://beenuar.github.io/AiSOC/docs/console/getting-started)) For the larger fixed corpus used by demos and evals, `make demo` loads a **synthetic** dataset — the pipeline shape, never a benchmark, a customer or an incident. Every row is `is_synthetic = true` and labelled in the console.
 
@@ -148,46 +152,47 @@ curl -X POST http://localhost:8081/v1/ingest/batch \
        "title":"Encoded PowerShell from Office","host":"WIN-FIN-01"}]}'
 ```
 
-Or pull, by configuring one of **97 click-and-connect data connectors** in **Settings → Connectors**
-— Splunk, Sentinel, Elastic, CrowdStrike, Okta, AWS and Kubernetes audit among those with
-vendor-specific normalization and setup docs
-([coverage](https://beenuar.github.io/AiSOC/docs/connectors/api-coverage)). Without a vendor profile
-a connector still ingests through a generic mapping that resolves host, user and source IP.
+Or pull, by configuring one of **98 click-and-connect data connectors** in **Settings → Connectors** — Splunk, Sentinel,
+Elastic, CrowdStrike, Okta, AWS and Kubernetes audit among those with vendor-specific normalization and setup docs
+([coverage](https://beenuar.github.io/AiSOC/docs/connectors/api-coverage)). Without a vendor profile a connector still ingests
+through a generic mapping resolving host, user and source IP.
 
-**A real cloud estate does not hand you its logs over a REST call.** Four collectors read the
-surfaces one actually emits to: a CloudTrail organisation trail on **S3 notified over SQS**
-(management events, data events and VPC flow logs), a **GCP Pub/Sub** subscription on a Cloud Logging
-sink, an **Azure Event Hubs** capture, and a **syslog/CEF** listener. Each keeps a resumable cursor
-and a bounded per-poll budget, so a backlog applies backpressure instead of flooding ingest.
+**A real cloud estate does not hand you its logs over a REST call.** Four collectors read the surfaces one
+actually emits to: a CloudTrail organisation trail on **S3 notified over SQS** (management events, data events and VPC flow
+logs), a **GCP Pub/Sub** subscription on a Cloud Logging sink, an **Azure Event Hubs** capture, and
+a **syslog/CEF** listener. Each keeps a resumable cursor and a bounded per-poll budget, so a backlog applies backpressure.
 
-Bringing existing detections? `packages/aisoc-migrate` translates Splunk SPL, Sentinel KQL and
-Elastic EQL and **refuses rather than approximating** what it cannot carry, because an almost-right
-rule is harder to find than a missing one: of the 2,005 Splunk rules bundled here 1,734 translate and
-1,711 of those are partial ([what that means](https://github.com/beenuar/AiSOC/blob/main/apps/docs/docs/migration/from-splunk.md)).
+**Vulnerability intelligence collects itself — no sources to configure.** A CVE names its advisory, patch note and often a
+proof-of-concept repo; those references are the seed and the crawler walks outward, scoring each host by what it yields.
+Extraction is deterministic code, never a model, because an exploit write-up is adversary-authored. Any public host, never
+your own network; off by default ([how](https://beenuar.github.io/AiSOC/docs/integrations/vulnerability-intelligence)).
+
+Bringing existing detections? `packages/aisoc-migrate` translates Splunk SPL, Sentinel KQL and Elastic EQL and **refuses
+rather than approximating** what it cannot carry, because an almost-right rule is harder to find than a missing one: of the
+2,005 Splunk rules bundled here 1,734 translate and 1,711 of those are partial ([what that means](https://github.com/beenuar/AiSOC/blob/main/apps/docs/docs/migration/from-splunk.md)).
 
 ## How it works
 
 Ingest normalizes to a common shape and stamps an **activity projection** on every event — actor, action, resource, location, outcome, with `actor.kind` read from each vendor's own documented field rather than inferred — then Kafka carries it.
-Then fusion runs 2966 executable detection rules, of 7408 on disk, plus 76 sliding-window rules (73 count across events; 3 match an ordered sequence), applies **your tenant's own tuning** on top — the disables, floors and suppressions the console writes, so a rule you turned off actually stops firing — and decides what becomes an alert.
+Then fusion runs 3026 executable detection rules, of 7408 on disk, plus 90 sliding-window rules (75 count across events; 15 match a staged chain — A then B then C by the same entity, in event-time order) and three more counters fusion declares in its own Python, applies **your tenant's own tuning** on top — the disables, floors and suppressions the console writes, so a rule you turned off actually stops firing — and decides what becomes an alert.
 Correlation groups related alerts, an agent investigates and writes its reasoning to the Investigation Ledger, and a playbook may start from the result. Separately, new threat intelligence sweeps the lake for sightings you already collected, and a hypothesis becomes a hunt without anyone writing a query — the model fills a closed schema and every value is bound as a parameter, so it cannot express a query at all.
 
 **A playbook triggered by an alert previews before it acts.** Three switches must agree — the
-deployment, the tenant, the playbook — and every default is off; anything less runs in preview with
-its plan attached to the alert. An approval step is a durable pause: the run suspends to Postgres,
-survives a restart, resumes after the approval, and expires with a recorded outcome rather than
-hanging.
+deployment, the tenant, the playbook — and every default is off; anything less runs in preview with its plan attached to the
+alert. An approval step is a durable pause: the run suspends to Postgres, survives a restart, resumes after the approval, and
+expires with a recorded outcome rather than hanging.
 
 **Executable is earned, not declared.** A rule joins the compiled ruleset only after a vendor-shaped
-event is replayed through the real connector and engine and that rule is *watched to fire* — never
-inferred from a directory or an `enabled:` flag. The proof can fail: `--prove-gate` reverts the
-Windows connector and requires all 1,687 Windows rules to go silent. It means reachable, not that it
-detects an attack. **Two** rules still cannot fire — down from 119, because a rule that could not fire
-stopped being counted as executable — and both are waiting on a behavioural baseline. The ratchet
-only moves down. ([why 1,362 were refused](https://github.com/beenuar/AiSOC/blob/main/docs/detections/sigma-compilation.md))
+event is replayed through the real connector and engine and that rule is *watched to fire* — never inferred from a directory or
+an `enabled:` flag. The proof can fail: `--prove-gate` reverts the Windows connector and requires all 1,687 Windows rules to go
+silent. It means reachable, not that it detects an attack. **Two** rules still cannot fire — down from 119, because a rule that
+could not fire stopped being counted as executable — and both are waiting on a behavioural baseline. The ratchet only moves
+down. ([why 1,362 were refused](https://github.com/beenuar/AiSOC/blob/main/docs/detections/sigma-compilation.md))
 
-**Every answer carries its receipts.** The copilot cites each checkable claim to the ledger entry behind
-it and labels the rest *uncited* rather than dropping them, and any investigation exports as a **signed
-evidence bundle** — byte-identical, prompts as digests, OCSF 1.9.0. ([how](https://github.com/beenuar/AiSOC/blob/main/docs/architecture/evidence-bundles.md))
+**Every answer carries its receipts.** The copilot cites each checkable claim to the ledger entry behind it and labels the rest *uncited*, and any investigation exports as a **signed evidence bundle** — byte-identical, prompts as digests, OCSF 1.9.0. ([how](https://github.com/beenuar/AiSOC/blob/main/docs/architecture/evidence-bundles.md))
+
+**Beyond detection: the whole operating loop (new in v23.7).** Eight capability programs, each gated by tests with recorded negative controls: **your SIEM's own detection content managed from here** (versioned inventory, drift hashes, outcome-attributed rule health with honest denominators, governed tuning) · **a long-term archive tier** (open-format Parquet, rehydration, portability, scoped legal holds) · **phishing operations** (vendor alerts and user reports in one campaign model, strict three-outcome recipient scoping, BEC signals as evidence never verdicts) · **DLP and insider risk** (vendor-neutral findings, an expiring watchlist, governed share-revocation across four estates) · **AI-runtime security** (session sequences, runaway sessions, MCP drift, shadow AI) · **bounded hunting campaigns** (closed-schema plans; the model never writes query text) · **resolution over escalation** (owners, next-action clocks, policy-gated `resolved`) · **a co-managed operating model** (shift handoffs, a narrow-only responsibility matrix, escalation routing).
+Completed actions **undo** through a governed mirror of forward dispatch, and investigation PDFs export from **persisted artifacts**, surviving restarts. Index: [docs/roadmap/capability-program.md](https://github.com/beenuar/AiSOC/blob/main/docs/roadmap/capability-program.md).
 
 **Where state lives.** Twenty service trees (14 Python, 4 Go, 2 TypeScript) behind the Next.js console. Kafka is the
 spine; Postgres holds the alerts, cases and the tamper-evident audit chain; Redis and Qdrant are in CORE too, and
@@ -204,32 +209,27 @@ eleven steps, five diagrams, every box linking to the code — and [mirrors to t
 | **full** | `make up-full` | 22 | ~12 GB | Core plus event lake, entity graph, full-text search, enrichment |
 | **demo** | `make up && make demo` | 16 | ~8 GB | Core plus labelled synthetic data |
 
-CORE is the smallest deployment that takes a real event and produces a real alert, and **it needs no
-credentials to do either.**
+CORE is the smallest deployment that takes a real event and produces a real alert, and **it needs no credentials to do either.**
 
 **The model ships with the gateway.** Ollama runs a pinned ~2 GB `llama3.2:3b-instruct-q4_K_M`
-sized for CPU-only inference, so `make up` produces real triage verdicts with real token counts in
-the Investigation Ledger — not a stub. It is not a frontier model: over 50 alerts it gave triage
-usable output 44 times before the reply was constrained to JSON and 50 after
-([method](https://github.com/beenuar/AiSOC/blob/main/scripts/measure_triage_reliability.py)), and the rail labels which path answered. Run it
-faster with `make up-gpu`, `make up-host-llm`, or your own provider from the console
-([all four](https://github.com/beenuar/AiSOC/blob/main/apps/docs/docs/operations/where-the-model-runs.md)). **No hosted provider has ever been
-exercised here** — there is no funded key, so per-model rows read *not measured* rather than zero.
-([ADR-0006](https://github.com/beenuar/AiSOC/blob/main/docs/decisions/0006-llm-gateway-in-core.md))
+sized for CPU-only inference, so `make up` produces real triage verdicts with real token counts in the Investigation Ledger —
+not a stub. It is not a frontier model: over 50 alerts it gave triage usable output 44 times before the reply was constrained to
+JSON and 50 after ([method](https://github.com/beenuar/AiSOC/blob/main/scripts/measure_triage_reliability.py)), and the rail labels which path answered. Run it faster with
+`make up-gpu`, `make up-host-llm`, or your own provider from the console ([all
+four](https://github.com/beenuar/AiSOC/blob/main/apps/docs/docs/operations/where-the-model-runs.md)). **No hosted provider has ever been exercised here** — there is no
+funded key, so per-model rows read *not measured* rather than zero. ([ADR-0006](https://github.com/beenuar/AiSOC/blob/main/docs/decisions/0006-llm-gateway-in-core.md))
 
-**One real external feed ships too.** `services/threatintel` polls the CISA Known Exploited
-Vulnerabilities catalog — public, no API key — into the console's Threat Intelligence page: the one
-thing in a fresh install that is neither synthetic nor yours.
+**One real external feed ships on by default**: `services/threatintel` polls the public CISA Known Exploited
+Vulnerabilities catalog — the one thing in a fresh install that is neither synthetic nor yours.
 
 ## Evaluation, reflex and replay
 
 The published numbers carry their own provenance. ([methodology](https://beenuar.github.io/AiSOC/docs/benchmark) · [real vs synthetic data](https://github.com/beenuar/AiSOC/blob/main/apps/docs/docs/concepts/real-vs-synthetic.md))
 
-- **Every verdict scorecard names the model that actually served it** — gateway-attested or self-reported, with an explicit provenance status. A run with missing attribution, zero real calls or a deterministic fallback cannot be advertised as a named model's performance, and a measurement that cannot be bound to an attributed call cannot authorize closures.
-- **Denominators are published, and the uncomfortable direction wins.** Full-cohort recall keeps abstentions and failures in the malicious denominator; closure claims ship with their contamination rate; alert reduction has three labelled figures (75.3% legacy grouping, 33.3% production key, 24.5% on a detection-shaped cohort after a missing identifier was fixed to *narrow* the group instead of widening it). Unmeasured reads *not measured*, never `0`.
-- **The reflex path is observable** — nine named stages from queue delay to verification, and a decision contract carrying supporting evidence, contradictory evidence, missing prerequisites and the escalation reason.
-- **Replay is time-frozen; re-hunting is labelled.** Historical replay enforces evidence cutoffs in the retrieval queries (never by prompt), discloses the model-knowledge limit, and cannot execute real actions — the mutation boundary is the write adapter. Applying new intelligence to old telemetry is a distinct, rehearsable mode, and its discoveries are never counted as predictions at the original event time.
-- **Model suitability is per task.** The matrix grades each configured model on the same locked evidence against a deterministic baseline floor (balanced accuracy exactly 0.250); unfunded rows read *not measured*, with one-command reproduction against any local OpenAI-compatible endpoint.
+- **Every verdict scorecard names the model that actually served it** — gateway-attested, with an explicit provenance status; zero real calls or a deterministic fallback can never read as a model's performance.
+- **Denominators are published, and the uncomfortable direction wins** — full-cohort recall keeps abstentions in the malicious denominator; alert reduction ships three labelled figures; unmeasured reads *not measured*, never `0`.
+- **Replay is time-frozen; re-hunting is labelled** — evidence cutoffs enforced in the retrieval queries, the mutation boundary at the write adapter, and new-intel discoveries never counted as predictions at the original event time.
+- **Model suitability is per task** — each configured model graded on locked evidence against a deterministic floor, with one-command reproduction against any local OpenAI-compatible endpoint.
 
 ## AI agents
 
@@ -249,7 +249,7 @@ Agents triage alerts and investigate incidents. What they can and cannot do:
 | Capability | Status | Tested | Production ready |
 |---|---|---|---|
 | Ingest → detect → correlate → alert | Stable | E2E + unit | Yes |
-| Detection engine (2966 executable rules) of 7408 | Stable | Replay proof | Yes |
+| Detection engine (3026 executable rules) of 7408 | Stable | Replay proof | Yes |
 | Alert correlation into incidents | Stable | Unit | Yes |
 | REST API + web console | Stable | Unit + integration | Yes |
 | AI triage + Investigation Ledger | Stable | Live Postgres ledger + a PR-gated local-model agent run. No hosted provider has been exercised | Yes, copilot mode |
@@ -269,7 +269,7 @@ Agents triage alerts and investigate incidents. What they can and cannot do:
 
 ## What AiSOC is not
 
-- **Not a drop-in SIEM replacement.** It correlates and investigates; it does not replace long-term log retention and compliance search.
+- **Not a drop-in SIEM replacement.** It correlates and investigates. The event lake holds up to 400 days hot, and an opt-in archive tier exports closed months to your own S3-compatible bucket as signed, verified Parquet — rehydratable for investigation, exportable for portability (readable with any Parquet reader; the gate proves it with DuckDB). Compliance search over decades of archives remains SIEM territory.
 - **Not able to see telemetry you have not connected.** There is no discovery.
 - **Not autonomous by default.** Response requires explicit policy authorization and a human approver.
 - **Demo and sample incidents are not real incidents**, and benchmark numbers are substrate self-consistency measures, not live agent accuracy — labelled as such wherever published.
@@ -285,9 +285,8 @@ Secrets are generated per deployment and never committed; connector credentials 
 
 SAML and OIDC sign-in with per-connection tenant and group mapping, SCIM provisioning, and console
 **MFA** — TOTP with recovery codes, enforceable per tenant. Attribute conditions, time-boxed
-elevation and workload identities run inside the one permission path, where a condition can only
-narrow a permission and never grant one. ([SSO](https://github.com/beenuar/AiSOC/blob/main/apps/docs/docs/operations/enterprise-sso.md) ·
-[access governance](https://github.com/beenuar/AiSOC/blob/main/docs/security/access-governance.md))
+elevation and workload identities run inside the one permission path, where a condition can only narrow a permission and never
+grant one. ([SSO](https://github.com/beenuar/AiSOC/blob/main/apps/docs/docs/operations/enterprise-sso.md) · [access governance](https://github.com/beenuar/AiSOC/blob/main/docs/security/access-governance.md))
 
 **A service with no credential refuses to serve rather than serving unauthenticated.** The [changelog](https://github.com/beenuar/AiSOC/blob/main/CHANGELOG.md) records each fix; report via [SECURITY.md](https://github.com/beenuar/AiSOC/blob/main/SECURITY.md).
 
@@ -303,6 +302,6 @@ Guides: [add a connector](https://beenuar.github.io/AiSOC/docs/plugins/hello-plu
 
 ## Funding · Roadmap · Contributing · License
 
-Development is funded and supported by **[Cyble](https://cyble.com)**, who pay for the engineering time behind AiSOC and release it under the MIT licence rather than keeping it. That buys no special treatment here — no Cyble-only features, no gated modules, no telemetry. ([full credits](https://github.com/beenuar/AiSOC/blob/main/.github/CREDITS.md))
+Development is funded and supported by **[Cyble](https://cyble.com)**, who pay for the engineering time behind AiSOC and release it under the AGPL-3.0 licence rather than keeping it. That buys no special treatment here — no Cyble-only features, no gated modules, no telemetry. ([full credits](https://github.com/beenuar/AiSOC/blob/main/.github/CREDITS.md))
 
-[ROADMAP.md](https://github.com/beenuar/AiSOC/blob/main/ROADMAP.md) · [CONTRIBUTING.md](https://github.com/beenuar/AiSOC/blob/main/CONTRIBUTING.md) · [SECURITY.md](https://github.com/beenuar/AiSOC/blob/main/SECURITY.md) · MIT
+[ROADMAP.md](https://github.com/beenuar/AiSOC/blob/main/ROADMAP.md) · [CONTRIBUTING.md](https://github.com/beenuar/AiSOC/blob/main/CONTRIBUTING.md) · [SECURITY.md](https://github.com/beenuar/AiSOC/blob/main/SECURITY.md) · AGPL-3.0

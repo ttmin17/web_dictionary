@@ -15,10 +15,10 @@ tags:
   - application-security
   - bug-bounty
 status: active
-quality_percentile: 74
+quality_percentile: 75
 selection_reason: quality_percentile
 first_seen: 2026-11-23
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: elementalsouls/Claude-BugHunter
@@ -26,14 +26,15 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 18688
-  last_commit: 2026-11-23T10:16:45Z
-  stars_delta_7d: 648
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 29309
+  last_commit: 2026-11-30T04:30:51Z
+  stars_delta_7d: 10621
+  stars_growth_pct: 56.8
+  trending_score: 16657.26
+  velocity_source: snapshot_delta
   sparkline_4w:
     - 18688
+    - 29309
 language: en
 needs_keys: false
 prerequisites: []
@@ -41,7 +42,7 @@ readme_source:
   repo: elementalsouls/Claude-BugHunter
   path: skills/evidence-hygiene/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:32:51.462Z
+  fetched_at: 2026-11-30T11:21:16.134Z
   truncated: false
 type: agent_skill
 skill:
@@ -261,6 +262,31 @@ If the HAR captured cross-account data (e.g., during an IDOR demo), additionally
 ```
 
 Customize the gsub patterns to your specific captured data.
+
+---
+
+### 4.5 PCAP / PCAPNG Sanitization
+
+Packet captures are the leakiest artifact you can attach. A HAR only contains HTTP you chose to export — a PCAP contains everything your interface saw during the capture window.
+
+What leaks in a PCAP:
+- Session cookies and Authorization headers in any plaintext HTTP request
+- Internal and unrelated hostnames in DNS queries
+- Other-user PII in plaintext protocol payloads
+- Your own unrelated background traffic captured in the same window
+- TLS metadata — SNI hostnames and certificate details, even when payloads are encrypted
+
+Sanitize before attaching:
+1. Filter to the relevant conversation only — in Wireshark, apply a display filter for the target host and the PoC flow, then use File → Export Specified Packets. Never attach the raw capture.
+2. A display filter does not remove anything from the saved file. Removed packets must be gone from the file itself, not just hidden from view.
+3. If the kept flow carries your session cookie or token and it is not needed to prove the bug, redact it and offer the unredacted capture privately — the same discipline as the HAR workflow above.
+4. Trim the capture to the PoC window. Long captures invite unrelated traffic.
+
+Verify before attaching:
+- List every host the capture talked to — anything unrelated must be gone.
+- Search the kept packets for the first 6 characters of your own cookie value — it must not appear.
+
+If a screenshot of the Wireshark follow-stream (redacted the same way as in §5) proves the point, prefer the screenshot. Attach a sanitized PCAP only when the triager needs timing or packet-order evidence, for example in race-condition findings.
 
 ---
 

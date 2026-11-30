@@ -14,26 +14,26 @@ status: active
 quality_percentile: 86
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: ThinkInAIXYZ/deepchat
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 6410
-  last_commit: 2026-11-23T10:01:27Z
-  stars_delta_7d: 13
-  stars_growth_pct: 0.2
-  trending_score: 13.03
-  rank_current: 109
-  rank_delta: 9
+  stars: 6415
+  last_commit: 2026-11-30T09:34:46Z
+  stars_delta_7d: 5
+  stars_growth_pct: 0.1
+  trending_score: 5
+  rank_current: 130
+  rank_delta: -21
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 6385
     - 6387
     - 6397
     - 6410
+    - 6415
 language: en
 needs_keys: false
 prerequisites:
@@ -42,7 +42,7 @@ readme_source:
   repo: ThinkInAIXYZ/deepchat
   path: README.md
   branch: dev
-  fetched_at: 2026-11-23T10:33:11.716Z
+  fetched_at: 2026-11-30T11:21:44.342Z
   truncated: false
 type: agent_tool
 tool:
@@ -158,6 +158,8 @@ Download the latest version for your system from the [GitHub Releases](https://g
 - Windows: `.exe` installation file
 - macOS: `.dmg` installation file
 - Linux: `.AppImage` or `.deb` installation file
+
+On Linux, bundled Light OCR on amd64 and arm64 requires glibc 2.38 and libstdc++ with `GLIBCXX_3.4.32`. S3-compatible cloud backup on amd64 also requires glibc 2.38.
 
 **Option 2: Official Website**
 
@@ -542,6 +544,43 @@ Common commands include `/start`, `/help`, `/pair`, `/new`, `/sessions`, `/use`,
     <td>
       <img src="https://raw.githubusercontent.com/ThinkInAIXYZ/deepchat/dev/src/renderer/src/assets/llm-icons/aigrow.svg" width="50" height="50" alt="AIGROW Icon"><br/>
       <a href="https://aigrow.gg/ai-api">AIGROW</a>
+    </td>
+  </tr>
+  <tr align="center">
+    <td>
+      <img src="https://raw.githubusercontent.com/ThinkInAIXYZ/deepchat/dev/src/renderer/src/assets/llm-icons/onomeo.svg" width="50" height="50" alt="onomeo Icon"><br/>
+      <a href="https://onomeo.com/?utm_source=deepchat">onomeo</a>
+    </td>
+  </tr>
+  <tr align="center">
+    <td>
+      <img src="https://raw.githubusercontent.com/ThinkInAIXYZ/deepchat/dev/src/renderer/src/assets/llm-icons/teamorouter.svg" width="50" height="50" alt="TeamoRouter Icon"><br/>
+      <a href="https://teamorouter.com/?utm_source=deepchat">TeamoRouter</a>
+    </td>
+    <td>
+      <img src="https://raw.githubusercontent.com/ThinkInAIXYZ/deepchat/dev/src/renderer/src/assets/llm-icons/straitly.svg" width="50" height="50" alt="Straitly Icon"><br/>
+      <a href="https://straitly.ai/">Straitly</a>
+    </td>
+  </tr>
+  <tr align="center">
+    <td>
+      <img src="https://raw.githubusercontent.com/ThinkInAIXYZ/deepchat/dev/src/renderer/src/assets/llm-icons/rapid-mlx.svg" width="50" height="50" alt="Rapid-MLX Icon"><br/>
+      <a href="https://rapidmlx.com">Rapid-MLX</a>
+    </td>
+  </tr>
+
+  <tr align="center">
+    <td>
+      <img src="https://raw.githubusercontent.com/ThinkInAIXYZ/deepchat/dev/src/renderer/src/assets/llm-icons/llmtr.svg" width="50" height="50" alt="LLMTR Icon"><br/>
+      <a href="https://llmtr.com/?utm_source=deepchat">LLMTR</a>
+    </td>
+    <td>
+      <img src="https://raw.githubusercontent.com/ThinkInAIXYZ/deepchat/dev/src/renderer/src/assets/llm-icons/jembatanai.svg" width="50" height="50" alt="JembatanAI Icon"><br/>
+      <a href="https://jembatanai.com/en/">JembatanAI</a>
+    </td>
+    <td>
+      <img src="https://raw.githubusercontent.com/ThinkInAIXYZ/deepchat/dev/src/renderer/src/assets/llm-icons/synap.svg" width="50" height="50" alt="Synap Icon"><br/>
+      <a href="https://synap402.com/">Synap</a>
     </td>
   </tr>
 

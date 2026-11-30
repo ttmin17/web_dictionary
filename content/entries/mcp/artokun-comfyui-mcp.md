@@ -15,29 +15,29 @@ tags:
   - claude-code
   - claude-plugin
 status: active
-quality_percentile: 64
+quality_percentile: 63
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: artokun/comfyui-mcp
   official_vendor: false
   license: MIT
 signals:
-  stars: 950
+  stars: 968
   last_commit: 2026-11-23T09:28:56Z
-  stars_delta_7d: 21
-  stars_growth_pct: 2.3
-  trending_score: 21.47
-  rank_current: 64
-  rank_delta: -4
+  stars_delta_7d: 18
+  stars_growth_pct: 1.9
+  trending_score: 18.34
+  rank_current: 72
+  rank_delta: -8
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 893
     - 903
     - 929
     - 950
+    - 968
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: artokun/comfyui-mcp
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:32:21.427Z
+  fetched_at: 2026-11-30T11:20:51.432Z
   truncated: false
 type: mcp_server
 launch:

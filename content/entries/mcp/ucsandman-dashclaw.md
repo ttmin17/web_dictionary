@@ -14,10 +14,10 @@ tags:
   - agent-runtime
   - ai-agents
 status: active
-quality_percentile: 44
+quality_percentile: 40
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: ucsandman/DashClaw
@@ -25,16 +25,16 @@ source:
   license: MIT
 signals:
   stars: 318
-  last_commit: 2026-11-21T01:53:05Z
+  last_commit: 2026-11-28T01:53:10Z
   stars_delta_7d: 0
   stars_growth_pct: 0
   trending_score: 0
-  rank_current: 117
-  rank_delta: -8
+  rank_current: 119
+  rank_delta: -2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 314
     - 316
+    - 318
     - 318
     - 318
 language: en
@@ -45,7 +45,7 @@ readme_source:
   repo: ucsandman/DashClaw
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:34:38.953Z
+  fetched_at: 2026-11-30T11:22:27.552Z
   truncated: false
 type: mcp_server
 launch:
@@ -366,7 +366,7 @@ Approved actions carry a terminal outcome separate from their lifecycle status. 
 
 | Surface | What it is | Setup |
 |---|---|---|
-| Dashboard (`/approvals`) | The primary inbox: what your agent tried, what waits on you, and per item — allow, deny, or stop being asked about that exact target — each led by a plain-English sentence for what the command does. | None |
+| Dashboard (`/approvals`) | The primary inbox: what your agent tried, what waits on you, and per item — allow, deny (with an optional note the agent reads), or stop being asked about that exact target — each led by a plain-English sentence for what the command does. | None |
 | CLI (`@dashclaw/cli`) | Terminal inbox: `dashclaw approvals`, `dashclaw approve <id>`. | `npm i -g @dashclaw/cli` |
 | Mobile PWA (`/approve`) | Phone-first allow/deny with risk score and policy. Add to home screen. | None |
 | Telegram | Inline Approve/Reject in an admin chat. | `dashclaw install telegram` ([guide](https://github.com/ucsandman/DashClaw/blob/main/docs/telegram-setup.md)) |

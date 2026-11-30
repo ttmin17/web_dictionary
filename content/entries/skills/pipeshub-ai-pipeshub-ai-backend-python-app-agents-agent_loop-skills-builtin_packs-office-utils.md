@@ -15,10 +15,10 @@ tags:
   - claude-code
   - context-engineering
 status: active
-quality_percentile: 92
+quality_percentile: 91
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: pipeshub-ai/pipeshub-ai
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 4147
-  last_commit: 2026-11-23T10:27:14Z
+  stars: 4170
+  last_commit: 2026-11-30T11:15:01Z
   stars_delta_7d: 23
   stars_growth_pct: 0.6
   trending_score: 23.13
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3943
     - 4057
     - 4124
     - 4147
+    - 4170
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: pipeshub-ai/pipeshub-ai
   path: backend/python/app/agents/agent_loop/skills/builtin_packs/office-utils/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:31:57.241Z
+  fetched_at: 2026-11-30T11:20:30.589Z
   truncated: false
 type: agent_skill
 skill:
@@ -55,12 +55,15 @@ skill:
     — for example fixing a validation error in generated markup, or making one
     small targeted edit without regenerating a whole document from scratch. The
     docx and pptx skills already use this internally for their 'edit an existing
-    file' workflow, so you rarely need to load this on its own.
+    file' workflow, and the pdf, docx and pptx skills run its layout checker
+    (scripts/check_layout.py) before delivering a file, so you rarely need to
+    load this on its own.
   folder_path: backend/python/app/agents/agent_loop/skills/builtin_packs/office-utils
   extra_files:
+    - scripts/check_layout.py
     - scripts/pack.py
     - scripts/unpack.py
-  pack_total_skills: 8
+  pack_total_skills: 11
   is_pack_primary: false
   clients:
     - claude-code
@@ -82,6 +85,7 @@ Note on language: the `docx`/`pptx`/`xlsx`/`pdf` skills default to Node (`docx`/
 |------|---------|
 | Unpack a file to a directory tree | `python skills/office-utils/scripts/unpack.py <file.docx\|pptx> <out_dir/>` |
 | Repack a directory tree back to a file | `python skills/office-utils/scripts/pack.py <out_dir/> <file.docx\|pptx>` |
+| Check a generated file's layout before delivering it | `python skills/office-utils/scripts/check_layout.py <file.pdf\|pptx\|docx>` (the pdf, pptx and docx skills say when) |
 
 ## Workflow
 
@@ -94,8 +98,8 @@ Note on language: the `docx`/`pptx`/`xlsx`/`pdf` skills default to Node (`docx`/
 - **Don't reorder ZIP entries.** Some parsers (notably older Office/PowerPoint) are sensitive to `[Content_Types].xml` and `_rels/.rels` being near the start of the archive. `pack.py`'s manifest-driven ordering exists specifically to avoid this — don't hand-roll your own zipping.
 - **Keep relationship IDs (`r:id`) consistent.** If you add a new part (e.g. an image), you must add both a `<Relationship>` entry in the owning part's `_rels/*.rels` file AND a reference to that same ID from the XML that uses it. Adding one without the other produces a file that "opens" but shows a broken-image icon or corruption warning.
 - **Escape XML special characters** (`&`, `<`, `>`) in any text you insert into a `<w:t>`/`<a:t>` run — a raw ampersand will make the part invalid XML and fail the pack-time validation.
-- **This skill has no way to render a preview.** Visual verification (rendering the file to an image) requires LibreOffice, which is not available in this environment yet — verify structurally (does it still parse? do the relationship IDs still resolve?) rather than visually.
+- **A .docx or .pptx cannot be rendered here.** Rendering one to an image requires LibreOffice, which is not available in this environment yet — verify structurally (does it still parse? do the relationship IDs still resolve?) and with `check_layout.py`, which checks a deck's shape geometry. A PDF can be rendered: `check_layout.py` renders every page to PNG.
 
 ## Dependencies
 
-Pure Python standard library (`zipfile`, `xml.dom.minidom`, `json`) — no packages to install.
+`unpack.py` and `pack.py`: the Python standard library only. `check_layout.py`: `pdfplumber`, `pypdfium2`, `numpy` and `Pillow` for a PDF, `python-pptx` or `python-docx` for the others — all installed in every sandbox image.

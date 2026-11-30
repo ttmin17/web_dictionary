@@ -18,7 +18,7 @@ status: active
 quality_percentile: 69
 selection_reason: quality_percentile
 first_seen: 2026-07-15T02:58:39
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: img2threejs/img2threejs
@@ -26,19 +26,19 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 21801
-  last_commit: 2026-11-23T08:20:14Z
-  stars_delta_7d: 363
-  stars_growth_pct: 1.7
-  trending_score: 369.15
-  rank_current: 51
-  rank_delta: -4
+  stars: 22158
+  last_commit: 2026-11-30T08:00:43Z
+  stars_delta_7d: 357
+  stars_growth_pct: 1.6
+  trending_score: 362.85
+  rank_current: 53
+  rank_delta: -2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 20326
     - 21005
     - 21438
     - 21801
+    - 22158
 language: en
 needs_keys: false
 prerequisites: []
@@ -46,7 +46,7 @@ readme_source:
   repo: img2threejs/img2threejs
   path: SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:32:46.144Z
+  fetched_at: 2026-11-30T11:21:16.325Z
   truncated: false
 type: agent_skill
 skill:

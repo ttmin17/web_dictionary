@@ -12,10 +12,10 @@ tags:
   - content-generation
   - openclaw
 status: active
-quality_percentile: 91
+quality_percentile: 90
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: ZJU-REAL/Easel
@@ -23,17 +23,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 4857
-  last_commit: 2026-11-17T12:23:00Z
-  stars_delta_7d: 138
-  stars_growth_pct: 2.9
-  trending_score: 142.04
+  stars: 5021
+  last_commit: 2026-11-29T10:28:30Z
+  stars_delta_7d: 164
+  stars_growth_pct: 3.4
+  trending_score: 169.54
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 4437
     - 4529
     - 4719
     - 4857
+    - 5021
 language: zh
 needs_keys: false
 prerequisites: []
@@ -41,7 +41,7 @@ readme_source:
   repo: ZJU-REAL/Easel
   path: skills/builtin/data-report/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:33:01.476Z
+  fetched_at: 2026-11-30T11:21:34.957Z
   truncated: false
 type: agent_skill
 skill:

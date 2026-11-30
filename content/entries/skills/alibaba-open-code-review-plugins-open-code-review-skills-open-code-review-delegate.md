@@ -14,10 +14,10 @@ tags:
   - code-review-assistant
   - harness
 status: active
-quality_percentile: 67
+quality_percentile: 68
 selection_reason: quality_percentile
 first_seen: 2026-05-18T02:16:36
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: alibaba/open-code-review
@@ -25,19 +25,19 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 55553
-  last_commit: 2026-11-23T03:49:55Z
-  stars_delta_7d: 3043
-  stars_growth_pct: 5.8
-  trending_score: 3219.34
-  rank_current: 11
-  rank_delta: 0
+  stars: 57373
+  last_commit: 2026-11-30T11:04:28Z
+  stars_delta_7d: 1820
+  stars_growth_pct: 3.3
+  trending_score: 1879.63
+  rank_current: 19
+  rank_delta: -8
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 49481
     - 49690
     - 52510
     - 55553
+    - 57373
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: alibaba/open-code-review
   path: plugins/open-code-review/skills/open-code-review-delegate/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:33:02.338Z
+  fetched_at: 2026-11-30T11:21:35.955Z
   truncated: false
 type: agent_skill
 skill:

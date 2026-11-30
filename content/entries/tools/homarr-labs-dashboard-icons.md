@@ -16,29 +16,29 @@ tags:
   - codex
   - dashboard
 status: active
-quality_percentile: 81
+quality_percentile: 84
 selection_reason: quality_percentile
 first_seen: 2026-10-26
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: homarr-labs/dashboard-icons
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 9142
-  last_commit: 2026-11-16T18:42:19Z
-  stars_delta_7d: 35
-  stars_growth_pct: 0.4
-  trending_score: 35.13
-  rank_current: 91
-  rank_delta: -18
+  stars: 9190
+  last_commit: 2026-11-28T18:59:34Z
+  stars_delta_7d: 48
+  stars_growth_pct: 0.5
+  trending_score: 48.25
+  rank_current: 82
+  rank_delta: 9
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 9008
     - 9041
     - 9107
     - 9142
+    - 9190
 language: en
 needs_keys: false
 prerequisites:
@@ -47,7 +47,7 @@ readme_source:
   repo: homarr-labs/dashboard-icons
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:31:51.274Z
+  fetched_at: 2026-11-30T11:20:25.243Z
   truncated: false
 type: agent_tool
 tool:

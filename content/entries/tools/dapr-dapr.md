@@ -13,29 +13,29 @@ tags:
   - distributed-systems
   - durable-execution
 status: active
-quality_percentile: 60
+quality_percentile: 67
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: dapr/dapr
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 26215
-  last_commit: 2026-11-19T15:21:20Z
-  stars_delta_7d: 20
-  stars_growth_pct: 0.1
-  trending_score: 20.02
-  rank_current: 101
-  rank_delta: 8
+  stars: 26228
+  last_commit: 2026-11-28T13:31:12Z
+  stars_delta_7d: 13
+  stars_growth_pct: 0
+  trending_score: 13.01
+  rank_current: 116
+  rank_delta: -15
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 26173
     - 26179
     - 26195
     - 26215
+    - 26228
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: dapr/dapr
   path: README.md
   branch: master
-  fetched_at: 2026-11-23T10:33:40.526Z
+  fetched_at: 2026-11-30T11:21:54.723Z
   truncated: false
 type: agent_tool
 tool:

@@ -15,29 +15,29 @@ tags:
   - agent-orchestration
   - agent-team
 status: active
-quality_percentile: 53
+quality_percentile: 55
 selection_reason: quality_percentile
 first_seen: 2026-11-02
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: Orkas-AI/Orkas
   official_vendor: false
   license: MIT
 signals:
-  stars: 9552
-  last_commit: 2026-11-23T05:34:19Z
-  stars_delta_7d: 157
-  stars_growth_pct: 1.7
-  trending_score: 159.62
-  rank_current: 35
-  rank_delta: -8
+  stars: 8145
+  last_commit: 2026-11-29T22:25:55Z
+  stars_delta_7d: 0
+  stars_growth_pct: 0
+  trending_score: 0
+  rank_current: 137
+  rank_delta: -102
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 9034
     - 9126
     - 9395
     - 9552
+    - 8145
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: Orkas-AI/Orkas
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:34:11.426Z
+  fetched_at: 2026-11-30T11:22:13.638Z
   truncated: false
 type: agent_tool
 tool:
@@ -94,7 +94,7 @@ https://github.com/user-attachments/assets/4f8b16c8-a192-45a4-b19f-80e8d02c3dab
 
 ## What the team delivers
 
-- **Videos, voice-overs and images** — VideoStudio, VoiceStudio, ImageStudio
+- **Videos, voice-overs and images** — [VideoStudio](https://github.com/Orkas-AI/Orkas-VideoStudio), VoiceStudio, ImageStudio
 - **Research reports, SEO audits and market analysis** — DeepResearcher, SeoGeoAgent, StockAnalyser
 - **Posts, articles, newsletters and slide decks** — ContentWriter, PptMaker
 - **Websites, UI and code** — UIDesigner, ProductDeveloper
@@ -115,7 +115,7 @@ https://github.com/user-attachments/assets/4f8b16c8-a192-45a4-b19f-80e8d02c3dab
 | Content & media | **ContentWriter** | Publish-ready posts, articles, newsletters and case studies from a goal, sources or a rough draft |
 | | **PptMaker** | Editable, reviewable PPTX decks from a topic, outline or document |
 | | **ImageStudio** | Posters, covers, social images and infographics |
-| | **VideoStudio** | Narration, AI presenters, captions and dubbing, highlight clips, localization, and reference-video recreation with your own content and footage |
+| | **[VideoStudio](https://github.com/Orkas-AI/Orkas-VideoStudio)** | Narration, AI presenters, captions and dubbing, highlight clips, localization, and reference-video recreation with your own content and footage |
 | | **VoiceStudio** | Narration, multi-voice audio, transcripts and subtitles, audio editing and mixing |
 | | **UIDesigner** | Editable, HTML-first UI from product goals, PRDs, screenshots or Figma material |
 | Build & office | **ProductDeveloper** | Repo-aware engineering — implement a PRD, fix bugs, refactor, review, with verifiable results |
@@ -156,6 +156,8 @@ One task is a good start. Orkas is built for the work that keeps going.
 > [!NOTE]
 > Shared projects, cloud sync and web-app publishing are only in the packaged app — the open-source build doesn't support them yet. To use them, **[download Orkas for macOS & Windows](https://orkas.ai/download/?source=gh-orkas&entry_point=github_readme&download=1)** (free, with 500 credits to start).
 
+Voice input also works in the source build. Configure an **Orkas API Key** in **Settings → Models**, then click the microphone beside a composer. Allow microphone access when prompted. Audio is sent to Orkas for recognition and uses the key owner’s Orkas credits. Click again to stop, review the text, and send it yourself. If access was denied, enable the microphone in your system settings.
+
 ---
 
 ## Run Claude Code, Codex, OpenCode, OpenClaw and Hermes-Agent together
@@ -175,6 +177,8 @@ Orkas runs the CLI agents you already have installed as local sessions, next to 
 - **Open source, no black box** — MIT licensed. Read exactly what Orkas and every agent and skill do.
 
 > ⭐ If Orkas is useful to you, a star helps more people find the project.
+
+The open-source desktop app reports each view, GitHub button click, and dismissal of its Star invitation. The reports include the same local OrkasOpen ID, when available, and standard app metadata used for enter and leave events. Reports exclude task content, task identifiers, and GitHub account information.
 
 ---
 
@@ -224,7 +228,7 @@ The download link detects your system and starts the right installer.
 
 **Choosing between coding agents?** [Codex vs OpenCode](https://orkas.ai/compare/codex-vs-opencode/?source=gh-orkas) · [Claude Code vs Codex vs OpenCode](https://orkas.ai/compare/claude-code-vs-codex-vs-opencode/?source=gh-orkas) · [Claude Code alternatives](https://orkas.ai/compare/claude-code-alternatives/?source=gh-orkas)
 
-**Full side-by-side comparisons →** [vs Claude Code](https://orkas.ai/compare/orkas-vs-claude-code?source=gh-orkas) · [vs Codex](https://orkas.ai/compare/orkas-vs-codex?source=gh-orkas) · [vs Cline](https://orkas.ai/compare/orkas-vs-cline?source=gh-orkas) · [vs LangChain](https://orkas.ai/compare/orkas-vs-langchain?source=gh-orkas) · [vs ChatGPT](https://orkas.ai/compare/orkas-vs-chatgpt?source=gh-orkas) · [vs OpenClaw](https://orkas.ai/compare/orkas-vs-openclaw?source=gh-orkas) · [vs Hermes-Agent](https://orkas.ai/compare/orkas-vs-hermes-agent?source=gh-orkas)
+**Full side-by-side comparisons →** [vs Claude Code](https://orkas.ai/compare/orkas-vs-claude-code/?source=gh-orkas) · [vs Codex](https://orkas.ai/compare/orkas-vs-codex/?source=gh-orkas) · [vs Cline](https://orkas.ai/compare/orkas-vs-cline/?source=gh-orkas) · [vs LangChain](https://orkas.ai/compare/orkas-vs-langchain/?source=gh-orkas) · [vs ChatGPT](https://orkas.ai/compare/orkas-vs-chatgpt/?source=gh-orkas) · [vs OpenClaw](https://orkas.ai/compare/orkas-vs-openclaw/?source=gh-orkas) · [vs Hermes-Agent](https://orkas.ai/compare/orkas-vs-hermes-agent/?source=gh-orkas)
 
 ---
 
@@ -297,7 +301,7 @@ See the [reflection scheduler](https://github.com/Orkas-AI/Orkas/blob/main/src/m
 ## FAQ
 
 **What is Orkas?**
-Orkas is an open-source (MIT), local-first multi-agent desktop app. Its Commander turns your goal into to-dos and coordinates 16 built-in specialist agents — plus Claude Code, Codex, OpenCode, OpenClaw and Hermes-Agent — to deliver finished files.
+Orkas is an open-source (MIT), local-first multi-agent desktop app. Its Commander turns your goal into to-dos and coordinates 16 built-in specialist agents — plus Claude Code, Codex, OpenCode, OpenClaw and Hermes-Agent — to deliver finished files. Not a single chatbot, not a code framework, not a hosted SaaS.
 
 **Do I need an API key?**
 No. The packaged app comes with 500 credits for the built-in Orkas model. After that, buy credits, choose a paid plan or add your own provider keys; provider charges are separate.

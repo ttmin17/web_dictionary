@@ -15,10 +15,10 @@ tags:
   - claude-code-commands
   - claude-skills
 status: active
-quality_percentile: 94
+quality_percentile: 96
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: davepoon/buildwithclaude
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 3790
-  last_commit: 2026-11-23T00:06:46Z
-  stars_delta_7d: 38
-  stars_growth_pct: 1
-  trending_score: 38.38
+  stars: 3813
+  last_commit: 2026-11-30T10:23:01Z
+  stars_delta_7d: 23
+  stars_growth_pct: 0.6
+  trending_score: 23.14
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3725
     - 3733
     - 3752
     - 3790
+    - 3813
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: davepoon/buildwithclaude
   path: plugins/agent-triforce/skills/feature-spec/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:32:00.320Z
+  fetched_at: 2026-11-30T11:20:35.194Z
   truncated: false
 type: agent_skill
 skill:

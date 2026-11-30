@@ -15,10 +15,10 @@ tags:
   - codex
   - computer-use
 status: active
-quality_percentile: 80
+quality_percentile: 79
 selection_reason: quality_percentile
 first_seen: 2026-11-23
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: milind-soni/OpenMausBot
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 27013
-  last_commit: 2026-11-23T10:28:08Z
-  stars_delta_7d: 3229
-  stars_growth_pct: 13.6
-  trending_score: 3667.38
+  stars: 29219
+  last_commit: 2026-11-30T11:13:33Z
+  stars_delta_7d: 2206
+  stars_growth_pct: 8.2
+  trending_score: 2386.15
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 12583
     - 18995
     - 23784
     - 27013
+    - 29219
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: milind-soni/OpenMausBot
   path: skills/openmausbot-docs/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:32:42.696Z
+  fetched_at: 2026-11-30T11:21:13.324Z
   truncated: false
 type: agent_skill
 skill:
@@ -56,7 +56,7 @@ skill:
   folder_path: skills/openmausbot-docs
   extra_files:
     - manifest.json
-  pack_total_skills: 7
+  pack_total_skills: 8
   is_pack_primary: false
   clients:
     - claude-code
@@ -86,6 +86,10 @@ describe a setting from memory: read the setting, the file, or the page.
   page explains why something is built that way and what happens if.
 - When the two disagree the app wins, and say which one you checked. When
   neither has the setting, say it does not exist instead of inventing a name.
+- Which AI engines work here, why one can't run and how it is connected (a
+  subscription sign-in, a device code, an API key or a local program):
+  `list_models` says, per engine. Repeat what it says; if you have not checked,
+  say so rather than guessing about sign-in or billing.
 
 ## The data folder
 
@@ -119,7 +123,7 @@ a hand edit races the next save.
 | What a bot remembers between tasks | `memory.md` |
 | Timing, cron, time zones, paused and done routines | `routine-schedules.md` |
 | The daily brief, and the checks that run before it | `proactive-routines.md` |
-| Letting an app or a script message one bot | `bot-api.md` |
+| Letting an app or a script message one bot, or a bot on another server | `bot-api.md` |
 | Letting a script drive the whole server | `headless-cli.md` |
 | Which model picks between bots, and whose key decides | `decision-model.md` |
 | How a bot chooses a tool | `tool-selection.md` |

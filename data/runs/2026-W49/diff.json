@@ -1,0 +1,833 @@
+{
+  "week": "2026-W49",
+  "generated_at": "2026-11-30T11:22:32.505Z",
+  "added": [
+    {
+      "slug": "zhouxiaoka-autoclip",
+      "name": "autoclip",
+      "type": "mcp_server",
+      "stars": 19102,
+      "repo": "zhouxiaoka/autoclip"
+    },
+    {
+      "slug": "modsetter-surfsense-surfsense_local-backend-modules-agent-skills-surfsense-data",
+      "name": "data",
+      "type": "agent_skill",
+      "stars": 17252,
+      "repo": "MODSetter/SurfSense"
+    },
+    {
+      "slug": "modsetter-surfsense-surfsense_local-backend-modules-agent-skills-surfsense-documents",
+      "name": "documents",
+      "type": "agent_skill",
+      "stars": 17252,
+      "repo": "MODSetter/SurfSense"
+    },
+    {
+      "slug": "modsetter-surfsense-surfsense_local-backend-modules-agent-skills-surfsense-html",
+      "name": "html",
+      "type": "agent_skill",
+      "stars": 17252,
+      "repo": "MODSetter/SurfSense"
+    },
+    {
+      "slug": "modsetter-surfsense-surfsense_local-backend-modules-agent-skills-surfsense-pdf",
+      "name": "pdf",
+      "type": "agent_skill",
+      "stars": 17252,
+      "repo": "MODSetter/SurfSense"
+    },
+    {
+      "slug": "modsetter-surfsense-surfsense_local-backend-modules-agent-skills-surfsense-pictures",
+      "name": "pictures",
+      "type": "agent_skill",
+      "stars": 17252,
+      "repo": "MODSetter/SurfSense"
+    },
+    {
+      "slug": "modsetter-surfsense-surfsense_local-backend-modules-agent-skills-surfsense-revisions",
+      "name": "revisions",
+      "type": "agent_skill",
+      "stars": 17252,
+      "repo": "MODSetter/SurfSense"
+    },
+    {
+      "slug": "modsetter-surfsense-surfsense_local-backend-modules-jobs-packs-bundled-contract-redline-skills-surfsense-job-contract-redline",
+      "name": "job-contract-redline",
+      "type": "agent_skill",
+      "stars": 17252,
+      "repo": "MODSetter/SurfSense"
+    },
+    {
+      "slug": "modsetter-surfsense-surfsense_local-backend-modules-jobs-packs-bundled-security-questionnaire-skills-surfsense-job-security-questionnaire",
+      "name": "job-security-questionnaire",
+      "type": "agent_skill",
+      "stars": 17252,
+      "repo": "MODSetter/SurfSense"
+    },
+    {
+      "slug": "modsetter-surfsense-surfsense_local-backend-worker-studio-office-docx",
+      "name": "docx",
+      "type": "agent_skill",
+      "stars": 17252,
+      "repo": "MODSetter/SurfSense"
+    },
+    {
+      "slug": "modsetter-surfsense-surfsense_local-backend-worker-studio-office-pptx",
+      "name": "pptx",
+      "type": "agent_skill",
+      "stars": 17252,
+      "repo": "MODSetter/SurfSense"
+    },
+    {
+      "slug": "modsetter-surfsense-surfsense_local-backend-worker-studio-office-xlsx",
+      "name": "xlsx",
+      "type": "agent_skill",
+      "stars": 17252,
+      "repo": "MODSetter/SurfSense"
+    },
+    {
+      "slug": "mutonby-openshorts",
+      "name": "openshorts",
+      "type": "mcp_server",
+      "stars": 10097,
+      "repo": "mutonby/openshorts"
+    },
+    {
+      "slug": "qybaihe-bla",
+      "name": "bla",
+      "type": "agent_tool",
+      "stars": 7312,
+      "repo": "qybaihe/bla"
+    },
+    {
+      "slug": "withcoral-coral",
+      "name": "coral",
+      "type": "agent_tool",
+      "stars": 5032,
+      "repo": "withcoral/coral"
+    },
+    {
+      "slug": "arxhr007-aliens_eye",
+      "name": "Aliens_eye",
+      "type": "mcp_server",
+      "stars": 4967,
+      "repo": "arxhr007/Aliens_eye"
+    },
+    {
+      "slug": "microfeed-microfeed",
+      "name": "microfeed",
+      "type": "agent_tool",
+      "stars": 4143,
+      "repo": "microfeed/microfeed"
+    },
+    {
+      "slug": "reticlehq-reticle",
+      "name": "reticle",
+      "type": "mcp_server",
+      "stars": 1338,
+      "repo": "reticlehq/reticle"
+    },
+    {
+      "slug": "emanuele-em-kanzo",
+      "name": "kanzo",
+      "type": "mcp_server",
+      "stars": 1396,
+      "repo": "emanuele-em/kanzo"
+    },
+    {
+      "slug": "ffroliva-gflow-cli",
+      "name": "gflow-cli",
+      "type": "mcp_server",
+      "stars": 1275,
+      "repo": "ffroliva/gflow-cli"
+    },
+    {
+      "slug": "simpsoka-zigzag",
+      "name": "zigzag",
+      "type": "agent_tool",
+      "stars": 1278,
+      "repo": "simpsoka/zigzag"
+    },
+    {
+      "slug": "everyinfra-everyinfra-agent-plugins",
+      "name": "everyinfra-agent-plugins",
+      "type": "mcp_server",
+      "stars": 1035,
+      "repo": "everyinfra/everyinfra-agent-plugins"
+    },
+    {
+      "slug": "vstorm-co-agenticos-backend-app-core-catalog-skill_gallery-ecommerce-abandoned-cart-follow-up",
+      "name": "abandoned-cart-follow-up",
+      "type": "agent_skill",
+      "stars": 941,
+      "repo": "vstorm-co/agenticos"
+    },
+    {
+      "slug": "vstorm-co-agenticos-backend-app-core-catalog-skill_gallery-ecommerce-inventory-alerting",
+      "name": "inventory-alerting",
+      "type": "agent_skill",
+      "stars": 941,
+      "repo": "vstorm-co/agenticos"
+    },
+    {
+      "slug": "vstorm-co-agenticos-backend-app-core-catalog-skill_gallery-ecommerce-order-status-answers",
+      "name": "order-status-answers",
+      "type": "agent_skill",
+      "stars": 941,
+      "repo": "vstorm-co/agenticos"
+    },
+    {
+      "slug": "vstorm-co-agenticos-backend-app-core-catalog-skill_gallery-ecommerce-print-file-validation",
+      "name": "print-file-validation",
+      "type": "agent_skill",
+      "stars": 941,
+      "repo": "vstorm-co/agenticos"
+    },
+    {
+      "slug": "vstorm-co-agenticos-backend-app-core-catalog-skill_gallery-ecommerce-product-description-writer",
+      "name": "product-description-writer",
+      "type": "agent_skill",
+      "stars": 941,
+      "repo": "vstorm-co/agenticos"
+    },
+    {
+      "slug": "vstorm-co-agenticos-backend-app-core-catalog-skill_gallery-ecommerce-returns-and-exchanges",
+      "name": "returns-and-exchanges",
+      "type": "agent_skill",
+      "stars": 941,
+      "repo": "vstorm-co/agenticos"
+    },
+    {
+      "slug": "vstorm-co-agenticos-backend-app-core-catalog-skill_gallery-ecommerce-review-response",
+      "name": "review-response",
+      "type": "agent_skill",
+      "stars": 941,
+      "repo": "vstorm-co/agenticos"
+    },
+    {
+      "slug": "vstorm-co-agenticos-backend-app-core-catalog-skill_gallery-ecommerce-shipping-and-customs",
+      "name": "shipping-and-customs",
+      "type": "agent_skill",
+      "stars": 941,
+      "repo": "vstorm-co/agenticos"
+    },
+    {
+      "slug": "vstorm-co-agenticos-backend-app-core-catalog-skill_gallery-ecommerce-supplier-chase",
+      "name": "supplier-chase",
+      "type": "agent_skill",
+      "stars": 941,
+      "repo": "vstorm-co/agenticos"
+    },
+    {
+      "slug": "vstorm-co-agenticos-backend-app-core-catalog-skill_gallery-ecommerce-vip-and-repeat-customers",
+      "name": "vip-and-repeat-customers",
+      "type": "agent_skill",
+      "stars": 941,
+      "repo": "vstorm-co/agenticos"
+    },
+    {
+      "slug": "vstorm-co-agenticos-backend-app-core-catalog-skill_gallery-finance-aml-alert-narrative",
+      "name": "aml-alert-narrative",
+      "type": "agent_skill",
+      "stars": 941,
+      "repo": "vstorm-co/agenticos"
+    },
+    {
+      "slug": "vstorm-co-agenticos-backend-app-core-catalog-skill_gallery-finance-claim-intake-triage",
+      "name": "claim-intake-triage",
+      "type": "agent_skill",
+      "stars": 941,
+      "repo": "vstorm-co/agenticos"
+    },
+    {
+      "slug": "vstorm-co-agenticos-backend-app-core-catalog-skill_gallery-finance-complaint-handling",
+      "name": "complaint-handling",
+      "type": "agent_skill",
+      "stars": 941,
+      "repo": "vstorm-co/agenticos"
+    },
+    {
+      "slug": "vstorm-co-agenticos-backend-app-core-catalog-skill_gallery-finance-credit-file-summary",
+      "name": "credit-file-summary",
+      "type": "agent_skill",
+      "stars": 941,
+      "repo": "vstorm-co/agenticos"
+    },
+    {
+      "slug": "vstorm-co-agenticos-backend-app-core-catalog-skill_gallery-finance-kyc-document-review",
+      "name": "kyc-document-review",
+      "type": "agent_skill",
+      "stars": 941,
+      "repo": "vstorm-co/agenticos"
+    },
+    {
+      "slug": "vstorm-co-agenticos-backend-app-core-catalog-skill_gallery-finance-month-end-close-checklist",
+      "name": "month-end-close-checklist",
+      "type": "agent_skill",
+      "stars": 941,
+      "repo": "vstorm-co/agenticos"
+    },
+    {
+      "slug": "vstorm-co-agenticos-backend-app-core-catalog-skill_gallery-finance-policy-renewal-explainer",
+      "name": "policy-renewal-explainer",
+      "type": "agent_skill",
+      "stars": 941,
+      "repo": "vstorm-co/agenticos"
+    },
+    {
+      "slug": "vstorm-co-agenticos-backend-app-core-catalog-skill_gallery-finance-product-terms-lookup",
+      "name": "product-terms-lookup",
+      "type": "agent_skill",
+      "stars": 941,
+      "repo": "vstorm-co/agenticos"
+    },
+    {
+      "slug": "vstorm-co-agenticos-backend-app-core-catalog-skill_gallery-finance-regulatory-change-digest",
+      "name": "regulatory-change-digest",
+      "type": "agent_skill",
+      "stars": 941,
+      "repo": "vstorm-co/agenticos"
+    },
+    {
+      "slug": "vstorm-co-agenticos-backend-app-core-catalog-skill_gallery-finance-transaction-dispute-workflow",
+      "name": "transaction-dispute-workflow",
+      "type": "agent_skill",
+      "stars": 941,
+      "repo": "vstorm-co/agenticos"
+    },
+    {
+      "slug": "vstorm-co-agenticos-backend-app-core-catalog-skill_gallery-healthcare-appointment-preparation",
+      "name": "appointment-preparation",
+      "type": "agent_skill",
+      "stars": 941,
+      "repo": "vstorm-co/agenticos"
+    },
+    {
+      "slug": "vstorm-co-agenticos-backend-app-core-catalog-skill_gallery-healthcare-clinical-procedure-lookup",
+      "name": "clinical-procedure-lookup",
+      "type": "agent_skill",
+      "stars": 941,
+      "repo": "vstorm-co/agenticos"
+    },
+    {
+      "slug": "vstorm-co-agenticos-backend-app-core-catalog-skill_gallery-healthcare-coding-and-billing-support",
+      "name": "coding-and-billing-support",
+      "type": "agent_skill",
+      "stars": 941,
+      "repo": "vstorm-co/agenticos"
+    },
+    {
+      "slug": "vstorm-co-agenticos-backend-app-core-catalog-skill_gallery-healthcare-consent-explainer",
+      "name": "consent-explainer",
+      "type": "agent_skill",
+      "stars": 941,
+      "repo": "vstorm-co/agenticos"
+    },
+    {
+      "slug": "vstorm-co-agenticos-backend-app-core-catalog-skill_gallery-healthcare-discharge-summary-plain-language",
+      "name": "discharge-summary-plain-language",
+      "type": "agent_skill",
+      "stars": 941,
+      "repo": "vstorm-co/agenticos"
+    },
+    {
+      "slug": "atuinsh-atuin",
+      "name": "atuin",
+      "type": "agent_tool",
+      "stars": 32732,
+      "repo": "atuinsh/atuin"
+    },
+    {
+      "slug": "rowboatlabs-rowboat-skills-rowboat-spaces",
+      "name": "spaces",
+      "type": "agent_skill",
+      "stars": 18340,
+      "repo": "rowboatlabs/rowboat"
+    },
+    {
+      "slug": "juneyaooo-rea-video-skills-rea-video",
+      "name": "rea-video",
+      "type": "agent_skill",
+      "stars": 14878,
+      "repo": "JuneYaooo/rea-video"
+    },
+    {
+      "slug": "yizhiyanhua-ai-fireworks-tech-graph",
+      "name": "fireworks-tech-graph",
+      "type": "agent_skill",
+      "stars": 12103,
+      "repo": "yizhiyanhua-ai/fireworks-tech-graph"
+    },
+    {
+      "slug": "0xnyk-council-of-high-intelligence",
+      "name": "council",
+      "type": "agent_skill",
+      "stars": 4933,
+      "repo": "0xNyk/council-of-high-intelligence"
+    },
+    {
+      "slug": "patch-gg-pixelfx-skills-pixelfx",
+      "name": "pixelfx",
+      "type": "agent_skill",
+      "stars": 10097,
+      "repo": "patch-gg/pixelfx"
+    },
+    {
+      "slug": "datamodel-code-generator-datamodel-code-generator",
+      "name": "datamodel-code-generator",
+      "type": "agent_tool",
+      "stars": 4067,
+      "repo": "datamodel-code-generator/datamodel-code-generator"
+    },
+    {
+      "slug": "gitroomhq-postiz-app",
+      "name": "postiz-app",
+      "type": "agent_tool",
+      "stars": 42705,
+      "repo": "gitroomhq/postiz-app"
+    },
+    {
+      "slug": "janus-sh-janus",
+      "name": "Janus",
+      "type": "agent_tool",
+      "stars": 6557,
+      "repo": "janus-sh/Janus"
+    },
+    {
+      "slug": "rllm-org-rllm",
+      "name": "rllm",
+      "type": "agent_tool",
+      "stars": 5937,
+      "repo": "rllm-org/rllm"
+    },
+    {
+      "slug": "zichuanlan-agent-purge",
+      "name": "agent-purge",
+      "type": "agent_tool",
+      "stars": 2253,
+      "repo": "ZiChuanLan/agent-purge"
+    },
+    {
+      "slug": "agentforce314-clawcodex",
+      "name": "clawcodex",
+      "type": "agent_tool",
+      "stars": 927,
+      "repo": "agentforce314/clawcodex"
+    },
+    {
+      "slug": "n1neman-sapper-v2",
+      "name": "sapper",
+      "type": "agent_skill",
+      "stars": 2716,
+      "repo": "N1nEmAn/sapper-v2"
+    },
+    {
+      "slug": "n1neman-sapper-v2-docker-commander",
+      "name": "commander",
+      "type": "agent_skill",
+      "stars": 2716,
+      "repo": "N1nEmAn/sapper-v2"
+    },
+    {
+      "slug": "n1neman-sapper-v2-skill",
+      "name": "sapper-setup",
+      "type": "agent_skill",
+      "stars": 2716,
+      "repo": "N1nEmAn/sapper-v2"
+    },
+    {
+      "slug": "promptise-com-foundry",
+      "name": "Foundry",
+      "type": "agent_tool",
+      "stars": 897,
+      "repo": "promptise-com/Foundry"
+    },
+    {
+      "slug": "wjz-p-gemini-skill",
+      "name": "gemini-skill",
+      "type": "mcp_server",
+      "stars": 837,
+      "repo": "WJZ-P/gemini-skill"
+    },
+    {
+      "slug": "dataforseo-mcp-server-typescript",
+      "name": "mcp-server-typescript",
+      "type": "mcp_server",
+      "stars": 262,
+      "repo": "dataforseo/mcp-server-typescript"
+    }
+  ],
+  "removed": [
+    "alchaincyf-darwin-skill",
+    "apache-casbin-gateway",
+    "brightdata-brightdata-mcp",
+    "chuspeeism-dashi-ppt-skill-skills-dashi-ppt",
+    "codeabra-iai-personal-memory-engine",
+    "coderluii-holyclaude",
+    "daydreamsai-daydreams",
+    "dietrichgebert-ponytail-skills-ponytail",
+    "dietrichgebert-ponytail-skills-ponytail-audit",
+    "dietrichgebert-ponytail-skills-ponytail-debt",
+    "dietrichgebert-ponytail-skills-ponytail-gain",
+    "dietrichgebert-ponytail-skills-ponytail-help",
+    "dietrichgebert-ponytail-skills-ponytail-review",
+    "elementalsouls-claude-bughunter-skills-hunt-exceptional-conditions",
+    "frankbria-ralph-claude-code",
+    "htdt-godogen-skills-asset-gen",
+    "htdt-godogen-skills-engine-guide",
+    "iflytek-skillhub-builtin-skills-skills-video-frames",
+    "iflytek-skillhub-builtin-skills-skills-weather",
+    "iflytek-skillhub-builtin-skills-skills-zero-slop",
+    "intrect-io-openswarm",
+    "jeffallan-claude-skills-skills-angular-architect",
+    "jeffallan-claude-skills-skills-api-designer",
+    "jeffallan-claude-skills-skills-architecture-designer",
+    "jeffallan-claude-skills-skills-atlassian-mcp",
+    "jeffallan-claude-skills-skills-chaos-engineer",
+    "jeffallan-claude-skills-skills-cli-developer",
+    "jeffallan-claude-skills-skills-cloud-architect",
+    "jeffallan-claude-skills-skills-code-documenter",
+    "jeffallan-claude-skills-skills-code-reviewer",
+    "jeffallan-claude-skills-skills-cpp-pro",
+    "jeffallan-claude-skills-skills-csharp-developer",
+    "jeffallan-claude-skills-skills-database-optimizer",
+    "jeffallan-claude-skills-skills-debugging-wizard",
+    "jeffallan-claude-skills-skills-devops-engineer",
+    "jeffallan-claude-skills-skills-django-expert",
+    "jeffallan-claude-skills-skills-django-storages-s3",
+    "jeffallan-claude-skills-skills-dotnet-core-expert",
+    "jeffallan-claude-skills-skills-embedded-systems",
+    "jeffallan-claude-skills-skills-fastapi-expert",
+    "jeffallan-claude-skills-skills-feature-forge",
+    "jeffallan-claude-skills-skills-fine-tuning-expert",
+    "jeffallan-claude-skills-skills-firebase-expert",
+    "jeffallan-claude-skills-skills-flask-expert",
+    "jeffallan-claude-skills-skills-flutter-expert",
+    "jeffallan-claude-skills-skills-fullstack-guardian",
+    "jnmetacode-agency-orchestrator",
+    "johannesjo-parallel-code",
+    "joooook-12306-mcp",
+    "karanb192-reddit-mcp-buddy",
+    "latent-spaces-brag-skills-brag",
+    "latent-spaces-brag-skills-brag-slim",
+    "nano-muse-nanomuse",
+    "nvidia-skills-plugins-nvidia-skills-skills-nvidia-skill-finder",
+    "nvidia-skills-skills-accelerated-computing-cudf",
+    "nvidia-skills-skills-ambient-healthcare-agent-with-nemotron-voice-agent",
+    "nvidia-skills-skills-amc-run-rtsp-calibration",
+    "nvidia-skills-skills-amc-run-sample-calibration",
+    "nvidia-skills-skills-amc-run-video-calibration",
+    "nvidia-skills-skills-amc-setup-calibration-stack",
+    "nvidia-skills-skills-bioir-bench-perf-oss",
+    "nvidia-skills-skills-bioir-make-data-pipeline",
+    "nvidia-skills-skills-bioir-model-onboard",
+    "nvidia-skills-skills-bionemo-boltz2-nim",
+    "nvidia-skills-skills-bionemo-codonfm-embed",
+    "nvidia-skills-skills-bionemo-codonfm-finetune",
+    "nvidia-skills-skills-bionemo-codonfm-score",
+    "nvidia-skills-skills-bionemo-codonfm-setup",
+    "nvidia-skills-skills-bionemo-complexa-evaluate-pdbs",
+    "nvidia-skills-skills-bionemo-complexa-sweep",
+    "nvidia-skills-skills-bionemo-complexa-target",
+    "nvidia-skills-skills-bionemo-cuequivariance",
+    "nvidia-skills-skills-bionemo-cuequivariance-jax",
+    "nvidia-skills-skills-bionemo-cuequivariance-torch",
+    "nvidia-skills-skills-bionemo-diffdock-nim",
+    "nvidia-skills-skills-bionemo-drug-discovery-pipeline",
+    "nvidia-skills-skills-bionemo-evo2-nim",
+    "nvidia-skills-skills-bionemo-genmol-nim",
+    "phuryn-pm-skills-pm-ai-shipping-skills-code-review",
+    "phuryn-pm-skills-pm-ai-shipping-skills-intended-vs-implemented",
+    "phuryn-pm-skills-pm-ai-shipping-skills-shipping-artifacts",
+    "phuryn-pm-skills-pm-data-analytics-skills-ab-test-analysis",
+    "phuryn-pm-skills-pm-data-analytics-skills-cohort-analysis",
+    "phuryn-pm-skills-pm-data-analytics-skills-sql-queries",
+    "phuryn-pm-skills-pm-execution-skills-brainstorm-okrs",
+    "phuryn-pm-skills-pm-execution-skills-create-prd",
+    "phuryn-pm-skills-pm-execution-skills-dummy-dataset",
+    "phuryn-pm-skills-pm-execution-skills-job-stories",
+    "phuryn-pm-skills-pm-execution-skills-live-polls",
+    "phuryn-pm-skills-pm-execution-skills-live-qa",
+    "phuryn-pm-skills-pm-execution-skills-outcome-roadmap",
+    "phuryn-pm-skills-pm-execution-skills-pre-mortem",
+    "phuryn-pm-skills-pm-execution-skills-prioritization-frameworks",
+    "phuryn-pm-skills-pm-execution-skills-release-notes",
+    "phuryn-pm-skills-pm-execution-skills-retro",
+    "phuryn-pm-skills-pm-execution-skills-sprint-plan",
+    "phuryn-pm-skills-pm-execution-skills-stakeholder-map",
+    "phuryn-pm-skills-pm-execution-skills-strategy-red-team",
+    "phuryn-pm-skills-pm-execution-skills-summarize-meeting",
+    "phuryn-pm-skills-pm-execution-skills-test-scenarios",
+    "phuryn-pm-skills-pm-execution-skills-user-stories",
+    "phuryn-pm-skills-pm-execution-skills-wwas",
+    "phuryn-pm-skills-pm-go-to-market-skills-beachhead-segment",
+    "rehan-remade-universal-modder-skills-asset-pipeline",
+    "rehan-remade-universal-modder-skills-blitz3d-decomp",
+    "rehan-remade-universal-modder-skills-fal-assets",
+    "rehan-remade-universal-modder-skills-game-automation",
+    "rehan-remade-universal-modder-skills-game-recon",
+    "rehan-remade-universal-modder-skills-game-research-websearch",
+    "rehan-remade-universal-modder-skills-mashup-mods",
+    "rehan-remade-universal-modder-skills-mod-any-game",
+    "rehan-remade-universal-modder-skills-port-a-mod",
+    "rehan-remade-universal-modder-skills-publish-mod",
+    "rehan-remade-universal-modder-skills-reverse-engineering",
+    "rehan-remade-universal-modder-skills-share-field-notes",
+    "rehan-remade-universal-modder-skills-showcase-video",
+    "riponcm-projectmem",
+    "scenario-labs-skills-skills-dcc-blender-scenario-blender-texturing-shading",
+    "scenario-labs-skills-skills-dcc-blender-scenario-blender-uv-baking",
+    "scenario-labs-skills-skills-dcc-maya-scenario-maya-animation",
+    "scenario-labs-skills-skills-dcc-maya-scenario-maya-deformation",
+    "scenario-labs-skills-skills-dcc-maya-scenario-maya-expert",
+    "scenario-labs-skills-skills-dcc-maya-scenario-maya-fx",
+    "scenario-labs-skills-skills-dcc-maya-scenario-maya-groom",
+    "scenario-labs-skills-skills-dcc-maya-scenario-maya-lighting-rendering",
+    "scenario-labs-skills-skills-dcc-maya-scenario-maya-lookdev",
+    "scenario-labs-skills-skills-dcc-maya-scenario-maya-modeling",
+    "scenario-labs-skills-skills-dcc-maya-scenario-maya-pipeline-scripting",
+    "scenario-labs-skills-skills-dcc-maya-scenario-maya-retopology-uv",
+    "utensils-mcp-nixos",
+    "video-db-director",
+    "voltagent-voltagent-examples-with-workspace-workspace-skills-data-analysis",
+    "voltagent-voltagent-examples-with-workspace-workspace-skills-playwright-cli",
+    "wecoai-aideml",
+    "zaxbyhub-opencode-swarm"
+  ],
+  "surging": [
+    {
+      "slug": "elementalsouls-claude-bughunter-skills-apk-redteam-pipeline",
+      "name": "apk-redteam-pipeline",
+      "type": "agent_skill",
+      "stars": 29309,
+      "stars_delta_7d": 10621,
+      "stars_growth_pct": 56.8,
+      "trending_score": 16657.26
+    },
+    {
+      "slug": "baarai-artex-skills-api-recon",
+      "name": "api-recon",
+      "type": "agent_skill",
+      "stars": 26311,
+      "stars_delta_7d": 9477,
+      "stars_growth_pct": 56.3,
+      "trending_score": 14812.25
+    },
+    {
+      "slug": "stablyai-orca-resources-native-chat-visuals-skills-orca-chat-visuals",
+      "name": "chat-visuals",
+      "type": "agent_skill",
+      "stars": 146418,
+      "stars_delta_7d": 12679,
+      "stars_growth_pct": 9.5,
+      "trending_score": 13881.02
+    },
+    {
+      "slug": "pingdotgg-t3code-skills-t3-workflows",
+      "name": "t3-workflows",
+      "type": "agent_skill",
+      "stars": 84501,
+      "stars_delta_7d": 11198,
+      "stars_growth_pct": 15.3,
+      "trending_score": 12908.64
+    },
+    {
+      "slug": "morluto-rea",
+      "name": "rea",
+      "type": "agent_tool",
+      "stars": 484067,
+      "stars_delta_7d": 9278,
+      "stars_growth_pct": 2,
+      "trending_score": 9459.3
+    },
+    {
+      "slug": "cathrynlavery-diagram-design-skills-diagram-design",
+      "name": "diagram-design",
+      "type": "agent_skill",
+      "stars": 75846,
+      "stars_delta_7d": 5228,
+      "stars_growth_pct": 7.4,
+      "trending_score": 5615.04
+    },
+    {
+      "slug": "mvanhorn-last30days-skill-skills-last30days",
+      "name": "last30days",
+      "type": "agent_skill",
+      "stars": 77845,
+      "stars_delta_7d": 4778,
+      "stars_growth_pct": 6.5,
+      "trending_score": 5090.44
+    },
+    {
+      "slug": "heygen-com-hyperframes",
+      "name": "hyperframes",
+      "type": "mcp_server",
+      "stars": 93011,
+      "stars_delta_7d": 4437,
+      "stars_growth_pct": 5,
+      "trending_score": 4659.27
+    },
+    {
+      "slug": "pbakaus-impeccable-cursor-plugin-skills-impeccable",
+      "name": "impeccable",
+      "type": "agent_skill",
+      "stars": 119240,
+      "stars_delta_7d": 3953,
+      "stars_growth_pct": 3.4,
+      "trending_score": 4088.54
+    },
+    {
+      "slug": "affaan-m-ecc-docs-ko-kr-skills-backend-patterns",
+      "name": "backend-patterns",
+      "type": "agent_skill",
+      "stars": 313266,
+      "stars_delta_7d": 4033,
+      "stars_growth_pct": 1.3,
+      "trending_score": 4085.6
+    },
+    {
+      "slug": "xerj-org-xerj",
+      "name": "xerj",
+      "type": "mcp_server",
+      "stars": 22856,
+      "stars_delta_7d": 3147,
+      "stars_growth_pct": 16,
+      "trending_score": 3649.49
+    },
+    {
+      "slug": "yetone-magpie-internal-gateway-testdata-magpie-api",
+      "name": "api",
+      "type": "agent_skill",
+      "stars": 43531,
+      "stars_delta_7d": 3219,
+      "stars_growth_pct": 8,
+      "trending_score": 3476.04
+    },
+    {
+      "slug": "nextlevelbuilder-ui-ux-pro-max-skill-cli-assets-skills-banner-design",
+      "name": "banner-design",
+      "type": "agent_skill",
+      "stars": 156140,
+      "stars_delta_7d": 3086,
+      "stars_growth_pct": 2,
+      "trending_score": 3148.22
+    },
+    {
+      "slug": "leonxlnx-taste-skill-skills-taste-skill",
+      "name": "design-taste-frontend",
+      "type": "agent_skill",
+      "stars": 123346,
+      "stars_delta_7d": 2961,
+      "stars_growth_pct": 2.5,
+      "trending_score": 3033.83
+    },
+    {
+      "slug": "graphify-labs-graphify",
+      "name": "graphify",
+      "type": "agent_tool",
+      "stars": 155206,
+      "stars_delta_7d": 2967,
+      "stars_growth_pct": 1.9,
+      "trending_score": 3024.82
+    },
+    {
+      "slug": "hkuds-deeptutor",
+      "name": "DeepTutor",
+      "type": "agent_tool",
+      "stars": 64445,
+      "stars_delta_7d": 2673,
+      "stars_growth_pct": 4.3,
+      "trending_score": 2788.67
+    },
+    {
+      "slug": "blader-humanizer",
+      "name": "humanizer",
+      "type": "agent_skill",
+      "stars": 75213,
+      "stars_delta_7d": 2680,
+      "stars_growth_pct": 3.7,
+      "trending_score": 2779.02
+    },
+    {
+      "slug": "tt-a1i-archify-archify-pr",
+      "name": "pr",
+      "type": "agent_skill",
+      "stars": 101625,
+      "stars_delta_7d": 2690,
+      "stars_growth_pct": 2.7,
+      "trending_score": 2763.14
+    },
+    {
+      "slug": "nexu-io-openmotion-library-design-skills-8-bit-orbit-video-template",
+      "name": "8-bit-orbit-video-template",
+      "type": "agent_skill",
+      "stars": 17736,
+      "stars_delta_7d": 2174,
+      "stars_growth_pct": 14,
+      "trending_score": 2477.71
+    },
+    {
+      "slug": "milind-soni-openmausbot-skills-connected-app-pages",
+      "name": "connected-app-pages",
+      "type": "agent_skill",
+      "stars": 29219,
+      "stars_delta_7d": 2206,
+      "stars_growth_pct": 8.2,
+      "trending_score": 2386.15
+    },
+    {
+      "slug": "paperclipai-paperclip-integrations-assistant-plugins-claude-paperclip-skills-delegate-work",
+      "name": "delegate-work",
+      "type": "agent_skill",
+      "stars": 118333,
+      "stars_delta_7d": 2211,
+      "stars_growth_pct": 1.9,
+      "trending_score": 2253.1
+    },
+    {
+      "slug": "d4vinci-scrapling",
+      "name": "Scrapling",
+      "type": "agent_tool",
+      "stars": 107179,
+      "stars_delta_7d": 2024,
+      "stars_growth_pct": 1.9,
+      "trending_score": 2062.96
+    },
+    {
+      "slug": "kaomei-stickman-video-director-skills-directing-stickman-videos",
+      "name": "directing-stickman-videos",
+      "type": "agent_skill",
+      "stars": 9220,
+      "stars_delta_7d": 1653,
+      "stars_growth_pct": 21.8,
+      "trending_score": 2014.1
+    },
+    {
+      "slug": "google-elephant-goldfish-model-skills-egm-bootstrap",
+      "name": "egm-bootstrap",
+      "type": "agent_skill",
+      "stars": 24113,
+      "stars_delta_7d": 1823,
+      "stars_growth_pct": 8.2,
+      "trending_score": 1972.1
+    },
+    {
+      "slug": "panniantong-agent-reach",
+      "name": "Agent-Reach",
+      "type": "agent_tool",
+      "stars": 116069,
+      "stars_delta_7d": 1939,
+      "stars_growth_pct": 1.7,
+      "trending_score": 1971.94
+    }
+  ],
+  "summary": {
+    "week": "2026-W49",
+    "generated_at": "2026-11-30T11:22:32.505Z",
+    "added_count": 65,
+    "removed_count": 135,
+    "surging_count": 25,
+    "total_stars_gained": 197167
+  }
+}

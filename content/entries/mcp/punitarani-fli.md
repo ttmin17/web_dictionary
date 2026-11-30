@@ -13,29 +13,29 @@ tags:
   - google-flights
   - google-flights-api
 status: active
-quality_percentile: 53
+quality_percentile: 59
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: punitarani/fli
   official_vendor: false
   license: MIT
 signals:
-  stars: 3513
-  last_commit: 2026-11-11T23:49:13Z
-  stars_delta_7d: 9
-  stars_growth_pct: 0.3
-  trending_score: 9.02
-  rank_current: 86
-  rank_delta: -9
+  stars: 3527
+  last_commit: 2026-11-25T22:59:19Z
+  stars_delta_7d: 14
+  stars_growth_pct: 0.4
+  trending_score: 14.06
+  rank_current: 78
+  rank_delta: 8
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3477
     - 3489
     - 3504
     - 3513
+    - 3527
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: punitarani/fli
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:31:55.998Z
+  fetched_at: 2026-11-30T11:20:30.778Z
   truncated: false
 type: mcp_server
 launch:
@@ -311,9 +311,11 @@ What that means in practice:
   results, or alongside a confirmed-empty range (`None`), still returns
   normally but logs one warning naming the counts.
 * **A page occasionally arrives without results.** Roughly one request in sixty
-  returns HTTP 200 with no `ds:1` blob; the client retries that case up to twice
-  (0.5s then 1.5s) before raising `SearchParseError`. A healthy search never
-  pays for it.
+  returns HTTP 200 with no usable `ds:1` blob; the client retries that case up to
+  twice (0.5s then 1.5s) before raising `SearchParseError`. A healthy search never
+  pays for it. When Google answers with its "Verifying..." bot check, the client
+  clears that thread's cookies (keeping `SOCS`) before retrying; a redirect to
+  `/travel/flights/unsupported` is not retried.
 * **`FLI_SOCS_COOKIE`.** EU/EEA IPs are redirected to Google's consent
   interstitial, which serves no `ds:1` blob. The client sends a pre-accepted
   `SOCS` consent cookie by default; set `FLI_SOCS_COOKIE` to change the value,

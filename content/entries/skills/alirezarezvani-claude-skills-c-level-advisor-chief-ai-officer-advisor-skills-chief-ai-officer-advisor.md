@@ -16,10 +16,10 @@ tags:
   - agentic-ai
   - ai-coding-agent
 status: active
-quality_percentile: 80
+quality_percentile: 79
 selection_reason: quality_percentile
 first_seen: 2026-10-26
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: alirezarezvani/claude-skills
@@ -27,17 +27,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 30317
-  last_commit: 2026-11-23T05:14:24Z
-  stars_delta_7d: 445
-  stars_growth_pct: 1.5
-  trending_score: 451.63
+  stars: 30678
+  last_commit: 2026-11-30T05:15:01Z
+  stars_delta_7d: 361
+  stars_growth_pct: 1.2
+  trending_score: 365.3
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 29337
     - 29502
     - 29872
     - 30317
+    - 30678
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: alirezarezvani/claude-skills
   path: c-level-advisor/chief-ai-officer-advisor/skills/chief-ai-officer-advisor/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:32:45.864Z
+  fetched_at: 2026-11-30T11:21:11.815Z
   truncated: false
 type: agent_skill
 skill:

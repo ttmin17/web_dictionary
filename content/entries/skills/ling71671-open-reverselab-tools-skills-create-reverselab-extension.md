@@ -15,10 +15,10 @@ tags:
   - android-reverse-engineering
   - binary-analysis
 status: active
-quality_percentile: 87
+quality_percentile: 91
 selection_reason: quality_percentile
 first_seen: 2026-11-16
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: LING71671/open-reverselab
@@ -26,17 +26,18 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 1388
-  last_commit: 2026-11-19T03:35:40Z
-  stars_delta_7d: 16
+  stars: 1405
+  last_commit: 2026-11-30T01:20:14Z
+  stars_delta_7d: 17
   stars_growth_pct: 1.2
-  trending_score: 16.19
+  trending_score: 17.21
   rank_current: 120
-  rank_delta: null
+  rank_delta: 0
   velocity_source: snapshot_delta
   sparkline_4w:
     - 1372
     - 1388
+    - 1405
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +45,7 @@ readme_source:
   repo: LING71671/open-reverselab
   path: tools/skills/create-reverselab-extension/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:32:20.505Z
+  fetched_at: 2026-11-30T11:20:50.419Z
   truncated: false
 type: agent_skill
 skill:

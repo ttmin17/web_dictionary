@@ -15,26 +15,26 @@ status: active
 quality_percentile: 73
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: Ar9av/obsidian-wiki
   official_vendor: false
   license: MIT
 signals:
-  stars: 3803
-  last_commit: 2026-11-23T09:00:23Z
-  stars_delta_7d: 51
-  stars_growth_pct: 1.4
-  trending_score: 51.69
-  rank_current: 79
-  rank_delta: 1
+  stars: 3837
+  last_commit: 2026-11-27T03:58:28Z
+  stars_delta_7d: 34
+  stars_growth_pct: 0.9
+  trending_score: 34.3
+  rank_current: 94
+  rank_delta: -15
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3687
     - 3702
     - 3752
     - 3803
+    - 3837
 language: en
 needs_keys: false
 prerequisites:
@@ -43,7 +43,7 @@ readme_source:
   repo: Ar9av/obsidian-wiki
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:33:16.526Z
+  fetched_at: 2026-11-30T11:21:48.850Z
   truncated: false
 type: agent_tool
 tool:
@@ -344,6 +344,7 @@ Full data, per-run logs and the scaling measurements are in
 | **[Python API](https://github.com/Ar9av/obsidian-wiki/blob/main/docs/python-api.md)** | `from obsidian_wiki import Memory` — use a vault as agent memory |
 | **[Memory Surface](https://github.com/Ar9av/obsidian-wiki/blob/main/docs/memory.md)** | The index, log, hot cache, owner profile, and todo index |
 | **[Session Brain](https://github.com/Ar9av/obsidian-wiki/blob/main/docs/session-brain.md)** | Topic graph over your agent session history |
+| **[Decision layer](https://github.com/Ar9av/obsidian-wiki/blob/main/docs/decisions.md)** | Optional and off by default: hand small relevance, ingest-triage and contradiction judgments to a decision model (TypeSafe Jev). Fails open, never writes |
 | **[Browser Extension](https://github.com/Ar9av/obsidian-wiki/blob/main/docs/browser-extension.md)** | Capture pages into the vault, and fill web forms from it |
 | **[Deployment](https://github.com/Ar9av/obsidian-wiki/blob/main/docs/deployment.md)** | The local web viewer, connecting agents over MCP, and self-hosting a vault (Docker or `obsidian-wiki serve`) with TLS, a read-only key and git sync |
 | **[Contributing](https://github.com/Ar9av/obsidian-wiki/blob/main/docs/contributing.md)** | Adding skills, keeping the READMEs in sync |

@@ -18,7 +18,7 @@ status: active
 quality_percentile: 72
 selection_reason: quality_percentile
 first_seen: 2026-11-16
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: Abilityai/trinity
@@ -26,19 +26,19 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 796
-  last_commit: 2026-11-23T09:54:46Z
-  stars_delta_7d: 19
-  stars_growth_pct: 2.4
-  trending_score: 19.46
-  rank_current: 118
-  rank_delta: -5
+  stars: 820
+  last_commit: 2026-11-30T10:55:06Z
+  stars_delta_7d: 24
+  stars_growth_pct: 3
+  trending_score: 24.72
+  rank_current: 114
+  rank_delta: 4
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 735
     - 750
     - 777
     - 796
+    - 820
 language: en
 needs_keys: false
 prerequisites: []
@@ -46,7 +46,7 @@ readme_source:
   repo: Abilityai/trinity
   path: docs/demos/vc-due-diligence/skills/dd-report-format/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:34:18.121Z
+  fetched_at: 2026-11-30T11:22:18.802Z
   truncated: false
 type: agent_skill
 skill:

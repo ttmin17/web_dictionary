@@ -16,26 +16,26 @@ status: active
 quality_percentile: 85
 selection_reason: quality_percentile
 first_seen: 2026-10-26
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: xerj-org/xerj
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 19709
-  last_commit: 2026-11-23T10:09:59Z
-  stars_delta_7d: 570
-  stars_growth_pct: 3
-  trending_score: 586.98
-  rank_current: 6
+  stars: 22856
+  last_commit: 2026-11-30T10:34:43Z
+  stars_delta_7d: 3147
+  stars_growth_pct: 16
+  trending_score: 3649.49
+  rank_current: 2
   rank_delta: 4
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 19160
     - 18629
     - 19139
     - 19709
+    - 22856
 language: en
 needs_keys: true
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: xerj-org/xerj
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:31:41.481Z
+  fetched_at: 2026-11-30T11:20:13.100Z
   truncated: false
 type: mcp_server
 launch:
@@ -88,7 +88,7 @@ launch:
 <a href="https://trendshift.io/repositories/116361#achievements" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/116361/daily?language=Rust" alt="XERJ | #1 Rust Repository Of The Day | Trendshift" width="250" height="55"/></a>
 <a href="https://trendshift.io/repositories/116361#achievements" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/116361/weekly?language=Rust" alt="XERJ | #1 Rust Repository Of The Week | Trendshift" width="250" height="55"/></a>
 
-[English](https://raw.githubusercontent.com/xerj-org/xerj/main/README.md) | [简体中文](https://github.com/xerj-org/xerj/blob/main/README.zh-CN.md) | [日本語](https://github.com/xerj-org/xerj/blob/main/README.ja-JP.md) | [العربية](https://github.com/xerj-org/xerj/blob/main/README.ar.md) | [Español](https://github.com/xerj-org/xerj/blob/main/README.es.md) | [한국어](https://github.com/xerj-org/xerj/blob/main/README.ko.md) | [فارسی](https://github.com/xerj-org/xerj/blob/main/README.fa.md)
+[English](https://raw.githubusercontent.com/xerj-org/xerj/main/README.md) | [简体中文](https://github.com/xerj-org/xerj/blob/main/README.zh-CN.md) | [日本語](https://github.com/xerj-org/xerj/blob/main/README.ja-JP.md) | [العربية](https://github.com/xerj-org/xerj/blob/main/README.ar.md) | [Español](https://github.com/xerj-org/xerj/blob/main/README.es.md) | [한국어](https://github.com/xerj-org/xerj/blob/main/README.ko.md) | [فارسی](https://github.com/xerj-org/xerj/blob/main/README.fa.md) | [Türkçe](https://github.com/xerj-org/xerj/blob/main/README.tr.md)
 
 </div>
 

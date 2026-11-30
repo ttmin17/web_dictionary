@@ -15,10 +15,10 @@ tags:
   - ai-agents
   - ai-coding-agent
 status: active
-quality_percentile: 56
+quality_percentile: 57
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: miqdadbadjuber/anti-slop
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 9903
-  last_commit: 2026-11-21T01:16:39Z
-  stars_delta_7d: 573
-  stars_growth_pct: 6.1
-  trending_score: 608.19
+  stars: 10472
+  last_commit: 2026-11-29T20:20:33Z
+  stars_delta_7d: 569
+  stars_growth_pct: 5.7
+  trending_score: 601.69
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 8287
     - 8716
     - 9330
     - 9903
+    - 10472
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,14 +44,14 @@ readme_source:
   repo: miqdadbadjuber/anti-slop
   path: skills/antislop-human/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:32:57.647Z
+  fetched_at: 2026-11-30T11:21:27.125Z
   truncated: false
 type: agent_skill
 skill:
   skill_name: antislop-human
   description: Human and accessibility skill for antislop. Contrast, keyboard,
     focus, states, and interaction affordances for real people. Includes the
-    contrast checker.
+    contrast checker. Load with the core.
   folder_path: skills/antislop-human
   extra_files:
     - LICENSE-web-quality-skills
@@ -59,7 +59,7 @@ skill:
     - contrast-mcp.py
     - references/A11Y-PATTERNS.md
     - references/WCAG.md
-  pack_total_skills: 6
+  pack_total_skills: 7
   is_pack_primary: false
   clients:
     - claude-code
@@ -109,7 +109,9 @@ skill:
 
 ### The Contrast Checker
 
-The home of the contrast checker. Three layers, from most to least convenient:
+The home of the contrast checker. Four layers, from most to least convenient:
+
+**The MCP tool.** When this skill is loaded through the Claude plugin, call the `check_contrast` tool. It takes two required arguments, `foreground` and `background`, both hex colors (for example `foreground: "#777777"`, `background: "#FFFFFF"`), and returns the ratio and the verdict for both text sizes. Only the Claude plugin ships this tool; when it is unavailable, use the script.
 
 **The script.** When a script runtime is available and the file is present, run it instead of computing by hand. The script ships in this skill's folder (`contrast-check.py`, next to this `SKILL.md`). Run it with `python3` on macOS and Linux, `python` on Windows:
 

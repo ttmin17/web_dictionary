@@ -17,26 +17,26 @@ status: active
 quality_percentile: 66
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: nanobrowser/nanobrowser
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 14372
-  last_commit: 2026-11-17T13:58:14Z
-  stars_delta_7d: 54
-  stars_growth_pct: 0.4
-  trending_score: 54.2
-  rank_current: 76
-  rank_delta: 3
+  stars: 14437
+  last_commit: 2026-11-23T14:38:01Z
+  stars_delta_7d: 65
+  stars_growth_pct: 0.5
+  trending_score: 65.29
+  rank_current: 68
+  rank_delta: 8
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 14245
     - 14266
     - 14318
     - 14372
+    - 14437
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: nanobrowser/nanobrowser
   path: README.md
   branch: master
-  fetched_at: 2026-11-23T10:33:43.821Z
+  fetched_at: 2026-11-30T11:21:58.885Z
   truncated: false
 type: agent_tool
 tool:

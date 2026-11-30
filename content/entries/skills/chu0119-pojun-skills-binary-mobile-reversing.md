@@ -14,10 +14,10 @@ tags:
   - autonomous-pentest
   - c2
 status: active
-quality_percentile: 77
+quality_percentile: 82
 selection_reason: quality_percentile
 first_seen: 2026-11-23
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: chu0119/Pojun
@@ -25,14 +25,15 @@ source:
   official_vendor: false
   license: AGPL-3.0
 signals:
-  stars: 464
-  last_commit: 2026-11-23T09:04:01Z
-  stars_delta_7d: 73
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 618
+  last_commit: 2026-11-29T03:03:18Z
+  stars_delta_7d: 154
+  stars_growth_pct: 33.2
+  trending_score: 205.11
+  velocity_source: snapshot_delta
   sparkline_4w:
     - 464
+    - 618
 language: zh
 needs_keys: false
 prerequisites: []
@@ -40,7 +41,7 @@ readme_source:
   repo: chu0119/Pojun
   path: skills/binary-mobile-reversing/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:34:29.955Z
+  fetched_at: 2026-11-30T11:22:22.289Z
   truncated: false
 type: agent_skill
 skill:
@@ -49,7 +50,7 @@ skill:
     APP(APK/IPA)、桌面客户端或需要逆向二进制找接口/密钥/漏洞时调用——静态分析、Jadx/apktool、移动端常见漏洞（硬编码密钥、导出组件、证书校验绕过、WebView），以及从逆向结果回到服务端测试的路径。
   folder_path: skills/binary-mobile-reversing
   extra_files: []
-  pack_total_skills: 23
+  pack_total_skills: 25
   is_pack_primary: false
   clients:
     - claude-code

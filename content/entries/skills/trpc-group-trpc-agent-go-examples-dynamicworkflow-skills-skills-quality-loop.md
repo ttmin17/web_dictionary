@@ -18,7 +18,7 @@ status: active
 quality_percentile: 84
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: trpc-group/trpc-agent-go
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 1940
-  last_commit: 2026-11-23T10:10:13Z
+  stars: 1949
+  last_commit: 2026-11-30T10:59:58Z
   stars_delta_7d: 9
   stars_growth_pct: 0.5
   trending_score: 9.04
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1906
     - 1915
     - 1931
     - 1940
+    - 1949
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: trpc-group/trpc-agent-go
   path: examples/dynamicworkflow/skills/skills/quality-loop/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:32:20.235Z
+  fetched_at: 2026-11-30T11:20:50.239Z
   truncated: false
 type: agent_skill
 skill:

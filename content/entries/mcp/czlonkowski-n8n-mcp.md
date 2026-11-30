@@ -13,29 +13,29 @@ tags:
   - n8n
   - workflows
 status: active
-quality_percentile: 97
+quality_percentile: 96
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: czlonkowski/n8n-mcp
   official_vendor: false
   license: MIT
 signals:
-  stars: 23295
-  last_commit: 2026-11-23T09:57:53Z
-  stars_delta_7d: 33
-  stars_growth_pct: 0.1
-  trending_score: 33.05
+  stars: 23330
+  last_commit: 2026-11-30T09:53:37Z
+  stars_delta_7d: 35
+  stars_growth_pct: 0.2
+  trending_score: 35.05
   rank_current: 58
-  rank_delta: -7
+  rank_delta: 0
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 23216
     - 23229
     - 23262
     - 23295
+    - 23330
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: czlonkowski/n8n-mcp
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:31:41.492Z
+  fetched_at: 2026-11-30T11:20:13.170Z
   truncated: false
 type: mcp_server
 launch:
@@ -67,7 +67,7 @@ n8n-MCP is an open-source MCP server that lets Claude, ChatGPT, Cursor, and othe
 - **Validate and fix before going live** - `validate_node`, `validate_workflow`, and `n8n_validate_workflow` report unknown nodes, invalid node versions, missing required fields, and broken connections or expressions. `n8n_autofix_workflow` repairs the common ones.
 - **Test** - `n8n_test_workflow` runs a workflow through its webhook, form, or chat trigger, or, through n8n's built-in MCP server, with pinned data when it has no such trigger.
 - **Manage the instance** - create, update, and delete credentials, work with data tables, folders and variables, and run a security audit (`n8n_audit_instance`).
-- **Build new workflows** - bundled knowledge of 3,501 nodes and 2,352 templates, so the assistant configures real nodes instead of guessing.
+- **Build new workflows** - bundled knowledge of 3,815 nodes and 2,352 templates, so the assistant configures real nodes instead of guessing.
 - **Work across several n8n instances** - on the [hosted service](https://www.n8n-mcp.com/docs/multi-instance), register production, staging, and client instances once and name the target on each call. Self-hosted HTTP mode can serve several instances with [per-request instance headers](https://github.com/czlonkowski/n8n-mcp/blob/main/docs/HTTP_DEPLOYMENT.md#per-request-instance-headers-multi-tenant).
 
 ## n8n-MCP and n8n's Built-In MCP Server
@@ -94,7 +94,7 @@ n8n ships its own instance-level MCP server, and it covers a lot: building and e
 
 The documentation and validation tools work without an n8n connection, against a bundled database:
 
-- **3,501 n8n nodes** - 842 core nodes + 2,659 community nodes (2,228 verified)
+- **3,815 n8n nodes** - 842 core nodes + 2,973 community nodes (2,505 verified)
 - **Node properties** - 99% coverage with detailed schemas
 - **Node operations** - 66.5% coverage of available actions
 - **Documentation** - 86% coverage from official n8n docs (including AI nodes)
@@ -519,7 +519,7 @@ DISABLED_TOOLS=n8n_create_workflow,n8n_update_full_workflow,n8n_update_partial_w
 For tools that bundle read and write operations under one name, block only the destructive operations while keeping `list` and `get`. Use this instead of a full `DISABLED_TOOLS` entry where the tool's read operations are acceptable — the `n8n_manage_datatable` and `n8n_test_workflow` entries below are the alternative to removing those tools entirely as above. The example names every write operation of every tool that has one:
 
 ```bash
-DISABLED_TOOL_OPERATIONS=n8n_executions:delete;n8n_test_workflow:auto,trigger,pinned,direct,expose;n8n_evaluations:run,cancel;n8n_manage_folders:create,rename,move,delete;n8n_manage_variables:create,update,delete;n8n_workflow_versions:delete,rollback,prune,expose;n8n_manage_agents:create,mutate,call,publish,unpublish,revert,delete,update_integration;n8n_manage_datatable:createTable,updateTable,deleteTable,insertRows,updateRows,upsertRows,deleteRows,addColumn,deleteColumn,renameColumn
+DISABLED_TOOL_OPERATIONS=n8n_executions:delete;n8n_test_workflow:auto,trigger,pinned,direct,expose;n8n_evaluations:run,cancel;n8n_manage_folders:create,rename,move,delete;n8n_manage_variables:create,update,delete;n8n_workflow_versions:delete,rollback,prune,expose;n8n_manage_agents:create,mutate,call,publish,unpublish,revert,delete,archive,update_integration;n8n_manage_datatable:createTable,updateTable,deleteTable,insertRows,updateRows,upsertRows,deleteRows,addColumn,deleteColumn,renameColumn
 ```
 
 Two details are easy to miss when writing your own list. For `n8n_test_workflow`, all four of `auto`, `trigger`, `pinned` and `direct` run the workflow (an omitted or blank `method` counts as `auto`), leaving only the read-only `prepare`. And `expose` is not a value of any operation parameter: it is the `exposeToMcp` consent write of `n8n_test_workflow` and `n8n_workflow_versions`, which enables a workflow's "Available in MCP" setting. Omitting `expose` leaves that write reachable.

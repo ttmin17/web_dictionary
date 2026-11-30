@@ -15,10 +15,10 @@ tags:
   - ai-pentesting
   - autonomous-agents
 status: active
-quality_percentile: 93
+quality_percentile: 95
 selection_reason: quality_percentile
 first_seen: 2026-11-16
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: samugit83/redamon
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 3473
-  last_commit: 2026-11-19T19:03:15Z
-  stars_delta_7d: 62
-  stars_growth_pct: 1.8
-  trending_score: 63.13
+  stars: 3545
+  last_commit: 2026-11-29T19:34:20Z
+  stars_delta_7d: 72
+  stars_growth_pct: 2.1
+  trending_score: 73.49
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3298
     - 3340
     - 3411
     - 3473
+    - 3545
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: samugit83/redamon
   path: skills/rbac-authz/SKILL.md
   branch: master
-  fetched_at: 2026-11-23T10:34:22.962Z
+  fetched_at: 2026-11-30T11:22:17.860Z
   truncated: false
 type: agent_skill
 skill:
@@ -67,7 +67,7 @@ skill:
     graph_db/tenant_filter.py.
   folder_path: skills/rbac-authz
   extra_files: []
-  pack_total_skills: 20
+  pack_total_skills: 22
   is_pack_primary: false
   clients:
     - claude-code
@@ -102,7 +102,7 @@ triage write, `redamon-testing` for the tests.
   | You need | Call (all in `webapp/src/lib/authz/`) |
   | --- | --- |
   | a route's permission, on a project or the instance | `requirePermission(request, perm, { projectId })` or `withPermission(perm, handler, { projectId })` ([guards.ts](https://github.com/samugit83/redamon/blob/master/skills/rbac-authz/../../webapp/src/lib/authz/guards.ts)) |
-  | a second permission in the same request | `requireAlso(auth, perm)` (guards.ts) |
+  | a second permission in the same request | `requireAlso(auth, perm)` (guards.ts); e.g. a chat delete that also deletes the agent's findings asks `graph:edit` ([conversations/[id]](https://github.com/samugit83/redamon/blob/master/skills/rbac-authz/../../webapp/src/app/api/conversations/[id]/route.ts)) |
   | a level beyond the permission's own (raw data is `'R*'`) | `requireLevel(auth, level)` (guards.ts) |
   | a project outside a route (a lib, a job, a socket) | `projectAccess(subject, id, opts)`, then `meetsLevel(access, level)` ([projectAccess.ts](https://github.com/samugit83/redamon/blob/master/skills/rbac-authz/../../webapp/src/lib/authz/projectAccess.ts), [levelTable.ts](https://github.com/samugit83/redamon/blob/master/skills/rbac-authz/../../webapp/src/lib/authz/levelTable.ts)) |
   | a per-user row (preset, conversation author, token, user scope) | `ownsRow(subject, row.userId)`; a list: `rowOwnerFilter(subject)` ([rowOwner.ts](https://github.com/samugit83/redamon/blob/master/skills/rbac-authz/../../webapp/src/lib/authz/rowOwner.ts)) |
@@ -178,7 +178,10 @@ triage write, `redamon-testing` for the tests.
   expired, consent withdrawn, an account disabled, deleted or reset, a capability removed, a device
   session revoked. A ticket and a queued scan are checked only when they start, so without it the
   person's runs, sockets, queued scans, schedules and triage run go on. A new reason joins
-  `ProjectReduction` or `AccountReduction` with its entry in `PLANS`.
+  `ProjectReduction` or `AccountReduction` with its entry in `PLANS`, which also names what
+  happens to the person's Kali sandboxes (`sandbox`: `reconcile` stops the instances that mount
+  a project the person lost, `stop` stops them all, `none` leaves them; the hooks live in
+  [lib/sandbox/lifecycle.ts](https://github.com/samugit83/redamon/blob/master/skills/rbac-authz/../../webapp/src/lib/sandbox/lifecycle.ts)).
 - **A start that writes a project asks who else is writing it.** With sharing in force one
   person writes a project at a time: while anyone writes it (a scan, an agent run, a triage run, a
   mute-rule apply), another person's scan start or agent run is refused, 409 `project_writer_busy`
@@ -225,6 +228,7 @@ triage write, `redamon-testing` for the tests.
 - **A live matrix row whose answer depends on a switch carries its tag** (`identity:`,
   `permissions:`, `sharing:`, `sharingwrite:`, `governance:` with `on` or `off`, read by
   [rbac_matrix_live.sh](https://github.com/samugit83/redamon/blob/master/skills/rbac-authz/../../tests/rbac_matrix_live.sh)), or it fails in the other state.
+  The Kali sandbox has one mode, so a row carrying a `sandbox:` tag is a LINT error.
   `sharing:` is sharing in force (the switch and Root's policy); a route or field gated on
   `RBAC_SHARING_ENABLED` itself, which exists with the switch on and the policy `{}`, takes
   `sharingswitch:` (the S3a red: four `sharing:off` rows failed there). A write grant refused

@@ -17,26 +17,26 @@ status: active
 quality_percentile: 94
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: stickerdaniel/linkedin-mcp-server
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 4285
-  last_commit: 2026-11-23T10:25:02Z
-  stars_delta_7d: 59
+  stars: 4345
+  last_commit: 2026-11-30T05:09:42Z
+  stars_delta_7d: 60
   stars_growth_pct: 1.4
-  trending_score: 59.82
-  rank_current: 38
-  rank_delta: -9
+  trending_score: 60.84
+  rank_current: 43
+  rank_delta: -5
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 4117
     - 4155
     - 4226
     - 4285
+    - 4345
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: stickerdaniel/linkedin-mcp-server
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:31:55.098Z
+  fetched_at: 2026-11-30T11:20:28.731Z
   truncated: true
 type: mcp_server
 launch:

@@ -14,29 +14,29 @@ tags:
   - claude
   - cli
 status: active
-quality_percentile: 52
+quality_percentile: 53
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: apify/mcpc
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 1111
-  last_commit: 2026-11-23T09:52:24Z
-  stars_delta_7d: 7
-  stars_growth_pct: 0.6
-  trending_score: 7.04
-  rank_current: 92
-  rank_delta: -6
+  stars: 1122
+  last_commit: 2026-11-30T11:00:44Z
+  stars_delta_7d: 11
+  stars_growth_pct: 1
+  trending_score: 11.11
+  rank_current: 87
+  rank_delta: 5
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1088
     - 1092
     - 1104
     - 1111
+    - 1122
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: apify/mcpc
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:32:21.242Z
+  fetched_at: 2026-11-30T11:20:51.429Z
   truncated: true
 type: mcp_server
 launch:
@@ -151,6 +151,12 @@ With [Homebrew](https://brew.sh) (macOS and Linux), which brings its own Node.js
 
 ```bash
 brew install mcpc
+```
+
+With [Nix](https://search.nixos.org/packages?channel=unstable&query=mcpc&show=mcpc) (from nixpkgs unstable):
+
+```bash
+nix profile install nixpkgs#mcpc
 ```
 
 Otherwise install the latest [Node.js](https://nodejs.org/en/download) or [Bun](https://bun.sh) first, then:
@@ -463,6 +469,10 @@ mcpc @apify close      # or: mcpc close @apify
 # ...now the session name "@apify" is forgotten and available for future use
 ```
 
+A session name stays bound to the server it was created for. Running `connect` again with the
+same name and server revives the session if its bridge is down, using the options of that
+command; with a different server it is refused, so close the session first or pick another name.
+
 ### Session lifecycle
 
 Session metadata is saved in `~/.mcpc/sessions.json`, [authentication tokens](#authentication)
@@ -695,7 +705,7 @@ mcpc connect mcp.apify.com @open-relay --proxy 8080
 
 # Now any MCP client can connect to proxy like to a regular MCP server
 # The client has NO access to the original OAuth tokens or HTTP headers
-# Note: localhost/127.0.0.1 URLs default to http:// (no scheme needed)
+# Note: localhost/127.0.0.1/[::1] URLs default to http:// (no scheme needed)
 mcpc connect localhost:8080 @sandboxed
 mcpc @sandboxed tools-call search-actors keywords:="web scraper"
 
@@ -730,6 +740,9 @@ mcpc connect mcp.apify.com @relay --proxy 0.0.0.0:8080
 
 # Bind to specific interface
 mcpc connect mcp.apify.com @relay --proxy 192.168.1.100:8080
+
+# IPv6 loopback (brackets around the address)
+mcpc connect mcp.apify.com @relay --proxy '[::1]:8080'
 ```
 
 When listing sessions, proxy info is displayed prominently:
@@ -974,8 +987,33 @@ mcpc @paid tools-call expensive-tool query:="hello"
 mcpc @paid restart
 ```
 
-When `--x402` is active, a fetch middleware wraps all HTTP requests to the MCP server.
-If any request returns HTTP 402, the middleware transparently signs and retries. Your scheme preference is persisted in `sessions.json` and reused on every reconnect or restart.
+When `--x402` is active, a tool call that the server answers with a payment request (HTTP 402,
+or a payment-required tool result) is signed for and retried. Your scheme preference is persisted
+in `sessions.json` and reused on every restart.
+
+### Spending limits
+
+The server names the amount of every payment, so `mcpc` bounds what a session can pay:
+
+- **A budget per session.** A session pays at most its budget in total: `$10` by default, or
+  whatever you pass as `--x402-budget <usd>`. Every amount the session authorizes counts in
+  full, including an `upto` cap the server may only partly use, so real spending is usually
+  lower. A payment that does not fit is refused with an error. `mcpc` shows how much each
+  session has used; to raise a budget, close the session and connect again.
+- **Tool calls only.** `mcpc` never pays for the requests it makes on its own (the handshake,
+  `tools/list`, keepalive pings), only for a tool you or your agent called.
+- **USDC only.** A request for payment in any other token is not signed.
+- **A day at most.** An authorization is valid for as long as the server asks, up to 24 hours.
+- **No auto-discovery.** `--x402` is refused for a bare `mcpc connect`, which would enable
+  payments to every server found in config files.
+
+```bash
+# Allow this session to pay up to $2 in total
+mcpc connect mcp.example.com @paid --x402 --x402-budget 2
+
+mcpc
+#   @paid → https://mcp.example.com [x402: $0.30 of $2.00 used] ● live
+```
 
 ### Supported networks
 
@@ -1242,44 +1280,5 @@ typed so far as its value (empty for none), and any arguments before it are sent
 server can narrow its suggestions:
 
 ```bash
-# Suggest values for a prompt argument from what's typed so far
-mcpc @apify completion-complete prompt code_review language:=py
-
-# Earlier arguments are context: complete "framework" for a Python code review
-mcpc @apify completion-complete prompt code_review language:=python framework:=fla
-
-# Complete a variable of a resource template
-mcpc @apify completion-complete resource 'file:///{path}' path:=/ho
-```
-
-Servers return at most 100 suggestions ranked by relevance; `hasMore` in the `--json` output says
-whether there were more. Completion works the same on `2025-11-25` and `2026-07-28` servers.
-
-### Skills
-
-Implements the [MCP Skills extension](https://github.com/modelcontextprotocol/ext-skills)
-(`io.modelcontextprotocol/skills`), which requires MCP `2026-07-28` or later.
-
-[Agent Skills](https://agentskills.io/) are reusable markdown workflow instructions (`SKILL.md` with YAML
-frontmatter, plus any supporting files) that AI agents load on demand. A server that declares the extension
-publishes them over `skills/list` and `skills/get`, and serves their files as ordinary `skill://` resources:
-
-```bash
-# List the skills the server serves, with their file manifests
-mcpc @apify skills-list
-
-# Read a skill's SKILL.md by name, path, or the URI of its SKILL.md
-mcpc @apify skills-get git-workflow
-mcpc @apify skills-get acme/billing/refunds
-mcpc @apify skills-get skill://git-workflow/SKILL.md
-
-# Read one of the skill's supporting files
-mcpc @apify skills-get pdf-processing references/FORMS.md
-
-# Print just the content (no header/fences) — pipe straight to an LLM or a file
-mcpc @apify skills-get git-workflow --raw > /tmp/SKILL.md
-
-# JSON for scripts: [{ uri, frontmatter: { name, description, ... }, resources }]
-mcpc --json @apify skills-list | jq -r '.[].frontmatter.name'
 
 *(README truncated for display. [Read the full README on GitHub](https://github.com/apify/mcpc)).*

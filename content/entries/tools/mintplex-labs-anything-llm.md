@@ -14,29 +14,29 @@ tags:
   - agent-orchestration
   - agentic-ai
 status: active
-quality_percentile: 73
+quality_percentile: 67
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: Mintplex-Labs/anything-llm
   official_vendor: false
   license: MIT
 signals:
-  stars: 68531
-  last_commit: 2026-11-21T01:33:41Z
-  stars_delta_7d: 200
-  stars_growth_pct: 0.3
-  trending_score: 200.59
-  rank_current: 29
-  rank_delta: 1
+  stars: 68782
+  last_commit: 2026-11-24T21:12:02Z
+  stars_delta_7d: 251
+  stars_growth_pct: 0.4
+  trending_score: 251.92
+  rank_current: 26
+  rank_delta: 3
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 67969
     - 68095
     - 68331
     - 68531
+    - 68782
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: Mintplex-Labs/anything-llm
   path: README.md
   branch: master
-  fetched_at: 2026-11-23T10:33:31.449Z
+  fetched_at: 2026-11-30T11:21:48.813Z
   truncated: false
 type: agent_tool
 tool:

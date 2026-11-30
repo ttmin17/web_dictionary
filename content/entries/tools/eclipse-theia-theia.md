@@ -16,21 +16,24 @@ status: active
 quality_percentile: 94
 selection_reason: quality_percentile
 first_seen: 2026-11-23
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: eclipse-theia/theia
   official_vendor: false
   license: EPL-2.0
 signals:
-  stars: 21783
-  last_commit: 2026-11-23T00:31:00Z
-  stars_delta_7d: 43
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 21801
+  last_commit: 2026-11-30T10:13:46Z
+  stars_delta_7d: 18
+  stars_growth_pct: 0.1
+  trending_score: 18.01
+  rank_current: 105
+  rank_delta: null
+  velocity_source: snapshot_delta
   sparkline_4w:
     - 21783
+    - 21801
 language: en
 needs_keys: false
 prerequisites:
@@ -39,7 +42,7 @@ readme_source:
   repo: eclipse-theia/theia
   path: README.md
   branch: master
-  fetched_at: 2026-11-23T10:32:05.815Z
+  fetched_at: 2026-11-30T11:20:35.803Z
   truncated: false
 type: agent_tool
 tool:

@@ -13,10 +13,10 @@ tags:
   - binary-analysis
   - claude
 status: active
-quality_percentile: 76
+quality_percentile: 71
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: duty1g/x64dbg-mcp-server
@@ -24,19 +24,19 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 2860
-  last_commit: 2026-11-22T06:46:44Z
-  stars_delta_7d: 30
-  stars_growth_pct: 1.1
-  trending_score: 30.32
-  rank_current: 107
-  rank_delta: 13
+  stars: 2913
+  last_commit: 2026-11-25T07:41:00Z
+  stars_delta_7d: 53
+  stars_growth_pct: 1.9
+  trending_score: 53.98
+  rank_current: 101
+  rank_delta: 6
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 2779
     - 2812
     - 2830
     - 2860
+    - 2913
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: duty1g/x64dbg-mcp-server
   path: SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:32:00.954Z
+  fetched_at: 2026-11-30T11:20:35.411Z
   truncated: false
 type: agent_skill
 skill:

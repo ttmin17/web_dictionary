@@ -18,7 +18,7 @@ status: active
 quality_percentile: 78
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: bytedance/deer-flow
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 85643
-  last_commit: 2026-11-23T08:02:50Z
-  stars_delta_7d: 254
-  stars_growth_pct: 0.3
-  trending_score: 254.76
+  stars: 85988
+  last_commit: 2026-11-30T10:20:04Z
+  stars_delta_7d: 345
+  stars_growth_pct: 0.4
+  trending_score: 346.39
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 85022
     - 85169
     - 85389
     - 85643
+    - 85988
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: bytedance/deer-flow
   path: skills/public/ppt-generation/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:33:39.632Z
+  fetched_at: 2026-11-30T11:21:52.925Z
   truncated: false
 type: agent_skill
 skill:
@@ -184,17 +184,14 @@ python /mnt/skills/public/image-generation/scripts/generate.py \
   --aspect-ratio 16:9
 ```
 
-4. **Continue for all remaining slides**, always referencing the previous slide:
+4. **Continue for all remaining slides**. Use the previous slide as a reference only after the script reports that it generated that slide. A failed attempt can leave an older image at the same path.
 
 ```bash
-# Slide 3 references slide 2
 python /mnt/skills/public/image-generation/scripts/generate.py \
   --prompt-file /mnt/user-data/workspace/slide-03-prompt.json \
   --reference-images /mnt/user-data/outputs/slide-02.jpg \
   --output-file /mnt/user-data/outputs/slide-03.jpg \
-  --aspect-ratio 16:9
-
-# Slide 4 references slide 3
+  --aspect-ratio 16:9 &&
 python /mnt/skills/public/image-generation/scripts/generate.py \
   --prompt-file /mnt/user-data/workspace/slide-04-prompt.json \
   --reference-images /mnt/user-data/outputs/slide-03.jpg \

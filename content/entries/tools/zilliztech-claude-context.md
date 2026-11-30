@@ -14,27 +14,28 @@ tags:
   - claude-code
   - code-generation
 status: active
-quality_percentile: 79
+quality_percentile: 83
 selection_reason: quality_percentile
 first_seen: 2026-11-16
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: zilliztech/claude-context
   official_vendor: false
   license: MIT
 signals:
-  stars: 12721
-  last_commit: 2026-11-12T09:17:58Z
-  stars_delta_7d: 27
+  stars: 12747
+  last_commit: 2026-11-24T09:49:54Z
+  stars_delta_7d: 26
   stars_growth_pct: 0.2
-  trending_score: 27.06
-  rank_current: 99
-  rank_delta: null
+  trending_score: 26.05
+  rank_current: 101
+  rank_delta: -2
   velocity_source: snapshot_delta
   sparkline_4w:
     - 12694
     - 12721
+    - 12747
 language: en
 needs_keys: false
 prerequisites:
@@ -43,7 +44,7 @@ readme_source:
   repo: zilliztech/claude-context
   path: README.md
   branch: master
-  fetched_at: 2026-11-23T10:32:51.991Z
+  fetched_at: 2026-11-30T11:21:21.466Z
   truncated: false
 type: agent_tool
 tool:

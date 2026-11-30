@@ -3,7 +3,7 @@ slug: remocn-remocn
 name: remocn
 tagline: Production-ready animations, transitions, backgrounds, and scenes for Remotion
 summary: Remocn is a Claude Code plugin, agent skill and MCP server for making
-  Remotion videos from 934 MIT-licensed Remotion components. Your agent plans a
+  Remotion videos from 935 MIT-licensed Remotion components. Your agent plans a
   storyboard, installs the components into your Remotion project with t...
 categories:
   - media-creative
@@ -13,27 +13,28 @@ tags:
   - demo-video
   - model-context-protocol
 status: active
-quality_percentile: 48
+quality_percentile: 53
 selection_reason: quality_percentile
 first_seen: 2026-11-16
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: Remocn/remocn
   official_vendor: false
   license: MIT
 signals:
-  stars: 1842
-  last_commit: 2026-11-23T09:05:33Z
-  stars_delta_7d: 84
-  stars_growth_pct: 4.8
-  trending_score: 88.01
-  rank_current: 26
-  rank_delta: null
+  stars: 2036
+  last_commit: 2026-11-30T10:06:27Z
+  stars_delta_7d: 194
+  stars_growth_pct: 10.5
+  trending_score: 214.43
+  rank_current: 15
+  rank_delta: 11
   velocity_source: snapshot_delta
   sparkline_4w:
     - 1758
     - 1842
+    - 2036
 language: en
 needs_keys: false
 prerequisites:
@@ -42,7 +43,7 @@ readme_source:
   repo: Remocn/remocn
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:32:15.685Z
+  fetched_at: 2026-11-30T11:20:40.918Z
   truncated: false
 type: mcp_server
 launch:
@@ -61,7 +62,7 @@ launch:
 
 # Remocn: Claude Code plugin & agent skill for making Remotion videos
 
-Remocn is a Claude Code plugin, agent skill and MCP server for making Remotion videos from 934 MIT-licensed Remotion components. Your agent plans a storyboard, installs the components into your Remotion project with the shadcn CLI and writes the video: a product demo, a launch video, a changelog video or a social clip.
+Remocn is a Claude Code plugin, agent skill and MCP server for making Remotion videos from 935 MIT-licensed Remotion components. Your agent plans a storyboard, installs the components into your Remotion project with the shadcn CLI and writes the video: a product demo, a launch video, a changelog video or a social clip.
 
 **Works with Claude Code, Codex, Cursor, GitHub Copilot and any agent that loads skills or connects to MCP.**
 
@@ -149,7 +150,7 @@ They answer different questions and work together.
 | Answers | How to write correct Remotion code | What goes on screen: which component for each beat, for how many frames |
 | Install | `npx skills add remotion-dev/skills` | `/plugin install remocn --marketplace Remocn/remocn` or `npx skills add Remocn/remocn` |
 | Output | Code the agent writes from scratch | Code built from installed component source files, in your repo |
-| Ready-made scenes | No | 934 components and full video templates |
+| Ready-made scenes | No | 935 components and full video templates |
 | Cost | Free; Remotion may need a company license | Free, MIT; Remotion's license still applies |
 
 We ran both setups on the same 15-second brief on November 10, 2026, with timings, costs and both MP4s: [the test](https://remocn.dev/docs/getting-started/plugin#test-the-same-15-second-promo-with-and-without-remocn).
@@ -213,7 +214,7 @@ Rather direct the video than write it? [Remocn Studio](https://remocn.studio) is
 
 ### Is there a Claude Code plugin or skill for creating Remotion videos?
 
-Yes. Remocn's plugin (`/plugin install remocn --marketplace Remocn/remocn`) adds the `/remocn:video` workflow and 934 ready-made components; the skill (`npx skills add Remocn/remocn`) adds the catalog alone. Remotion also maintains official skills that teach Claude its API, and the two work together.
+Yes. Remocn's plugin (`/plugin install remocn --marketplace Remocn/remocn`) adds the `/remocn:video` workflow and 935 ready-made components; the skill (`npx skills add Remocn/remocn`) adds the catalog alone. Remotion also maintains official skills that teach Claude its API, and the two work together.
 
 ### Does it work in Cursor or Codex?
 

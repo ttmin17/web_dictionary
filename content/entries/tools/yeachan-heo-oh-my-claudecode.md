@@ -11,29 +11,29 @@ tags:
   - automation
   - claude
 status: active
-quality_percentile: 69
+quality_percentile: 70
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: Yeachan-Heo/oh-my-claudecode
   official_vendor: false
   license: MIT
 signals:
-  stars: 41024
-  last_commit: 2026-11-21T02:08:16Z
-  stars_delta_7d: 171
-  stars_growth_pct: 0.4
-  trending_score: 171.72
-  rank_current: 32
-  rank_delta: 11
+  stars: 41128
+  last_commit: 2026-11-30T04:53:38Z
+  stars_delta_7d: 104
+  stars_growth_pct: 0.3
+  trending_score: 104.26
+  rank_current: 51
+  rank_delta: -19
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 40605
     - 40704
     - 40853
     - 41024
+    - 41128
 language: en
 needs_keys: false
 prerequisites:
@@ -42,7 +42,7 @@ readme_source:
   repo: Yeachan-Heo/oh-my-claudecode
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:32:36.524Z
+  fetched_at: 2026-11-30T11:21:02.374Z
   truncated: false
 type: agent_tool
 tool:

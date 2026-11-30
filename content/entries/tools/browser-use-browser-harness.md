@@ -14,29 +14,29 @@ tags:
   - browser-automation
   - browser-use
 status: active
-quality_percentile: 86
+quality_percentile: 90
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: browser-use/browser-harness
   official_vendor: false
   license: MIT
 signals:
-  stars: 19210
-  last_commit: 2026-11-22T02:04:31Z
-  stars_delta_7d: 114
-  stars_growth_pct: 0.6
-  trending_score: 114.68
-  rank_current: 51
-  rank_delta: 0
+  stars: 19310
+  last_commit: 2026-11-30T06:59:32Z
+  stars_delta_7d: 100
+  stars_growth_pct: 0.5
+  trending_score: 100.52
+  rank_current: 53
+  rank_delta: -2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 18879
     - 18966
     - 19096
     - 19210
+    - 19310
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: browser-use/browser-harness
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:32:46.197Z
+  fetched_at: 2026-11-30T11:21:16.341Z
   truncated: false
 type: agent_tool
 tool:

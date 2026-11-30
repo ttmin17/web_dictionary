@@ -15,29 +15,29 @@ tags:
   - asyncio
   - authentication-middleware
 status: active
-quality_percentile: 96
+quality_percentile: 97
 selection_reason: quality_percentile
 first_seen: 2025-05-08T08:16:59
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: IBM/mcp-context-forge
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 4876
-  last_commit: 2026-11-23T10:21:27Z
-  stars_delta_7d: 46
-  stars_growth_pct: 1
-  trending_score: 46.44
-  rank_current: 45
-  rank_delta: -3
+  stars: 4914
+  last_commit: 2026-11-30T05:06:02Z
+  stars_delta_7d: 38
+  stars_growth_pct: 0.8
+  trending_score: 38.3
+  rank_current: 54
+  rank_delta: -9
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 4757
     - 4777
     - 4830
     - 4876
+    - 4914
 language: en
 needs_keys: false
 prerequisites:
@@ -47,7 +47,7 @@ readme_source:
   repo: IBM/mcp-context-forge
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:32:10.639Z
+  fetched_at: 2026-11-30T11:20:36.106Z
   truncated: false
 type: mcp_server
 launch:

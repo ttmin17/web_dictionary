@@ -14,10 +14,10 @@ tags:
   - code-review
   - codex
 status: active
-quality_percentile: 74
+quality_percentile: 68
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: backnotprop/plannotator
@@ -25,19 +25,19 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 14557
-  last_commit: 2026-11-23T10:25:30Z
-  stars_delta_7d: 2425
-  stars_growth_pct: 20
-  trending_score: 2909.72
-  rank_current: 15
-  rank_delta: -2
+  stars: 15787
+  last_commit: 2026-11-30T11:09:30Z
+  stars_delta_7d: 1230
+  stars_growth_pct: 8.4
+  trending_score: 1333.93
+  rank_current: 28
+  rank_delta: -13
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 9860
     - 9921
     - 12132
     - 14557
+    - 15787
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: backnotprop/plannotator
   path: apps/kiro-cli/skills/plannotator-annotate/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:32:51.130Z
+  fetched_at: 2026-11-30T11:21:24.751Z
   truncated: false
 type: agent_skill
 skill:
@@ -54,7 +54,7 @@ skill:
     address the returned annotations.
   folder_path: apps/kiro-cli/skills/plannotator-annotate
   extra_files: []
-  pack_total_skills: 8
+  pack_total_skills: 9
   is_pack_primary: true
   clients:
     - claude-code

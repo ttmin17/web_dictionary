@@ -13,29 +13,29 @@ tags:
   - ai-agents
   - automation
 status: slowing
-quality_percentile: 18
+quality_percentile: 17
 selection_reason: quality_percentile
 first_seen: 2025-03-16T16:45:37
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: grab/cursor-talk-to-figma-mcp
   official_vendor: false
   license: MIT
 signals:
-  stars: 7125
+  stars: 7139
   last_commit: 2026-07-26T07:14:26Z
-  stars_delta_7d: 12
+  stars_delta_7d: 14
   stars_growth_pct: 0.2
-  trending_score: 12.02
+  trending_score: 14.03
   rank_current: 79
-  rank_delta: -11
+  rank_delta: 0
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 7081
     - 7094
     - 7113
     - 7125
+    - 7139
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: grab/cursor-talk-to-figma-mcp
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:32:05.896Z
+  fetched_at: 2026-11-30T11:20:35.792Z
   truncated: false
 type: mcp_server
 launch:

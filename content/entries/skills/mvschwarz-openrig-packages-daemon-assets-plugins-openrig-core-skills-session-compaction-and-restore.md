@@ -18,7 +18,7 @@ status: active
 quality_percentile: 61
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: mvschwarz/openrig
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 8953
-  last_commit: 2026-11-23T09:59:08Z
-  stars_delta_7d: 86
-  stars_growth_pct: 1
-  trending_score: 86.83
+  stars: 9014
+  last_commit: 2026-11-30T11:15:11Z
+  stars_delta_7d: 61
+  stars_growth_pct: 0.7
+  trending_score: 61.42
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 8648
     - 8774
     - 8867
     - 8953
+    - 9014
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: mvschwarz/openrig
   path: packages/daemon/assets/plugins/openrig-core/skills/session-compaction-and-restore/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:33:11.054Z
+  fetched_at: 2026-11-30T11:21:43.798Z
   truncated: false
 type: agent_skill
 skill:
@@ -125,8 +125,11 @@ The outcomes above ride on three DISTINCT mechanisms; keep them separate:
 OpenRig path EDITS provider-owned native **session / auth / transcript** files to
 inject context. Context enters ONLY through sanctioned channels: the hook
 `additionalContext`, a normal user message via `rig send`, or Codex resume tokens.
-Precise nuance: OpenRig *does* write `~/.codex/config.toml` — but only to install
-OpenRig activity **hooks** and `[features]`, never session or auth state. So the
+Precise nuance: OpenRig *does* write `~/.codex/config.toml`: it installs OpenRig
+activity **hooks** and `[features]`, marks each Codex seat's workspace trusted at
+seat startup (`trust_level = "trusted"` for the workspace path, replacing a value
+already there), and can add selected MCP or config resources. It never writes
+session or auth state. So the
 rule is "never edits native session/auth/transcript files," NOT "never touches any
 provider-owned file."
 

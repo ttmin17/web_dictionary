@@ -14,10 +14,10 @@ tags:
   - claude-code
   - codex
 status: active
-quality_percentile: 68
+quality_percentile: 62
 selection_reason: quality_percentile
 first_seen: 2026-10-26
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: humanlayer/humanlayer
@@ -25,19 +25,19 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 12933
+  stars: 12978
   last_commit: 2026-11-23T04:42:16Z
-  stars_delta_7d: 44
+  stars_delta_7d: 45
   stars_growth_pct: 0.3
-  trending_score: 44.15
-  rank_current: 98
-  rank_delta: 10
+  trending_score: 45.16
+  rank_current: 103
+  rank_delta: -5
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 12810
     - 12845
     - 12889
     - 12933
+    - 12978
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: humanlayer/humanlayer
   path: apps/riptide-humanlayer-claude-plugin/skills/orchestrate/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:32:51.710Z
+  fetched_at: 2026-11-30T11:21:25.880Z
   truncated: false
 type: agent_skill
 skill:

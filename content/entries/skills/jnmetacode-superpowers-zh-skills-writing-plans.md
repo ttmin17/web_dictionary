@@ -12,10 +12,10 @@ tags:
   - ai-coding
   - chinese
 status: active
-quality_percentile: 83
+quality_percentile: 78
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: jnMetaCode/superpowers-zh
@@ -23,17 +23,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 8584
+  stars: 8636
   last_commit: 2026-11-16T02:41:11Z
-  stars_delta_7d: 37
-  stars_growth_pct: 0.4
-  trending_score: 37.16
+  stars_delta_7d: 52
+  stars_growth_pct: 0.6
+  trending_score: 52.32
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 8478
     - 8503
     - 8547
     - 8584
+    - 8636
 language: zh
 needs_keys: false
 prerequisites: []
@@ -41,7 +41,7 @@ readme_source:
   repo: jnMetaCode/superpowers-zh
   path: skills/writing-plans/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:33:10.209Z
+  fetched_at: 2026-11-30T11:21:42.712Z
   truncated: false
 type: agent_skill
 skill:

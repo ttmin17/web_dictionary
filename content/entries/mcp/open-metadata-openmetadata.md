@@ -14,29 +14,29 @@ tags:
   - data-catalog
   - data-collaboration
 status: active
-quality_percentile: 97
+quality_percentile: 96
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: open-metadata/OpenMetadata
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 15844
-  last_commit: 2026-11-23T10:25:53Z
-  stars_delta_7d: 59
-  stars_growth_pct: 0.4
-  trending_score: 59.22
-  rank_current: 39
-  rank_delta: -2
+  stars: 15916
+  last_commit: 2026-11-30T11:12:47Z
+  stars_delta_7d: 72
+  stars_growth_pct: 0.5
+  trending_score: 72.33
+  rank_current: 38
+  rank_delta: 1
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 15687
     - 15720
     - 15785
     - 15844
+    - 15916
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: open-metadata/OpenMetadata
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:31:46.530Z
+  fetched_at: 2026-11-30T11:20:18.360Z
   truncated: false
 type: mcp_server
 launch:

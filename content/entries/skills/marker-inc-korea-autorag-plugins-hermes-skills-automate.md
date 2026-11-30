@@ -5,7 +5,7 @@ tagline: "Run a Hermes agent task whenever files appear, change, or disappear in
   a folder, using AutoRAG's file automations plus Hermes cron. Use when the user
   "
 summary: 1. AutoRAG's daemon sees files change and batches them (default
-  debounce 2 s). 2. It runs the generated fire.sh, which writes the batch to a
+  debounce 2 s). 2. It runs the generated fire.py, which writes the batch to a
   queue and runs hermes cron run . 3. The job's pre-run gate script drains
   the...
 categories:
@@ -19,7 +19,7 @@ status: active
 quality_percentile: 81
 selection_reason: quality_percentile
 first_seen: 2026-11-16
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: Marker-Inc-Korea/AutoRAG
@@ -27,15 +27,16 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 6239
-  last_commit: 2026-11-23T09:54:37Z
-  stars_delta_7d: 365
-  stars_growth_pct: 6.2
-  trending_score: 387.68
+  stars: 6177
+  last_commit: 2026-11-30T09:28:24Z
+  stars_delta_7d: 0
+  stars_growth_pct: 0
+  trending_score: 0
   velocity_source: snapshot_delta
   sparkline_4w:
     - 5874
     - 6239
+    - 6177
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +44,7 @@ readme_source:
   repo: Marker-Inc-Korea/AutoRAG
   path: plugins/hermes/skills/automate/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:31:54.637Z
+  fetched_at: 2026-11-30T11:20:27.503Z
   truncated: false
 type: agent_skill
 skill:
@@ -75,7 +76,7 @@ changed files. Hermes cron has no file trigger of its own, which is why AutoRAG 
 How one event travels:
 
 1. AutoRAG's daemon sees files change and batches them (default debounce 2 s).
-2. It runs the generated `fire.sh`, which writes the batch to a queue and runs `hermes cron run <job>`.
+2. It runs the generated `fire.py`, which writes the batch to a queue and runs `hermes cron run <job>`.
 3. The job's pre-run gate script drains the queue. No files queued means `wakeAgent: false`: **no model call**.
 4. Otherwise the agent runs with the file list as script data, and its answer goes to the job's `deliver` target.
 
@@ -126,7 +127,7 @@ The rule does nothing until AutoRAG's daemon runs. Start it once:
 npx -y -p @autorag/librarian@2.13.12 autorag automate install
 ```
 
-`install` registers it with launchd (macOS) or systemd `--user` (Linux) so it survives logout. `automate status`
+`install` registers it with launchd (macOS), systemd `--user` (Linux), or Task Scheduler (Windows) so it survives logout. `automate status`
 shows whether it runs and the last result of each rule.
 
 ## List and remove
@@ -136,7 +137,7 @@ python3 "${HERMES_SKILL_DIR}/scripts/autorag_automation.py" list
 python3 "${HERMES_SKILL_DIR}/scripts/autorag_automation.py" remove --id invoices
 ```
 
-`remove` deletes the rule, `fire.sh`, the gate and the queue. Then remove the cron job `autorag-<id>` with the
+`remove` deletes the rule, `fire.py`, the gate and the queue. Then remove the cron job `autorag-<id>` with the
 `cronjob` tool. It leaves other automations and any rule the user wrote by hand untouched.
 
 ## What the agent sees, and its limits
@@ -158,8 +159,8 @@ Safety rules the system enforces for you:
 | Symptom | Check |
 | --- | --- |
 | Nothing happens when a file lands | `autorag automate status`: is the daemon running and does the rule's glob match the file name? |
-| `hermes cron list` works but the job never fires | The daemon calls `fire.sh`; run it by hand with a file path on stdin to see its error. |
+| `hermes cron list` works but the job never fires | The daemon calls `fire.py`; run it by hand with a file path JSON array on stdin to see its error. |
 | Job runs but the output says "agent skipped" | The queue was empty (a sweep with nothing new). That is normal and costs no model call. |
 | Output says `BLOCKED` | Hermes' injection scanner rejected the assembled prompt. Rephrase the job prompt; do not weaken it. |
 | Setup says it cannot run `hermes` | Pass `--hermes` with the launcher of the Hermes install that serves this profile. |
-| Hermes was updated and runs stop | `fire.sh` falls back to the newest Hermes environment; if that fails too, run `setup` again with the same id. |
+| Hermes was updated and runs stop | `fire.py` falls back to the newest Hermes environment; if that fails too, run `setup` again with the same id. |

@@ -3,7 +3,7 @@ slug: enderfga-claw-orchestrator
 name: claw-orchestrator
 tagline: Run Claude Code, Codex, Antigravity, Grok Build and OpenCode behind one
   runtime, and a run only counts as done when checks it didn't write pass. Cross
-summary: "Claw Orchestrator: A Unified Runtime for Coding Agent CLIs"
+summary: A Unified Runtime for Coding Agent CLIs
 categories:
   - agent-frameworks
 tags:
@@ -12,29 +12,29 @@ tags:
   - agent-orchestration
   - agentic-workflow
 status: active
-quality_percentile: 54
+quality_percentile: 55
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: Enderfga/claw-orchestrator
   official_vendor: false
   license: MIT
 signals:
-  stars: 617
-  last_commit: 2026-11-21T13:23:51Z
+  stars: 625
+  last_commit: 2026-11-29T18:21:59Z
   stars_delta_7d: 8
   stars_growth_pct: 1.3
-  trending_score: 8.11
-  rank_current: 88
-  rank_delta: 11
+  trending_score: 8.1
+  rank_current: 92
+  rank_delta: -4
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 601
     - 603
     - 609
     - 617
+    - 625
 language: en
 needs_keys: false
 prerequisites:
@@ -43,7 +43,7 @@ readme_source:
   repo: Enderfga/claw-orchestrator
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:34:10.837Z
+  fetched_at: 2026-11-30T11:22:13.467Z
   truncated: false
 type: mcp_server
 launch:
@@ -56,14 +56,21 @@ launch:
   confidence: manifest
 ---
 
-<p align="center"><img src="https://raw.githubusercontent.com/Enderfga/claw-orchestrator/main/assets/teaser.webp" alt="Claw Orchestrator: one run through six steps — declare the checks, dispatch to any engine, run, verify, record, verdict — with a failed check sent back to the agent, on a family of coding agents" width="100%"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Enderfga/claw-orchestrator/main/assets/teaser.webp" alt="Claw Orchestrator: one runtime over Claude Code, Codex, Antigravity, Grok Build, Cursor, OpenCode, ACP and A2A agents, where agents on different engines work together inside one task" width="100%"></p>
 
-<h1 align="center">Claw Orchestrator: A Unified Runtime for Coding Agent CLIs</h1>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/logo-dark.svg">
+    <img src="https://raw.githubusercontent.com/Enderfga/claw-orchestrator/main/assets/logo.svg" alt="Claw Orchestrator" width="420">
+  </picture>
+</p>
+
+<h3 align="center">A Unified Runtime for Coding Agent CLIs</h3>
 
 <p align="center">
   📦 <a href="https://www.npmjs.com/package/@enderfga/claw-orchestrator">npm</a> •
   📖 <a href="https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/getting-started.md">Documentation</a> •
-  🎬 <a href="https://github.com/Enderfga/claw-orchestrator/blob/main/examples/promo-video/">Demo film</a> •
+  📰 <a href="https://enderfga.cn/blog/clawo/">Blog</a> •
   📝 <a href="https://github.com/Enderfga/claw-orchestrator/blob/main/CHANGELOG.md">Changelog</a> •
   📚 <a href="#citation">Citation</a>
 </p>
@@ -75,31 +82,17 @@ launch:
   <a href="https://github.com/Enderfga/claw-orchestrator/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a>
 </p>
 
-**Claw Orchestrator** runs Claude Code, Codex, Antigravity, Grok Build, OpenCode and any
-[Agent Client Protocol](https://agentclientprotocol.com) agent (Kimi Code, dsh) as persistent sessions behind one API.
-A run counts as done only when checks the agent did not write pass: you declare the checks, the runtime runs them
-and reads the exit codes, and the evidence stays on disk. Runs are checkpointed workflows that survive a crash, and
-every turn on every engine is recorded with its model, tokens and cost.
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/Enderfga/claw-orchestrator/main/assets/hero.gif" alt="An agent reports that all tests pass; the runtime's own check refutes it. Five engines, three runs each, tallied by verdict." width="800">
-</p>
-
-<p align="center"><sub>
-One bug, one acceptance contract, five engines, three runs each, first attempt only. The runtime ran the checks itself:
-9 verified, 4 refuted, 2 errored (Grok Build hit its free-tier usage limit). One task, not a benchmark.
-<a href="https://github.com/Enderfga/claw-orchestrator/blob/main/examples/promo-video/">How the film was made, and how to re-run it</a>.
-</sub></p>
-
-<details>
-<summary><b>The 40-second film, with sound</b></summary>
-
-https://github.com/user-attachments/assets/5bf9bea8-e5ac-4632-a292-a80a45831dff
-
-</details>
+**Claw Orchestrator** runs Claude Code, Codex, Antigravity, Grok Build, Cursor, OpenCode, any
+[Agent Client Protocol](https://agentclientprotocol.com) agent and any remote [A2A](https://a2a-protocol.org) agent
+as persistent sessions behind one API. Agents on different engines work together inside one task: an agent hands
+work to other engines itself, one model plans while another engine does the work, and a session goes on on another
+engine when one hits its usage limit. Everything runs headless, from one command to the end. A run counts as done
+only when checks the agent did not write pass, and every turn on every engine is recorded with its model, tokens,
+cost and the CLI version it ran on.
 
 ## News
 
+- **[2026-11]** v8.0.0: agents hand work to other engines themselves (`delegation`), one model plans while another engine works (`executor`), and a session goes on on another engine at a usage limit ([blog](https://enderfga.cn/blog/clawo/)).
 - **[2026-11]** v7.22.0: Claude sessions rotate across several Claude accounts when one reaches its usage limit.
 - **[2026-10]** v7.14.0: any Agent Client Protocol agent runs as a session (`engine: 'acp'`).
 - **[2026-10]** v7.13.0: `clawo goal` keeps a Codex `/goal` running for hours, and checks the result.
@@ -109,27 +102,36 @@ https://github.com/user-attachments/assets/5bf9bea8-e5ac-4632-a292-a80a45831dff
 
 ## Highlights
 
+- 🤝 **Agents that work across engines**: an agent starts agents on other engines in the middle of a turn, gives
+  them tasks, waits for them and stops them, within the session's permissions and budget (`delegation`); one model
+  talks with you and plans while an executor on another engine does the work, such as Gemini planning for Codex
+  (`executor`); a session or goal refused at a usage limit goes on on the next engine with its conversation
+  (`fallbackEngines`), and `session_handoff` moves one on request ([guide](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/sessions.md#delegation)).
+- 🔀 **Every engine, the same way**: one set of CLI flags (`--codex`, `--agy`, …, and a default engine set once with
+  `clawo config`); structured output, compaction, side questions and plan mode on every engine, done by clawo where
+  an engine has none (`clawo capabilities` says which); MCP servers given for one session, never written into the
+  user's MCP config; and each engine's own commands, skills and goal loop
+  ([guide](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/multi-engine.md)).
+- 🧱 **Writing sessions take turns**: sessions that write to one repository take turns, across every clawo process on
+  the machine; read-only sessions and separate worktrees run alongside
+  ([guide](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/sessions.md#workspace-turns)).
 - ✅ **Verdicts the agent cannot write**: acceptance contracts (commands, HTTP probes, screenshots, diff policy, file
-  assertions) run by the runtime. A run ends `verified`, `refuted` or `unverified`, and editing the tests its contract
-  runs refutes it ([guide](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/verification.md)).
-- 🔀 **Many vendors, one API**: Claude Code, Codex, Antigravity, Grok Build, OpenCode, any ACP agent and custom CLIs,
-  behind one set of CLI flags: pick the engine with `--codex`, `--agy`, … and set the default once with `clawo config`.
-  `clawo fanout` asks several at once; `session_handoff` moves a live conversation to another engine in the same
-  workspace ([guide](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/multi-engine.md)).
-- 💾 **Survives a crash**: every state transition is checkpointed; resume, retry, timeout, cancel and steer come from
-  the kernel ([guide](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/workflow.md)).
-- 🎯 **Long goals**: `clawo goal` keeps one agent working toward an objective unattended, on any engine (Claude Code's
-  and Codex's own `/goal`, a loop clawo runs on the others), resumes it after usage limits within a bound, optionally
-  inside your own sandbox ([guide](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/workflow.md#goal)).
-- 💰 **Known cost**: one per-turn ledger across engines (`clawo runs`) and a `maxBudgetUsd` cap the runtime enforces on
-  every engine ([guide](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/observability.md)).
-- 🔌 **Fits your tools**: a CLI, an MCP server, an ACP agent for editors, an OpenAI-compatible endpoint, a TypeScript
-  SDK and an OpenClaw plugin ([ways to run](#ways-to-run)).
+  assertions, and metrics measured against the base commit) run by the runtime. A run ends `verified`, `refuted` or
+  `unverified`, and editing the tests or benchmark its contract runs refutes it
+  ([guide](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/verification.md); [one bug on five engines](https://github.com/Enderfga/claw-orchestrator/blob/main/examples/verification-demo/)).
+- 💾 **Runs for hours, survives a crash**: workflows are checkpointed, with resume, retry, timeout, cancel and steer;
+  `clawo goal` keeps one agent working toward an objective unattended, on any engine
+  ([guide](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/workflow.md)).
+- 🧾 **Known cost and provenance**: one per-turn ledger across engines (`clawo runs`), each row with the clawo version
+  and the engine CLI's version; a `maxBudgetUsd` cap the runtime enforces on every engine, over a whole delegation
+  tree ([guide](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/observability.md)).
+- 🔌 **Fits your tools**: a CLI, an MCP server, an ACP agent for editors, an A2A agent, an OpenAI-compatible endpoint,
+  a TypeScript SDK and an OpenClaw plugin ([ways to run](#ways-to-run)).
 
 claude-squad, Conductor and Vibe Kanban are interfaces for running agents side by side in worktrees; Claude Code
 subagents and Codex's parallel attempts stay within one vendor. Claw Orchestrator is a headless runtime underneath:
-several vendors behind one API, durable workflows, and a verification step the agents cannot edit. They can be used
-together.
+several vendors behind one API, agents of different vendors in one task, durable workflows, and a verification step
+the agents cannot edit. They can be used together.
 
 ## Quick Start
 
@@ -148,6 +150,12 @@ clawo runs --since 1h   # every turn on every engine: model, tokens, cost, verdi
 ```
 
 ```bash
+clawo session-start web --agy -m gemini-4-neon-high --executor codex   # Gemini plans and talks, Codex works
+clawo session-start lead --claude --delegation --fallback-engines codex
+clawo session-send lead "Split the migration across Codex and Antigravity, then review their changes" --stream
+```
+
+```bash
 clawo fanout "How would you speed up this test suite?" --engines claude,codex,grok --synthesize --wait
 clawo goal --objective-file GOAL.md --check "npm run bench:check" --check-timeout 120 --wait
 ```
@@ -160,18 +168,19 @@ including running commands as the server's user, so keep it private; see
 - 🧪 **Acceptance contracts and evidence bundles** ([guide](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/verification.md))
 - 🔁 **Workflows, resume and the goal node** ([guide](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/workflow.md))
 - 🖥️ **Every CLI command** ([guide](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/cli.md))
-- 🧰 **All 81 tools** ([guide](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/tools.md))
+- 🧰 **All 86 tools** ([guide](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/tools.md))
 
 ## Ways to run
 
-|                                | For                                                                                      | Start here                                                                                        |
-| ------------------------------ | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| **CLI and dashboard**          | Terminals and scripts                                                                    | `clawo serve`, then [`cli.md`](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/cli.md)                                        |
-| **MCP server**                 | Claude Code, Claude Desktop, Cursor, Cline, Continue, Zed, Windsurf, Goose, Hermes Agent | `claude mcp add clawo -- clawo-mcp`, then [`mcp.md`](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/mcp.md)                  |
-| **ACP agent**                  | Zed, JetBrains, Neovim, Emacs, the VS Code ACP extension, dsh                            | `clawo acp`, then [`acp.md`](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/acp.md)                                          |
-| **OpenAI-compatible endpoint** | Any OpenAI SDK client or webchat, without changing call sites                            | `POST /v1/chat/completions` ([`openai-compat.md`](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/openai-compat.md))          |
-| **TypeScript SDK**             | Embedding the runtime in your own service                                                | `import { SessionManager } from '@enderfga/claw-orchestrator'` (below)                            |
-| **OpenClaw plugin**            | Every OpenClaw agent gets all 81 tools                                                   | `curl -fsSL https://raw.githubusercontent.com/Enderfga/claw-orchestrator/main/install.sh \| bash` |
+|                                | For                                                                                      | Start here                                                                                           |
+| ------------------------------ | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| **CLI and dashboard**          | Terminals and scripts                                                                    | `clawo serve`, then [`cli.md`](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/cli.md)                                           |
+| **MCP server**                 | Claude Code, Claude Desktop, Cursor, Cline, Continue, Zed, Windsurf, Goose, Hermes Agent | `claude mcp add clawo -- clawo-mcp`, then [`mcp.md`](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/mcp.md)                     |
+| **ACP agent**                  | Zed, JetBrains, Neovim, Emacs, the VS Code ACP extension, dsh                            | `clawo acp`, then [`acp.md`](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/acp.md)                                             |
+| **OpenAI-compatible endpoint** | Any OpenAI SDK client or webchat, without changing call sites                            | `POST /v1/chat/completions` ([`openai-compat.md`](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/openai-compat.md))             |
+| **A2A agent**                  | Any A2A 1.0 client or agent                                                              | `clawo serve`, Agent Card at `/.well-known/agent-card.json` ([`a2a.md`](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/a2a.md)) |
+| **TypeScript SDK**             | Embedding the runtime in your own service                                                | `import { SessionManager } from '@enderfga/claw-orchestrator'` (below)                               |
+| **OpenClaw plugin**            | Every OpenClaw agent gets all 86 tools                                                   | `curl -fsSL https://raw.githubusercontent.com/Enderfga/claw-orchestrator/main/install.sh \| bash`    |
 
 ```ts
 import { SessionManager } from '@enderfga/claw-orchestrator';
@@ -187,15 +196,17 @@ engine, so one dropdown switches between Claude, Codex, Antigravity and Grok mod
 
 ## Engine compatibility
 
-| Engine      | CLI        | Tested version                  |
-| ----------- | ---------- | ------------------------------- |
-| Claude Code | `claude`   | 2.1.330                         |
-| Codex       | `codex`    | 0.171.0                         |
-| Antigravity | `agy`      | 1.5.13                          |
-| Grok Build  | `grok`     | 1.0.92                          |
-| OpenCode    | `opencode` | 1.19.6, 2.3.2                   |
-| ACP agent   | any        | Kimi Code 2.3.1, dsh 0.2.1-rc.2 |
-| Custom CLI  | any        | —                               |
+| Engine      | CLI            | Tested version                                                                            |
+| ----------- | -------------- | ----------------------------------------------------------------------------------------- |
+| Claude Code | `claude`       | 2.1.332                                                                                   |
+| Codex       | `codex`        | 0.172.0                                                                                   |
+| Antigravity | `agy`          | 1.5.20                                                                                    |
+| Grok Build  | `grok`         | 1.0.92                                                                                    |
+| Cursor      | `cursor-agent` | 2026.11.22                                                                                |
+| OpenCode    | `opencode`     | 1.19.6, 2.4.2                                                                             |
+| ACP agent   | any            | Kimi Code 2.3.1, dsh 0.2.1-rc.2, Grok Build 1.0.92, Cursor 2026.11.22, Antigravity 1.5.20 |
+| Custom CLI  | any            | —                                                                                         |
+| A2A agent   | any            | A2A 1.0, JSON-RPC binding (`@a2a-js/sdk` 1.3.0 and its samples)                           |
 
 An agent that serves the Agent Client Protocol on stdio runs as
 [`engine: 'acp'`](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/multi-engine.md#acp-agents-engine-acp); any other coding CLI that runs as a
@@ -205,10 +216,13 @@ subprocess can be wired up as a [custom engine](https://github.com/Enderfga/claw
 <summary><b>How the table stays current</b></summary>
 
 The versions above are what the weekly sweep last ran. `scripts/sweep.ts` measures each core engine's installed,
-pinned and upstream version, diffs the flags the wrapper passes against the binary's `--help`, runs one live turn
-**through the real wrapper class**, smokes the ACP and MCP entry points, and checks `src/models.ts` against the
-OpenAI, Anthropic and xAI published price tables. It contains no model call, so the check that reports a wrapper as broken does not
-share the wrapper's failure modes.
+pinned and upstream version, diffs the flags the wrapper passes against the binary's `--help` and, for Claude Code
+and Cursor, against the options their own JavaScript declares, hidden ones included, lists each engine's built-in
+slash commands (Codex: its app-server methods) and holds every listed name to a recorded decision, runs one live turn
+**through the real wrapper class**, checks on a scratch copy that a session option does not rewrite the user's engine
+config, smokes the ACP and MCP entry points, and checks `src/models.ts` against the OpenAI, Anthropic and xAI
+published price tables. No model judges any of it, so the check that reports a wrapper as broken does not share the
+wrapper's failure modes.
 
 `scripts/sweep-workflow.json` wraps the same script as a durable run on this project's own kernel: verifier → router
 → an agent that drafts the alignment on a `sweep/<date>` branch → a human gate. A person reviews and merges; the
@@ -218,23 +232,32 @@ orchestrator does not edit its own code unattended.
 
 ## All features
 
-| Capability                  | What it does                                                                                                                   | Reference                                                                             |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------- |
-| **Persistent sessions**     | Long-lived agents kept alive across requests, with context, tool, model and worktree control.                                  | [`sessions.md`](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/sessions.md)                                      |
-| **Multi-engine runtime**    | One interface and one set of CLI flags over the engines above, any ACP agent, and custom CLIs; a configurable default engine.  | [`multi-engine.md`](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/multi-engine.md)                              |
-| **Session handoff**         | Moves a live conversation to another engine or model in the same workspace; the old session keeps running.                     | [`sessions.md`](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/sessions.md)                                      |
-| **Claude accounts**         | Several Claude accounts, keys or gateways; a session moves to the next one at its usage limit and keeps its conversation.      | [`multi-engine.md`](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/multi-engine.md#claude-accounts-and-rotation) |
-| **Verification plane**      | Acceptance contracts the runtime runs itself, with an evidence bundle on disk; a run without a contract ends `unverified`.     | [`verification.md`](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/verification.md)                              |
-| **Durable run kernel**      | Declarative workflows over `agent`, `goal`, `fanout`, `council`, `verifier`, `human_gate`, `router` and more, checkpointed.    | [`workflow.md`](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/workflow.md)                                      |
-| **Fan-out**                 | One task across N engine/model agents in parallel, with an optional synthesis pass.                                            | [`tools.md`](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/tools.md)                                            |
-| **Team forum**              | Agents of a workflow run share titled posts through `clawo forum`; an ASK or FAIL that names one reaches its turn.             | [`workflow.md`](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/workflow.md)                                      |
-| **Council**                 | Parallel agents in isolated git worktrees, voting until they reach consensus.                                                  | [`council.md`](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/council.md)                                        |
-| **Autoloop**                | A Planner, Coder and Reviewer iterating on a workspace, each with its own engine and model; you chat with the Planner.         | [`autoloop.md`](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/autoloop.md)                                      |
-| **Ultraapp**                | A short structured interview turned into a deployed web app at `localhost:19000/forge/<slug>/`.                                | [`ultraapp.md`](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/ultraapp.md)                                      |
-| **ultracode**               | `session_start({ ultracode: true })` lets Claude orchestrate a dynamic workflow of subagents.                                  | [`tools.md`](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/tools.md)                                            |
-| **Run ledger, spend caps**  | Every turn on every engine in one JSONL ledger (`clawo runs`), and a `maxBudgetUsd` cap enforced on every engine.              | [`observability.md`](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/observability.md)                            |
-| **OpenAI-compatible proxy** | `POST /v1/chat/completions` routed to persistent sessions on the engine the model name selects, streamed back in OpenAI shape. | [`openai-compat.md`](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/openai-compat.md)                            |
-| **Dashboard**               | Autoloop, Council and Forge tabs with lifecycle controls and live event streams, and a Runs tab of durable workflow runs.      | [`dashboard.md`](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/dashboard.md)                                    |
+| Capability                   | What it does                                                                                                                                                                                                             | Reference                                                                                    |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
+| **Persistent sessions**      | Long-lived agents kept alive across requests, with context, tool, model and worktree control.                                                                                                                            | [`sessions.md`](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/sessions.md)                                             |
+| **Multi-engine runtime**     | One interface and one set of CLI flags over the engines above, any ACP agent, and custom CLIs; a configurable default engine.                                                                                            | [`multi-engine.md`](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/multi-engine.md)                                     |
+| **Session handoff**          | Moves a live conversation to another engine or model in the same workspace; the old session keeps running.                                                                                                               | [`sessions.md`](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/sessions.md)                                             |
+| **Engine features**          | Each engine's own commands and skills, quota, side questions, rewinds, a model per send, live model switches and its own goal loop (`session_command`, `engine_quota`, `session_aside`, `session_rewind`, `nativeGoal`). | [`sessions.md`](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/sessions.md#engine-commands)                             |
+| **Orchestrated sessions**    | One model plans and talks with you, another engine does the work: Gemini on agy planning for Codex, Claude Code for Codex, any pair (`executor`).                                                                        | [`sessions.md`](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/sessions.md#orchestrated-sessions)                       |
+| **Delegation**               | An agent hands work to other engines itself, mid-turn: it starts agents, gives them tasks, waits and stops them, within the session's permissions and budget (`delegation`).                                             | [`sessions.md`](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/sessions.md#delegation)                                  |
+| **Engine failover**          | A session or goal that hits a usage limit goes on on the next engine of `fallbackEngines`, with the conversation carried over.                                                                                           | [`sessions.md`](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/sessions.md#going-on-on-another-engine-at-a-usage-limit) |
+| **MCP servers per session**  | `mcpServers` on Claude Code, Codex, Cursor, OpenCode and ACP agents, given for one session and never written into the user's MCP config.                                                                                 | [`sessions.md`](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/sessions.md#mcp-servers)                                 |
+| **Workspace turns**          | Writing sessions in one repository take turns, across processes; read-only sessions and separate worktrees run alongside.                                                                                                | [`sessions.md`](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/sessions.md#workspace-turns)                             |
+| **Same features everywhere** | Structured output, compaction, side questions and plan mode on every engine, done by clawo where an engine has none; `clawo capabilities` says which.                                                                    | [`tools.md`](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/tools.md)                                                   |
+| **Live streaming**           | A turn's text and tool calls as they happen: SSE on HTTP, `clawo session-send --stream`, MCP progress, ACP tool updates.                                                                                                 | [`sessions.md`](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/sessions.md#streaming-a-turn)                            |
+| **A2A, both ways**           | `clawo serve` is an A2A 1.0 agent (`/.well-known/agent-card.json`, JSON-RPC at `/a2a`), and any A2A agent runs as an engine (`--a2a <url>`).                                                                             | [`a2a.md`](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/a2a.md)                                                       |
+| **Claude accounts**          | Several Claude accounts, keys or gateways; a session moves to the next one at its usage limit and keeps its conversation.                                                                                                | [`multi-engine.md`](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/multi-engine.md#claude-accounts-and-rotation)        |
+| **Verification plane**       | Acceptance contracts the runtime runs itself, metrics against the base commit included, with an evidence bundle on disk.                                                                                                 | [`verification.md`](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/verification.md)                                     |
+| **Durable run kernel**       | Declarative workflows over `agent`, `goal`, `fanout`, `council`, `verifier`, `human_gate`, `router` and more, checkpointed.                                                                                              | [`workflow.md`](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/workflow.md)                                             |
+| **Fan-out**                  | One task across N engine/model agents in parallel, with an optional synthesis pass.                                                                                                                                      | [`tools.md`](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/tools.md)                                                   |
+| **Team forum**               | Every mode's agents — fan-out, council, autoloop, ultraplan/ultrareview, workflow nodes, sessions — talk over their run's forum; the user's steers and the runtime's messages go there too, each framed by who wrote it. | [`workflow.md`](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/workflow.md)                                             |
+| **Council**                  | Parallel agents in isolated git worktrees, voting until they reach consensus.                                                                                                                                            | [`council.md`](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/council.md)                                               |
+| **Autoloop**                 | A Planner, Coder and Reviewer iterating on a workspace, each with its own engine and model; you chat with the Planner.                                                                                                   | [`autoloop.md`](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/autoloop.md)                                             |
+| **Ultraapp**                 | A short structured interview turned into a deployed web app at `localhost:19000/forge/<slug>/`.                                                                                                                          | [`ultraapp.md`](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/ultraapp.md)                                             |
+| **ultracode**                | `session_start({ ultracode: true })` lets Claude orchestrate a dynamic workflow of subagents.                                                                                                                            | [`tools.md`](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/tools.md)                                                   |
+| **Run ledger, spend caps**   | Every turn and every workflow run in a JSONL ledger (`clawo runs`, `--by model`); `maxBudgetUsd` per session or per run.                                                                                                 | [`observability.md`](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/observability.md)                                   |
+| **OpenAI-compatible proxy**  | `POST /v1/chat/completions` routed to persistent sessions on the engine the model name selects, streamed back in OpenAI shape.                                                                                           | [`openai-compat.md`](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/openai-compat.md)                                   |
+| **Dashboard**                | Autoloop, Council and Forge tabs with lifecycle controls and live event streams, and a Runs tab of durable workflow runs.                                                                                                | [`dashboard.md`](https://github.com/Enderfga/claw-orchestrator/blob/main/skills/references/dashboard.md)                                           |
 
 ## Built on Claw Orchestrator
 

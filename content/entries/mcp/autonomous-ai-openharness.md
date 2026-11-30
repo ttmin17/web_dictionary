@@ -14,29 +14,29 @@ tags:
   - agent-harness
   - ai-agents
 status: active
-quality_percentile: 33
+quality_percentile: 37
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: autonomous-ai/openharness
   official_vendor: false
   license: MIT
 signals:
-  stars: 1528
-  last_commit: 2026-11-23T10:25:17Z
-  stars_delta_7d: 32
-  stars_growth_pct: 2.1
-  trending_score: 32.68
-  rank_current: 59
-  rank_delta: -13
+  stars: 1550
+  last_commit: 2026-11-30T10:50:20Z
+  stars_delta_7d: 22
+  stars_growth_pct: 1.4
+  trending_score: 22.32
+  rank_current: 65
+  rank_delta: -6
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1428
     - 1447
     - 1496
     - 1528
+    - 1550
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: autonomous-ai/openharness
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:34:30.928Z
+  fetched_at: 2026-11-30T11:22:27.410Z
   truncated: false
 type: mcp_server
 launch:
@@ -206,6 +206,9 @@ hn
 claude plugin marketplace add autonomous-ai/openharness --sparse .claude-plugin plugins
 claude plugin install harness@openharness
 ```
+
+Where Harness Device already set up Claude Code, `openharness` is there: run only
+`claude plugin install harness@openharness`.
 
 <details>
 <summary><b>Build from source</b></summary>

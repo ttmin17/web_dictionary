@@ -14,29 +14,29 @@ tags:
   - hacktoberfest
   - javascript
 status: active
-quality_percentile: 71
+quality_percentile: 77
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: reactive-resume/reactive-resume
   official_vendor: false
   license: MIT
 signals:
-  stars: 46008
-  last_commit: 2026-11-20T03:14:03Z
-  stars_delta_7d: 206
-  stars_growth_pct: 0.4
-  trending_score: 206.93
+  stars: 46231
+  last_commit: 2026-11-27T21:35:19Z
+  stars_delta_7d: 223
+  stars_growth_pct: 0.5
+  trending_score: 224.08
   rank_current: 28
-  rank_delta: -3
+  rank_delta: 0
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 45370
     - 45519
     - 45802
     - 46008
+    - 46231
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: reactive-resume/reactive-resume
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:31:40.814Z
+  fetched_at: 2026-11-30T11:20:12.460Z
   truncated: false
 type: agent_tool
 tool:
@@ -347,7 +347,7 @@ The full documentation lives at [docs.rxresu.me](https://docs.rxresu.me):
 | [What's new in v6](https://docs.rxresu.me/guides/whats-new-in-v6)                                                | Changes and where familiar features moved                       |
 | [Checking your resume](https://docs.rxresu.me/guides/checking-your-resume)                                       | Readability, job match, and writing reviews                     |
 | [Using the assistant](https://docs.rxresu.me/guides/using-the-assistant)                                         | Ask for changes and review proposed edits                       |
-| [Resume and career agent skills](https://github.com/reactive-resume/reactive-resume/blob/main/plugins/reactive-resume/README.md)                                              | 32 skills for resume writing, specific roles and the job search |
+| [Resume and career agent skills](https://github.com/reactive-resume/skills)                                      | 32 skills for resume writing, specific roles and the job search |
 | [Writing a cover letter](https://docs.rxresu.me/guides/writing-a-cover-letter)                                   | Create a letter and link it to a resume                         |
 | [Tracking job applications](https://docs.rxresu.me/guides/tracking-job-applications)                             | Saved jobs, stages, interviews, and insights                    |
 | [Exporting your resume](https://docs.rxresu.me/guides/exporting-your-resume)                                     | PDF, Word, Markdown, and JSON downloads                         |

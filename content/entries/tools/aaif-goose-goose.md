@@ -13,26 +13,26 @@ status: active
 quality_percentile: 90
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: aaif-goose/goose
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 56890
-  last_commit: 2026-11-23T09:10:38Z
-  stars_delta_7d: 215
-  stars_growth_pct: 0.4
-  trending_score: 215.82
-  rank_current: 27
-  rank_delta: -3
+  stars: 57157
+  last_commit: 2026-11-30T09:46:18Z
+  stars_delta_7d: 267
+  stars_growth_pct: 0.5
+  trending_score: 268.25
+  rank_current: 22
+  rank_delta: 5
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 56247
     - 56387
     - 56675
     - 56890
+    - 57157
 language: en
 needs_keys: false
 prerequisites:
@@ -41,7 +41,7 @@ readme_source:
   repo: aaif-goose/goose
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:33:31.395Z
+  fetched_at: 2026-11-30T11:21:53.221Z
   truncated: false
 type: agent_tool
 tool:

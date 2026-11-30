@@ -16,7 +16,7 @@ status: active
 quality_percentile: 70
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: thedotmack/claude-mem
@@ -24,17 +24,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 119184
-  last_commit: 2026-11-23T05:09:45Z
-  stars_delta_7d: 1688
-  stars_growth_pct: 1.4
-  trending_score: 1712.25
+  stars: 120752
+  last_commit: 2026-11-30T00:44:01Z
+  stars_delta_7d: 1568
+  stars_growth_pct: 1.3
+  trending_score: 1588.63
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 113294
     - 115108
     - 117496
     - 119184
+    - 120752
 language: en
 needs_keys: false
 prerequisites: []
@@ -42,7 +42,7 @@ readme_source:
   repo: thedotmack/claude-mem
   path: openclaw/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:32:30.502Z
+  fetched_at: 2026-11-30T11:21:00.672Z
   truncated: false
 type: agent_skill
 skill:
@@ -130,14 +130,20 @@ curl -fsSL https://bun.sh/install | bash
 
 ### Step 2: Get the Worker Running
 
-The claude-mem worker is an HTTP service on port 37777. It stores observations, generates summaries, and serves the context timeline. The plugin talks to it over HTTP — it doesn't matter where the worker is running, just that it's reachable on localhost:37777.
+The claude-mem worker is an HTTP service on this install's worker port. It stores observations, generates summaries, and serves the context timeline. The plugin talks to it over HTTP — it doesn't matter where the worker is running, just that it's reachable on localhost at that port.
+
+The port is `CLAUDE_MEM_WORKER_PORT` in `~/.claude-mem/settings.json` when it is set there, and 37700 + (your user id % 100) otherwise. Set `PORT` for the commands below (replace the value if your settings file names another port):
+
+```bash
+PORT=${CLAUDE_MEM_WORKER_PORT:-$(( 37700 + $(id -u) % 100 ))}
+```
 
 #### Check if it's already running
 
 If this machine also runs Claude Code with claude-mem installed, the worker may already be running:
 
 ```bash
-curl http://localhost:37777/api/health
+curl http://localhost:$PORT/api/health
 ```
 
 **Got `{"status":"ok"}`?** The worker is already running. Skip to Step 3.
@@ -155,7 +161,7 @@ npm run worker:restart
 
 Verify:
 ```bash
-curl http://localhost:37777/api/health
+curl http://localhost:$PORT/api/health
 ```
 
 **Got `{"status":"ok"}`?** You're set. Skip to Step 3.
@@ -173,7 +179,7 @@ npm run worker:start
 
 Verify:
 ```bash
-curl http://localhost:37777/api/health
+curl http://localhost:$PORT/api/health
 ```
 
 **Got `{"status":"ok"}`?** You're set. Move to Step 3.
@@ -181,7 +187,7 @@ curl http://localhost:37777/api/health
 **Still not working?** Debug steps:
 - Check that bun is installed: `bun --version`
 - Check the worker status: `npm run worker:status`
-- Check if something else is using port 37777: `lsof -i :37777`
+- Check if something else is using the worker port: `lsof -i :$PORT`
 - Check logs: `npm run worker:logs` (if available)
 - Try running it directly to see errors: `bun plugin/scripts/worker-service.cjs start`
 
@@ -198,8 +204,7 @@ Add the `claude-mem` plugin to your OpenClaw gateway configuration:
         "hooks": { "allowConversationAccess": true },
         "config": {
           "project": "my-project",
-          "syncMemoryFile": true,
-          "workerPort": 37777
+          "syncMemoryFile": true
         }
       }
     }
@@ -219,7 +224,7 @@ Check what OpenClaw registered with `openclaw plugins inspect claude-mem --runti
 
 - **`syncMemoryFileExclude`** (string[], default: `[]`) — Agent IDs excluded from automatic context injection. Useful for agents that curate their own memory. Observations are still recorded for excluded agents.
 
-- **`workerPort`** (number, default: `37777`) — The port where the claude-mem worker service is listening. Only change this if you configured the worker to use a different port.
+- **`workerPort`** (number, default: 37700 + (your user id % 100), the worker's own default) — The port where the claude-mem worker service is listening. Set it when `CLAUDE_MEM_WORKER_PORT` names another port; the installer writes it for you.
 
 ---
 
@@ -228,7 +233,7 @@ Check what OpenClaw registered with `openclaw plugins inspect claude-mem --runti
 Restart your OpenClaw gateway so it picks up the new plugin configuration. After restart, check the gateway logs for:
 
 ```
-[claude-mem] OpenClaw plugin loaded — v1.0.0 (worker: 127.0.0.1:37777)
+[claude-mem] OpenClaw plugin loaded — v1.0.0 (worker: 127.0.0.1:<port>)
 ```
 
 If you see this, the plugin is loaded. You can also verify by running `/claude_mem_status` in any OpenClaw chat:
@@ -236,7 +241,7 @@ If you see this, the plugin is loaded. You can also verify by running `/claude_m
 ```
 Claude-Mem Worker Status
 Status: ok
-Port: 37777
+Port: <port>
 Active sessions: 0
 Observation feed: disconnected
 ```
@@ -253,9 +258,9 @@ Have an agent do some work. The plugin automatically records observations throug
 
 All of this happens automatically. No additional configuration needed.
 
-To verify it's working, check the worker's viewer UI at http://localhost:37777 to see observations appearing after the agent runs.
+To verify it's working, check the worker's viewer UI at http://localhost:<port> to see observations appearing after the agent runs.
 
-You can also check the worker's viewer UI at http://localhost:37777 to see observations appearing in real time.
+You can also check the worker's viewer UI at http://localhost:<port> to see observations appearing in real time.
 
 ## Step 6: Set Up the Observation Feed (Streaming to a Channel)
 
@@ -383,7 +388,6 @@ Your complete plugin config should now look like this (using Telegram as an exam
         "config": {
           "project": "my-project",
           "syncMemoryFile": true,
-          "workerPort": 37777,
           "observationFeed": {
             "enabled": true,
             "channel": "telegram",
@@ -402,7 +406,7 @@ Restart the gateway. Check the logs for these three lines in order:
 
 ```
 [claude-mem] Observation feed starting — channel: telegram, target: 123456789
-[claude-mem] Connecting to SSE stream at http://localhost:37777/stream
+[claude-mem] Connecting to SSE stream at http://localhost:<port>/stream
 [claude-mem] Connected to SSE stream
 ```
 
@@ -434,7 +438,7 @@ Output:
 ```
 Claude-Mem Worker Status
 Status: ok
-Port: 37777
+Port: <port>
 Active sessions: 2
 Observation feed: connected
 ```
@@ -460,7 +464,7 @@ OpenClaw Gateway
   └── gateway_start ────────→ Reset session tracking + context cache
                     │
                     ▼
-         Claude-Mem Worker (localhost:37777)
+         Claude-Mem Worker (localhost:<port>)
            ├── POST /api/sessions/init
            ├── POST /api/sessions/observations
            ├── POST /api/sessions/summarize
@@ -494,17 +498,17 @@ A background service connects to the worker's SSE stream and forwards `new_obser
 
 | Problem | What to check |
 |---------|---------------|
-| Worker health check fails | Is bun installed? (`bun --version`). Is something else on port 37777? (`lsof -i :37777`). Try running directly: `bun plugin/scripts/worker-service.cjs start` |
+| Worker health check fails | Is bun installed? (`bun --version`). Is something else on the worker port? (`lsof -i :$PORT`). Try running directly: `bun plugin/scripts/worker-service.cjs start` |
 | Worker started from Claude Code install but not responding | Check `cd ~/.claude/plugins/marketplaces/thedotmack && npm run worker:status`. May need `npm run worker:restart`. |
 | Worker started from cloned repo but not responding | Check `cd /path/to/claude-mem && npm run worker:status`. Make sure you ran `npm install && npm run build` first. |
 | No context in agent system prompt | Check that `syncMemoryFile` is not set to `false`. Check that the agent's ID is not in `syncMemoryFileExclude`. Verify the worker is running and has observations. |
-| Observations not being recorded | Check gateway logs for `[claude-mem]` messages. The worker must be running and reachable on localhost:37777. |
+| Observations not being recorded | Check gateway logs for `[claude-mem]` messages. The worker must be running and reachable on localhost at the worker port. |
 | Feed shows `disconnected` | Worker's `/stream` endpoint not reachable. Check `workerPort` matches the actual worker port. |
 | Feed shows `reconnecting` | Connection dropped. The plugin auto-reconnects — wait up to 30 seconds. |
 | `Unknown channel type` in logs | The channel plugin (e.g., telegram) isn't loaded on your gateway. Make sure the channel is configured and running. |
 | `Observation feed disabled` in logs | Set `observationFeed.enabled` to `true` in your config. |
 | `Observation feed misconfigured` in logs | Both `observationFeed.channel` and `observationFeed.to` are required. |
-| No messages in channel despite `connected` | The feed only sends processed observations, not raw tool usage. There's a 1-2 second delay. Make sure the worker is actually processing observations (check http://localhost:37777). |
+| No messages in channel despite `connected` | The feed only sends processed observations, not raw tool usage. There's a 1-2 second delay. Make sure the worker is actually processing observations (check http://localhost:<port>). |
 
 ## Full Config Reference
 
@@ -518,7 +522,6 @@ A background service connects to the worker's SSE stream and forwards `new_obser
         "config": {
           "project": "openclaw",
           "syncMemoryFile": true,
-          "workerPort": 37777,
           "observationFeed": {
             "enabled": false,
             "channel": "telegram",
@@ -538,7 +541,7 @@ Leave out `hooks` on OpenClaw versions without the conversation-hook gate, such 
 | `project` | string | `"openclaw"` | Project name scoping observations in the database |
 | `syncMemoryFile` | boolean | `true` | Inject observation context into agent system prompt |
 | `syncMemoryFileExclude` | string[] | `[]` | Agent IDs excluded from context injection |
-| `workerPort` | number | `37777` | Claude-mem worker service port |
+| `workerPort` | number | 37700 + (uid % 100) | Claude-mem worker service port |
 | `observationFeed.enabled` | boolean | `false` | Stream observations to a messaging channel |
 | `observationFeed.channel` | string | — | Channel type: `telegram`, `discord`, `slack`, `signal`, `whatsapp`, `line` |
 | `observationFeed.to` | string | — | Target chat/channel/user ID |

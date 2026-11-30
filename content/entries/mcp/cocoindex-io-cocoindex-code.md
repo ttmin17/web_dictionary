@@ -16,26 +16,26 @@ status: active
 quality_percentile: 60
 selection_reason: quality_percentile
 first_seen: 2026-11-09
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: cocoindex-io/cocoindex-code
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 2989
-  last_commit: 2026-11-23T07:12:20Z
-  stars_delta_7d: 6
-  stars_growth_pct: 0.2
-  trending_score: 6.01
-  rank_current: 96
-  rank_delta: -7
+  stars: 3002
+  last_commit: 2026-11-25T17:41:41Z
+  stars_delta_7d: 13
+  stars_growth_pct: 0.4
+  trending_score: 13.06
+  rank_current: 81
+  rank_delta: 15
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 2965
     - 2971
     - 2983
     - 2989
+    - 3002
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: cocoindex-io/cocoindex-code
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:33:54.995Z
+  fetched_at: 2026-11-30T11:22:04.958Z
   truncated: false
 type: mcp_server
 launch:
@@ -354,6 +354,7 @@ The background daemon starts automatically on first use.
 | `ccc search <query>` | Semantic search across the codebase |
 | `ccc grep <pattern> [path]` | Structural code search by example (no index needed) |
 | `ccc status` | Show index stats (chunk count, file count, language breakdown) |
+| `ccc duplicates` | Group similar chunks from the existing index |
 | `ccc mcp` | Run as MCP server in stdio mode |
 | `ccc doctor` | Run diagnostics — checks settings, daemon, model, file matching, and index health |
 | `ccc reset` | Delete index databases. `--all` also removes settings. `-f` skips confirmation. |
@@ -373,6 +374,27 @@ ccc search --refresh database schema                 # update index first, then 
 ```
 
 By default, `ccc search` scopes results to your current working directory (relative to the project root). Use `--path` to override.
+
+### Find similar code across a repository
+
+Build the index with `ccc index` before running `ccc duplicates`.
+
+```bash
+ccc duplicates                                          # whole index, default threshold 0.95
+ccc duplicates --lang python --path 'src/*'             # filter by language and path
+ccc duplicates --threshold 0.98 --min-lines 10 --json   # near-identical chunks of 10+ lines
+```
+
+The command reads stored embeddings without running the model or refreshing
+the index. Each group is connected by pairs that score at or above
+`--threshold` (default 0.95). Two chunks in the same group can be connected
+through a third chunk even if their own score is below the threshold, so a
+lower threshold can merge many loosely related chunks into one large group.
+Chunks of the same file whose line ranges overlap never match each other,
+because the indexer overlaps neighboring chunks. Treat similarity groups as
+candidates for manual review. The exact comparison takes quadratic time in
+the number of selected chunks, so use file and language filters on large
+indexes.
 
 ### Structural Search (`ccc grep`)
 

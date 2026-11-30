@@ -18,26 +18,26 @@ status: active
 quality_percentile: 88
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: vitali87/code-graph-rag
   official_vendor: false
   license: MIT
 signals:
-  stars: 5399
-  last_commit: 2026-11-23T04:41:21Z
-  stars_delta_7d: 44
-  stars_growth_pct: 0.8
-  trending_score: 44.36
-  rank_current: 87
-  rank_delta: 36
+  stars: 5456
+  last_commit: 2026-11-30T08:00:06Z
+  stars_delta_7d: 57
+  stars_growth_pct: 1.1
+  trending_score: 57.6
+  rank_current: 75
+  rank_delta: 12
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 5314
     - 5347
     - 5355
     - 5399
+    - 5456
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: vitali87/code-graph-rag
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:31:54.857Z
+  fetched_at: 2026-11-30T11:20:25.659Z
   truncated: false
 type: agent_tool
 tool:
@@ -127,8 +127,11 @@ Code-Graph-RAG parses a multi-language codebase with Tree-sitter, sharpened by c
 ## Latest News 🔥
 
 <!-- SECTION:latest_news -->
-- **Improved Code Analysis**: Refined how query captures are read, how calls are judged, and how dead code is identified and handled.
-- **Surface Definition**: Introduced a mechanism to record and enforce the public surface of code, with CI failures for deviations.
+- **Engine Improvements**: The Rust engine now includes a thread pool for hashing files in input order, and its skeleton is complete. It performs discovery and file plan generation, checked against Python's walk on each index.
+- **Python and Rust Engine Integration**: Design phase 1 and 2 are complete, establishing the seams between the Python and Rust engines, with hand-off files being compared in both modes.
+- **Index Enhancements**: The GraphUpdater now resolves the index engine once, routing files through a single point. The Python engine writes its file plan and project index on request.
+- **Improved Error Handling**: The system now fails on Python def <-> async def flips and on a Python def <-> async def flip. It also handles cases where a caller still reaches a moved symbol through a re-export.
+- **Refined Code Checking**: `cgr check` now leaves out names that are not UTF-8 and reads escaped trailing spaces and byte-order marks in ignore files as Git does.
 <!-- /SECTION:latest_news -->
 
 See [NEWS.md](https://github.com/vitali87/code-graph-rag/blob/main/NEWS.md) for the full history.
@@ -164,7 +167,7 @@ See the [Architecture Overview](https://github.com/vitali87/code-graph-rag/blob/
 
 ## Supported Languages
 
-Python, TypeScript, TSX, JavaScript, Rust, Go, Java, C, C++, C#, PHP, Lua, Dart, and Julia are fully supported. Scala is in development, and Ruby, Kotlin, Swift, Elixir, Haskell, Solidity, Bash, and Nix have structural support (modules, functions, classes where the language has them, and imports) through the pluggable ast-grep tier. See the [Language Support](https://github.com/vitali87/code-graph-rag/blob/main/docs/architecture/language-support.md) matrix for per-language capabilities.
+Python, TypeScript, TSX, JavaScript, Rust, Go, Java, C, C++, C#, PHP, Lua, Dart, Julia, and Lean 4 are fully supported. Scala is in development, and Ruby, Kotlin, Swift, Elixir, Haskell, Solidity, Bash, and Nix have structural support (modules, functions, classes where the language has them, and imports) through the pluggable ast-grep tier. See the [Language Support](https://github.com/vitali87/code-graph-rag/blob/main/docs/architecture/language-support.md) matrix for per-language capabilities.
 
 ## Installation
 

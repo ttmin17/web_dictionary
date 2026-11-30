@@ -19,7 +19,7 @@ status: active
 quality_percentile: 96
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: affaan-m/ECC
@@ -27,17 +27,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 309233
-  last_commit: 2026-11-23T04:55:48Z
-  stars_delta_7d: 5186
-  stars_growth_pct: 1.7
-  trending_score: 5274.46
+  stars: 313266
+  last_commit: 2026-11-30T04:56:54Z
+  stars_delta_7d: 4033
+  stars_growth_pct: 1.3
+  trending_score: 4085.6
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 297571
     - 299857
     - 304047
     - 309233
+    - 313266
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: affaan-m/ECC
   path: pi/core/skills/agent-self-evaluation/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:32:26.346Z
+  fetched_at: 2026-11-30T11:20:55.978Z
   truncated: false
 type: agent_skill
 skill:

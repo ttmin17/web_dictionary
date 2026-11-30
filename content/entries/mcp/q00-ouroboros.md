@@ -16,26 +16,26 @@ status: active
 quality_percentile: 82
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: Q00/ouroboros
   official_vendor: false
   license: MIT
 signals:
-  stars: 6387
-  last_commit: 2026-11-23T06:14:40Z
-  stars_delta_7d: 16
-  stars_growth_pct: 0.3
-  trending_score: 16.04
-  rank_current: 73
-  rank_delta: -18
+  stars: 6395
+  last_commit: 2026-11-30T11:08:28Z
+  stars_delta_7d: 8
+  stars_growth_pct: 0.1
+  trending_score: 8.01
+  rank_current: 94
+  rank_delta: -21
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 6325
     - 6340
     - 6371
     - 6387
+    - 6395
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: Q00/ouroboros
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:33:54.885Z
+  fetched_at: 2026-11-30T11:22:00.200Z
   truncated: false
 type: mcp_server
 launch:

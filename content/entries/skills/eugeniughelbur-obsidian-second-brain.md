@@ -19,7 +19,7 @@ status: active
 quality_percentile: 67
 selection_reason: quality_percentile
 first_seen: 2026-03-24T11:58:12
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: eugeniughelbur/obsidian-second-brain
@@ -27,19 +27,19 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 5433
-  last_commit: 2026-11-22T23:07:49Z
-  stars_delta_7d: 89
-  stars_growth_pct: 1.7
-  trending_score: 90.48
-  rank_current: 88
-  rank_delta: -7
+  stars: 5510
+  last_commit: 2026-11-30T00:58:07Z
+  stars_delta_7d: 77
+  stars_growth_pct: 1.4
+  trending_score: 78.09
+  rank_current: 87
+  rank_delta: 1
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 5166
     - 5237
     - 5344
     - 5433
+    - 5510
 language: en
 needs_keys: false
 prerequisites: []
@@ -47,7 +47,7 @@ readme_source:
   repo: eugeniughelbur/obsidian-second-brain
   path: SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:33:16.417Z
+  fetched_at: 2026-11-30T11:21:44.127Z
   truncated: true
 type: agent_skill
 skill:

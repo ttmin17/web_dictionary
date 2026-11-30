@@ -11,29 +11,29 @@ tags:
   - sse
   - streamable-http
 status: active
-quality_percentile: 65
+quality_percentile: 71
 selection_reason: quality_percentile
 first_seen: 2024-12-26T20:31:54
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: sparfenyuk/mcp-proxy
   official_vendor: false
   license: MIT
 signals:
-  stars: 2836
-  last_commit: 2026-11-16T21:05:25Z
-  stars_delta_7d: 9
-  stars_growth_pct: 0.3
-  trending_score: 9.03
+  stars: 2848
+  last_commit: 2026-11-29T17:28:16Z
+  stars_delta_7d: 12
+  stars_growth_pct: 0.4
+  trending_score: 12.05
   rank_current: 85
-  rank_delta: 12
+  rank_delta: 0
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 2814
     - 2819
     - 2827
     - 2836
+    - 2848
 language: en
 needs_keys: false
 prerequisites:
@@ -43,7 +43,7 @@ readme_source:
   repo: sparfenyuk/mcp-proxy
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:32:00.938Z
+  fetched_at: 2026-11-30T11:20:35.627Z
   truncated: false
 type: mcp_server
 launch:
@@ -82,6 +82,11 @@ The `mcp-proxy` is a tool that lets you switch between server transports. There 
 
 1. stdio to SSE/StreamableHTTP
 2. SSE to stdio
+
+Tool calls preserve upstream MCP protocol errors, including their error code and
+data. This lets clients handle errors such as URL elicitation required (`-32042`)
+without losing the authorization URL. Ordinary tool execution failures remain
+`isError` tool results. The proxy does not retry failed tool calls.
 
 ## 1. stdio to SSE/StreamableHTTP
 
@@ -196,8 +201,10 @@ Values passed explicitly with `--env` or a named-server configuration remain par
 This shared token does not provide user identity or roles and does not make the proxy compliant with MCP OAuth.
 Use TLS or a trusted network/reverse proxy when exposing the server beyond a trusted local network.
 
-The deprecated `--sse-host` and `--sse-port` options are ineffective; use `--host` and `--port` instead. Additional
-environment variables can be passed to the local stdio server using `--env`. Put local server arguments after the `--` separator.
+The deprecated `--sse-host` and `--sse-port` options remain supported as aliases. An explicitly supplied `--host` or
+`--port` (including `--port=0`) takes precedence for that setting; otherwise, the corresponding deprecated option is
+used. Prefer the modern option names. Additional environment variables can be passed to the local stdio server using
+`--env`. Put local server arguments after the `--` separator.
 
 Startup logs list the SSE and StreamableHTTP endpoints for each configured backend. With `--port=0`, they list endpoint
 paths because Uvicorn selects the actual port during startup; combine each path with Uvicorn's listening address.
@@ -220,8 +227,8 @@ Arguments
 | `--stateless`                        | No                         | Enable stateless mode for streamable http transports. Default is False                        | --no-stateless                              |
 | `--named-server NAME COMMAND_STRING` | No                         | Defines a named stdio server.                                                                 | --named-server fetch 'uvx mcp-server-fetch' |
 | `--named-server-config FILE_PATH`    | No                         | Path to a JSON file defining named stdio servers.                                             | --named-server-config /path/to/servers.json |
-| `--sse-port` (deprecated)            | No                         | Ineffective; use `--port` instead.                                                            | —                                           |
-| `--sse-host` (deprecated)            | No                         | Ineffective; use `--host` instead.                                                            | —                                           |
+| `--sse-port` (deprecated)            | No                         | Alias for `--port`; overridden when `--port` is supplied.                                    | —                                           |
+| `--sse-host` (deprecated)            | No                         | Alias for `--host`; overridden when `--host` is supplied.                                    | —                                           |
 
 ### 2.2 Example usage
 
@@ -525,8 +532,8 @@ SSE server options:
                         A timeout fails proxy startup and does not limit tool calls. Cleanup may take additional time.
   --stateless, --no-stateless
                         Enable stateless mode for streamable http transports. Default is False
-  --sse-port SSE_PORT   (deprecated and ineffective; use --port)
-  --sse-host SSE_HOST   (deprecated and ineffective; use --host)
+  --sse-port SSE_PORT   (deprecated) Same as --port
+  --sse-host SSE_HOST   (deprecated) Same as --host
   --allow-origin ALLOW_ORIGIN [ALLOW_ORIGIN ...]
                         Allowed origins for the SSE server. Can be used multiple times. Default is no CORS allowed.
   --allowed-host HOST   Additional trusted Host authority. Can be used multiple times.

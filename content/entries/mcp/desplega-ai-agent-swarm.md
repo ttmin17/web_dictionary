@@ -15,26 +15,26 @@ status: active
 quality_percentile: 34
 selection_reason: quality_percentile
 first_seen: 2026-11-02
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: desplega-ai/agent-swarm
   official_vendor: false
   license: MIT
 signals:
-  stars: 1105
-  last_commit: 2026-11-23T10:24:46Z
-  stars_delta_7d: 46
-  stars_growth_pct: 4.3
-  trending_score: 48
-  rank_current: 44
-  rank_delta: 13
+  stars: 1142
+  last_commit: 2026-11-30T10:48:16Z
+  stars_delta_7d: 37
+  stars_growth_pct: 3.3
+  trending_score: 38.24
+  rank_current: 55
+  rank_delta: -11
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1008
     - 1030
     - 1059
     - 1105
+    - 1142
 language: en
 needs_keys: false
 prerequisites:
@@ -43,7 +43,7 @@ readme_source:
   repo: desplega-ai/agent-swarm
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:34:10.908Z
+  fetched_at: 2026-11-30T11:22:09.952Z
   truncated: false
 type: mcp_server
 launch:

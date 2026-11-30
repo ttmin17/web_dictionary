@@ -4,9 +4,9 @@ name: rocketride-server
 tagline: RocketRide is an open source AI meta-harness with the only
   enterprise-grade runtime built on C++. Build, test and publish durable agents
   that scale in
-summary: RocketRide is an open source AI meta-harness with the only
-  enterprise-grade runtime built on C++. Build, test and publish durable agents
-  that scale in production.
+summary: RocketRide is an open source AI meta-harness with an enterprise-grade
+  runtime built on C++, for companies and pro-builders building durable AI at
+  production scale.
 categories:
   - agent-frameworks
 tags:
@@ -18,21 +18,24 @@ status: active
 quality_percentile: 100
 selection_reason: quality_percentile
 first_seen: 2026-11-23
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: rocketride-org/rocketride-server
   official_vendor: false
   license: MIT
 signals:
-  stars: 19993
-  last_commit: 2026-11-23T10:27:35Z
-  stars_delta_7d: 491
+  stars: 19951
+  last_commit: 2026-11-30T08:52:19Z
+  stars_delta_7d: 0
   stars_growth_pct: 0
   trending_score: 0
-  velocity_source: age_velocity
+  rank_current: 113
+  rank_delta: null
+  velocity_source: snapshot_delta
   sparkline_4w:
     - 19993
+    - 19951
 language: en
 needs_keys: false
 prerequisites:
@@ -41,7 +44,7 @@ readme_source:
   repo: rocketride-org/rocketride-server
   path: README.md
   branch: develop
-  fetched_at: 2026-11-23T10:31:41.512Z
+  fetched_at: 2026-11-30T11:20:18.361Z
   truncated: false
 type: mcp_server
 launch:
@@ -59,8 +62,7 @@ launch:
 </a>
 
 <p>
-  <strong>RocketRide is an open source AI meta-harness with the only enterprise-grade runtime built on C++.</strong><br/>
-  Build, test and publish durable agents that scale in production.
+  <strong>RocketRide is an open source AI meta-harness with an enterprise-grade runtime built on C++, for companies and pro-builders building durable AI at production scale.</strong>
 </p>
 
 <p>
@@ -84,11 +86,11 @@ launch:
 
 <p>
   <a href="https://rocketride.org">Home</a> |
-  <a href="https://docs.rocketride.org/">Documentation</a> |
+  <a href="https://docs.rocketride.ai/">Documentation</a> |
   <a href="https://pypi.org/project/rocketride/">Python SDK</a> |
   <a href="https://www.npmjs.com/package/rocketride">TypeScript SDK</a> |
-  <a href="https://docs.rocketride.org/connect/mcp/http">MCP Server</a> |
-  For coding agents: <a href="https://docs.rocketride.org/quickstart/coding-agents/">start page</a>, <a href="https://docs.rocketride.org/llms.txt">llms.txt</a> |
+  <a href="https://docs.rocketride.ai/connect/mcp/http">MCP Server</a> |
+  For coding agents: <a href="https://docs.rocketride.ai/quickstart/coding-agents/">start page</a>, <a href="https://docs.rocketride.ai/llms.txt">llms.txt</a> |
   <a href="https://marketplace.visualstudio.com/items?itemName=RocketRide.rocketride">VS Code Marketplace</a> |
   <a href="https://open-vsx.org/extension/RocketRide/rocketride">Open VSX Registry</a>
 </p>
@@ -197,7 +199,7 @@ _Whether you build web apps, integrate APIs, or run backend services, you alread
    asyncio.run(main())
    ```
 
-   TypeScript works the same way: [`npm install rocketride`](https://www.npmjs.com/package/rocketride) · [SDK docs](https://docs.rocketride.org/clients/typescript)
+   TypeScript works the same way: [`npm install rocketride`](https://www.npmjs.com/package/rocketride) · [SDK docs](https://docs.rocketride.ai/clients/typescript)
 
 **Next steps, one at a time:**
 
@@ -225,7 +227,7 @@ _Whether you build web apps, integrate APIs, or run backend services, you alread
 
 1. All pipelines are recognized with the `*.pipe` format. Each pipeline and its configuration are JSON objects - but the extension in your IDE will render within our visual builder canvas.
 
-2. All pipelines begin with a source node: _webhook_, _chat_, or _dropper_. For specific usage, examples, and inspiration on how to build pipelines, check out our [guides and documentation](https://docs.rocketride.org/).
+2. All pipelines begin with a source node: _webhook_, _chat_, or _dropper_. For specific usage, examples, and inspiration on how to build pipelines, check out our [guides and documentation](https://docs.rocketride.ai/).
 
 3. Connect input lanes and output lanes by type to properly wire your pipeline. Some nodes like agents or LLMs can be invoked as tools for use by a parent node as shown below:
 
@@ -247,13 +249,13 @@ _Whether you build web apps, integrate APIs, or run backend services, you alread
 
      The image is amd64 only. On Apple Silicon, add `--platform linux/amd64` to both `docker pull` and `docker create`.
 
-     Clients need a non-empty key, and an engine started without one accepts any value (for example `export ROCKETRIDE_APIKEY=rr_local`). To use the engine's built-in MCP server, start it with `-e ROCKETRIDE_APIKEY=rr_...` and send that same value; the [coding-agents start page](https://docs.rocketride.org/quickstart/coding-agents/) has the full MCP setup.
+     Clients need a non-empty key, and an engine started without one accepts any value (for example `export ROCKETRIDE_APIKEY=rr_local`). To use the engine's built-in MCP server, start it with `-e ROCKETRIDE_APIKEY=rr_...` and send that same value; the [coding-agents start page](https://docs.rocketride.ai/quickstart/coding-agents/) has the full MCP setup.
 
    - **Local Deployment** - Download your preferred runtime as a standalone process from the **Deploy** page in the `Connection Manager`.
 
    - **RocketRide Cloud** - Skip the setup and ship straight to [managed hosting](https://cloud.rocketride.ai/). Same portable pipeline JSON, zero infrastructure to run, from prototype to production. [Get started](https://cloud.rocketride.ai/)
 
-6. Run your pipelines as standalone processes or integrate them into your existing [Python](https://docs.rocketride.org/clients/python) and [TypeScript/JS](https://docs.rocketride.org/clients/typescript) applications utilizing our SDK.
+6. Run your pipelines as standalone processes or integrate them into your existing [Python](https://docs.rocketride.ai/clients/python) and [TypeScript/JS](https://docs.rocketride.ai/clients/typescript) applications utilizing our SDK.
 
 ## Observability
 
@@ -265,7 +267,7 @@ Selecting running pipelines allows for in-depth analytics. Trace call trees, tok
 
 ## Documentation
 
-Everything on [docs.rocketride.org](https://docs.rocketride.org/) is built from the [`docs/`](https://github.com/rocketride-org/rocketride-server/blob/develop/docs/) tree in this repo, split by audience. [`docs/README.md`](https://github.com/rocketride-org/rocketride-server/blob/develop/docs/README.md) is the full map; the short version:
+Everything on [docs.rocketride.ai](https://docs.rocketride.ai/) is built from the [`docs/`](https://github.com/rocketride-org/rocketride-server/blob/develop/docs/) tree in this repo, split by audience. [`docs/README.md`](https://github.com/rocketride-org/rocketride-server/blob/develop/docs/README.md) is the full map; the short version:
 
 | Looking for | Start at |
 |---|---|
@@ -353,7 +355,7 @@ ROCKETRIDE_APIKEY=your-api-key
 ```
 
 <p align="center">
-  <a href="https://cloud.rocketride.ai/"><strong>Get Started</strong></a> &nbsp;&nbsp;·&nbsp;&nbsp; <a href="https://docs.rocketride.org/operate/cloud">Read the Cloud docs</a>
+  <a href="https://cloud.rocketride.ai/"><strong>Get Started</strong></a> &nbsp;&nbsp;·&nbsp;&nbsp; <a href="https://docs.rocketride.ai/operate/cloud">Read the Cloud docs</a>
 </p>
 
 ## On-Prem &nbsp;<code>FREE &amp; MIT</code>
@@ -390,7 +392,7 @@ ROCKETRIDE_APIKEY=rr_local
 ```
 
 <p align="center">
-  <a href="#quick-start"><strong>Quick Start</strong></a> &nbsp;&nbsp;·&nbsp;&nbsp; <a href="https://docs.rocketride.org/operate/self-hosting">Read the On-Prem docs</a>
+  <a href="#quick-start"><strong>Quick Start</strong></a> &nbsp;&nbsp;·&nbsp;&nbsp; <a href="https://docs.rocketride.ai/operate/self-hosting">Read the On-Prem docs</a>
 </p>
 
 <p align="center">Ready to ship? Deploy your pipeline on <a href="https://cloud.rocketride.ai/">RocketRide Cloud</a>, or run on-prem, free.</p>

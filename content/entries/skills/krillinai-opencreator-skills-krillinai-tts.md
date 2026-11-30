@@ -14,10 +14,10 @@ tags:
   - deskop-app
   - dubbing
 status: active
-quality_percentile: 73
+quality_percentile: 74
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: krillinai/OpenCreator
@@ -25,17 +25,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 14501
-  last_commit: 2026-11-23T05:02:43Z
-  stars_delta_7d: 125
-  stars_growth_pct: 0.9
-  trending_score: 126.09
+  stars: 14607
+  last_commit: 2026-11-30T01:11:27Z
+  stars_delta_7d: 106
+  stars_growth_pct: 0.7
+  trending_score: 106.77
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 14172
     - 14249
     - 14376
     - 14501
+    - 14607
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: krillinai/OpenCreator
   path: skills/krillinai-tts/SKILL.md
   branch: master
-  fetched_at: 2026-11-23T10:33:08.922Z
+  fetched_at: 2026-11-30T11:21:38.085Z
   truncated: false
 type: agent_skill
 skill:

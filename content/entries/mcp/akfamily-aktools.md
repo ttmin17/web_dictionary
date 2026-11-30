@@ -15,26 +15,26 @@ status: active
 quality_percentile: 75
 selection_reason: quality_percentile
 first_seen: 2026-11-02
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: akfamily/aktools
   official_vendor: false
   license: MIT
 signals:
-  stars: 1579
-  last_commit: 2026-11-20T17:03:13Z
-  stars_delta_7d: 11
-  stars_growth_pct: 0.7
-  trending_score: 11.08
-  rank_current: 80
-  rank_delta: 16
+  stars: 1588
+  last_commit: 2026-11-24T13:27:08Z
+  stars_delta_7d: 9
+  stars_growth_pct: 0.6
+  trending_score: 9.05
+  rank_current: 90
+  rank_delta: -10
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1555
     - 1560
     - 1568
     - 1579
+    - 1588
 language: zh
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: akfamily/aktools
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:32:20.602Z
+  fetched_at: 2026-11-30T11:20:45.889Z
   truncated: false
 type: mcp_server
 launch:

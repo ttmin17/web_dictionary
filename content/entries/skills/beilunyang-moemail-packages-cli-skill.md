@@ -12,11 +12,11 @@ tags:
   - cloudflare
   - cloudflare-workers
   - disposable-email
-status: active
-quality_percentile: 70
+status: slowing
+quality_percentile: 64
 selection_reason: quality_percentile
 first_seen: 2026-11-23
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: beilunyang/moemail
@@ -24,14 +24,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 2833
+  stars: 2839
   last_commit: 2026-08-29T10:20:42Z
-  stars_delta_7d: 5
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars_delta_7d: 6
+  stars_growth_pct: 0.2
+  trending_score: 6.01
+  rank_current: 132
+  rank_delta: null
+  velocity_source: snapshot_delta
   sparkline_4w:
     - 2833
+    - 2839
 language: en
 needs_keys: false
 prerequisites: []
@@ -39,7 +42,7 @@ readme_source:
   repo: beilunyang/moemail
   path: packages/cli/skill/SKILL.md
   branch: master
-  fetched_at: 2026-11-23T10:32:10.512Z
+  fetched_at: 2026-11-30T11:20:36.092Z
   truncated: false
 type: agent_skill
 skill:

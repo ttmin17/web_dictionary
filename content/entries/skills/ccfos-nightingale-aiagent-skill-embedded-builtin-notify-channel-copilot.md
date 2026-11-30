@@ -17,7 +17,7 @@ status: active
 quality_percentile: 81
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: ccfos/nightingale
@@ -25,17 +25,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 13513
-  last_commit: 2026-11-23T09:36:12Z
-  stars_delta_7d: 21
-  stars_growth_pct: 0.2
-  trending_score: 21.03
+  stars: 13528
+  last_commit: 2026-11-30T10:02:32Z
+  stars_delta_7d: 15
+  stars_growth_pct: 0.1
+  trending_score: 15.02
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 13451
     - 13468
     - 13492
     - 13513
+    - 13528
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: ccfos/nightingale
   path: aiagent/skill/embedded/builtin/notify-channel-copilot/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:31:50.945Z
+  fetched_at: 2026-11-30T11:20:24.932Z
   truncated: false
 type: agent_skill
 skill:
@@ -98,7 +98,7 @@ type NotifyChannelConfig struct {
     Enable      bool
 
     ParamConfig   *NotifyParamConfig   // user parameters: contact_key + custom params
-    RequestType   string               // http | smtp | script | flashduty | pagerduty | jira | discord | jsm_alert | slackwebhook | mattermostwebhook | teams | twilio | pushover | ntfy | splunk_oncall | line
+    RequestType   string               // http | smtp | script | flashduty | pagerduty | jira | discord | jsm_alert | slackwebhook | mattermostwebhook | teams | twilio | pushover | ntfy | splunk_oncall | line | bark
     RequestConfig *RequestConfig       // pick the matching sub-struct by ident/request_type
 
     Weight int
@@ -125,6 +125,7 @@ type NotifyChannelConfig struct {
 | `NtfyRequestConfig` | `ntfy` (all optional: `server_url` defaults to https://ntfy.sh, `token` or `username` + `password`; priorities are fixed: S1→5, S2→4, S3 and recovery→3; the topic is a rule param) |
 | `SplunkOnCallRequestConfig` | `splunk_oncall` (required `api_key` of the REST endpoint integration; message types are fixed: S1→CRITICAL, S2/S3→WARNING, recovery→RECOVERY; the routing key is a rule param) |
 | `LineRequestConfig` | `line` (required `channel_access_token` of the Messaging API channel; the recipient ID is a rule param) |
+| `BarkRequestConfig` | `bark` (all optional: `server_url` defaults to https://api.day.app, `username` + `password` for a self-hosted bark-server, `sound`, `group`; levels are fixed: S1→timeSensitive, S2/S3→active, recovery→passive; the device key is a user contact: `param_config.user_info.contact_key=bark_device_key`, filled by each user in their profile) |
 
 ---
 
@@ -151,6 +152,7 @@ type NotifyChannelConfig struct {
 | `ntfy` (`request_type=ntfy`) | NtfyProvider | HTTP | ntfy push (public ntfy.sh or self-hosted); built-in |
 | `splunk_oncall` (`request_type=splunk_oncall`) | SplunkOnCallProvider | HTTP | Splunk On-Call (VictorOps) REST endpoint: incident on trigger, RECOVERY on recovery |
 | `line` (`request_type=line`) | LineProvider | HTTP | LINE Messaging API push from an official account |
+| `bark` (`request_type=bark`) | BarkProvider | HTTP | Bark iOS push (public api.day.app or self-hosted), one push per recipient's device key; built-in |
 | `jira` / `discord` / `jsm_alert` / `slackwebhook` / `mattermostwebhook` (legacy `request_type=http`) | callback | HTTP | legacy hand-made webhook configs |
 | `email` | EmailProvider | SMTP | Email |
 | `tx-sms` | TencentSmsProvider | HTTP | Tencent Cloud SMS |

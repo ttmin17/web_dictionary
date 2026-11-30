@@ -11,29 +11,29 @@ tags:
   - dht
   - metasearch
 status: active
-quality_percentile: 48
+quality_percentile: 44
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: deedy5/ddgs
   official_vendor: false
   license: MIT
 signals:
-  stars: 3080
+  stars: 3097
   last_commit: 2026-10-23T21:16:26Z
-  stars_delta_7d: 10
-  stars_growth_pct: 0.3
-  trending_score: 10.03
-  rank_current: 117
-  rank_delta: -4
+  stars_delta_7d: 17
+  stars_growth_pct: 0.6
+  trending_score: 17.09
+  rank_current: 106
+  rank_delta: 11
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3052
     - 3058
     - 3070
     - 3080
+    - 3097
 language: en
 needs_keys: false
 prerequisites:
@@ -42,7 +42,7 @@ readme_source:
   repo: deedy5/ddgs
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:32:00.728Z
+  fetched_at: 2026-11-30T11:20:35.561Z
   truncated: false
 type: agent_tool
 tool:

@@ -17,26 +17,26 @@ status: active
 quality_percentile: 100
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: open-multi-agent/open-multi-agent
   official_vendor: false
   license: MIT
 signals:
-  stars: 7071
-  last_commit: 2026-11-22T13:51:16Z
-  stars_delta_7d: 11
+  stars: 7088
+  last_commit: 2026-11-27T20:13:35Z
+  stars_delta_7d: 17
   stars_growth_pct: 0.2
-  trending_score: 11.02
-  rank_current: 115
+  trending_score: 17.04
+  rank_current: 108
   rank_delta: 7
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 7046
     - 7052
     - 7060
     - 7071
+    - 7088
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: open-multi-agent/open-multi-agent
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:34:30.999Z
+  fetched_at: 2026-11-30T11:22:22.667Z
   truncated: false
 type: agent_tool
 tool:

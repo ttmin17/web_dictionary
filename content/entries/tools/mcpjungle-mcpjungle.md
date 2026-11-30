@@ -16,26 +16,26 @@ status: active
 quality_percentile: 64
 selection_reason: quality_percentile
 first_seen: 2026-10-26
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: mcpjungle/MCPJungle
   official_vendor: false
   license: MPL-2.0
 signals:
-  stars: 1637
-  last_commit: 2026-11-19T22:21:13Z
-  stars_delta_7d: 12
-  stars_growth_pct: 0.7
-  trending_score: 12.09
-  rank_current: 112
-  rank_delta: 7
+  stars: 1643
+  last_commit: 2026-11-29T16:11:13Z
+  stars_delta_7d: 6
+  stars_growth_pct: 0.4
+  trending_score: 6.02
+  rank_current: 125
+  rank_delta: -13
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1599
     - 1616
     - 1625
     - 1637
+    - 1643
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: mcpjungle/MCPJungle
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:32:20.537Z
+  fetched_at: 2026-11-30T11:20:45.793Z
   truncated: false
 type: agent_tool
 tool:

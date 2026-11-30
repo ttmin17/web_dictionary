@@ -14,29 +14,29 @@ tags:
   - formal-verification
   - infrastructure-as-code
 status: active
-quality_percentile: 76
+quality_percentile: 71
 selection_reason: quality_percentile
 first_seen: 2026-11-02
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: fabio-rovai/open-ontologies
   official_vendor: false
   license: MIT
 signals:
-  stars: 2946
-  last_commit: 2026-11-23T02:23:08Z
-  stars_delta_7d: 37
-  stars_growth_pct: 1.3
-  trending_score: 37.47
-  rank_current: 53
-  rank_delta: -12
+  stars: 3149
+  last_commit: 2026-11-24T03:21:40Z
+  stars_delta_7d: 203
+  stars_growth_pct: 6.9
+  trending_score: 216.99
+  rank_current: 14
+  rank_delta: 39
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 2819
     - 2856
     - 2909
     - 2946
+    - 3149
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: fabio-rovai/open-ontologies
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:32:00.727Z
+  fetched_at: 2026-11-30T11:20:35.597Z
   truncated: false
 type: mcp_server
 launch:

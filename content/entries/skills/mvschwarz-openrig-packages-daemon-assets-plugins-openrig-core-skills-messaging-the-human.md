@@ -1,8 +1,9 @@
 ---
 slug: mvschwarz-openrig-packages-daemon-assets-plugins-openrig-core-skills-messaging-the-human
 name: messaging-the-human
-tagline: Use when project policy calls for a human decision or update, a human
-  delivery is pending or failed, or a reply must resume the right work.
+tagline: "Use when you're about to ask a person something (a question, a choice
+  or an approval), before you use your harness's own question prompt, which
+  shows "
 summary: "participants lists people and shared channels (one vetted channel is
   one participant), each with its organization, groups, whether it's the
   default, and its readable policy: the organization's, each group's and its
@@ -18,7 +19,7 @@ status: active
 quality_percentile: 61
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: mvschwarz/openrig
@@ -26,17 +27,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 8953
-  last_commit: 2026-11-23T09:59:08Z
-  stars_delta_7d: 86
-  stars_growth_pct: 1
-  trending_score: 86.83
+  stars: 9014
+  last_commit: 2026-11-30T11:15:11Z
+  stars_delta_7d: 61
+  stars_growth_pct: 0.7
+  trending_score: 61.42
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 8648
     - 8774
     - 8867
     - 8953
+    - 9014
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,13 +45,16 @@ readme_source:
   repo: mvschwarz/openrig
   path: packages/daemon/assets/plugins/openrig-core/skills/messaging-the-human/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:33:11.045Z
+  fetched_at: 2026-11-30T11:21:43.790Z
   truncated: false
 type: agent_skill
 skill:
   skill_name: messaging-the-human
-  description: Use when project policy calls for a human decision or update, a
-    human delivery is pending or failed, or a reply must resume the right work.
+  description: Use when you're about to ask a person something (a question, a
+    choice or an approval), before you use your harness's own question prompt,
+    which shows only in your terminal; and when project policy calls for a human
+    decision or update, a human delivery is pending or failed, or a reply must
+    resume the right work.
   folder_path: packages/daemon/assets/plugins/openrig-core/skills/messaging-the-human
   extra_files: []
   pack_total_skills: 25
@@ -203,6 +207,9 @@ row their reply landed as. The update posts in that thread unless one of the
 cases above applies, and `--verify` reports it the same way. A message the
 human started at the top level of the channel has no thread yet, so the answer
 posts as a new message.
+That answer is an update. To ask them to decide something instead, create a new
+**decision** (`--human-intent decision`, no `--reply-to`) that names the item it
+follows: a decision keeps its own thread, so its answer is unambiguous.
 
 For unsolicited status updates, send a person what changed, not your standing
 state. After the first notice, check what you last sent them about that work:

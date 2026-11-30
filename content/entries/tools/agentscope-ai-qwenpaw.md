@@ -12,29 +12,29 @@ tags:
   - ai-agent
   - ai-agents
 status: active
-quality_percentile: 86
+quality_percentile: 85
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: agentscope-ai/QwenPaw
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 38124
-  last_commit: 2026-11-23T05:02:56Z
-  stars_delta_7d: 313
-  stars_growth_pct: 0.8
-  trending_score: 315.59
-  rank_current: 22
-  rank_delta: 1
+  stars: 38337
+  last_commit: 2026-11-30T08:50:42Z
+  stars_delta_7d: 213
+  stars_growth_pct: 0.6
+  trending_score: 214.19
+  rank_current: 29
+  rank_delta: -7
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 37386
     - 37523
     - 37811
     - 38124
+    - 38337
 language: en
 needs_keys: false
 prerequisites:
@@ -43,7 +43,7 @@ readme_source:
   repo: agentscope-ai/QwenPaw
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:33:40.050Z
+  fetched_at: 2026-11-30T11:21:53.335Z
   truncated: false
 type: agent_tool
 tool:

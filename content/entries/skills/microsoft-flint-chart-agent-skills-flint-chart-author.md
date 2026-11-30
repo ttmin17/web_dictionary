@@ -15,10 +15,10 @@ tags:
   - charting-library
   - data-visualization
 status: active
-quality_percentile: 92
+quality_percentile: 88
 selection_reason: official_vendor
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: microsoft/flint-chart
@@ -26,17 +26,17 @@ source:
   official_vendor: true
   license: MIT
 signals:
-  stars: 4601
-  last_commit: 2026-11-22T00:56:22Z
-  stars_delta_7d: 22
+  stars: 4626
+  last_commit: 2026-11-25T05:55:38Z
+  stars_delta_7d: 25
   stars_growth_pct: 0.5
-  trending_score: 22.11
+  trending_score: 25.14
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 4545
     - 4558
     - 4579
     - 4601
+    - 4626
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: microsoft/flint-chart
   path: agent-skills/flint-chart-author/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:31:55.824Z
+  fetched_at: 2026-11-30T11:20:28.476Z
   truncated: false
 type: agent_skill
 skill:

@@ -15,26 +15,26 @@ status: active
 quality_percentile: 49
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: ruvnet/metaharness
   official_vendor: false
   license: MIT
 signals:
-  stars: 759
-  last_commit: 2026-11-23T09:27:19Z
-  stars_delta_7d: 11
-  stars_growth_pct: 1.5
-  trending_score: 11.16
-  rank_current: 113
-  rank_delta: 11
+  stars: 767
+  last_commit: 2026-11-30T09:28:28Z
+  stars_delta_7d: 8
+  stars_growth_pct: 1.1
+  trending_score: 8.08
+  rank_current: 120
+  rank_delta: -7
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 738
     - 742
     - 748
     - 759
+    - 767
 language: en
 needs_keys: false
 prerequisites:
@@ -43,7 +43,7 @@ readme_source:
   repo: ruvnet/metaharness
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:34:23.397Z
+  fetched_at: 2026-11-30T11:22:18.284Z
   truncated: false
 type: agent_tool
 tool:

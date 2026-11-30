@@ -15,29 +15,29 @@ tags:
   - crawler
   - data-extraction
 status: active
-quality_percentile: 91
+quality_percentile: 90
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: unclecode/crawl4ai
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 87703
-  last_commit: 2026-11-23T06:00:27Z
-  stars_delta_7d: 285
-  stars_growth_pct: 0.3
-  trending_score: 285.93
-  rank_current: 24
-  rank_delta: -2
+  stars: 88162
+  last_commit: 2026-11-30T10:32:15Z
+  stars_delta_7d: 459
+  stars_growth_pct: 0.5
+  trending_score: 461.4
+  rank_current: 18
+  rank_delta: 6
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 86941
     - 87128
     - 87418
     - 87703
+    - 88162
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: unclecode/crawl4ai
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:33:31.467Z
+  fetched_at: 2026-11-30T11:21:48.833Z
   truncated: false
 type: agent_tool
 tool:

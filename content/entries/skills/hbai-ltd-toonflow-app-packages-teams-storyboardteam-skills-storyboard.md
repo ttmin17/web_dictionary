@@ -11,10 +11,10 @@ tags:
   - ai-content-creation
   - ai-filmmaking
 status: active
-quality_percentile: 86
+quality_percentile: 85
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: HBAI-Ltd/Toonflow-app
@@ -22,17 +22,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 22594
-  last_commit: 2026-11-20T11:01:16Z
-  stars_delta_7d: 636
-  stars_growth_pct: 2.9
-  trending_score: 654.42
+  stars: 23273
+  last_commit: 2026-11-27T15:31:55Z
+  stars_delta_7d: 679
+  stars_growth_pct: 3
+  trending_score: 699.41
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 20698
     - 21175
     - 21958
     - 22594
+    - 23273
 language: zh
 needs_keys: false
 prerequisites: []
@@ -40,7 +40,7 @@ readme_source:
   repo: HBAI-Ltd/Toonflow-app
   path: packages/teams/storyboardTeam/skills/storyboard/SKILL.md
   branch: master
-  fetched_at: 2026-11-23T10:33:42.033Z
+  fetched_at: 2026-11-30T11:21:57.892Z
   truncated: false
 type: agent_skill
 skill:

@@ -13,29 +13,29 @@ tags:
   - ai-agents
   - chatbot
 status: active
-quality_percentile: 92
+quality_percentile: 91
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: HKUDS/nanobot
   official_vendor: false
   license: MIT
 signals:
-  stars: 50279
-  last_commit: 2026-11-23T10:06:55Z
-  stars_delta_7d: 164
-  stars_growth_pct: 0.3
-  trending_score: 164.54
+  stars: 50460
+  last_commit: 2026-11-30T09:48:40Z
+  stars_delta_7d: 181
+  stars_growth_pct: 0.4
+  trending_score: 181.65
   rank_current: 34
-  rank_delta: 7
+  rank_delta: 0
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 49845
     - 49957
     - 50115
     - 50279
+    - 50460
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: HKUDS/nanobot
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:32:01.051Z
+  fetched_at: 2026-11-30T11:20:35.898Z
   truncated: true
 type: agent_tool
 tool:

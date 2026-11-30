@@ -2,7 +2,9 @@
 slug: dataforseo-mcp-server-typescript
 name: mcp-server-typescript
 tagline: "DataForSEO API modelcontextprotocol server "
-summary: "DataForSEO API modelcontextprotocol server "
+summary: MCP server and CLI for LLM agents to browse DataForSEO API
+  documentation and make authenticated API requests. By default the binary
+  starts an MCP server on stdio; CLI commands are an optional second mode.
 categories:
   - browser-web
 tags:
@@ -11,28 +13,24 @@ tags:
   - dataforseo-apis
   - modelcontextprotocol
 status: active
-quality_percentile: 61
+quality_percentile: 48
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-10-19T07:41:42.374Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: dataforseo/mcp-server-typescript
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 255
-  last_commit: 2026-10-02T17:45:49Z
-  stars_delta_7d: 0
+  stars: 262
+  last_commit: 2026-11-02T11:44:17Z
+  stars_delta_7d: 2
   stars_growth_pct: 0
   trending_score: 0
-  rank_current: 120
-  rank_delta: -43
-  velocity_source: snapshot_delta
+  velocity_source: age_velocity
   sparkline_4w:
-    - 253
-    - 255
-    - 255
+    - 262
 language: en
 needs_keys: false
 prerequisites:
@@ -41,7 +39,7 @@ readme_source:
   repo: dataforseo/mcp-server-typescript
   path: README.md
   branch: master
-  fetched_at: 2026-10-19T07:41:31.545Z
+  fetched_at: 2026-11-30T11:22:31.005Z
   truncated: false
 type: mcp_server
 launch:

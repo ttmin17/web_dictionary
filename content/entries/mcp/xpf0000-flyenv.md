@@ -13,29 +13,29 @@ tags:
   - development-environment
   - docker-alternative
 status: active
-quality_percentile: 81
+quality_percentile: 76
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: xpf0000/FlyEnv
   official_vendor: false
   license: BSD-3-Clause
 signals:
-  stars: 3385
+  stars: 3396
   last_commit: 2026-11-23T06:27:38Z
-  stars_delta_7d: 17
-  stars_growth_pct: 0.5
-  trending_score: 17.09
-  rank_current: 70
-  rank_delta: 2
+  stars_delta_7d: 11
+  stars_growth_pct: 0.3
+  trending_score: 11.04
+  rank_current: 88
+  rank_delta: -18
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3339
     - 3352
     - 3368
     - 3385
+    - 3396
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: xpf0000/FlyEnv
   path: README.md
   branch: master
-  fetched_at: 2026-11-23T10:32:00.498Z
+  fetched_at: 2026-11-30T11:20:30.762Z
   truncated: false
 type: mcp_server
 launch:

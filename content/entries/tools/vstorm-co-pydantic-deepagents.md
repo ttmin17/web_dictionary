@@ -15,29 +15,29 @@ tags:
   - anthropic
   - claude-code
 status: active
-quality_percentile: 42
+quality_percentile: 55
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: vstorm-co/pydantic-deepagents
   official_vendor: false
   license: MIT
 signals:
-  stars: 1125
-  last_commit: 2026-10-30T14:01:47Z
-  stars_delta_7d: 6
-  stars_growth_pct: 0.5
-  trending_score: 6.03
-  rank_current: 127
-  rank_delta: 2
+  stars: 1129
+  last_commit: 2026-11-29T14:45:38Z
+  stars_delta_7d: 4
+  stars_growth_pct: 0.4
+  trending_score: 4.01
+  rank_current: 131
+  rank_delta: -4
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1116
     - 1114
     - 1119
     - 1125
+    - 1129
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: vstorm-co/pydantic-deepagents
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:34:10.872Z
+  fetched_at: 2026-11-30T11:22:09.986Z
   truncated: false
 type: agent_tool
 tool:
@@ -97,7 +97,7 @@ tool:
   <a href="https://pypi.org/project/pydantic-deep/"><img src="https://img.shields.io/pypi/v/pydantic-deep.svg" alt="PyPI version"></a>
   <a href="https://pepy.tech/projects/pydantic-deep"><img src="https://static.pepy.tech/badge/pydantic-deep/month" alt="PyPI Downloads"></a>
   <a href="https://github.com/vstorm-co/pydantic-deepagents/stargazers"><img src="https://img.shields.io/github/stars/vstorm-co/pydantic-deepagents?style=flat&logo=github&color=yellow" alt="GitHub Stars"></a>
-  <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/python-3.10+-blue?logo=python&logoColor=white" alt="Python 3.10+"></a>
+  <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/python-3.11.5+-blue?logo=python&logoColor=white" alt="Python 3.11.5+"></a>
   <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT"></a>
   <a href="https://coveralls.io/github/vstorm-co/pydantic-deepagents?branch=main"><img src="https://coveralls.io/repos/github/vstorm-co/pydantic-deepagents/badge.svg?branch=main" alt="Coverage Status"></a>
   <a href="https://github.com/vstorm-co/pydantic-deepagents/actions/workflows/ci.yml"><img src="https://github.com/vstorm-co/pydantic-deepagents/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
@@ -550,7 +550,8 @@ Web search (Tavily, Brave, Jina), sandboxed code execution, Excalidraw diagrams,
 
 ```bash
 cd apps/deepresearch && uv sync && cp .env.example .env
-uv run deepresearch    # → http://localhost:8080
+# Set DEEPRESEARCH_PASSWORD and your model API key in .env before starting.
+uv run deepresearch    # http://localhost:8080, sign in as deepresearch
 ```
 
 > See [apps/deepresearch/README.md](https://github.com/vstorm-co/pydantic-deepagents/blob/main/apps/deepresearch/README.md) for full setup.

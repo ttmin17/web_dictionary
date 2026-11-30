@@ -15,10 +15,10 @@ tags:
   - ai-agents
   - ai-coding-assistant
 status: active
-quality_percentile: 78
+quality_percentile: 82
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: nimbalyst/nimbalyst
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 2100
-  last_commit: 2026-11-21T03:55:08Z
-  stars_delta_7d: 21
-  stars_growth_pct: 1
-  trending_score: 21.21
+  stars: 2132
+  last_commit: 2026-11-29T17:29:16Z
+  stars_delta_7d: 32
+  stars_growth_pct: 1.5
+  trending_score: 32.49
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 2023
     - 2047
     - 2079
     - 2100
+    - 2132
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: nimbalyst/nimbalyst
   path: plugins/nimbalyst-wiki/skills/connect/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:34:10.455Z
+  fetched_at: 2026-11-30T11:22:13.269Z
   truncated: false
 type: agent_skill
 skill:

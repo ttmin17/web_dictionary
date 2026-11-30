@@ -1,40 +1,41 @@
 ---
 slug: openlit-openlit
 name: openlit
-tagline: Same agent, Smaller bill. The tools and infrastructure to get more work
-  from your AI. Fewer tokens. Less compute. Lower cost.
+tagline: "Open-source intelligence layer for AI ROI: OpenTelemetry-native AI
+  agent & LLM observability with evals, guardrails, prompt management, cost &
+  GPU mon"
 summary: ⭐ Star&nbsp;&nbsp;&nbsp;&nbsp; 🚀 Quickstart&nbsp;&nbsp;&nbsp;&nbsp; 📚 Docs
 categories:
-  - coding-agents
+  - agent-frameworks
 tags:
   - agent-harness
   - agent-harness-engineering
+  - ai-agents
   - ai-engineering
-  - ai-observability
 status: active
-quality_percentile: 60
+quality_percentile: 66
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: openlit/openlit
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 3097
-  last_commit: 2026-11-19T22:35:14Z
-  stars_delta_7d: 14
+  stars: 3113
+  last_commit: 2026-11-30T10:37:27Z
+  stars_delta_7d: 16
   stars_growth_pct: 0.5
-  trending_score: 14.06
-  rank_current: 108
-  rank_delta: -52
+  trending_score: 16.08
+  rank_current: 109
+  rank_delta: -1
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 2921
     - 2970
     - 3083
     - 3097
+    - 3113
 language: en
 needs_keys: false
 prerequisites:
@@ -43,7 +44,7 @@ readme_source:
   repo: openlit/openlit
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:33:54.988Z
+  fetched_at: 2026-11-30T11:22:04.986Z
   truncated: false
 type: agent_tool
 tool:
@@ -87,7 +88,7 @@ Agent observability · Evals · Guardrails · Prompt management · Cost & GPU mo
 
 ## What is OpenLIT?
 
-**OpenLIT is an open-source** intelligence layer for AI ROI. It gives teams OpenTelemetry-native tracing, evaluations, guardrails, prompt and context management, and cost and GPU monitoring for the *harness* around their AI agents and coding agents, so every agent failure can be traced, scored, and turned into a harness fix. OpenLIT is free to self-host under Apache 2.0 and works with any model, framework, or harness: Claude Code, Codex, Cursor, OpenAI Agents SDK, LangGraph, CrewAI, and 70+ more integrations.
+**OpenLIT is an open-source intelligence layer for AI ROI**, built as an AI agent and LLM observability platform on OpenTelemetry. It gives teams OpenTelemetry-native tracing, evaluations, guardrails, prompt and context management, and cost and GPU monitoring for the *harness* around their AI agents and coding agents, so every agent failure can be traced, scored, and turned into a harness fix. OpenLIT is free to self-host under Apache 2.0 and works with any model, framework, or harness: Claude Code, Codex, Cursor, OpenAI Agents SDK, LangGraph, CrewAI, and 70+ more integrations.
 
 ### What is agent harness engineering?
 

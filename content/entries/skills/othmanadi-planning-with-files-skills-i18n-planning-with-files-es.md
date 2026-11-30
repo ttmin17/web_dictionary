@@ -18,7 +18,7 @@ status: active
 quality_percentile: 69
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: OthmanAdi/planning-with-files
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 28201
-  last_commit: 2026-11-23T09:26:20Z
-  stars_delta_7d: 113
+  stars: 28306
+  last_commit: 2026-11-28T20:46:20Z
+  stars_delta_7d: 105
   stars_growth_pct: 0.4
-  trending_score: 113.45
+  trending_score: 105.39
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 27897
     - 27960
     - 28088
     - 28201
+    - 28306
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: OthmanAdi/planning-with-files
   path: skills/i18n/planning-with-files-es/SKILL.md
   branch: master
-  fetched_at: 2026-11-23T10:32:42.660Z
+  fetched_at: 2026-11-30T11:21:12.957Z
   truncated: false
 type: agent_skill
 skill:

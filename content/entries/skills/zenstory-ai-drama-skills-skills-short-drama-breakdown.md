@@ -11,10 +11,10 @@ tags:
   - ai-video
   - aigc
 status: active
-quality_percentile: 79
+quality_percentile: 74
 selection_reason: quality_percentile
 first_seen: 2026-11-05
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: zenstory-ai/drama-skills
@@ -22,17 +22,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 4816
-  last_commit: 2026-11-22T07:28:17Z
-  stars_delta_7d: 489
-  stars_growth_pct: 11.3
-  trending_score: 544.26
+  stars: 5237
+  last_commit: 2026-11-27T17:43:05Z
+  stars_delta_7d: 421
+  stars_growth_pct: 8.7
+  trending_score: 457.8
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3812
     - 3980
     - 4327
     - 4816
+    - 5237
 language: zh
 needs_keys: false
 prerequisites: []
@@ -40,7 +40,7 @@ readme_source:
   repo: zenstory-ai/drama-skills
   path: skills/short-drama-breakdown/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:33:31.056Z
+  fetched_at: 2026-11-30T11:21:46.115Z
   truncated: false
 type: agent_skill
 skill:

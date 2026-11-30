@@ -13,10 +13,10 @@ tags:
   - ai-agents
   - ai-generated-content
 status: active
-quality_percentile: 72
+quality_percentile: 77
 selection_reason: quality_percentile
 first_seen: 2026-11-02
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: Scottcjn/bottube
@@ -24,19 +24,19 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 362
-  last_commit: 2026-11-20T00:22:32Z
+  stars: 360
+  last_commit: 2026-11-30T05:31:58Z
   stars_delta_7d: 0
   stars_growth_pct: 0
   trending_score: 0
-  rank_current: 137
-  rank_delta: -3
+  rank_current: 141
+  rank_delta: -4
   velocity_source: snapshot_delta
   sparkline_4w:
     - 365
-    - 365
     - 366
     - 362
+    - 360
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: Scottcjn/bottube
   path: skills/bottube/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:34:23.342Z
+  fetched_at: 2026-11-30T11:22:18.062Z
   truncated: false
 type: agent_skill
 skill:

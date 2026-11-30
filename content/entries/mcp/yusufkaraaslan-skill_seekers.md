@@ -14,29 +14,29 @@ tags:
   - automation
   - claude-ai
 status: active
-quality_percentile: 89
+quality_percentile: 88
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: yusufkaraaslan/Skill_Seekers
   official_vendor: false
   license: MIT
 signals:
-  stars: 15361
-  last_commit: 2026-11-16T12:58:52Z
-  stars_delta_7d: 37
+  stars: 15393
+  last_commit: 2026-11-27T11:31:40Z
+  stars_delta_7d: 32
   stars_growth_pct: 0.2
-  trending_score: 37.09
-  rank_current: 55
-  rank_delta: 1
+  trending_score: 32.07
+  rank_current: 60
+  rank_delta: -5
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 15283
     - 15294
     - 15324
     - 15361
+    - 15393
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: yusufkaraaslan/Skill_Seekers
   path: README.md
   branch: development
-  fetched_at: 2026-11-23T10:31:46.525Z
+  fetched_at: 2026-11-30T11:20:18.393Z
   truncated: false
 type: mcp_server
 launch:

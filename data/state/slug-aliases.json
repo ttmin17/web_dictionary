@@ -1217,5 +1217,8 @@
   "marker-inc-korea-autorag-plugins-remote-agents-skills-search": "marker-inc-korea-autorag-plugins-hermes-skills-search",
   "marker-inc-korea-autorag-skills-autorag-setup": "marker-inc-korea-autorag-plugins-hermes-skills-setup",
   "agricidaniel-claude-seo-skills-seo-bing": "agricidaniel-claude-seo-extensions-bing-webmaster-skills-seo-bing",
-  "alirezarezvani-claude-skills-business-growth-support-ops-skills-support-ops": "alirezarezvani-claude-skills-business-growth-skills-support-ops"
+  "alirezarezvani-claude-skills-business-growth-support-ops-skills-support-ops": "alirezarezvani-claude-skills-business-growth-skills-support-ops",
+  "modsetter-surfsense-surfsense_local-backend-worker-studio-office-pdf": "modsetter-surfsense-surfsense_local-backend-modules-agent-skills-surfsense-pdf",
+  "pbakaus-impeccable-workspace-custom-skills-impeccable": "pbakaus-impeccable-cursor-plugin-skills-impeccable",
+  "hbai-ltd-toonflow-app-packages-skills-workflow-old": "hbai-ltd-toonflow-app-packages-skills-workflow"
 }

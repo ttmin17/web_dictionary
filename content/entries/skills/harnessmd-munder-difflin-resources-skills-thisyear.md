@@ -14,10 +14,10 @@ tags:
   - agent-team
   - agentic-ai
 status: active
-quality_percentile: 77
+quality_percentile: 79
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: HarnessMD/munder-difflin
@@ -25,17 +25,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 9700
-  last_commit: 2026-11-22T22:22:48Z
-  stars_delta_7d: 124
-  stars_growth_pct: 1.3
-  trending_score: 125.61
+  stars: 10208
+  last_commit: 2026-11-30T04:37:52Z
+  stars_delta_7d: 508
+  stars_growth_pct: 5.2
+  trending_score: 534.6
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 9378
     - 9442
     - 9576
     - 9700
+    - 10208
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: HarnessMD/munder-difflin
   path: resources/skills/thisYear/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:34:16.516Z
+  fetched_at: 2026-11-30T11:21:28.947Z
   truncated: false
 type: agent_skill
 skill:

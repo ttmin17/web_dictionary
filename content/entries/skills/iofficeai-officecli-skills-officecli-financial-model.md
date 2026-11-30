@@ -14,10 +14,10 @@ tags:
   - codex
   - docx
 status: active
-quality_percentile: 62
+quality_percentile: 58
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: iOfficeAI/OfficeCLI
@@ -25,17 +25,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 33535
+  stars: 33688
   last_commit: 2026-11-20T06:12:44Z
-  stars_delta_7d: 191
-  stars_growth_pct: 0.6
-  trending_score: 192.09
+  stars_delta_7d: 153
+  stars_growth_pct: 0.5
+  trending_score: 153.7
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 33067
     - 33154
     - 33344
     - 33535
+    - 33688
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: iOfficeAI/OfficeCLI
   path: skills/officecli-financial-model/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:32:38.571Z
+  fetched_at: 2026-11-30T11:21:09.365Z
   truncated: false
 type: agent_skill
 skill:

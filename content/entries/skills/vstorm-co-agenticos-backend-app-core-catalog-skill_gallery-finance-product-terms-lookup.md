@@ -1,0 +1,86 @@
+---
+slug: vstorm-co-agenticos-backend-app-core-catalog-skill_gallery-finance-product-terms-lookup
+name: product-terms-lookup
+tagline: Answer questions about rates, fees and terms from the current document,
+  with the version cited.
+summary: "- Name the document and version, and the date it took effect. - Quote
+  the clause. Then, separately, say what it means in plain language. - Say
+  whether the customer's own product is on that version — terms change and e..."
+categories:
+  - productivity-ops
+tags:
+  - agentic-ai
+  - agentic-os
+  - agents
+  - ai-agents
+status: active
+quality_percentile: 80
+selection_reason: quality_percentile
+first_seen: 2026-11-30
+last_updated: 2026-11-30T11:22:32.587Z
+source:
+  kind: github_repo
+  repo: vstorm-co/agenticos
+  subpath: backend/app/core/catalog/skill_gallery/finance/product-terms-lookup
+  official_vendor: false
+  license: Apache-2.0
+signals:
+  stars: 941
+  last_commit: 2026-11-30T11:02:23Z
+  stars_delta_7d: 54
+  stars_growth_pct: 0
+  trending_score: 0
+  velocity_source: age_velocity
+  sparkline_4w:
+    - 941
+language: en
+needs_keys: false
+prerequisites: []
+readme_source:
+  repo: vstorm-co/agenticos
+  path: backend/app/core/catalog/skill_gallery/finance/product-terms-lookup/SKILL.md
+  branch: main
+  fetched_at: 2026-11-30T11:20:55.861Z
+  truncated: false
+type: agent_skill
+skill:
+  skill_name: product-terms-lookup
+  description: Answer questions about rates, fees and terms from the current
+    document, with the version cited.
+  folder_path: backend/app/core/catalog/skill_gallery/finance/product-terms-lookup
+  extra_files: []
+  pack_total_skills: 25
+  is_pack_primary: false
+  clients:
+    - claude-code
+    - codex
+    - antigravity
+  pack_slug: vstorm-co-agenticos
+---
+
+# Answering from product terms
+Every answer here is a quote with a citation. Nothing is from memory, and
+nothing is calculated unless the document gives the formula.
+
+## Always
+
+- Name the **document and version**, and the date it took effect.
+- Quote the clause. Then, separately, say what it means in plain language.
+- Say whether the customer's own product is on that version — terms change and
+  existing customers are often on an earlier one.
+
+## When the answer depends on the customer
+
+Rates that depend on balance, tenure or a promotional period are answered as
+"it depends on X, and here is the table" — never with a single number picked
+from the middle.
+
+## Refuse cleanly
+
+If the current document does not cover it, say so and name the team that owns
+it. A plausible number is worse than no number, because it will be repeated.
+
+## Never
+
+Quote a superseded document, compare against a competitor, or say what the rate
+is likely to do next.

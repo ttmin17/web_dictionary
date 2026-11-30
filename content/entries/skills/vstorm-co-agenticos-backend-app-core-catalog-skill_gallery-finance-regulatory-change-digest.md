@@ -1,0 +1,86 @@
+---
+slug: vstorm-co-agenticos-backend-app-core-catalog-skill_gallery-finance-regulatory-change-digest
+name: regulatory-change-digest
+tagline: Compare two versions of a rulebook and report what changed and who it hits.
+summary: 1. What changed — clause by clause, old text and new text, with the
+  substance of the change in one line. 2. What it applies to — which products,
+  entities or activities, and from what date, with any transitional period...
+categories:
+  - productivity-ops
+tags:
+  - agentic-ai
+  - agentic-os
+  - agents
+  - ai-agents
+status: active
+quality_percentile: 80
+selection_reason: quality_percentile
+first_seen: 2026-11-30
+last_updated: 2026-11-30T11:22:32.587Z
+source:
+  kind: github_repo
+  repo: vstorm-co/agenticos
+  subpath: backend/app/core/catalog/skill_gallery/finance/regulatory-change-digest
+  official_vendor: false
+  license: Apache-2.0
+signals:
+  stars: 941
+  last_commit: 2026-11-30T11:02:23Z
+  stars_delta_7d: 54
+  stars_growth_pct: 0
+  trending_score: 0
+  velocity_source: age_velocity
+  sparkline_4w:
+    - 941
+language: en
+needs_keys: false
+prerequisites: []
+readme_source:
+  repo: vstorm-co/agenticos
+  path: backend/app/core/catalog/skill_gallery/finance/regulatory-change-digest/SKILL.md
+  branch: main
+  fetched_at: 2026-11-30T11:20:55.861Z
+  truncated: false
+type: agent_skill
+skill:
+  skill_name: regulatory-change-digest
+  description: Compare two versions of a rulebook and report what changed and who it hits.
+  folder_path: backend/app/core/catalog/skill_gallery/finance/regulatory-change-digest
+  extra_files: []
+  pack_total_skills: 25
+  is_pack_primary: false
+  clients:
+    - claude-code
+    - codex
+    - antigravity
+  pack_slug: vstorm-co-agenticos
+---
+
+# Digesting a regulatory change
+Somebody needs to know what changed and whether it touches them, in five
+minutes.
+
+## Produce three sections
+
+1. **What changed** — clause by clause, old text and new text, with the
+   substance of the change in one line.
+2. **What it applies to** — which products, entities or activities, and from
+   what date, with any transitional period stated.
+3. **What it looks like it needs** — process, disclosure, system or reporting,
+   phrased as a question for the owner rather than as a conclusion.
+
+## Distinguish carefully
+
+Drafting cleanups from substantive changes, and new obligations from
+clarifications of existing ones. Say which each item is, because the reader will
+budget differently.
+
+## Always flag
+
+Anything shortening a deadline, widening a scope, or adding a personal
+obligation on a named officeholder.
+
+## Never
+
+Interpret an ambiguity, conclude the firm is compliant, or say a change does not
+apply. Route it with the reason it might.

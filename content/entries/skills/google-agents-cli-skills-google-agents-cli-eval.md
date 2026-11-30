@@ -18,7 +18,7 @@ status: active
 quality_percentile: 97
 selection_reason: official_vendor
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: google/agents-cli
@@ -26,17 +26,17 @@ source:
   official_vendor: true
   license: Apache-2.0
 signals:
-  stars: 6395
-  last_commit: 2026-11-17T18:14:03Z
-  stars_delta_7d: 36
-  stars_growth_pct: 0.6
-  trending_score: 36.2
+  stars: 6464
+  last_commit: 2026-11-24T18:35:07Z
+  stars_delta_7d: 69
+  stars_growth_pct: 1.1
+  trending_score: 69.74
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 6304
     - 6325
     - 6359
     - 6395
+    - 6464
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: google/agents-cli
   path: skills/google-agents-cli-eval/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:33:59.536Z
+  fetched_at: 2026-11-30T11:22:02.403Z
   truncated: false
 type: agent_skill
 skill:
@@ -103,7 +103,7 @@ Improving agent quality is iterative. The 4 stages below describe the loop. Each
 
 ### 1. Prepare Data
 
-**Default:** Use or edit the scaffolded `tests/eval/datasets/basic-dataset.json` to define single-turn eval inputs. Start with 1–2 cases.
+**Default:** Use or edit the scaffolded `tests/eval/datasets/basic-dataset.json` to define single-turn eval inputs. Start with 1–2 cases. Its cases test the scaffolded sample agent; replace them when you replace it.
 
 **Opt-in (ADK projects):** `agents-cli eval dataset synthesize`: user-simulate multi-turn datasets when you lack data; its output already includes traces, so Stage 2 collapses to `agents-cli eval grade` alone. See *Eval Commands* and `references/user-simulation.md`.
 
@@ -233,7 +233,7 @@ Live agents run over a WebSocket, not `/run_sse`: add `--mode adk_live` to `gene
 
 ### `eval grade`
 
-Scores traces (from `eval generate`, `eval dataset synthesize`, or hand-authored) against built-in or custom metrics. Writes timestamped `results_<YYYYMMDD_HHMMSS>.json` (consumed by `eval compare`) and `.html` (open in a browser) into the output dir, and prints a summary table to the console. The output ends with a `RESULT: PASS|FAIL (...)` line; the command exits 1 when a metric's mean score is below its threshold (`thresholds` in the config, or `--fail-under`) or any case errored, so CI can gate on the exit code.
+Scores traces (from `eval generate`, `eval dataset synthesize`, or hand-authored) against built-in or custom metrics. Writes timestamped `results_<YYYYMMDD_HHMMSS>.json` (consumed by `eval compare`) and `.html` (open in a browser) into the output dir, and prints a summary table to the console. The output ends with a `RESULT: PASS|FAIL (...)` line, or `RESULT: NOT GATED` when no thresholds are set; the command exits 1 when a metric's mean score is below its threshold (`thresholds` in the config, or `--fail-under`) or any case errored, so CI can gate on the exit code.
 
 ```bash
 # Basic — defaults: traces from artifacts/traces/, results to artifacts/grade_results/,

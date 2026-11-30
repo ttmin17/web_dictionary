@@ -16,7 +16,7 @@ status: active
 quality_percentile: 74
 selection_reason: quality_percentile
 first_seen: 2026-05-01T02:09:39
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-11-30T11:22:32.587Z
 source:
   kind: github_repo
   repo: virgiliojr94/book-to-skill
@@ -24,19 +24,19 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 38820
-  last_commit: 2026-11-22T21:22:39Z
-  stars_delta_7d: 788
-  stars_growth_pct: 2.1
-  trending_score: 804.33
-  rank_current: 34
-  rank_delta: 5
+  stars: 39339
+  last_commit: 2026-11-29T21:22:30Z
+  stars_delta_7d: 519
+  stars_growth_pct: 1.3
+  trending_score: 525.94
+  rank_current: 45
+  rank_delta: -11
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 37030
     - 37427
     - 38032
     - 38820
+    - 39339
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: virgiliojr94/book-to-skill
   path: SKILL.md
   branch: master
-  fetched_at: 2026-11-23T10:33:01.906Z
+  fetched_at: 2026-11-30T11:21:35.490Z
   truncated: false
 type: agent_skill
 skill:
@@ -63,10 +63,10 @@ skill:
     - .github/ISSUE_TEMPLATE/feature_request.md
     - .github/PULL_REQUEST_TEMPLATE.md
     - .github/dependabot.yml
+    - .github/issue-first-policy.json
     - .github/workflows/ci.yml
     - .github/workflows/codeql.yml
     - .github/workflows/deploy-docs.yml
-    - .gitignore
   pack_total_skills: 1
   is_pack_primary: true
   clients:
@@ -334,7 +334,7 @@ Before extraction, the script checks optional Python packages needed for the det
 
 This creates a **per-run** work directory — `<tempdir>/book_skill_work-<pid>/` by default, or exactly the path you set in `BOOK_SKILL_WORKDIR` — containing:
 - `full_text.txt` — combined extracted text of all sources with clear visually demarcated boundaries.
-- `metadata.json` — overall combined size, words, pages, token counts, dropped EPUB image counts, the resolved `workdir`, and a detailed list of individual processed `sources`.
+- `metadata.json` — overall combined size, words, pages, token counts, dropped EPUB and PDF image counts, the resolved `workdir`, and a detailed list of individual processed `sources`.
 
 The run prints all three paths on completion (`Workdir ->`, `Text ->`, `Meta ->`). **Take the paths from that output (or from `metadata.json`'s own `workdir` field) rather than assuming a fixed location** — the directory name differs per run so that concurrent extractions on one machine cannot overwrite each other's results.
 

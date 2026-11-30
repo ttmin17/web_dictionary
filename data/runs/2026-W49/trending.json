@@ -1,0 +1,1791 @@
+{
+  "week": "2026-W49",
+  "generated_at": "2026-11-30T11:22:32.503Z",
+  "summary": {
+    "week": "2026-W49",
+    "generated_at": "2026-11-30T11:22:32.503Z",
+    "total_new_tools": 65,
+    "total_stars_gained": 197167,
+    "total_active_entries": 1838
+  },
+  "top25_overall": [
+    {
+      "slug": "elementalsouls-claude-bughunter-skills-apk-redteam-pipeline",
+      "name": "apk-redteam-pipeline",
+      "type": "agent_skill",
+      "categories": [
+        "security-auth"
+      ],
+      "stars": 29309,
+      "stars_delta_7d": 10621,
+      "stars_growth_pct": 56.8,
+      "trending_score": 16657.26,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        18688,
+        29309
+      ],
+      "tagline": "End-to-end Android APK red-team pipeline — automated APK acquisition (Play Store + apkpure + apkmirror fallback), jadx decompilation, secret/URL/JWT/Firebase grep, pinned-cert extraction, exported-component enumeration, Frida runtime instrumentation templates, intent-injection probes. Built from an authorized external red-team engagement where 7 APKs were pulled manually, 4 download attempts truncated, and a hardcoded JWT + 30 internal API endpoints were recovered from one of the apps. Use when target has a mobile app catalogue (Play Store developer page), when you find an APK URL hosted on a web server, or when post-recon mentions \"mobile app\" in scope.",
+      "repo": "elementalsouls/Claude-BugHunter",
+      "is_pack_primary": true,
+      "pack_slug": "elementalsouls-claude-bughunter",
+      "created_at": "2026-05-05T11:22:32Z",
+      "pushed_at": "2026-11-30T04:30:51Z",
+      "rank_current": 1,
+      "rank_delta": null
+    },
+    {
+      "slug": "baarai-artex-skills-api-recon",
+      "name": "api-recon",
+      "type": "agent_skill",
+      "categories": [
+        "security-auth"
+      ],
+      "stars": 26311,
+      "stars_delta_7d": 9477,
+      "stars_growth_pct": 56.3,
+      "trending_score": 14812.25,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        16834,
+        26311
+      ],
+      "tagline": "Invoke this skill when collecting a website's API endpoints.",
+      "repo": "BaaRai/ARTEX",
+      "is_pack_primary": true,
+      "pack_slug": "baarai-artex",
+      "created_at": "2026-10-08T21:14:39Z",
+      "pushed_at": "2026-11-30T02:56:55Z",
+      "rank_current": 2,
+      "rank_delta": null
+    },
+    {
+      "slug": "stablyai-orca-resources-native-chat-visuals-skills-orca-chat-visuals",
+      "name": "chat-visuals",
+      "type": "agent_skill",
+      "categories": [
+        "agent-frameworks"
+      ],
+      "stars": 146418,
+      "stars_delta_7d": 12679,
+      "stars_growth_pct": 9.5,
+      "trending_score": 13881.02,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        119733,
+        126156,
+        133739,
+        146418
+      ],
+      "tagline": "Show a chart, diagram, table, report or mockup inline in this Orca chat as an HTML page. Use when a visual would help the user understand your answer. Only available when the ORCA_CHAT_SCRATCH_DIR environment variable is set.",
+      "repo": "stablyai/orca",
+      "is_pack_primary": true,
+      "pack_slug": "stablyai-orca",
+      "created_at": "2026-03-17T03:28:57Z",
+      "pushed_at": "2026-11-30T11:16:54Z",
+      "rank_current": 3,
+      "rank_delta": 0
+    },
+    {
+      "slug": "pingdotgg-t3code-skills-t3-workflows",
+      "name": "t3-workflows",
+      "type": "agent_skill",
+      "categories": [
+        "agent-frameworks"
+      ],
+      "stars": 84501,
+      "stars_delta_7d": 11198,
+      "stars_growth_pct": 15.3,
+      "trending_score": 12908.64,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        62009,
+        73303,
+        84501
+      ],
+      "tagline": "Author, edit, run, and debug durable T3 Code workflows (`~/.t3/workflows/*.ts`). Use when asked to build or change a multi-step T3 Code automation tying together agent threads, code steps, schedules, webhooks, issue/PR trackers, or human approvals, or to inspect, resume, signal, or cancel workflow runs.",
+      "repo": "pingdotgg/t3code",
+      "is_pack_primary": true,
+      "pack_slug": "pingdotgg-t3code",
+      "created_at": "2026-02-08T23:46:22Z",
+      "pushed_at": "2026-11-30T11:12:43Z",
+      "rank_current": 4,
+      "rank_delta": -3
+    },
+    {
+      "slug": "morluto-rea",
+      "name": "rea",
+      "type": "agent_tool",
+      "categories": [
+        "security-auth"
+      ],
+      "stars": 484067,
+      "stars_delta_7d": 9278,
+      "stars_growth_pct": 2,
+      "trending_score": 9459.3,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        445070,
+        462772,
+        474789,
+        484067
+      ],
+      "tagline": "Reverse engineer anything with agents, from app behavior down to native binaries.",
+      "repo": "morluto/rea",
+      "is_pack_primary": true,
+      "created_at": "2026-04-14T00:51:32Z",
+      "pushed_at": "2026-11-30T11:15:45Z",
+      "rank_current": 1,
+      "rank_delta": 0
+    },
+    {
+      "slug": "cathrynlavery-diagram-design-skills-diagram-design",
+      "name": "diagram-design",
+      "type": "agent_skill",
+      "categories": [
+        "media-creative"
+      ],
+      "stars": 75846,
+      "stars_delta_7d": 5228,
+      "stars_growth_pct": 7.4,
+      "trending_score": 5615.04,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        65975,
+        67492,
+        70618,
+        75846
+      ],
+      "tagline": "Create branded architecture, architecture delta, IT current-state, flowchart, sequence, state machine, ER/data model, steps, timeline, git graph, swimlane, quadrant, radar/spider, polar chart (polar/radial lollipop), loop/flywheel, nested, tree, org chart, layer stack, exploded axonometric, axonometric plan, Venn, pyramid/funnel, treemap and marimekko, unit grid, heatmap, bar and dumbbell, waterfall, line (slopegraph, ridgeline, streamgraph, bump), Gantt and scatter charts (bubble, beeswarm, box plot), high-level, process, medallion, data flow, DP integration, DP security matrix, Sankey, fishbone, Wardley map, kanban, user journey, service blueprint, deployment, dependency graph (arc diagram), UML class, story map, database schema, SBGN, requirement traceability, event modeling, or schedule network diagrams as HTML/SVG/PNG, with .drawio, Mermaid, .excalidraw, and PlantUML import, plus lifecycle phase maps, block decomposition trees, and onboarding guidance.",
+      "repo": "cathrynlavery/diagram-design",
+      "is_pack_primary": true,
+      "pack_slug": "cathrynlavery-diagram-design",
+      "created_at": "2026-04-16T18:01:16Z",
+      "pushed_at": "2026-11-26T19:48:58Z",
+      "rank_current": 5,
+      "rank_delta": 5
+    },
+    {
+      "slug": "mvanhorn-last30days-skill-skills-last30days",
+      "name": "last30days",
+      "type": "agent_skill",
+      "categories": [
+        "productivity-ops"
+      ],
+      "stars": 77845,
+      "stars_delta_7d": 4778,
+      "stars_growth_pct": 6.5,
+      "trending_score": 5090.44,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        67057,
+        67814,
+        73067,
+        77845
+      ],
+      "tagline": "Research the last 30 days; doctor diagnoses broken sources.",
+      "repo": "mvanhorn/last30days-skill",
+      "is_pack_primary": true,
+      "pack_slug": "mvanhorn-last30days-skill",
+      "created_at": "2026-01-23T20:37:37Z",
+      "pushed_at": "2026-11-30T06:40:20Z",
+      "rank_current": 6,
+      "rank_delta": -2
+    },
+    {
+      "slug": "heygen-com-hyperframes",
+      "name": "hyperframes",
+      "type": "mcp_server",
+      "categories": [
+        "media-creative"
+      ],
+      "stars": 93011,
+      "stars_delta_7d": 4437,
+      "stars_growth_pct": 5,
+      "trending_score": 4659.27,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        81316,
+        84915,
+        88574,
+        93011
+      ],
+      "tagline": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",
+      "repo": "heygen-com/hyperframes",
+      "is_pack_primary": true,
+      "created_at": "2026-03-10T01:51:06Z",
+      "pushed_at": "2026-11-30T11:14:32Z",
+      "rank_current": 1,
+      "rank_delta": 0
+    },
+    {
+      "slug": "pbakaus-impeccable-cursor-plugin-skills-impeccable",
+      "name": "impeccable",
+      "type": "agent_skill",
+      "categories": [
+        "media-creative"
+      ],
+      "stars": 119240,
+      "stars_delta_7d": 3953,
+      "stars_growth_pct": 3.4,
+      "trending_score": 4088.54,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        106468,
+        110998,
+        115287,
+        119240
+      ],
+      "tagline": "Use when the user wants to design, redesign, shape, critique, audit, polish, simplify, harden, animate, or otherwise improve a frontend interface: websites, landing pages, dashboards, product UI, components, forms, settings, onboarding, empty states, and native iOS or Android screens. Handles UX review, hierarchy, layout, typography, color, motion, UX copy, accessibility, responsive behavior, edge cases, and capturing or documenting design systems (DESIGN.md, tokens). Also for making bland UI bolder, loud UI quieter, or ambitious visual effects. Not for backend-only or non-UI tasks.",
+      "repo": "pbakaus/impeccable",
+      "is_pack_primary": true,
+      "pack_slug": "pbakaus-impeccable",
+      "created_at": "2025-11-16T01:52:04Z",
+      "pushed_at": "2026-11-29T01:13:39Z",
+      "rank_current": 7,
+      "rank_delta": -1
+    },
+    {
+      "slug": "affaan-m-ecc-docs-ko-kr-skills-backend-patterns",
+      "name": "backend-patterns",
+      "type": "agent_skill",
+      "categories": [
+        "productivity-ops"
+      ],
+      "stars": 313266,
+      "stars_delta_7d": 4033,
+      "stars_growth_pct": 1.3,
+      "trending_score": 4085.6,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        299857,
+        304047,
+        309233,
+        313266
+      ],
+      "tagline": "Node.js, Express, Next.js API 라우트를 위한 백엔드 아키텍처 패턴, API 설계, 데이터베이스 최적화 및 서버 사이드 모범 사례.",
+      "repo": "affaan-m/ECC",
+      "is_pack_primary": true,
+      "pack_slug": "affaan-m-ecc",
+      "created_at": "2026-01-18T00:51:51Z",
+      "pushed_at": "2026-11-30T04:56:54Z",
+      "rank_current": 8,
+      "rank_delta": -3
+    },
+    {
+      "slug": "xerj-org-xerj",
+      "name": "xerj",
+      "type": "mcp_server",
+      "categories": [
+        "databases-memory"
+      ],
+      "stars": 22856,
+      "stars_delta_7d": 3147,
+      "stars_growth_pct": 16,
+      "trending_score": 3649.49,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        18629,
+        19139,
+        19709,
+        22856
+      ],
+      "tagline": "AI search engine and MCP server for bots and agents. One Rust binary indexes code, docs, logs, JSONL/CSV and PDFs for BM25 full-text, vector and hybrid search, code search without grep, agent memory and RAG. Elasticsearch-compatible API; Corpus Hub serves hundreds of reference memory corpora.",
+      "repo": "xerj-org/xerj",
+      "is_pack_primary": true,
+      "created_at": "2026-06-30T04:32:45Z",
+      "pushed_at": "2026-11-30T10:34:43Z",
+      "rank_current": 2,
+      "rank_delta": 4
+    },
+    {
+      "slug": "yetone-magpie-internal-gateway-testdata-magpie-api",
+      "name": "api",
+      "type": "agent_skill",
+      "categories": [
+        "agent-frameworks"
+      ],
+      "stars": 43531,
+      "stars_delta_7d": 3219,
+      "stars_growth_pct": 8,
+      "trending_score": 3476.04,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        32788,
+        37346,
+        40312,
+        43531
+      ],
+      "tagline": "Read magpie's (usemagpie.ai) own HTTP API from an agent — what is left of every subscription, coding plan and key balance (GET /v1/magpie/quotas), the models available now (GET /v1/models), and which model a routing group picked for a session and what it fell back from (GET /v1/magpie/route). Use when orchestrating work across models or agents through magpie: choosing a model whose provider still has allowance, listing what can be asked for, or following where a turn went.",
+      "repo": "yetone/magpie",
+      "is_pack_primary": true,
+      "pack_slug": "yetone-magpie",
+      "created_at": "2026-09-23T16:22:35Z",
+      "pushed_at": "2026-11-30T11:15:09Z",
+      "rank_current": 9,
+      "rank_delta": 3
+    },
+    {
+      "slug": "nextlevelbuilder-ui-ux-pro-max-skill-cli-assets-skills-banner-design",
+      "name": "banner-design",
+      "type": "agent_skill",
+      "categories": [
+        "media-creative"
+      ],
+      "stars": 156140,
+      "stars_delta_7d": 3086,
+      "stars_growth_pct": 2,
+      "trending_score": 3148.22,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        147098,
+        150143,
+        153054,
+        156140
+      ],
+      "tagline": "Design banners for social media, ads, website heroes, creative assets, and print. Multiple art direction options with optional generated or supplied visuals. Actions: design, create, generate banner. Platforms: Facebook, Twitter/X, LinkedIn, YouTube, Instagram, Google Display, website hero, print. Styles: minimalist, gradient, bold typography, photo-based, illustrated, geometric, retro, glassmorphism, 3D, neon, duotone, editorial, collage.",
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "is_pack_primary": true,
+      "pack_slug": "nextlevelbuilder-ui-ux-pro-max-skill",
+      "created_at": "2025-11-30T11:36:31Z",
+      "pushed_at": "2026-11-30T07:04:38Z",
+      "rank_current": 10,
+      "rank_delta": 4
+    },
+    {
+      "slug": "leonxlnx-taste-skill-skills-taste-skill",
+      "name": "design-taste-frontend",
+      "type": "agent_skill",
+      "categories": [
+        "media-creative"
+      ],
+      "stars": 123346,
+      "stars_delta_7d": 2961,
+      "stars_growth_pct": 2.5,
+      "trending_score": 3033.83,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        112215,
+        116461,
+        120385,
+        123346
+      ],
+      "tagline": "tasteskill 2.5.1, the anti-slop frontend skill. Builds professional company websites at the level of figma.com and x.ai: plain copy in a voice of its own, one system, one section per screen, equal edges, real photographs and real product UI (licensed stand-in photographs when the client has none; a product render only when the brief asks for 3D), a hero entrance and one or two dealt moments on every page, shader effects and scenes only on tech, gaming and software pages, quiet micro-interactions, and a checker and finish gate that enforce it in a real browser. Use this whenever you build, design, redesign, restyle, polish or review a landing page, company, product, shop, cafe, hotel, studio, SaaS, AI, developer-tool or game site, as static HTML/CSS or inside an existing React, Next.js, Vue, Svelte, Astro or Tailwind project, or when the user says a page looks generic, templated or \"AI-made\".",
+      "repo": "Leonxlnx/taste-skill",
+      "is_pack_primary": true,
+      "pack_slug": "leonxlnx-taste-skill",
+      "created_at": "2026-02-19T21:44:05Z",
+      "pushed_at": "2026-11-26T23:58:12Z",
+      "rank_current": 11,
+      "rank_delta": -4
+    },
+    {
+      "slug": "graphify-labs-graphify",
+      "name": "graphify",
+      "type": "agent_tool",
+      "categories": [
+        "coding-agents"
+      ],
+      "stars": 155206,
+      "stars_delta_7d": 2967,
+      "stars_growth_pct": 1.9,
+      "trending_score": 3024.82,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        144679,
+        148640,
+        152239,
+        155206
+      ],
+      "tagline": "Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Cursor, Codex, and Gemini CLI: local deterministic AST parsing, every edge explained, no vector store.",
+      "repo": "Graphify-Labs/graphify",
+      "is_pack_primary": true,
+      "created_at": "2026-04-03T15:49:07Z",
+      "pushed_at": "2026-11-28T20:36:44Z",
+      "rank_current": 2,
+      "rank_delta": 0
+    },
+    {
+      "slug": "hkuds-deeptutor",
+      "name": "DeepTutor",
+      "type": "agent_tool",
+      "categories": [
+        "agent-frameworks"
+      ],
+      "stars": 64445,
+      "stars_delta_7d": 2673,
+      "stars_growth_pct": 4.3,
+      "trending_score": 2788.67,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        57305,
+        59616,
+        61772,
+        64445
+      ],
+      "tagline": "DeepTutor: Lifelong Personalized Tutoring. https://deeptutor.info/.",
+      "repo": "HKUDS/DeepTutor",
+      "is_pack_primary": true,
+      "created_at": "2025-12-28T15:35:54Z",
+      "pushed_at": "2026-11-30T11:08:21Z",
+      "rank_current": 3,
+      "rank_delta": 0
+    },
+    {
+      "slug": "blader-humanizer",
+      "name": "humanizer",
+      "type": "agent_skill",
+      "categories": [
+        "other"
+      ],
+      "stars": 75213,
+      "stars_delta_7d": 2680,
+      "stars_growth_pct": 3.7,
+      "trending_score": 2779.02,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        66804,
+        69639,
+        72533,
+        75213
+      ],
+      "tagline": "Rewrite AI-sounding text so it reads like the writer without changing what it says.\nUse when editing or reviewing prose for AI tells: not-X-but-Y contrasts, one-line\nclosers, staged openers, forced triads, dashes everywhere, inflated claims, sales\nlanguage, stock AI words, bold labels, or filler.\n",
+      "repo": "blader/humanizer",
+      "is_pack_primary": true,
+      "pack_slug": "blader-humanizer",
+      "created_at": "2026-01-18T05:30:15Z",
+      "pushed_at": "2026-11-19T18:53:14Z",
+      "rank_current": 12,
+      "rank_delta": 1
+    },
+    {
+      "slug": "tt-a1i-archify-archify-pr",
+      "name": "pr",
+      "type": "agent_skill",
+      "categories": [
+        "media-creative"
+      ],
+      "stars": 101625,
+      "stars_delta_7d": 2690,
+      "stars_growth_pct": 2.7,
+      "trending_score": 2763.14,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        94886,
+        96974,
+        98935,
+        101625
+      ],
+      "tagline": "Explain git branch changes, diffs, and GitHub pull requests or GitLab merge requests with visual architecture, workflow, sequence, ERD, or lifecycle walkthroughs. When a pull request carries material architectural, flow, schema, or async-state changes, lightly offer optional Archify PR diagrams and their review benefit without forcing them; build and attach Camo-safe dual-theme story or static diagrams when the user agrees or explicitly asks. Requires the companion archify core Skill.",
+      "repo": "tt-a1i/archify",
+      "is_pack_primary": true,
+      "pack_slug": "tt-a1i-archify",
+      "created_at": "2026-04-15T05:27:37Z",
+      "pushed_at": "2026-11-30T05:22:03Z",
+      "rank_current": 13,
+      "rank_delta": 6
+    },
+    {
+      "slug": "nexu-io-openmotion-library-design-skills-8-bit-orbit-video-template",
+      "name": "8-bit-orbit-video-template",
+      "type": "agent_skill",
+      "categories": [
+        "media-creative"
+      ],
+      "stars": 17736,
+      "stars_delta_7d": 2174,
+      "stars_growth_pct": 14,
+      "trending_score": 2477.71,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        10016,
+        15562,
+        17736
+      ],
+      "tagline": "Hyperframes-based video template for retro pixel deck motion design.\nUse when users want a high-fidelity, multi-scene HTML-to-video composition\nwith advanced transitions, interactive preview controls, and ready-to-render\ndefault style.\n",
+      "repo": "nexu-io/openmotion",
+      "is_pack_primary": true,
+      "pack_slug": "nexu-io-openmotion",
+      "created_at": "2026-05-11T09:40:38Z",
+      "pushed_at": "2026-11-30T11:03:57Z",
+      "rank_current": 14,
+      "rank_delta": -12
+    },
+    {
+      "slug": "milind-soni-openmausbot-skills-connected-app-pages",
+      "name": "connected-app-pages",
+      "type": "agent_skill",
+      "categories": [
+        "cloud-infra"
+      ],
+      "stars": 29219,
+      "stars_delta_7d": 2206,
+      "stars_growth_pct": 8.2,
+      "trending_score": 2386.15,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        18995,
+        23784,
+        27013,
+        29219
+      ],
+      "tagline": "Build a page shown with show_html that reads from, or acts on, the person's connected apps (Gmail, Calendar, Notion, GitHub and others) or their own MCP tools, through tools the page declares. Use when the person asks for a mini app, a tool or a page over their own mail, calendar, tasks or other connected data.",
+      "repo": "milind-soni/OpenMausBot",
+      "is_pack_primary": true,
+      "pack_slug": "milind-soni-openmausbot",
+      "created_at": "2026-08-11T18:58:55Z",
+      "pushed_at": "2026-11-30T11:13:33Z",
+      "rank_current": 15,
+      "rank_delta": -7
+    },
+    {
+      "slug": "paperclipai-paperclip-integrations-assistant-plugins-claude-paperclip-skills-delegate-work",
+      "name": "delegate-work",
+      "type": "agent_skill",
+      "categories": [
+        "agent-frameworks"
+      ],
+      "stars": 118333,
+      "stars_delta_7d": 2211,
+      "stars_growth_pct": 1.9,
+      "trending_score": 2253.1,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        112446,
+        114216,
+        116122,
+        118333
+      ],
+      "tagline": "Delegate user-requested work to an existing Paperclip agent, with a durable task reference and clear execution expectations.",
+      "repo": "paperclipai/paperclip",
+      "is_pack_primary": true,
+      "pack_slug": "paperclipai-paperclip",
+      "created_at": "2026-03-02T15:01:51Z",
+      "pushed_at": "2026-11-30T10:17:01Z",
+      "rank_current": 16,
+      "rank_delta": 5
+    },
+    {
+      "slug": "d4vinci-scrapling",
+      "name": "Scrapling",
+      "type": "agent_tool",
+      "categories": [
+        "browser-web"
+      ],
+      "stars": 107179,
+      "stars_delta_7d": 2024,
+      "stars_growth_pct": 1.9,
+      "trending_score": 2062.96,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        100157,
+        103464,
+        105155,
+        107179
+      ],
+      "tagline": "🕷️ The BEST Web Scraping framework that handles everything from a single request to a full-scale crawl! Don't be shy, join here: https://discord.gg/EMgGbDceNQ and follow here for daily tips and tricks: https://x.com/Scrapling_dev",
+      "repo": "D4Vinci/Scrapling",
+      "is_pack_primary": true,
+      "created_at": "2024-10-13T20:29:53Z",
+      "pushed_at": "2026-11-29T21:54:36Z",
+      "rank_current": 4,
+      "rank_delta": 4
+    },
+    {
+      "slug": "kaomei-stickman-video-director-skills-directing-stickman-videos",
+      "name": "directing-stickman-videos",
+      "type": "agent_skill",
+      "categories": [
+        "media-creative"
+      ],
+      "stars": 9220,
+      "stars_delta_7d": 1653,
+      "stars_growth_pct": 21.8,
+      "trending_score": 2014.1,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        7567,
+        9220
+      ],
+      "tagline": "Turn topics, requirements, articles or scripts into stickman (stick figure) animated videos: explainers, short stories and faceless YouTube, Shorts or TikTok content, in styles from minimal line art and retro TV to pixel art, rubber hose and meme animation. Model Engine (A) delivers storyboards and standalone prompts, or uses available authorized tools to generate and finish videos; Code Engine (B, formerly Autopilot) produces narrated, captioned illustration-and-micro-animation videos through configured generation tools and a local renderer. Also use for 火柴人视频 requests, and to guide installation handoff, first use and setup of this specific Skill.",
+      "repo": "kaomei/stickman-video-director",
+      "is_pack_primary": true,
+      "pack_slug": "kaomei-stickman-video-director",
+      "created_at": "2026-08-03T07:44:33Z",
+      "pushed_at": "2026-11-30T10:41:04Z",
+      "rank_current": 17,
+      "rank_delta": null
+    },
+    {
+      "slug": "google-elephant-goldfish-model-skills-egm-bootstrap",
+      "name": "egm-bootstrap",
+      "type": "agent_skill",
+      "categories": [
+        "agent-frameworks"
+      ],
+      "stars": 24113,
+      "stars_delta_7d": 1823,
+      "stars_growth_pct": 8.2,
+      "trending_score": 1972.1,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        15688,
+        20023,
+        22290,
+        24113
+      ],
+      "tagline": "Bootstrap directory README.md files across a repository subtree.",
+      "repo": "google/elephant-goldfish-model",
+      "is_pack_primary": true,
+      "pack_slug": "google-elephant-goldfish-model",
+      "created_at": "2026-09-13T16:31:06Z",
+      "pushed_at": "2026-11-30T00:41:41Z",
+      "rank_current": 18,
+      "rank_delta": -2
+    },
+    {
+      "slug": "panniantong-agent-reach",
+      "name": "Agent-Reach",
+      "type": "agent_tool",
+      "categories": [
+        "browser-web"
+      ],
+      "stars": 116069,
+      "stars_delta_7d": 1939,
+      "stars_growth_pct": 1.7,
+      "trending_score": 1971.94,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        110433,
+        112165,
+        114130,
+        116069
+      ],
+      "tagline": "Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees.",
+      "repo": "Panniantong/Agent-Reach",
+      "is_pack_primary": true,
+      "created_at": "2026-02-24T02:10:24Z",
+      "pushed_at": "2026-11-24T12:25:18Z",
+      "rank_current": 5,
+      "rank_delta": -1
+    }
+  ],
+  "breakout_new": [
+    {
+      "slug": "baarai-artex-skills-api-recon",
+      "name": "api-recon",
+      "type": "agent_skill",
+      "categories": [
+        "security-auth"
+      ],
+      "stars": 26311,
+      "stars_delta_7d": 9477,
+      "stars_growth_pct": 56.3,
+      "trending_score": 14812.25,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        16834,
+        26311
+      ],
+      "tagline": "Invoke this skill when collecting a website's API endpoints.",
+      "repo": "BaaRai/ARTEX",
+      "is_pack_primary": true,
+      "pack_slug": "baarai-artex",
+      "created_at": "2026-10-08T21:14:39Z",
+      "pushed_at": "2026-11-30T02:56:55Z",
+      "rank_current": 2,
+      "rank_delta": null
+    },
+    {
+      "slug": "jiwoochris-artex-global-skills-api-recon",
+      "name": "api-recon",
+      "type": "agent_skill",
+      "categories": [
+        "security-auth"
+      ],
+      "stars": 5425,
+      "stars_delta_7d": 834,
+      "stars_growth_pct": 18.2,
+      "trending_score": 985.5,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        2934,
+        3546,
+        4591,
+        5425
+      ],
+      "tagline": "收集网站API接口时调用该skill。",
+      "repo": "jiwoochris/artex-global",
+      "is_pack_primary": true,
+      "pack_slug": "jiwoochris-artex-global",
+      "created_at": "2026-10-03T14:49:48Z",
+      "pushed_at": "2026-11-19T15:55:08Z",
+      "rank_current": 34,
+      "rank_delta": -6
+    },
+    {
+      "slug": "vapi-network-vapi-network",
+      "name": "vapi-network",
+      "type": "mcp_server",
+      "categories": [
+        "agent-frameworks"
+      ],
+      "stars": 6013,
+      "stars_delta_7d": 415,
+      "stars_growth_pct": 7.4,
+      "trending_score": 445.77,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        5598,
+        6013
+      ],
+      "tagline": "Buyer-controlled client for x402 API payments in USDC on Base.",
+      "repo": "vAPI-Network/vapi-network",
+      "is_pack_primary": true,
+      "created_at": "2026-10-02T13:05:19Z",
+      "pushed_at": "2026-11-27T12:41:53Z",
+      "rank_current": 8,
+      "rank_delta": null
+    },
+    {
+      "slug": "onehumanbeing-esp32-iphone-agent",
+      "name": "esp32-iphone-agent",
+      "type": "mcp_server",
+      "categories": [
+        "productivity-ops"
+      ],
+      "stars": 5623,
+      "stars_delta_7d": 367,
+      "stars_growth_pct": 7,
+      "trending_score": 392.63,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        5012,
+        5256,
+        5623
+      ],
+      "tagline": "Manina AI: let an AI model use a real iPhone with a $7 ESP32: AirPlay eyes, USB HID hands, any OpenAI-compatible vision model. No Mac, no developer account, no jailbreak.",
+      "repo": "onehumanbeing/esp32-iphone-agent",
+      "is_pack_primary": true,
+      "created_at": "2026-10-11T19:10:25Z",
+      "pushed_at": "2026-11-30T11:10:32Z",
+      "rank_current": 9,
+      "rank_delta": 4
+    },
+    {
+      "slug": "microsoft-tokeneconomizer-plugin-codex-skills-config",
+      "name": "config",
+      "type": "agent_skill",
+      "categories": [
+        "coding-agents"
+      ],
+      "stars": 8255,
+      "stars_delta_7d": 265,
+      "stars_growth_pct": 3.3,
+      "trending_score": 273.79,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        6819,
+        7990,
+        8255
+      ],
+      "tagline": "Show or change TokenEconomizer's settings: turn micro-skills, tool pruning or the loop guard on or off, or tune them, for this repository or (with --global) every repository. Use when the user asks to configure, enable or disable TokenEconomizer or one of its mechanisms.\n",
+      "repo": "microsoft/TokenEconomizer",
+      "is_pack_primary": true,
+      "pack_slug": "microsoft-tokeneconomizer",
+      "created_at": "2026-10-13T04:16:50Z",
+      "pushed_at": "2026-11-25T22:46:46Z",
+      "rank_current": 61,
+      "rank_delta": -34
+    },
+    {
+      "slug": "chu0119-pojun-skills-active-directory-attack",
+      "name": "active-directory-attack",
+      "type": "agent_skill",
+      "categories": [
+        "security-auth"
+      ],
+      "stars": 618,
+      "stars_delta_7d": 154,
+      "stars_growth_pct": 33.2,
+      "trending_score": 205.11,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        464,
+        618
+      ],
+      "tagline": "目标存在 Windows 域环境、拿到域账号或内网 SMB/WinRM 可达时调用——域枚举、Kerberoast/AS-REP、委派、ADCS、DCSync、BloodHound 路径与 Exchange 攻击面。",
+      "repo": "chu0119/Pojun",
+      "is_pack_primary": true,
+      "pack_slug": "chu0119-pojun",
+      "created_at": "2026-10-09T18:15:13Z",
+      "pushed_at": "2026-11-29T03:03:18Z",
+      "rank_current": 66,
+      "rank_delta": null
+    },
+    {
+      "slug": "miuuyy-octopus-si-os",
+      "name": "Octopus-SI-OS",
+      "type": "agent_tool",
+      "categories": [
+        "cloud-infra"
+      ],
+      "stars": 947,
+      "stars_delta_7d": 93,
+      "stars_growth_pct": 10.9,
+      "trending_score": 103.13,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        741,
+        769,
+        854,
+        947
+      ],
+      "tagline": "A self-evolving agentic OS. A new architecture for agent execution, built on operating-system principles, with the harness as a path toward superintelligence.",
+      "repo": "miuuyy/Octopus-SI-OS",
+      "is_pack_primary": true,
+      "created_at": "2026-10-09T08:28:38Z",
+      "pushed_at": "2026-11-30T08:09:14Z",
+      "rank_current": 52,
+      "rank_delta": 5
+    },
+    {
+      "slug": "juneyaooo-rea-video-skills-rea-video",
+      "name": "rea-video",
+      "type": "agent_skill",
+      "categories": [
+        "media-creative"
+      ],
+      "stars": 14878,
+      "stars_delta_7d": 3262,
+      "stars_growth_pct": 0,
+      "trending_score": 0,
+      "velocity_source": "age_velocity",
+      "sparkline_4w": [
+        14878
+      ],
+      "tagline": "逆向拆解一条视频是怎么做出来的——逐镜头判断实拍 / 影视片段 / AI 生成 / 3D 渲染 / 2D 动画 / 定格动画 / 代码模板渲染 / 录屏截图 / 静态图推拉 / 静帧，以及实拍是否经过 AI 加工（换脸、对口型、风格化），标出后期叠加层（逐句字幕时间轴、花字、标题、贴纸 / GIF / 表情包、画中画）和用户真实素材，拆解人声、背景音乐、音效（卡在哪个画面事件上）与剪辑节奏，并给出可执行的复刻方案（可用 capsule-cinema、ChatCut 等复刻）；也能抓魔术揭秘、反转、高潮、穿帮等特殊时刻，出逐帧图解和慢放。当用户给出参考视频、问\"这条视频怎么做的 / 是不是 AI / 用了什么素材 / 怎么复刻 / 想二创或做一条同款 / 魔术怎么变的 / 抓高光\"时使用。Use when the user shares a reference video and asks how it was made, whether it is AI, what footage it uses, how to remake it, or how a magic trick works; reply in the user's language.",
+      "repo": "JuneYaooo/rea-video",
+      "is_pack_primary": true,
+      "pack_slug": "juneyaooo-rea-video",
+      "created_at": "2026-10-29T16:15:01Z",
+      "pushed_at": "2026-11-30T02:22:34Z"
+    },
+    {
+      "slug": "patch-gg-pixelfx-skills-pixelfx",
+      "name": "pixelfx",
+      "type": "agent_skill",
+      "categories": [
+        "media-creative"
+      ],
+      "stars": 10097,
+      "stars_delta_7d": 1835,
+      "stars_growth_pct": 0,
+      "trending_score": 0,
+      "velocity_source": "age_velocity",
+      "sparkline_4w": [
+        10097
+      ],
+      "tagline": "Make pixel art effects and sprite animations in code with the pixelfx library, which has 244 ready-made ones, acted out by a character who winds up, freezes on contact and recovers (fire, explosions, water, ice, lightning, sci-fi, melee, impacts, projectiles, spawn and death, arcane, holy, shadow, status, nature, weather, UI, pickups, transitions, critters) to drop into a game, recolor, export as sprite sheets or remix, plus a draft, render, look, refine loop that makes new ones look hand-animated. Use when someone wants pixel art VFX, sprite animations or sprite sheets, game juice, a specific effect (\"a frost nova for my mage\", \"a coin pickup sparkle\"), wants to use or export a pixelfx effect in Godot, Unity, Phaser or a canvas game, or wants their pixel effects to look better.",
+      "repo": "patch-gg/pixelfx",
+      "is_pack_primary": true,
+      "pack_slug": "patch-gg-pixelfx",
+      "created_at": "2026-10-30T06:43:25Z",
+      "pushed_at": "2026-11-13T08:43:39Z"
+    },
+    {
+      "slug": "qybaihe-bla",
+      "name": "bla",
+      "type": "agent_tool",
+      "categories": [
+        "security-auth"
+      ],
+      "stars": 7312,
+      "stars_delta_7d": 1412,
+      "stars_growth_pct": 0,
+      "trending_score": 0,
+      "velocity_source": "age_velocity",
+      "sparkline_4w": [
+        7312
+      ],
+      "tagline": "🛡️ BLA (bla-agents / Blind LLM Agents) — Open-source Blue Defense MCP server & CLI protecting JS/TS, Electron ASAR, WASM, Python, Native Binaries, SQLite, GGUF/Safetensors & Android DEX against AI reverse-engineering agents (REA).",
+      "repo": "qybaihe/bla",
+      "is_pack_primary": true,
+      "created_at": "2026-10-25T05:25:45Z",
+      "pushed_at": "2026-11-30T11:14:31Z"
+    },
+    {
+      "slug": "n1neman-sapper-v2",
+      "name": "sapper",
+      "type": "agent_skill",
+      "categories": [
+        "agent-frameworks"
+      ],
+      "stars": 2716,
+      "stars_delta_7d": 487,
+      "stars_growth_pct": 0,
+      "trending_score": 0,
+      "velocity_source": "age_velocity",
+      "sparkline_4w": [
+        2716
+      ],
+      "tagline": "An engagement fact graph for autonomous penetration-testing agents (fork of claude-fact-graph/fgc) — replaces heavy agent front/backends with JSON files + shell. Maintains a DAG of typed facts (host/service/cred/vuln/loot/flag observations) and intents (attack work units), queryable and writable via the `sapper` CLI, with dispatch for Sonnet executor steps, a flag ledger with dedupe + platform submission (`sapper flag`), a competition API bridge (`sapper arena`), time-budgeted autonomy (`sapper auto --deadline`) and multi-challenge round-robin (`sapper sweep`), plus project hooks that inject graph state and current date output. Use when the user wants to track multi-step offensive work — pentest engagements, CTF/attack-defense competitions, security audits — or any agentic campaign as a shared, observable graph, without a database or web UI.",
+      "repo": "N1nEmAn/sapper-v2",
+      "is_pack_primary": true,
+      "pack_slug": "n1neman-sapper-v2",
+      "created_at": "2026-10-30T15:12:35Z",
+      "pushed_at": "2026-11-11T12:18:45Z"
+    },
+    {
+      "slug": "zichuanlan-agent-purge",
+      "name": "agent-purge",
+      "type": "agent_tool",
+      "categories": [
+        "agent-frameworks"
+      ],
+      "stars": 2253,
+      "stars_delta_7d": 402,
+      "stars_growth_pct": 0,
+      "trending_score": 0,
+      "velocity_source": "age_velocity",
+      "sparkline_4w": [
+        2253
+      ],
+      "tagline": "One persona, many coding agents. Replace or inject system prompts across codex, claude, opencode, grok, omp, hermes, pi, zcode - with a local web console.",
+      "repo": "ZiChuanLan/agent-purge",
+      "is_pack_primary": true,
+      "created_at": "2026-10-25T06:06:02Z",
+      "pushed_at": "2026-11-23T11:28:19Z"
+    },
+    {
+      "slug": "simpsoka-zigzag",
+      "name": "zigzag",
+      "type": "agent_tool",
+      "categories": [
+        "databases-memory"
+      ],
+      "stars": 1278,
+      "stars_delta_7d": 284,
+      "stars_growth_pct": 0,
+      "trending_score": 0,
+      "velocity_source": "age_velocity",
+      "sparkline_4w": [
+        1278
+      ],
+      "tagline": "Free, open-source embroidery software for Mac and Windows. Turn SVG artwork into machine embroidery, edit stitches visually, and create designs with AI agents via MCP.",
+      "repo": "simpsoka/zigzag",
+      "is_pack_primary": true,
+      "created_at": "2026-10-30T01:53:39Z",
+      "pushed_at": "2026-11-30T07:34:32Z"
+    },
+    {
+      "slug": "emanuele-em-kanzo",
+      "name": "kanzo",
+      "type": "mcp_server",
+      "categories": [
+        "productivity-ops"
+      ],
+      "stars": 1396,
+      "stars_delta_7d": 271,
+      "stars_growth_pct": 0,
+      "trending_score": 0,
+      "velocity_source": "age_velocity",
+      "sparkline_4w": [
+        1396
+      ],
+      "tagline": "Self-hosted, sharable kanban for humans and agents. One 4.7 MB binary, 5 MB of RAM, 10 to 60 tokens per agent reply, starts in 3 ms, zero setup.",
+      "repo": "emanuele-em/kanzo",
+      "is_pack_primary": true,
+      "created_at": "2026-10-25T11:14:03Z",
+      "pushed_at": "2026-11-30T10:32:26Z"
+    }
+  ],
+  "top10_mcp": [
+    {
+      "slug": "heygen-com-hyperframes",
+      "name": "hyperframes",
+      "type": "mcp_server",
+      "categories": [
+        "media-creative"
+      ],
+      "stars": 93011,
+      "stars_delta_7d": 4437,
+      "stars_growth_pct": 5,
+      "trending_score": 4659.27,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        81316,
+        84915,
+        88574,
+        93011
+      ],
+      "tagline": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",
+      "repo": "heygen-com/hyperframes",
+      "is_pack_primary": true,
+      "created_at": "2026-03-10T01:51:06Z",
+      "pushed_at": "2026-11-30T11:14:32Z",
+      "rank_current": 1,
+      "rank_delta": 0
+    },
+    {
+      "slug": "xerj-org-xerj",
+      "name": "xerj",
+      "type": "mcp_server",
+      "categories": [
+        "databases-memory"
+      ],
+      "stars": 22856,
+      "stars_delta_7d": 3147,
+      "stars_growth_pct": 16,
+      "trending_score": 3649.49,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        18629,
+        19139,
+        19709,
+        22856
+      ],
+      "tagline": "AI search engine and MCP server for bots and agents. One Rust binary indexes code, docs, logs, JSONL/CSV and PDFs for BM25 full-text, vector and hybrid search, code search without grep, agent memory and RAG. Elasticsearch-compatible API; Corpus Hub serves hundreds of reference memory corpora.",
+      "repo": "xerj-org/xerj",
+      "is_pack_primary": true,
+      "created_at": "2026-06-30T04:32:45Z",
+      "pushed_at": "2026-11-30T10:34:43Z",
+      "rank_current": 2,
+      "rank_delta": 4
+    },
+    {
+      "slug": "apify-apify-mcp-server",
+      "name": "apify-mcp-server",
+      "type": "mcp_server",
+      "categories": [
+        "browser-web"
+      ],
+      "stars": 18511,
+      "stars_delta_7d": 1008,
+      "stars_growth_pct": 5.8,
+      "trending_score": 1066.05,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        15357,
+        16451,
+        17503,
+        18511
+      ],
+      "tagline": "The Apify MCP server enables your AI agents to extract data from social media, search engines, maps, e-commerce sites, or any other website using thousands of ready-made scrapers, crawlers, and automation tools available on the Apify Store.",
+      "repo": "apify/apify-mcp-server",
+      "is_pack_primary": true,
+      "created_at": "2025-01-02T15:43:09Z",
+      "pushed_at": "2026-11-30T10:27:19Z",
+      "rank_current": 3,
+      "rank_delta": 0
+    },
+    {
+      "slug": "chromedevtools-chrome-devtools-mcp",
+      "name": "chrome-devtools-mcp",
+      "type": "mcp_server",
+      "categories": [
+        "browser-web"
+      ],
+      "stars": 59898,
+      "stars_delta_7d": 961,
+      "stars_growth_pct": 1.6,
+      "trending_score": 976.67,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        55005,
+        57311,
+        58937,
+        59898
+      ],
+      "tagline": "Chrome DevTools for coding agents",
+      "repo": "ChromeDevTools/chrome-devtools-mcp",
+      "is_pack_primary": true,
+      "created_at": "2025-09-11T10:39:55Z",
+      "pushed_at": "2026-11-30T11:07:41Z",
+      "rank_current": 4,
+      "rank_delta": -2
+    },
+    {
+      "slug": "ahujasid-mcp-for-blender",
+      "name": "mcp-for-blender",
+      "type": "mcp_server",
+      "categories": [
+        "media-creative"
+      ],
+      "stars": 36392,
+      "stars_delta_7d": 939,
+      "stars_growth_pct": 2.6,
+      "trending_score": 963.87,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        33716,
+        34589,
+        35453,
+        36392
+      ],
+      "tagline": "Community plugin to control Blender 3D with any LLM of your choice. Not affiliated with the official Blender Foundation.",
+      "repo": "ahujasid/mcp-for-blender",
+      "is_pack_primary": true,
+      "created_at": "2025-03-07T09:58:58Z",
+      "pushed_at": "2026-11-29T10:00:39Z",
+      "rank_current": 5,
+      "rank_delta": -1
+    },
+    {
+      "slug": "browser-use-browser-use",
+      "name": "browser-use",
+      "type": "mcp_server",
+      "categories": [
+        "browser-web"
+      ],
+      "stars": 122388,
+      "stars_delta_7d": 579,
+      "stars_growth_pct": 0.5,
+      "trending_score": 581.75,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        120389,
+        121160,
+        121809,
+        122388
+      ],
+      "tagline": "Browser Use: open source browser agent infrastructure",
+      "repo": "browser-use/browser-use",
+      "is_pack_primary": true,
+      "created_at": "2024-10-31T16:00:56Z",
+      "pushed_at": "2026-11-30T09:57:09Z",
+      "rank_current": 6,
+      "rank_delta": -1
+    },
+    {
+      "slug": "paradevai-paradev",
+      "name": "Paradev",
+      "type": "mcp_server",
+      "categories": [
+        "coding-agents"
+      ],
+      "stars": 16980,
+      "stars_delta_7d": 479,
+      "stars_growth_pct": 2.9,
+      "trending_score": 492.9,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        16118,
+        16323,
+        16501,
+        16980
+      ],
+      "tagline": "Paradev is an open-source Codex App and Conductor alternative. Orchestrate an army coding agents in parallel with your own subscriptions.",
+      "repo": "ParadevAI/Paradev",
+      "is_pack_primary": true,
+      "created_at": "2025-10-21T09:16:51Z",
+      "pushed_at": "2026-11-30T11:16:27Z",
+      "rank_current": 7,
+      "rank_delta": 11
+    },
+    {
+      "slug": "vapi-network-vapi-network",
+      "name": "vapi-network",
+      "type": "mcp_server",
+      "categories": [
+        "agent-frameworks"
+      ],
+      "stars": 6013,
+      "stars_delta_7d": 415,
+      "stars_growth_pct": 7.4,
+      "trending_score": 445.77,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        5598,
+        6013
+      ],
+      "tagline": "Buyer-controlled client for x402 API payments in USDC on Base.",
+      "repo": "vAPI-Network/vapi-network",
+      "is_pack_primary": true,
+      "created_at": "2026-10-02T13:05:19Z",
+      "pushed_at": "2026-11-27T12:41:53Z",
+      "rank_current": 8,
+      "rank_delta": null
+    },
+    {
+      "slug": "onehumanbeing-esp32-iphone-agent",
+      "name": "esp32-iphone-agent",
+      "type": "mcp_server",
+      "categories": [
+        "productivity-ops"
+      ],
+      "stars": 5623,
+      "stars_delta_7d": 367,
+      "stars_growth_pct": 7,
+      "trending_score": 392.63,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        5012,
+        5256,
+        5623
+      ],
+      "tagline": "Manina AI: let an AI model use a real iPhone with a $7 ESP32: AirPlay eyes, USB HID hands, any OpenAI-compatible vision model. No Mac, no developer account, no jailbreak.",
+      "repo": "onehumanbeing/esp32-iphone-agent",
+      "is_pack_primary": true,
+      "created_at": "2026-10-11T19:10:25Z",
+      "pushed_at": "2026-11-30T11:10:32Z",
+      "rank_current": 9,
+      "rank_delta": 4
+    },
+    {
+      "slug": "ruvnet-ruflo",
+      "name": "ruflo",
+      "type": "mcp_server",
+      "categories": [
+        "agent-frameworks"
+      ],
+      "stars": 82685,
+      "stars_delta_7d": 381,
+      "stars_growth_pct": 0.5,
+      "trending_score": 382.76,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        81313,
+        81842,
+        82304,
+        82685
+      ],
+      "tagline": "🌊 The original agent harness. Deploy intelligent multi-player swarms, coordinate autonomous workflows, and build conversational AI systems. Features adaptive memory, self-learning intelligence, federation, vector RAG integration, and native Claude Code / Codex / Hermes and many more Integrated",
+      "repo": "ruvnet/ruflo",
+      "is_pack_primary": true,
+      "created_at": "2025-06-02T21:24:20Z",
+      "pushed_at": "2026-11-30T09:19:22Z",
+      "rank_current": 10,
+      "rank_delta": -3
+    }
+  ],
+  "top10_skills": [
+    {
+      "slug": "elementalsouls-claude-bughunter-skills-apk-redteam-pipeline",
+      "name": "apk-redteam-pipeline",
+      "type": "agent_skill",
+      "categories": [
+        "security-auth"
+      ],
+      "stars": 29309,
+      "stars_delta_7d": 10621,
+      "stars_growth_pct": 56.8,
+      "trending_score": 16657.26,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        18688,
+        29309
+      ],
+      "tagline": "End-to-end Android APK red-team pipeline — automated APK acquisition (Play Store + apkpure + apkmirror fallback), jadx decompilation, secret/URL/JWT/Firebase grep, pinned-cert extraction, exported-component enumeration, Frida runtime instrumentation templates, intent-injection probes. Built from an authorized external red-team engagement where 7 APKs were pulled manually, 4 download attempts truncated, and a hardcoded JWT + 30 internal API endpoints were recovered from one of the apps. Use when target has a mobile app catalogue (Play Store developer page), when you find an APK URL hosted on a web server, or when post-recon mentions \"mobile app\" in scope.",
+      "repo": "elementalsouls/Claude-BugHunter",
+      "is_pack_primary": true,
+      "pack_slug": "elementalsouls-claude-bughunter",
+      "created_at": "2026-05-05T11:22:32Z",
+      "pushed_at": "2026-11-30T04:30:51Z",
+      "rank_current": 1,
+      "rank_delta": null
+    },
+    {
+      "slug": "baarai-artex-skills-api-recon",
+      "name": "api-recon",
+      "type": "agent_skill",
+      "categories": [
+        "security-auth"
+      ],
+      "stars": 26311,
+      "stars_delta_7d": 9477,
+      "stars_growth_pct": 56.3,
+      "trending_score": 14812.25,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        16834,
+        26311
+      ],
+      "tagline": "Invoke this skill when collecting a website's API endpoints.",
+      "repo": "BaaRai/ARTEX",
+      "is_pack_primary": true,
+      "pack_slug": "baarai-artex",
+      "created_at": "2026-10-08T21:14:39Z",
+      "pushed_at": "2026-11-30T02:56:55Z",
+      "rank_current": 2,
+      "rank_delta": null
+    },
+    {
+      "slug": "stablyai-orca-resources-native-chat-visuals-skills-orca-chat-visuals",
+      "name": "chat-visuals",
+      "type": "agent_skill",
+      "categories": [
+        "agent-frameworks"
+      ],
+      "stars": 146418,
+      "stars_delta_7d": 12679,
+      "stars_growth_pct": 9.5,
+      "trending_score": 13881.02,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        119733,
+        126156,
+        133739,
+        146418
+      ],
+      "tagline": "Show a chart, diagram, table, report or mockup inline in this Orca chat as an HTML page. Use when a visual would help the user understand your answer. Only available when the ORCA_CHAT_SCRATCH_DIR environment variable is set.",
+      "repo": "stablyai/orca",
+      "is_pack_primary": true,
+      "pack_slug": "stablyai-orca",
+      "created_at": "2026-03-17T03:28:57Z",
+      "pushed_at": "2026-11-30T11:16:54Z",
+      "rank_current": 3,
+      "rank_delta": 0
+    },
+    {
+      "slug": "pingdotgg-t3code-skills-t3-workflows",
+      "name": "t3-workflows",
+      "type": "agent_skill",
+      "categories": [
+        "agent-frameworks"
+      ],
+      "stars": 84501,
+      "stars_delta_7d": 11198,
+      "stars_growth_pct": 15.3,
+      "trending_score": 12908.64,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        62009,
+        73303,
+        84501
+      ],
+      "tagline": "Author, edit, run, and debug durable T3 Code workflows (`~/.t3/workflows/*.ts`). Use when asked to build or change a multi-step T3 Code automation tying together agent threads, code steps, schedules, webhooks, issue/PR trackers, or human approvals, or to inspect, resume, signal, or cancel workflow runs.",
+      "repo": "pingdotgg/t3code",
+      "is_pack_primary": true,
+      "pack_slug": "pingdotgg-t3code",
+      "created_at": "2026-02-08T23:46:22Z",
+      "pushed_at": "2026-11-30T11:12:43Z",
+      "rank_current": 4,
+      "rank_delta": -3
+    },
+    {
+      "slug": "cathrynlavery-diagram-design-skills-diagram-design",
+      "name": "diagram-design",
+      "type": "agent_skill",
+      "categories": [
+        "media-creative"
+      ],
+      "stars": 75846,
+      "stars_delta_7d": 5228,
+      "stars_growth_pct": 7.4,
+      "trending_score": 5615.04,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        65975,
+        67492,
+        70618,
+        75846
+      ],
+      "tagline": "Create branded architecture, architecture delta, IT current-state, flowchart, sequence, state machine, ER/data model, steps, timeline, git graph, swimlane, quadrant, radar/spider, polar chart (polar/radial lollipop), loop/flywheel, nested, tree, org chart, layer stack, exploded axonometric, axonometric plan, Venn, pyramid/funnel, treemap and marimekko, unit grid, heatmap, bar and dumbbell, waterfall, line (slopegraph, ridgeline, streamgraph, bump), Gantt and scatter charts (bubble, beeswarm, box plot), high-level, process, medallion, data flow, DP integration, DP security matrix, Sankey, fishbone, Wardley map, kanban, user journey, service blueprint, deployment, dependency graph (arc diagram), UML class, story map, database schema, SBGN, requirement traceability, event modeling, or schedule network diagrams as HTML/SVG/PNG, with .drawio, Mermaid, .excalidraw, and PlantUML import, plus lifecycle phase maps, block decomposition trees, and onboarding guidance.",
+      "repo": "cathrynlavery/diagram-design",
+      "is_pack_primary": true,
+      "pack_slug": "cathrynlavery-diagram-design",
+      "created_at": "2026-04-16T18:01:16Z",
+      "pushed_at": "2026-11-26T19:48:58Z",
+      "rank_current": 5,
+      "rank_delta": 5
+    },
+    {
+      "slug": "mvanhorn-last30days-skill-skills-last30days",
+      "name": "last30days",
+      "type": "agent_skill",
+      "categories": [
+        "productivity-ops"
+      ],
+      "stars": 77845,
+      "stars_delta_7d": 4778,
+      "stars_growth_pct": 6.5,
+      "trending_score": 5090.44,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        67057,
+        67814,
+        73067,
+        77845
+      ],
+      "tagline": "Research the last 30 days; doctor diagnoses broken sources.",
+      "repo": "mvanhorn/last30days-skill",
+      "is_pack_primary": true,
+      "pack_slug": "mvanhorn-last30days-skill",
+      "created_at": "2026-01-23T20:37:37Z",
+      "pushed_at": "2026-11-30T06:40:20Z",
+      "rank_current": 6,
+      "rank_delta": -2
+    },
+    {
+      "slug": "pbakaus-impeccable-cursor-plugin-skills-impeccable",
+      "name": "impeccable",
+      "type": "agent_skill",
+      "categories": [
+        "media-creative"
+      ],
+      "stars": 119240,
+      "stars_delta_7d": 3953,
+      "stars_growth_pct": 3.4,
+      "trending_score": 4088.54,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        106468,
+        110998,
+        115287,
+        119240
+      ],
+      "tagline": "Use when the user wants to design, redesign, shape, critique, audit, polish, simplify, harden, animate, or otherwise improve a frontend interface: websites, landing pages, dashboards, product UI, components, forms, settings, onboarding, empty states, and native iOS or Android screens. Handles UX review, hierarchy, layout, typography, color, motion, UX copy, accessibility, responsive behavior, edge cases, and capturing or documenting design systems (DESIGN.md, tokens). Also for making bland UI bolder, loud UI quieter, or ambitious visual effects. Not for backend-only or non-UI tasks.",
+      "repo": "pbakaus/impeccable",
+      "is_pack_primary": true,
+      "pack_slug": "pbakaus-impeccable",
+      "created_at": "2025-11-16T01:52:04Z",
+      "pushed_at": "2026-11-29T01:13:39Z",
+      "rank_current": 7,
+      "rank_delta": -1
+    },
+    {
+      "slug": "affaan-m-ecc-docs-ko-kr-skills-backend-patterns",
+      "name": "backend-patterns",
+      "type": "agent_skill",
+      "categories": [
+        "productivity-ops"
+      ],
+      "stars": 313266,
+      "stars_delta_7d": 4033,
+      "stars_growth_pct": 1.3,
+      "trending_score": 4085.6,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        299857,
+        304047,
+        309233,
+        313266
+      ],
+      "tagline": "Node.js, Express, Next.js API 라우트를 위한 백엔드 아키텍처 패턴, API 설계, 데이터베이스 최적화 및 서버 사이드 모범 사례.",
+      "repo": "affaan-m/ECC",
+      "is_pack_primary": true,
+      "pack_slug": "affaan-m-ecc",
+      "created_at": "2026-01-18T00:51:51Z",
+      "pushed_at": "2026-11-30T04:56:54Z",
+      "rank_current": 8,
+      "rank_delta": -3
+    },
+    {
+      "slug": "yetone-magpie-internal-gateway-testdata-magpie-api",
+      "name": "api",
+      "type": "agent_skill",
+      "categories": [
+        "agent-frameworks"
+      ],
+      "stars": 43531,
+      "stars_delta_7d": 3219,
+      "stars_growth_pct": 8,
+      "trending_score": 3476.04,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        32788,
+        37346,
+        40312,
+        43531
+      ],
+      "tagline": "Read magpie's (usemagpie.ai) own HTTP API from an agent — what is left of every subscription, coding plan and key balance (GET /v1/magpie/quotas), the models available now (GET /v1/models), and which model a routing group picked for a session and what it fell back from (GET /v1/magpie/route). Use when orchestrating work across models or agents through magpie: choosing a model whose provider still has allowance, listing what can be asked for, or following where a turn went.",
+      "repo": "yetone/magpie",
+      "is_pack_primary": true,
+      "pack_slug": "yetone-magpie",
+      "created_at": "2026-09-23T16:22:35Z",
+      "pushed_at": "2026-11-30T11:15:09Z",
+      "rank_current": 9,
+      "rank_delta": 3
+    },
+    {
+      "slug": "nextlevelbuilder-ui-ux-pro-max-skill-cli-assets-skills-banner-design",
+      "name": "banner-design",
+      "type": "agent_skill",
+      "categories": [
+        "media-creative"
+      ],
+      "stars": 156140,
+      "stars_delta_7d": 3086,
+      "stars_growth_pct": 2,
+      "trending_score": 3148.22,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        147098,
+        150143,
+        153054,
+        156140
+      ],
+      "tagline": "Design banners for social media, ads, website heroes, creative assets, and print. Multiple art direction options with optional generated or supplied visuals. Actions: design, create, generate banner. Platforms: Facebook, Twitter/X, LinkedIn, YouTube, Instagram, Google Display, website hero, print. Styles: minimalist, gradient, bold typography, photo-based, illustrated, geometric, retro, glassmorphism, 3D, neon, duotone, editorial, collage.",
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "is_pack_primary": true,
+      "pack_slug": "nextlevelbuilder-ui-ux-pro-max-skill",
+      "created_at": "2025-11-30T11:36:31Z",
+      "pushed_at": "2026-11-30T07:04:38Z",
+      "rank_current": 10,
+      "rank_delta": 4
+    }
+  ],
+  "top10_tools": [
+    {
+      "slug": "morluto-rea",
+      "name": "rea",
+      "type": "agent_tool",
+      "categories": [
+        "security-auth"
+      ],
+      "stars": 484067,
+      "stars_delta_7d": 9278,
+      "stars_growth_pct": 2,
+      "trending_score": 9459.3,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        445070,
+        462772,
+        474789,
+        484067
+      ],
+      "tagline": "Reverse engineer anything with agents, from app behavior down to native binaries.",
+      "repo": "morluto/rea",
+      "is_pack_primary": true,
+      "created_at": "2026-04-14T00:51:32Z",
+      "pushed_at": "2026-11-30T11:15:45Z",
+      "rank_current": 1,
+      "rank_delta": 0
+    },
+    {
+      "slug": "graphify-labs-graphify",
+      "name": "graphify",
+      "type": "agent_tool",
+      "categories": [
+        "coding-agents"
+      ],
+      "stars": 155206,
+      "stars_delta_7d": 2967,
+      "stars_growth_pct": 1.9,
+      "trending_score": 3024.82,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        144679,
+        148640,
+        152239,
+        155206
+      ],
+      "tagline": "Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Cursor, Codex, and Gemini CLI: local deterministic AST parsing, every edge explained, no vector store.",
+      "repo": "Graphify-Labs/graphify",
+      "is_pack_primary": true,
+      "created_at": "2026-04-03T15:49:07Z",
+      "pushed_at": "2026-11-28T20:36:44Z",
+      "rank_current": 2,
+      "rank_delta": 0
+    },
+    {
+      "slug": "hkuds-deeptutor",
+      "name": "DeepTutor",
+      "type": "agent_tool",
+      "categories": [
+        "agent-frameworks"
+      ],
+      "stars": 64445,
+      "stars_delta_7d": 2673,
+      "stars_growth_pct": 4.3,
+      "trending_score": 2788.67,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        57305,
+        59616,
+        61772,
+        64445
+      ],
+      "tagline": "DeepTutor: Lifelong Personalized Tutoring. https://deeptutor.info/.",
+      "repo": "HKUDS/DeepTutor",
+      "is_pack_primary": true,
+      "created_at": "2025-12-28T15:35:54Z",
+      "pushed_at": "2026-11-30T11:08:21Z",
+      "rank_current": 3,
+      "rank_delta": 0
+    },
+    {
+      "slug": "d4vinci-scrapling",
+      "name": "Scrapling",
+      "type": "agent_tool",
+      "categories": [
+        "browser-web"
+      ],
+      "stars": 107179,
+      "stars_delta_7d": 2024,
+      "stars_growth_pct": 1.9,
+      "trending_score": 2062.96,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        100157,
+        103464,
+        105155,
+        107179
+      ],
+      "tagline": "🕷️ The BEST Web Scraping framework that handles everything from a single request to a full-scale crawl! Don't be shy, join here: https://discord.gg/EMgGbDceNQ and follow here for daily tips and tricks: https://x.com/Scrapling_dev",
+      "repo": "D4Vinci/Scrapling",
+      "is_pack_primary": true,
+      "created_at": "2024-10-13T20:29:53Z",
+      "pushed_at": "2026-11-29T21:54:36Z",
+      "rank_current": 4,
+      "rank_delta": 4
+    },
+    {
+      "slug": "panniantong-agent-reach",
+      "name": "Agent-Reach",
+      "type": "agent_tool",
+      "categories": [
+        "browser-web"
+      ],
+      "stars": 116069,
+      "stars_delta_7d": 1939,
+      "stars_growth_pct": 1.7,
+      "trending_score": 1971.94,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        110433,
+        112165,
+        114130,
+        116069
+      ],
+      "tagline": "Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees.",
+      "repo": "Panniantong/Agent-Reach",
+      "is_pack_primary": true,
+      "created_at": "2026-02-24T02:10:24Z",
+      "pushed_at": "2026-11-24T12:25:18Z",
+      "rank_current": 5,
+      "rank_delta": -1
+    },
+    {
+      "slug": "cloakhq-cloakbrowser",
+      "name": "CloakBrowser",
+      "type": "agent_tool",
+      "categories": [
+        "browser-web"
+      ],
+      "stars": 34593,
+      "stars_delta_7d": 1555,
+      "stars_growth_pct": 4.7,
+      "trending_score": 1628.19,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        32790,
+        32918,
+        33038,
+        34593
+      ],
+      "tagline": "Stealth Chromium that passes every bot detection test. Drop-in Playwright replacement with source-level fingerprint patches. 50+ tests passed.",
+      "repo": "CloakHQ/CloakBrowser",
+      "is_pack_primary": true,
+      "created_at": "2026-02-22T08:09:57Z",
+      "pushed_at": "2026-11-29T20:13:27Z",
+      "rank_current": 6,
+      "rank_delta": 41
+    },
+    {
+      "slug": "farion1231-cc-switch",
+      "name": "cc-switch",
+      "type": "agent_tool",
+      "categories": [
+        "agent-frameworks"
+      ],
+      "stars": 158157,
+      "stars_delta_7d": 1600,
+      "stars_growth_pct": 1,
+      "trending_score": 1616.35,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        152951,
+        154813,
+        156557,
+        158157
+      ],
+      "tagline": "A cross-platform desktop All-in-One assistant for Claude Code, Codex, OpenCode,DeepSeek Harness and more. Only official website: ccswitch.io",
+      "repo": "farion1231/cc-switch",
+      "is_pack_primary": true,
+      "created_at": "2025-08-04T14:16:16Z",
+      "pushed_at": "2026-11-30T08:44:32Z",
+      "rank_current": 7,
+      "rank_delta": 0
+    },
+    {
+      "slug": "nousresearch-hermes-agent",
+      "name": "hermes-agent",
+      "type": "agent_tool",
+      "categories": [
+        "domain-research"
+      ],
+      "stars": 267142,
+      "stars_delta_7d": 1596,
+      "stars_growth_pct": 0.6,
+      "trending_score": 1605.59,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        261892,
+        263750,
+        265546,
+        267142
+      ],
+      "tagline": "The agent that grows with you",
+      "repo": "NousResearch/hermes-agent",
+      "is_pack_primary": true,
+      "created_at": "2025-07-22T22:22:28Z",
+      "pushed_at": "2026-11-30T11:16:45Z",
+      "rank_current": 8,
+      "rank_delta": -2
+    },
+    {
+      "slug": "cheaper-inference-omniroute",
+      "name": "OmniRoute",
+      "type": "agent_tool",
+      "categories": [
+        "agent-frameworks"
+      ],
+      "stars": 91286,
+      "stars_delta_7d": 1564,
+      "stars_growth_pct": 1.7,
+      "trending_score": 1591.26,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        85802,
+        87896,
+        89722,
+        91286
+      ],
+      "tagline": "Never stop coding. Free MIT AI gateway: one endpoint, 375 providers (150+ free), 1,400+ models Kimi, Claude, GPT, Gemini, GLM, DeepSeek, MiniMax. Works with Claude Code, Codex, Cursor, OpenCode, Cline & Copilot. Quota-aware auto-fallback, RTK+Caveman compression saves 15-95% tokens, MCP/A2A, Desktop/PWA. Built by 900+ contributors",
+      "repo": "cheaper-inference/OmniRoute",
+      "is_pack_primary": true,
+      "created_at": "2026-02-13T12:38:31Z",
+      "pushed_at": "2026-11-30T11:06:19Z",
+      "rank_current": 9,
+      "rank_delta": -4
+    },
+    {
+      "slug": "beenuar-aisoc",
+      "name": "AiSOC",
+      "type": "agent_tool",
+      "categories": [
+        "security-auth"
+      ],
+      "stars": 8587,
+      "stars_delta_7d": 1106,
+      "stars_growth_pct": 14.8,
+      "trending_score": 1269.51,
+      "velocity_source": "snapshot_delta",
+      "sparkline_4w": [
+        6844,
+        7901,
+        7481,
+        8587
+      ],
+      "tagline": "Open-source AI Security Operations Center: alert fusion, LLM-agent triage, MITRE ATT&CK investigation, and a replayable decision ledger for every agent step. Self-hostable, runs with no API keys, AGPL-3.0 licensed. Ships an MCP server for Claude, Cursor and Continue.",
+      "repo": "beenuar/AiSOC",
+      "is_pack_primary": true,
+      "created_at": "2026-05-02T03:30:19Z",
+      "pushed_at": "2026-11-30T08:49:35Z",
+      "rank_current": 10,
+      "rank_delta": 128
+    }
+  ]
+}
