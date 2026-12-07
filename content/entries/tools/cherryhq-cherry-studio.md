@@ -13,29 +13,29 @@ tags:
   - agentic-workspace
   - ai-agents
 status: active
-quality_percentile: 86
+quality_percentile: 89
 selection_reason: quality_percentile
 first_seen: 2026-11-09
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: CherryHQ/cherry-studio
   official_vendor: false
   license: AGPL-3.0
 signals:
-  stars: 53990
-  last_commit: 2026-11-30T11:13:32Z
-  stars_delta_7d: 211
+  stars: 54202
+  last_commit: 2026-12-07T11:09:21Z
+  stars_delta_7d: 212
   stars_growth_pct: 0.4
-  trending_score: 211.83
-  rank_current: 30
-  rank_delta: -4
+  trending_score: 212.83
+  rank_current: 28
+  rank_delta: 2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 53360
     - 53555
     - 53779
     - 53990
+    - 54202
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: CherryHQ/cherry-studio
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:21:35.946Z
+  fetched_at: 2026-12-07T11:14:14.166Z
   truncated: false
 type: agent_tool
 tool:

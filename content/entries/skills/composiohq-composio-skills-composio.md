@@ -13,10 +13,10 @@ tags:
   - ai-agents
   - aiagents
 status: active
-quality_percentile: 95
+quality_percentile: 94
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: ComposioHQ/composio
@@ -24,19 +24,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 31380
-  last_commit: 2026-11-30T11:06:35Z
-  stars_delta_7d: 129
-  stars_growth_pct: 0.4
-  trending_score: 129.53
-  rank_current: 78
-  rank_delta: -9
+  stars: 31479
+  last_commit: 2026-12-07T10:59:03Z
+  stars_delta_7d: 99
+  stars_growth_pct: 0.3
+  trending_score: 99.31
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 30993
     - 31094
     - 31251
     - 31380
+    - 31479
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +42,7 @@ readme_source:
   repo: ComposioHQ/composio
   path: skills/composio/SKILL.md
   branch: next
-  fetched_at: 2026-11-30T11:21:54.663Z
+  fetched_at: 2026-12-07T11:14:31.009Z
   truncated: false
 type: agent_skill
 skill:
@@ -60,8 +58,8 @@ skill:
     - references/errors.md
     - references/for-you.md
     - references/platform.md
-  pack_total_skills: 1
-  is_pack_primary: true
+  pack_total_skills: 3
+  is_pack_primary: false
   clients:
     - claude-code
     - codex

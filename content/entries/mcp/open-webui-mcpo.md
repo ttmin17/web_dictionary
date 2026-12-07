@@ -12,28 +12,28 @@ tags:
   - open-webui
   - openapi
 status: active
-quality_percentile: 71
+quality_percentile: 62
 selection_reason: quality_percentile
 first_seen: 2025-03-30T10:03:03
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: open-webui/mcpo
   official_vendor: false
   license: MIT
 signals:
-  stars: 4433
+  stars: 4439
   last_commit: 2026-11-29T18:50:41Z
-  stars_delta_7d: 0
-  stars_growth_pct: 0
-  trending_score: 0
-  rank_current: 114
-  rank_delta: null
+  stars_delta_7d: 6
+  stars_growth_pct: 0.1
+  trending_score: 6.01
+  rank_current: 97
+  rank_delta: 17
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 4421
     - 4435
     - 4433
+    - 4439
 language: en
 needs_keys: false
 prerequisites:
@@ -43,7 +43,7 @@ readme_source:
   repo: open-webui/mcpo
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:28.682Z
+  fetched_at: 2026-12-07T11:13:27.731Z
   truncated: false
 type: mcp_server
 launch:

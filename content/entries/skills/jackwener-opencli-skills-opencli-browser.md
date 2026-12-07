@@ -15,10 +15,10 @@ tags:
   - ai-tools
   - browser-automation
 status: active
-quality_percentile: 61
+quality_percentile: 71
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: jackwener/OpenCLI
@@ -26,17 +26,15 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 31108
-  last_commit: 2026-11-07T17:39:55Z
-  stars_delta_7d: 131
-  stars_growth_pct: 0.4
-  trending_score: 131.55
-  velocity_source: snapshot_delta
+  stars: 31944
+  last_commit: 2026-12-07T08:15:51Z
+  stars_delta_7d: 835
+  stars_growth_pct: 0
+  trending_score: 0
+  velocity_source: age_velocity
   sparkline_4w:
-    - 30650
-    - 30892
-    - 30977
     - 31108
+    - 31944
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +42,7 @@ readme_source:
   repo: jackwener/OpenCLI
   path: skills/opencli-browser/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:16:43.382Z
+  fetched_at: 2026-12-07T11:14:31.252Z
   truncated: false
 type: agent_skill
 skill:
@@ -112,6 +110,20 @@ the affected state before retrying a write.
 navigation but block tab creation, selection and closure. `unbind` releases the
 binding without closing the user tab. Owned sessions keep leased tabs until
 `close` or idle expiry. `--window foreground|background` controls owned windows.
+
+A plain `opencli browser close --session <name>` releases the lease and parks an
+idle placeholder tab so the owned container window stays warm for reuse (the default
+behavior). When the user explicitly asks to remove the owned tab/window rather than
+keeping the reusable container open, opt in with `OPENCLI_CLOSE_OWNED_TAB=1` —
+bound user tabs are never closed, only released:
+
+```sh
+OPENCLI_CLOSE_OWNED_TAB=1 opencli browser close --session research
+```
+
+Older Browser Bridge extensions that predate `close-owned-tab` reject this request
+without releasing the lease; if that occurs, fall back to plain
+`opencli browser close --session <name>`.
 
 ## Network and scripts
 

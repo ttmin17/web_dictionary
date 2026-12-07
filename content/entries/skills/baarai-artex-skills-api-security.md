@@ -17,7 +17,7 @@ status: active
 quality_percentile: 100
 selection_reason: quality_percentile
 first_seen: 2026-11-23
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: BaaRai/ARTEX
@@ -25,15 +25,16 @@ source:
   official_vendor: false
   license: AGPL-3.0
 signals:
-  stars: 26311
-  last_commit: 2026-11-30T02:56:55Z
-  stars_delta_7d: 9477
-  stars_growth_pct: 56.3
-  trending_score: 14812.25
+  stars: 33767
+  last_commit: 2026-12-07T10:59:14Z
+  stars_delta_7d: 7456
+  stars_growth_pct: 28.3
+  trending_score: 9568.88
   velocity_source: snapshot_delta
   sparkline_4w:
     - 16834
     - 26311
+    - 33767
 language: en
 needs_keys: false
 prerequisites: []
@@ -41,7 +42,7 @@ readme_source:
   repo: BaaRai/ARTEX
   path: skills/api-security/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:56.781Z
+  fetched_at: 2026-12-07T11:14:32.269Z
   truncated: false
 type: agent_skill
 skill:
@@ -53,7 +54,7 @@ skill:
     confusion, and excessive data exposure."
   folder_path: skills/api-security
   extra_files: []
-  pack_total_skills: 12
+  pack_total_skills: 13
   is_pack_primary: false
   clients:
     - claude-code
@@ -79,7 +80,7 @@ Attribution: adapted from the `api-security` playbook of [zhaoxuya520/reverse-sk
 ### Phase 1: discovery (handoff from api-recon)
 
 - Spec sources: `/swagger.json`, `/openapi.json`, `/api-docs`, `/graphql`, JS bundles, robots.txt.
-- Undocumented path brute force: ffuf or kiterunner with API wordlists.
+- Undocumented path brute force: ffuf with the bundled wordlists (`/opt/wordlists/api.txt` in the image, `./wordlists/api.txt` locally; `common.txt` for generic content discovery) or kiterunner for bigger runs.
 - GraphQL introspection, three tiers: the full introspection query; a trimmed query if the full one is blocked; minimal `__schema { types { name } }` as the last probe.
 
 ### Phase 2: authentication
@@ -178,7 +179,7 @@ BFLA, function level:
 |---|---|---|
 | curl + jq | request replay and diffing | always available |
 | jwt_tool | JWT attack automation | pip-installable; verify before use |
-| ffuf, kiterunner | endpoint brute force | verify container availability |
+| ffuf, kiterunner | endpoint brute force | bundled lists at `/opt/wordlists/` in the image (`./wordlists/` locally): `common.txt` for content discovery, `api.txt` for API paths, `subdomains.txt` for vhost fuzz, `params.txt` for `?FUZZ=`; larger community tiers (`./wordlists/upstream/*.txt`) require an operator to run `wordlists/fetch-seclists.sh` (`--small`/`--medium`/`--full`) on the host beforehand — do not invoke `fetch-seclists.sh` from inside the container (`/opt/wordlists` is root-owned and not writable by uid 10001) |
 | Burp Autorize, AuthMatrix | two-session authorization diffing | only where a Burp instance exists |
 
 The upstream playbook also names Vespasian, Entropy, Escape DAST, FireTail, and api.sh; treat those as references until verified in this environment, and prefer the manual checklists over unverified tooling.

@@ -14,10 +14,10 @@ tags:
   - anti-slop
   - claude-code
 status: active
-quality_percentile: 63
+quality_percentile: 60
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: Leonxlnx/taste-skill
@@ -25,19 +25,19 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 123346
-  last_commit: 2026-11-26T23:58:12Z
-  stars_delta_7d: 2961
-  stars_growth_pct: 2.5
-  trending_score: 3033.83
-  rank_current: 11
-  rank_delta: -4
+  stars: 126588
+  last_commit: 2026-12-04T13:41:16Z
+  stars_delta_7d: 3242
+  stars_growth_pct: 2.6
+  trending_score: 3327.21
+  rank_current: 10
+  rank_delta: 1
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 112215
     - 116461
     - 120385
     - 123346
+    - 126588
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: Leonxlnx/taste-skill
   path: skills/taste-skill/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:20:56.428Z
+  fetched_at: 2026-12-07T11:13:47.347Z
   truncated: false
 type: agent_skill
 skill:

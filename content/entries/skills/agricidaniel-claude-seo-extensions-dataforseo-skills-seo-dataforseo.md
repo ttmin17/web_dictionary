@@ -15,10 +15,10 @@ tags:
   - claude-code-skill
   - marketing-automation
 status: active
-quality_percentile: 75
+quality_percentile: 73
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: AgriciDaniel/claude-seo
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 33431
-  last_commit: 2026-11-30T06:20:43Z
-  stars_delta_7d: 1681
-  stars_growth_pct: 5.3
-  trending_score: 1770
+  stars: 34997
+  last_commit: 2026-12-01T02:24:56Z
+  stars_delta_7d: 1566
+  stars_growth_pct: 4.7
+  trending_score: 1639.36
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 27547
     - 29837
     - 31750
     - 33431
+    - 34997
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: AgriciDaniel/claude-seo
   path: extensions/dataforseo/skills/seo-dataforseo/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:11.566Z
+  fetched_at: 2026-12-07T11:13:58.381Z
   truncated: false
 type: agent_skill
 skill:
@@ -107,7 +107,9 @@ DataForSEO charges per API call. Be efficient:
 - If `"status": "needs_approval"` → show the cost estimate to the user and ask for confirmation before proceeding
 - If `"status": "blocked"` → inform the user that the daily budget limit would be exceeded; do NOT proceed
 
-**After each API call completes**, log the cost:
+**After each API call completes:**
+- On Claude Code plugin installs, the `PostToolUse` hook (`hooks/pretool-guard.py`) automatically logs estimated spend to `dataforseo-ledger.json` (do NOT run `dataforseo_costs.py log` manually or spend will be double-counted).
+- On manual installs or non-Claude-Code harnesses without `hooks/hooks.json`, log the cost manually:
 ```
 "${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run dataforseo_costs.py log <endpoint> <actual_cost>
 ```

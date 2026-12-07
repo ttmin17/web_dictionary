@@ -13,26 +13,26 @@ status: active
 quality_percentile: 98
 selection_reason: official_vendor
 first_seen: 2025-03-04T16:42:04
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: github/github-mcp-server
   official_vendor: true
   license: MIT
 signals:
-  stars: 34860
-  last_commit: 2026-11-30T06:15:46Z
-  stars_delta_7d: 173
+  stars: 35039
+  last_commit: 2026-12-04T13:47:15Z
+  stars_delta_7d: 179
   stars_growth_pct: 0.5
-  trending_score: 173.86
-  rank_current: 18
-  rank_delta: 1
+  trending_score: 179.92
+  rank_current: 22
+  rank_delta: -4
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 34344
     - 34515
     - 34687
     - 34860
+    - 35039
 language: en
 needs_keys: false
 prerequisites:
@@ -41,7 +41,7 @@ readme_source:
   repo: github/github-mcp-server
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:12.326Z
+  fetched_at: 2026-12-07T11:13:15.664Z
   truncated: true
 type: mcp_server
 launch:

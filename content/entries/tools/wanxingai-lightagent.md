@@ -15,29 +15,29 @@ tags:
   - agents
   - ai-agent
 status: active
-quality_percentile: 54
+quality_percentile: 47
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: wanxingai/LightAgent
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 1253
+  stars: 1255
   last_commit: 2026-11-15T13:39:49Z
-  stars_delta_7d: 5
-  stars_growth_pct: 0.4
-  trending_score: 5.02
-  rank_current: 128
-  rank_delta: 8
+  stars_delta_7d: 2
+  stars_growth_pct: 0.2
+  trending_score: 2
+  rank_current: 131
+  rank_delta: -3
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1244
     - 1246
     - 1248
     - 1253
+    - 1255
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: wanxingai/LightAgent
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:22:27.605Z
+  fetched_at: 2026-12-07T11:14:54.044Z
   truncated: false
 type: agent_tool
 tool:

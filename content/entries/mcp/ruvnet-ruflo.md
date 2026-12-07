@@ -13,29 +13,29 @@ tags:
   - agentic-ai
   - agentic-workflow
 status: active
-quality_percentile: 93
+quality_percentile: 92
 selection_reason: quality_percentile
 first_seen: 2026-11-09
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: ruvnet/ruflo
   official_vendor: false
   license: MIT
 signals:
-  stars: 82685
-  last_commit: 2026-11-30T09:19:22Z
-  stars_delta_7d: 381
-  stars_growth_pct: 0.5
-  trending_score: 382.76
-  rank_current: 10
-  rank_delta: -3
+  stars: 83044
+  last_commit: 2026-12-07T07:47:03Z
+  stars_delta_7d: 359
+  stars_growth_pct: 0.4
+  trending_score: 360.56
+  rank_current: 11
+  rank_delta: -1
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 81313
     - 81842
     - 82304
     - 82685
+    - 83044
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: ruvnet/ruflo
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:12.355Z
+  fetched_at: 2026-12-07T11:13:15.621Z
   truncated: false
 type: mcp_server
 launch:
@@ -253,6 +253,26 @@ The default is **read + ask**. Available levels are `read`, `write`, `manage`, a
 4. Select **Take back control**, then ask Claude to take another console action. The console should refuse it until you restore access.
 
 [Watch the recorded Claude Haiku session](https://github.com/ruvnet/ruflo/blob/main/docs/assets/ruflo-console-claude-control.gif) to see mission creation, page navigation, a refused swarm stop, and control being taken back. The recording uses `write + auto`. Step 1 uses `ask` so you can approve creation yourself. [Recorded test findings](https://github.com/ruvnet/ruflo/blob/main/v3/docs/adr/ADR-444-claude-controls-the-console.md) · [Reproduction script](https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-console/scripts/e2e-control.sh)
+
+<a id="phone-connector"></a>
+
+## Phone connector
+
+<p align="center"><img src="https://raw.githubusercontent.com/ruvnet/ruflo/main/docs/assets/readme/phone.svg" alt="Pair a phone with the ruflo CLI: terminals, Claude and Codex tabs on the phone, end-to-end encrypted" width="100%"></p>
+
+Pair the RuFlo or Orca phone app with this computer over your LAN or Tailscale. The link is end-to-end encrypted and needs no desktop app, relay or account. The connector is an opt-in add-on (`@claude-flow/phone-host`) that is installed only when you run setup:
+
+```bash
+ruflo phone setup                 # installs the add-on into ~/.ruflo/phone-host
+ruflo phone daemon start --full   # leave out --full for a read-only phone
+ruflo phone pair --full           # shows a QR code for one phone
+```
+
+- **Read-only by default.** A phone sees the shared workspaces and their status, and changes nothing.
+- **With `--full`**, it opens terminals and Claude, Codex and other agent tabs that run as you, with a chat view for Claude and Codex.
+- **A pairing code is a password.** Check `ruflo phone devices` and remove a phone with `ruflo phone revoke <id>`.
+
+[Setup, access levels and security](https://github.com/ruvnet/ruflo/blob/main/phone-host/README.md)
 
 <a id="what-you-get"></a>
 

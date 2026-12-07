@@ -15,10 +15,10 @@ tags:
   - code-review
   - codex
 status: active
-quality_percentile: 68
+quality_percentile: 66
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: backnotprop/plannotator
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 15787
-  last_commit: 2026-11-30T11:09:30Z
-  stars_delta_7d: 1230
-  stars_growth_pct: 8.4
-  trending_score: 1333.93
+  stars: 16789
+  last_commit: 2026-12-07T06:28:09Z
+  stars_delta_7d: 1002
+  stars_growth_pct: 6.3
+  trending_score: 1065.6
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 9921
     - 12132
     - 14557
     - 15787
+    - 16789
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: backnotprop/plannotator
   path: apps/skills/extra/plannotator-compound/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:24.753Z
+  fetched_at: 2026-12-07T11:14:04.587Z
   truncated: false
 type: agent_skill
 skill:

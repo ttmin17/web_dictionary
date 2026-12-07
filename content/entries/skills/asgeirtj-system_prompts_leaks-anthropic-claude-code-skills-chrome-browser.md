@@ -16,10 +16,10 @@ tags:
   - anthropic
   - chatbot
 status: active
-quality_percentile: 83
+quality_percentile: 82
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: asgeirtj/system_prompts_leaks
@@ -27,17 +27,17 @@ source:
   official_vendor: false
   license: CC0-1.0
 signals:
-  stars: 73756
-  last_commit: 2026-11-29T01:44:55Z
-  stars_delta_7d: 1279
-  stars_growth_pct: 1.8
-  trending_score: 1301.57
+  stars: 74224
+  last_commit: 2026-12-07T05:37:03Z
+  stars_delta_7d: 468
+  stars_growth_pct: 0.6
+  trending_score: 470.97
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 71063
     - 71532
     - 72477
     - 73756
+    - 74224
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: asgeirtj/system_prompts_leaks
   path: Anthropic/claude-code/skills/chrome-browser/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:07.178Z
+  fetched_at: 2026-12-07T11:13:55.175Z
   truncated: false
 type: agent_skill
 skill:
@@ -55,8 +55,8 @@ skill:
     called Chrome, the browser extension, or the external browser) and which
     acts in the person's real Chrome with their own sign-ins; before those tools
     are turned on there may be a single enable__mcp__claude-in-chrome tool
-    instead. It covers loading the tools in one ToolSearch call, checking the
-    person's open tabs and working in a new tab, site permissions, GIF
+    instead. It covers loading the tools in one ToolSearch call, listing the
+    tabs Claude can use and working in a new tab, site permissions, GIF
     recordings, console logs, dialogs to avoid, and when to stop and ask. It is
     not for the built-in browser (mcp__Claude_Browser__* or
     mcp__remote-devices__Claude_Browser__* tools), which has its own skill, and
@@ -88,7 +88,7 @@ Claude adds task-specific tools to that same call when the task obviously needs 
 
 ## Starting a session: tab context first, then a new tab
 
-At the start of each browser session Claude calls `mcp__claude-in-chrome__tabs_context_mcp` first, to see the person's current tabs and understand what they may want to work with. Then:
+At the start of each browser session Claude calls `mcp__claude-in-chrome__tabs_context_mcp` first, to see which tabs it can use, not every tab the person has open. Then:
 
 1. Claude reuses an existing tab only when the person explicitly asks to work with it.
 2. Otherwise Claude opens a new tab with `mcp__claude-in-chrome__tabs_create_mcp` and works there, and, unless the person wants them kept, closes the tabs it created before finishing.

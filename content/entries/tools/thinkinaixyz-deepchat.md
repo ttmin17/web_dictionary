@@ -11,29 +11,29 @@ tags:
   - ai-sdk
   - chatgpt
 status: active
-quality_percentile: 86
+quality_percentile: 89
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: ThinkInAIXYZ/deepchat
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 6415
-  last_commit: 2026-11-30T09:34:46Z
-  stars_delta_7d: 5
-  stars_growth_pct: 0.1
-  trending_score: 5
-  rank_current: 130
-  rank_delta: -21
+  stars: 6433
+  last_commit: 2026-12-07T10:11:24Z
+  stars_delta_7d: 18
+  stars_growth_pct: 0.3
+  trending_score: 18.05
+  rank_current: 99
+  rank_delta: 31
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 6387
     - 6397
     - 6410
     - 6415
+    - 6433
 language: en
 needs_keys: false
 prerequisites:
@@ -42,7 +42,7 @@ readme_source:
   repo: ThinkInAIXYZ/deepchat
   path: README.md
   branch: dev
-  fetched_at: 2026-11-30T11:21:44.342Z
+  fetched_at: 2026-12-07T11:14:20.735Z
   truncated: false
 type: agent_tool
 tool:
@@ -581,6 +581,42 @@ Common commands include `/start`, `/help`, `/pair`, `/new`, `/sessions`, `/use`,
     <td>
       <img src="https://raw.githubusercontent.com/ThinkInAIXYZ/deepchat/dev/src/renderer/src/assets/llm-icons/synap.svg" width="50" height="50" alt="Synap Icon"><br/>
       <a href="https://synap402.com/">Synap</a>
+    </td>
+    <td>
+      <img src="https://raw.githubusercontent.com/ThinkInAIXYZ/deepchat/dev/src/renderer/src/assets/llm-icons/morse.svg" width="50" height="50" alt="Morse Icon"><br/>
+      <a href="https://trymorse.ai/inference">Morse</a>
+    </td>
+    <td>
+      <img src="https://raw.githubusercontent.com/ThinkInAIXYZ/deepchat/dev/src/renderer/src/assets/llm-icons/atlara.svg" width="50" height="50" alt="Atlara Icon"><br/>
+      <a href="https://atlara.ai">Atlara</a>
+    </td>
+    <td>
+      <img src="https://raw.githubusercontent.com/ThinkInAIXYZ/deepchat/dev/src/renderer/src/assets/llm-icons/cysuo.svg" width="50" height="50" alt="Cysuo Icon"><br/>
+      <a href="https://cysuo.com">Cysuo</a>
+    </td>
+    <td>
+      <img src="https://raw.githubusercontent.com/ThinkInAIXYZ/deepchat/dev/src/renderer/src/assets/llm-icons/lazu.svg" width="50" height="50" alt="Lazu Icon"><br/>
+      <a href="https://lazu.ai">Lazu</a>
+    </td>
+    <td>
+      <img src="https://raw.githubusercontent.com/ThinkInAIXYZ/deepchat/dev/src/renderer/src/assets/llm-icons/genmagic.svg" width="50" height="50" alt="GenMagic Icon"><br/>
+      <a href="https://genmagic.co">GenMagic</a>
+    </td>
+    <td>
+      <img src="https://raw.githubusercontent.com/ThinkInAIXYZ/deepchat/dev/src/renderer/src/assets/llm-icons/uncensoredlabs.svg" width="50" height="50" alt="UncensoredLabs Icon"><br/>
+      <a href="https://uncensoredlabs.dev">UncensoredLabs</a>
+    </td>
+    <td>
+      <img src="https://raw.githubusercontent.com/ThinkInAIXYZ/deepchat/dev/src/renderer/src/assets/llm-icons/infer.svg" width="50" height="50" alt="Infer Icon"><br/>
+      <a href="https://infer.flow7.org">Infer</a>
+    </td>
+    <td>
+      <img src="https://raw.githubusercontent.com/ThinkInAIXYZ/deepchat/dev/src/renderer/src/assets/llm-icons/apistore.svg" width="50" height="50" alt="API Store Icon"><br/>
+      <a href="https://apistore.cloud/">API Store</a>
+    </td>
+    <td>
+      <img src="https://raw.githubusercontent.com/ThinkInAIXYZ/deepchat/dev/src/renderer/src/assets/llm-icons/brocoding.svg" width="50" height="50" alt="Brocoding Icon"><br/>
+      <a href="https://brocod.ing">Brocoding</a>
     </td>
   </tr>
 

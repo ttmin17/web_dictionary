@@ -15,10 +15,10 @@ tags:
   - ai-second-brain
   - claude-code
 status: active
-quality_percentile: 58
+quality_percentile: 66
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-09T09:28:46.976Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: AgriciDaniel/claude-obsidian
@@ -26,17 +26,14 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 16274
-  last_commit: 2026-10-25T22:24:31Z
-  stars_delta_7d: 89
-  stars_growth_pct: 0.5
-  trending_score: 89.49
-  velocity_source: snapshot_delta
+  stars: 17012
+  last_commit: 2026-12-06T22:22:13Z
+  stars_delta_7d: 485
+  stars_growth_pct: 0
+  trending_score: 0
+  velocity_source: age_velocity
   sparkline_4w:
-    - 15634
-    - 15827
-    - 16185
-    - 16274
+    - 17012
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +41,7 @@ readme_source:
   repo: AgriciDaniel/claude-obsidian
   path: skills/obsidian-bases/SKILL.md
   branch: main
-  fetched_at: 2026-11-09T09:27:40.506Z
+  fetched_at: 2026-12-07T11:14:03.957Z
   truncated: false
 type: agent_skill
 skill:
@@ -111,8 +108,8 @@ selected vault's `wiki/` directory.
      --approved-plan-sha256 "$APPROVAL_SHA256"
    ```
 8. Record static validation separately from native Obsidian rendering. Follow
-   [the conformance procedure](https://github.com/AgriciDaniel/claude-obsidian/blob/main/skills/obsidian-bases/../../docs/native-conformance.md) when application
-   behavior cannot be verified locally. Never label unobserved output as tested.
+   `$PRODUCT_ROOT/docs/native-conformance.md` when application behavior cannot
+   be verified locally. Never label unobserved output as tested.
 
 ## Version boundary
 
@@ -172,8 +169,9 @@ computed properties as `formula.<name>`.
 - Quote expressions that contain operators, colons, or nested string quotes.
 - Guard nullable properties with `if()`.
 - Date subtraction has conflicting current source descriptions. Treat the
-  examples in the date section below as unverified compatibility candidates,
-  and test the user's supported app versions before relying on the output.
+  candidate formulas in `$PRODUCT_ROOT/docs/upstream-references.md` as
+  unverified compatibility candidates, and test the user's supported app
+  versions before relying on the output.
 - Define every `formula.<name>` before referencing it in a view or property
   display configuration.
 - Do not transplant Dataview-only keys such as `from` or `where` into a Base.
@@ -182,29 +180,11 @@ computed properties as `formula.<name>`.
 
 ## Date arithmetic needs native evidence
 
-The [Help syntax](https://obsidian.md/help/bases/syntax) checked 2026-10-17
-still describes date differences in milliseconds. The official
-[1.9.3 changelog](https://obsidian.md/changelog/2025-06-26-desktop-v1.9.3/)
-describes a Duration, and the pinned upstream skill also uses a Duration field.
-The recorded excerpts of the
-[API types at the reviewed commit](https://github.com/obsidianmd/obsidian-api/blob/9abd9605ce081383674aae1ed111c456edde0688/obsidian.d.ts)
-do not include a Duration definition, so they are not cited for either reading.
-No native app observation in this update resolves that disagreement.
-
-These retained millisecond expressions are candidates for an isolated test,
-not a compatibility guarantee:
-
-```yaml
-formulas:
-  age_days: '((now() - file.ctime) / 86400000).round(0)'
-  days_until: 'if(due_date, ((date(due_date) - today()) / 86400000).round(0), "")'
-```
-
-Compare direct subtraction/division, the Duration day field, and explicit
-`number(date)` subtraction using one-day, multi-month, negative, and missing
-values. Record app version, timezone, expression, actual value/type, and errors
-using [native-conformance.md](https://github.com/AgriciDaniel/claude-obsidian/blob/main/skills/obsidian-bases/../../docs/native-conformance.md). Do not rewrite
-existing formulas or assert that any candidate is correct before that check.
+Date subtraction has conflicting official descriptions (milliseconds vs
+Duration) and no native app observation in this package resolves them, so treat
+date-difference formulas as unverified until tested in the target Obsidian
+version. See `$PRODUCT_ROOT/docs/upstream-references.md` for candidate formulas
+and `$PRODUCT_ROOT/docs/native-conformance.md` for the conformance procedure.
 
 ## Additional views
 

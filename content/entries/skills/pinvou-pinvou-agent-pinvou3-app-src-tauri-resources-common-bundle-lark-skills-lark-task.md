@@ -11,10 +11,10 @@ tags:
   - agentic-ai
   - ai-agent
 status: active
-quality_percentile: 82
+quality_percentile: 81
 selection_reason: quality_percentile
 first_seen: 2026-11-16
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: Pinvou/pinvou-agent
@@ -23,14 +23,15 @@ source:
   license: MIT
 signals:
   stars: 3048
-  last_commit: 2026-11-30T10:14:38Z
-  stars_delta_7d: 3
-  stars_growth_pct: 0.1
-  trending_score: 3
+  last_commit: 2026-12-07T10:18:18Z
+  stars_delta_7d: 0
+  stars_growth_pct: 0
+  trending_score: 0
   velocity_source: snapshot_delta
   sparkline_4w:
     - 3034
     - 3045
+    - 3048
     - 3048
 language: zh
 needs_keys: false
@@ -39,7 +40,7 @@ readme_source:
   repo: Pinvou/pinvou-agent
   path: pinvou3-app/src-tauri/resources/common/bundle/lark-skills/lark-task/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:22:09.551Z
+  fetched_at: 2026-12-07T11:14:41.634Z
   truncated: false
 type: agent_skill
 skill:

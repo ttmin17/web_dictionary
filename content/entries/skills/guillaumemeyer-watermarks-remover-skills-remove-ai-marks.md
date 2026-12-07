@@ -5,8 +5,9 @@ tagline: "Remove multi-vendor AI provenance marks: invisible Unicode (Layer A),
   statistical text watermarks via rewrite (Layer B, always offer), and
   C2PA/EXIF/X"
 summary: "- references/mark-classes.md — Unicode / sampling / C2PA / containers
-  - references/vendor-notes.md — Claude, Gemini/SynthID, OpenAI, open-LLM -
-  references/removal-matrix.md — which layer when - references/ethics.md —..."
+  - references/vendor-notes.md — Claude, Gemini/SynthID, Mistral, OpenAI,
+  open-LLM - references/removal-matrix.md — which layer when -
+  references/eth..."
 categories:
   - other
 tags:
@@ -15,10 +16,10 @@ tags:
   - chatgpt
   - claude
 status: active
-quality_percentile: 68
+quality_percentile: 72
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: guillaumemeyer/watermarks-remover
@@ -26,17 +27,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 29243
-  last_commit: 2026-11-23T20:26:59Z
-  stars_delta_7d: 1039
-  stars_growth_pct: 3.7
-  trending_score: 1077.28
+  stars: 29849
+  last_commit: 2026-12-06T22:58:22Z
+  stars_delta_7d: 606
+  stars_growth_pct: 2.1
+  trending_score: 618.56
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 26779
     - 27552
     - 28204
     - 29243
+    - 29849
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +45,7 @@ readme_source:
   repo: guillaumemeyer/watermarks-remover
   path: skills/remove-ai-marks/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:26.428Z
+  fetched_at: 2026-12-07T11:14:10.689Z
   truncated: false
 type: agent_skill
 skill:
@@ -54,10 +55,11 @@ skill:
     statistical text watermarks via rewrite (Layer B, always offer), and
     C2PA/EXIF/XMP/container metadata on
     PNG/JPEG/WebP/SVG/PDF/DOCX/ODT/HTML/MD/TEX. Covers Claude,
-    Gemini/SynthID-class, OpenAI provenance, and open-LLM sampling marks. Use
-    when the user asks to strip watermarks, remove C2PA/Content Credentials,
-    clean AI metadata, remove invisible Unicode, anti-detect clean AI output, or
-    runs /remove-ai-marks (aliases: /remove-claude-marks).
+    Gemini/SynthID-class, Mistral/Keyrings, OpenAI provenance, and open-LLM
+    sampling marks. Use when the user asks to strip watermarks, remove
+    C2PA/Content Credentials, clean AI metadata, remove invisible Unicode,
+    anti-detect clean AI output, or runs /remove-ai-marks (aliases:
+    /remove-claude-marks).
   folder_path: skills/remove-ai-marks
   extra_files:
     - references/ethics.md
@@ -81,7 +83,7 @@ Multi-vendor anti-detection hygiene for **text** (Unicode + statistical rewrite)
 Read if needed:
 
 - `references/mark-classes.md` — Unicode / sampling / C2PA / containers
-- `references/vendor-notes.md` — Claude, Gemini/SynthID, OpenAI, open-LLM
+- `references/vendor-notes.md` — Claude, Gemini/SynthID, Mistral, OpenAI, open-LLM
 - `references/removal-matrix.md` — which layer when
 - `references/ethics.md` — intended use
 - `references/how-claude-marks.md` — Anthropic-specific detail
@@ -247,7 +249,10 @@ Or fold detection into the clean: `/clean` with
 `text_detectors.before/after` (text) or `synthid_before/synthid_after`
 (images) in the report. MarkLLM is same-config-only research; Claude's
 detector is not public yet. (Google retired its SynthID-text detector on
-the API in Aug 2026 — see `references/vendor-notes.md`.)
+the API in Aug 2026 — see `references/vendor-notes.md`.) Mistral's own
+detection API (`POST /v1/watermarking/detect`, API key required) is a
+vendor oracle for Mistral Serverless/Private Cloud output, but it is
+external: `/detect` never calls it.
 
 ### 3. Deterministic clean (always for matching inputs)
 
@@ -397,7 +402,7 @@ Always state:
 ## Limitations
 
 - Layer A does **not** remove token-sampling watermarks.
-- Layer B cannot be gold-verified without vendor detectors / keys. Optional MarkLLM/MarkDiffusion harnesses (service `harness` containers) verify a specific scheme config before/after, but same-config-only and not a vendor-detector oracle.
+- Layer B cannot be gold-verified without vendor detectors / keys. Mistral's detection API is a vendor oracle for Mistral Serverless/Private Cloud output; elsewhere, optional MarkLLM/MarkDiffusion harnesses (service `harness` containers) verify a specific scheme config before/after, but same-config-only and not a vendor-detector oracle.
 - PDF strip is best-effort without `exiftool`, and incomplete without `qpdf` server-side.
 - PDF metadata carried *inside* an embedded image (scan, Photoshop export) needs
   `ghostscript` server-side as well — check `/capabilities`. The default

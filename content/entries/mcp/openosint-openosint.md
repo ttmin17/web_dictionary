@@ -15,29 +15,29 @@ tags:
   - attack-surface
   - claude
 status: active
-quality_percentile: 75
+quality_percentile: 78
 selection_reason: quality_percentile
 first_seen: 2026-05-06T11:12:42
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: OpenOSINT/OpenOSINT
   official_vendor: false
   license: MIT
 signals:
-  stars: 1980
-  last_commit: 2026-11-27T17:40:40Z
-  stars_delta_7d: 17
-  stars_growth_pct: 0.9
-  trending_score: 17.15
-  rank_current: 73
-  rank_delta: -10
+  stars: 2068
+  last_commit: 2026-12-07T08:42:51Z
+  stars_delta_7d: 88
+  stars_growth_pct: 4.4
+  trending_score: 91.91
+  rank_current: 33
+  rank_delta: 40
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1909
     - 1941
     - 1963
     - 1980
+    - 2068
 language: en
 needs_keys: false
 prerequisites:
@@ -47,7 +47,7 @@ readme_source:
   repo: OpenOSINT/OpenOSINT
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:40.918Z
+  fetched_at: 2026-12-07T11:13:39.851Z
   truncated: false
 type: mcp_server
 launch:

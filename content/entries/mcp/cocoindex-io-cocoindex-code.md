@@ -13,29 +13,29 @@ tags:
   - claude-code
   - cocoindex
 status: active
-quality_percentile: 60
+quality_percentile: 57
 selection_reason: quality_percentile
 first_seen: 2026-11-09
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: cocoindex-io/cocoindex-code
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 3002
-  last_commit: 2026-11-25T17:41:41Z
-  stars_delta_7d: 13
-  stars_growth_pct: 0.4
-  trending_score: 13.06
-  rank_current: 81
-  rank_delta: 15
+  stars: 3008
+  last_commit: 2026-12-07T06:38:41Z
+  stars_delta_7d: 6
+  stars_growth_pct: 0.2
+  trending_score: 6.01
+  rank_current: 98
+  rank_delta: -17
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 2971
     - 2983
     - 2989
     - 3002
+    - 3008
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: cocoindex-io/cocoindex-code
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:22:04.958Z
+  fetched_at: 2026-12-07T11:14:38.660Z
   truncated: false
 type: mcp_server
 launch:

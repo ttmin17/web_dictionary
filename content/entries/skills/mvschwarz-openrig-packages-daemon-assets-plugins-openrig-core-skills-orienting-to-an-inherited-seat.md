@@ -16,10 +16,10 @@ tags:
   - agent-skills
   - ai-coding
 status: active
-quality_percentile: 61
+quality_percentile: 58
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: mvschwarz/openrig
@@ -27,17 +27,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 9014
-  last_commit: 2026-11-30T11:15:11Z
-  stars_delta_7d: 61
-  stars_growth_pct: 0.7
-  trending_score: 61.42
+  stars: 9050
+  last_commit: 2026-12-07T11:07:27Z
+  stars_delta_7d: 36
+  stars_growth_pct: 0.4
+  trending_score: 36.14
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 8774
     - 8867
     - 8953
     - 9014
+    - 9050
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: mvschwarz/openrig
   path: packages/daemon/assets/plugins/openrig-core/skills/orienting-to-an-inherited-seat/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:43.797Z
+  fetched_at: 2026-12-07T11:14:20.551Z
   truncated: false
 type: agent_skill
 skill:
@@ -167,7 +167,18 @@ Everything your predecessor handed you is **their testimony at the moment they r
 
 - **A packet is a snapshot; the world may have moved since.** Work can land during the
   swap window itself. **Re-check your queue as a first act** (`rig queue list` by
-  destination / `--mine`) rather than trusting the packet's snapshot of it.
+  destination / `--mine`) rather than trusting the packet's snapshot of it. Rows the
+  packet calls claimed or in progress come back pending: the handover releases your
+  predecessor's remaining in-progress claims stamped with its generation (transition
+  note `released: claimant generation retired (seat handover)`). Claim again the ones
+  you continue. A claim with no generation recorded, such as one made before
+  generation stamps were added, isn't released and stays in progress. The handover also
+  stops the armed watchdog jobs your predecessor registered to wake this seat, so a
+  recurring reminder it set for itself may have stopped. Check your active jobs
+  (`rig watchdog list --full`) before you register any again. Which jobs stop, how to
+  choose among the stopped ones, and how to register again a job that requires another are
+  in the "Across a restart or handover" section of `docs/reference/keeping-a-watch.md`
+  (installed: `$OPENRIG_HOME/reference/keeping-a-watch.md`).
 - **Your wide-angle world model is your armor.** Knowing what durable surfaces *should*
   exist lets you catch a claim that does not fit. The protective layer is
   **know-what-exists**, not deep expertise — that alone prevents the confidently-wrong

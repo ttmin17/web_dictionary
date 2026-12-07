@@ -14,29 +14,29 @@ tags:
   - coding-agent
   - developer-tools
 status: active
-quality_percentile: 55
+quality_percentile: 52
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: grinev/opencode-telegram-bot
   official_vendor: false
   license: MIT
 signals:
-  stars: 1382
-  last_commit: 2026-11-29T13:41:39Z
-  stars_delta_7d: 10
-  stars_growth_pct: 0.7
-  trending_score: 10.07
-  rank_current: 118
-  rank_delta: -7
+  stars: 1396
+  last_commit: 2026-12-05T08:34:16Z
+  stars_delta_7d: 14
+  stars_growth_pct: 1
+  trending_score: 14.14
+  rank_current: 103
+  rank_delta: 15
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1344
     - 1360
     - 1372
     - 1382
+    - 1396
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: grinev/opencode-telegram-bot
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:22:10.011Z
+  fetched_at: 2026-12-07T11:14:42.301Z
   truncated: false
 type: agent_tool
 tool:
@@ -135,7 +135,7 @@ Languages: English (`en`), العربية (`ar`), Deutsch (`de`), Español (`es`
 - **Voice prompts** — send voice/audio messages, transcribe them via a Whisper-compatible API, and optionally enable spoken replies in `/settings`
 - **File attachments** — send images, PDF documents, and text-based files to OpenCode, including multiple files in one Telegram album
 - **Images in replies** — project-relative Markdown images such as `![Chart](https://raw.githubusercontent.com/grinev/opencode-telegram-bot/main/chart.png)` appear as native photos inside the assistant's reply, including replay and scheduled results, on V1/V2 without shared storage
-- **Math in replies** — LaTeX display equations appear as native Telegram math blocks in formatted assistant replies
+- **Math in replies** — `$...$` appears as native inline LaTeX in formatted assistant replies, including scheduled results; display equations still appear as separate math blocks
 - **Reply documents** — ordinary project-relative Markdown links such as `[Report](https://github.com/grinev/opencode-telegram-bot/blob/main/report.pdf)` deliver files after the complete reply text, in link order, before the footer, including replay and scheduled results. Files are read through OpenCode on V1/V2, including Docker without shared storage. V2 and V1 binary files keep their original bytes; V1 text files contain the server's trimmed text, without leading/trailing whitespace or the final newline. Code, bare paths and external URLs do not attach files; `![alt](https://raw.githubusercontent.com/grinev/opencode-telegram-bot/main/path)` remains a photo. `OUTGOING_DOCUMENT_MAX_SIZE_MB` limits these documents and `/ls` downloads independently of code/diff and incoming-file limits. Raw mode is unchanged
 - **Scheduled tasks** — schedule prompts to run later or on a recurring interval; see [Scheduled Tasks](#scheduled-tasks)
 - **Message queue** — messages sent while the agent is busy are held and sent one by one afterwards (Queue) or, on OpenCode V2, steered into the running task (Steer); each waiting message is a bottom-keyboard button you can tap to withdraw it; `/detach` leaves waiting messages to the session they were sent to

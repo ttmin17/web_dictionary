@@ -15,10 +15,10 @@ tags:
   - automation
   - bot
 status: active
-quality_percentile: 63
+quality_percentile: 60
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: stablyai/orca
@@ -26,19 +26,19 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 146418
-  last_commit: 2026-11-30T11:16:54Z
-  stars_delta_7d: 12679
-  stars_growth_pct: 9.5
-  trending_score: 13881.02
-  rank_current: 3
-  rank_delta: 0
+  stars: 161962
+  last_commit: 2026-12-07T11:04:37Z
+  stars_delta_7d: 15544
+  stars_growth_pct: 10.6
+  trending_score: 17194.18
+  rank_current: 1
+  rank_delta: 2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 119733
     - 126156
     - 133739
     - 146418
+    - 161962
 language: en
 needs_keys: false
 prerequisites: []
@@ -46,7 +46,7 @@ readme_source:
   repo: stablyai/orca
   path: resources/native-chat-visuals/skills/orca-chat-visuals/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:20:58.961Z
+  fetched_at: 2026-12-07T11:13:49.034Z
   truncated: false
 type: agent_skill
 skill:
@@ -80,11 +80,27 @@ clearer.
   each time (e.g. `latency-by-region-7c1e.html`): letters, digits, `.`, `_`, `-`, ending in `.html`.
 - Inline your styles, scripts and data. Libraries and fonts may load only from cdn.jsdelivr.net,
   unpkg.com, cdnjs.cloudflare.com, esm.sh, fonts.googleapis.com and fonts.gstatic.com. The page
-  can't make network requests; use inline SVG or `data:` URLs for images.
+  can't make network requests.
+- For screenshots and other images, name the file by path and Orca fills in the bytes when it shows
+  the page: `<img src="https://raw.githubusercontent.com/stablyai/orca/main/resources/native-chat-visuals/skills/orca-chat-visuals/shot.png">`, `background: url('shots/bg.jpg')`. Relative paths resolve in the
+  `ORCA_CHAT_SCRATCH_DIR` folder; absolute paths, `file://` URLs and `C:\...` paths work too. In a
+  `<script>`, only `file://` URLs are filled in (`'file:///abs/path/shot.png'`). Never base64-encode
+  an image yourself. PNG, JPEG, GIF, WebP, AVIF, BMP and SVG, up to 8 MB each, 16 MB and 32 images
+  per page on top of the 512 KB page limit. Pages that reference local images cannot load external
+  CDN libraries, fonts, or custom scripts (use HTML and CSS for collages, tables, layouts, and
+  `<details>` toggles; pages that need CDN libraries like Mermaid or Chart.js must not reference
+  local images). Images are read each time the page is shown, and a shared copy of the page includes
+  only images in that folder, so copy screenshots into the `ORCA_CHAT_SCRATCH_DIR` folder under new
+  names first; a missing image shows as a placeholder.
 - `<audio>` and `<video>` elements can't load media here, even from `data:` URLs. To share a
   recording, save it as its own file in the `ORCA_CHAT_SCRATCH_DIR` folder (in the workspace only
   if the user wants it in the project) and give its path in your reply instead.
 - Don't size anything to the viewport height (`100vh`); Orca fits the frame to your content.
+- The page is as wide as your reply, and its left edge lines up with your text. Don't add side
+  padding, a max-width or centering to `html`, `body` or the outermost element, and don't wrap the
+  page in an outer card or border.
+- If a box needs its own background (a mock of a screen, a panel that must stand apart), give it at
+  least 16px of padding and `var(--radius)` corners.
 - Use Orca's theme variables for surfaces, text, and controls; pair hover `--accent` with
   `--accent-foreground`. Scope fixed-palette CSS to its mockup. Orca updates tokens and
   `color-scheme` live. Charts use `--chart-1` to `--chart-5`.

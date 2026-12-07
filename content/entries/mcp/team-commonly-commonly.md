@@ -14,29 +14,29 @@ tags:
   - agents
   - ai-agent
 status: active
-quality_percentile: 64
+quality_percentile: 68
 selection_reason: quality_percentile
 first_seen: 2026-10-26
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: Team-Commonly/commonly
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 1420
-  last_commit: 2026-11-27T19:33:57Z
-  stars_delta_7d: 8
-  stars_growth_pct: 0.6
-  trending_score: 8.05
-  rank_current: 93
-  rank_delta: 1
+  stars: 1425
+  last_commit: 2026-12-07T11:08:29Z
+  stars_delta_7d: 5
+  stars_growth_pct: 0.4
+  trending_score: 5.02
+  rank_current: 99
+  rank_delta: -6
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1391
     - 1405
     - 1412
     - 1420
+    - 1425
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: Team-Commonly/commonly
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:45.862Z
+  fetched_at: 2026-12-07T11:13:43.128Z
   truncated: false
 type: mcp_server
 launch:

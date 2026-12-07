@@ -13,29 +13,29 @@ tags:
   - blackmagicdesign
   - davinci-resolve
 status: active
-quality_percentile: 65
+quality_percentile: 62
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: samuelgursky/davinci-resolve-mcp
   official_vendor: false
   license: MIT
 signals:
-  stars: 4505
-  last_commit: 2026-11-30T00:42:16Z
-  stars_delta_7d: 203
-  stars_growth_pct: 4.7
-  trending_score: 212.58
-  rank_current: 16
-  rank_delta: 1
+  stars: 4634
+  last_commit: 2026-12-07T09:23:07Z
+  stars_delta_7d: 129
+  stars_growth_pct: 2.9
+  trending_score: 132.69
+  rank_current: 29
+  rank_delta: -13
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 4007
     - 4124
     - 4302
     - 4505
+    - 4634
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: samuelgursky/davinci-resolve-mcp
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:27.742Z
+  fetched_at: 2026-12-07T11:13:27.742Z
   truncated: false
 type: mcp_server
 launch:
@@ -60,12 +60,12 @@ launch:
 # DaVinci Resolve MCP Server
 English | [简体中文](https://github.com/samuelgursky/davinci-resolve-mcp/blob/main/README.zh-CN.md) | [繁體中文](https://github.com/samuelgursky/davinci-resolve-mcp/blob/main/README.zh-TW.md)
 
-[![Version](https://img.shields.io/badge/version-5.7.6-blue.svg)](https://github.com/samuelgursky/davinci-resolve-mcp/releases)
+[![Version](https://img.shields.io/badge/version-5.14.2-blue.svg)](https://github.com/samuelgursky/davinci-resolve-mcp/releases)
 [![npm](https://img.shields.io/npm/v/davinci-resolve-mcp.svg?label=npm&color=CB3837)](https://www.npmjs.com/package/davinci-resolve-mcp)
 [![API Coverage](https://img.shields.io/badge/API%20Coverage-100%25-brightgreen.svg)](https://raw.githubusercontent.com/samuelgursky/davinci-resolve-mcp/main/docs/reference/api-coverage.md)
 [![Tools](https://img.shields.io/badge/MCP%20Tools-37%20(390%20full)-blue.svg)](#server-modes)
 [![Advanced](https://img.shields.io/badge/Advanced%20(offline)-18%20tools-blueviolet.svg)](#server-modes)
-[![Tested](https://img.shields.io/badge/Live%20Tested-93.6%25-green.svg)](https://raw.githubusercontent.com/samuelgursky/davinci-resolve-mcp/main/docs/reference/api-coverage.md#test-results)
+[![Tested](https://img.shields.io/badge/Live%20Tested-96.7%25-green.svg)](https://raw.githubusercontent.com/samuelgursky/davinci-resolve-mcp/main/docs/reference/api-coverage.md#test-results)
 [![DaVinci Resolve](https://img.shields.io/badge/DaVinci%20Resolve-18.5+-darkred.svg)](https://www.blackmagicdesign.com/products/davinciresolve)
 [![Python](https://img.shields.io/badge/python-3.10+-green.svg)](https://www.python.org/downloads/)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](https://opensource.org/licenses/MIT)
@@ -95,6 +95,29 @@ python install.py
 For platform paths, client-specific config, and manual setup, see [Installation and Configuration](https://github.com/samuelgursky/davinci-resolve-mcp/blob/main/docs/install.md).
 
 The installer and server check the latest GitHub release for MCP updates. Checks are best-effort and throttled; the server never blocks MCP startup for a prompt. The installer can prompt, snooze, ignore a release, disable checks, or apply an opt-in safe auto-update for clean git checkouts.
+
+## Agent skills marketplace
+
+Primary entry: [`.agents/plugins/marketplace.json`](https://github.com/samuelgursky/davinci-resolve-mcp/blob/main/.agents/plugins/marketplace.json)
+for Codex; Claude Code reads [`.claude-plugin/marketplace.json`](https://github.com/samuelgursky/davinci-resolve-mcp/blob/main/.claude-plugin/marketplace.json)
+([Claude Code marketplace reference](https://code.claude.com/docs/en/plugins/marketplace-reference)).
+Both install the user-facing domain skills under
+`plugins/davinci-resolve-mcp/skills/` (standalone copies of `.agents/skills/`,
+excluding maintainer-only skills such as `release-check`; doc links are rewritten
+to absolute GitHub URLs so they work outside a checkout) plus the live and
+advanced MCP servers from `plugins/davinci-resolve-mcp/`. After editing a
+canonical skill, refresh the plugin copies with
+`python scripts/agent-rules/sync_plugin_skills.py`.
+
+Tested install clients: Claude Code and Codex.
+
+```sh
+codex plugin marketplace add samuelgursky/davinci-resolve-mcp
+codex plugin add davinci-resolve-mcp@davinci-resolve-mcp
+
+claude plugin marketplace add samuelgursky/davinci-resolve-mcp
+claude plugin install davinci-resolve-mcp@davinci-resolve-mcp
+```
 
 ## Free edition (in-app bridge)
 
@@ -238,7 +261,10 @@ need user-installed tools (ffmpeg for `audio`, `sharp`/`better-sqlite3` for some
 
 Unlike the Python server, this one has Node dependencies. `npx davinci-resolve-mcp setup` installs them
 into the managed install (`npm install --omit=dev --omit=optional` under `resolve-advanced/`) and only
-then registers the bin. If that install could not run — offline, or npm unavailable — setup registers
+then registers the bin. The package ships that directory's lockfile, so this installs the dependency
+versions the release was tested with, and installs again when a later release changes them. Two paths
+are not pinned this way and resolve their dependency ranges on the day: a plain `npm install
+davinci-resolve-mcp`, and the `npx` fallback below. If that install could not run — offline, or npm unavailable — setup registers
 an `npx` command for the advanced server instead, so the entry it writes always boots. To repair an
 existing install without re-running setup: `npx davinci-resolve-mcp sync`.
 

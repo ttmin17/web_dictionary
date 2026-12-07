@@ -12,29 +12,29 @@ tags:
   - ai-agents
   - ai-coding
 status: active
-quality_percentile: 69
+quality_percentile: 66
 selection_reason: quality_percentile
 first_seen: 2026-11-05
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: ParadevAI/Paradev
   official_vendor: false
   license: MIT
 signals:
-  stars: 16980
-  last_commit: 2026-11-30T11:16:27Z
-  stars_delta_7d: 479
-  stars_growth_pct: 2.9
-  trending_score: 492.9
-  rank_current: 7
-  rank_delta: 11
+  stars: 17227
+  last_commit: 2026-12-07T11:08:40Z
+  stars_delta_7d: 247
+  stars_growth_pct: 1.5
+  trending_score: 250.59
+  rank_current: 17
+  rank_delta: -10
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 16118
     - 16323
     - 16501
     - 16980
+    - 17227
 language: en
 needs_keys: false
 prerequisites:
@@ -43,12 +43,12 @@ readme_source:
   repo: ParadevAI/Paradev
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:21:16.524Z
+  fetched_at: 2026-12-07T11:14:01.957Z
   truncated: false
 type: mcp_server
 launch:
   transport: http
-  remote_url: https://api.superset.sh/mcp
+  remote_url: https://api.paradev.com/mcp
   args: []
   env_vars: []
   confidence: manifest
@@ -94,7 +94,7 @@ Paradev is the workspace for running parallel coding agents. You can run any cod
 
 You need [Git](https://git-scm.com/) and at least one coding agent you already use. [gh](https://cli.github.com/) is optional and enables the pull request workflows; Paradev offers to install it for you. For a full walkthrough, see [Your First Parallel Session](https://docs.paradev.com/first-workspace).
 
-The `superset` CLI comes with the desktop app. You can also install it on its own:
+The `paradev` CLI comes with the desktop app. You can also install it on its own:
 
 ```bash
 curl -fsSL https://paradev.com/cli/install.sh | sh
@@ -102,7 +102,7 @@ curl -fsSL https://paradev.com/cli/install.sh | sh
 brew install paradevai/tap/superset
 ```
 
-Paradev was previously named Superset, so the command is still `superset`. It is unrelated to Apache Superset, the business intelligence tool.
+The command is `paradev`. Paradev was previously named Superset, so `superset` still works as an alias. It is unrelated to Apache Superset, the business intelligence tool.
 
 ## Features
 
@@ -216,7 +216,7 @@ Drive the entire app and cloud from the CLI, the SDK, or over MCP. Create worksp
 
 </td>
 <td width="50%">
-<a href="https://docs.paradev.com/cli/getting-started"><img src="https://raw.githubusercontent.com/ParadevAI/Paradev/main/apps/marketing/public/images/readme/cli-demo.gif" alt="Creating a workspace with an agent from the superset CLI, then listing workspaces" width="100%" /></a>
+<a href="https://docs.paradev.com/cli/getting-started"><img src="https://raw.githubusercontent.com/ParadevAI/Paradev/main/apps/marketing/public/images/readme/cli-demo.gif" alt="Creating a workspace with an agent from the paradev CLI, then listing workspaces" width="100%" /></a>
 </td>
 </tr>
 </table>
@@ -261,7 +261,7 @@ Paradev is open source under the MIT License. The Free plan covers local workspa
 <summary>Is Paradev the same as Superset? Is it related to Apache Superset?</summary>
 <br />
 
-Paradev was previously named Superset, which is why the CLI command is still `superset`. It is not related to Apache Superset, the business intelligence tool. [Install docs](https://docs.paradev.com/install)
+Paradev was previously named Superset, which is why `superset` still works as an alias for the `paradev` command. It is not related to Apache Superset, the business intelligence tool. [Install docs](https://docs.paradev.com/install)
 
 </details>
 

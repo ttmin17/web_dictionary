@@ -16,10 +16,10 @@ tags:
   - anthropic
   - chatbot
 status: active
-quality_percentile: 83
+quality_percentile: 82
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: asgeirtj/system_prompts_leaks
@@ -27,17 +27,17 @@ source:
   official_vendor: false
   license: CC0-1.0
 signals:
-  stars: 73756
-  last_commit: 2026-11-29T01:44:55Z
-  stars_delta_7d: 1279
-  stars_growth_pct: 1.8
-  trending_score: 1301.57
+  stars: 74224
+  last_commit: 2026-12-07T05:37:03Z
+  stars_delta_7d: 468
+  stars_growth_pct: 0.6
+  trending_score: 470.97
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 71063
     - 71532
     - 72477
     - 73756
+    - 74224
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: asgeirtj/system_prompts_leaks
   path: Anthropic/claude-code/skills/built-in-browser/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:07.178Z
+  fetched_at: 2026-12-07T11:13:55.175Z
   truncated: false
 type: agent_skill
 skill:
@@ -107,7 +107,7 @@ When the tools carry the `mcp__remote-devices__Claude_Browser__` prefix, approva
 
 ## What the built-in browser cannot open
 
-The built-in browser cannot open `file://` URLs or `localhost` servers that Claude starts itself, because those run where Claude's shell runs, which is not where the browser pane runs. To show the person HTML that Claude generated, Claude uses an artifact instead.
+In Cowork and in chats, the built-in browser cannot open `file://` URLs or `localhost` servers that Claude starts itself, so Claude shows the person HTML it generated as an artifact instead.
 
 ## When the built-in browser cannot be reached
 

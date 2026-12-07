@@ -13,10 +13,10 @@ tags:
   - research
   - security
 status: active
-quality_percentile: 61
+quality_percentile: 58
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: trailofbits/skills
@@ -24,17 +24,17 @@ source:
   official_vendor: false
   license: CC-BY-SA-4.0
 signals:
-  stars: 8518
-  last_commit: 2026-11-27T20:59:28Z
-  stars_delta_7d: 156
-  stars_growth_pct: 1.9
-  trending_score: 158.91
+  stars: 8691
+  last_commit: 2026-12-02T16:36:49Z
+  stars_delta_7d: 173
+  stars_growth_pct: 2
+  trending_score: 176.51
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 8084
     - 8221
     - 8362
     - 8518
+    - 8691
 language: en
 needs_keys: false
 prerequisites: []
@@ -42,7 +42,7 @@ readme_source:
   repo: trailofbits/skills
   path: plugins/building-secure-contracts/skills/token-integration-analyzer/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:43.941Z
+  fetched_at: 2026-12-07T11:14:20.454Z
   truncated: false
 type: agent_skill
 skill:

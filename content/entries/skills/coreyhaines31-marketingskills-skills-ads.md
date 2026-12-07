@@ -16,10 +16,10 @@ tags:
   - ai-seo
   - claude
 status: active
-quality_percentile: 80
+quality_percentile: 82
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: coreyhaines31/marketingskills
@@ -27,17 +27,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 63517
-  last_commit: 2026-11-26T17:57:51Z
-  stars_delta_7d: 1377
+  stars: 64883
+  last_commit: 2026-12-06T21:58:19Z
+  stars_delta_7d: 1366
   stars_growth_pct: 2.2
-  trending_score: 1407.51
+  trending_score: 1395.38
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 59301
     - 60667
     - 62140
     - 63517
+    - 64883
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: coreyhaines31/marketingskills
   path: skills/ads/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:06.936Z
+  fetched_at: 2026-12-07T11:13:54.685Z
   truncated: false
 type: agent_skill
 skill:
@@ -64,10 +64,10 @@ skill:
     - references/audience-targeting.md
     - references/audit-guardrails.md
     - references/b2b-paid-playbook.md
+    - references/chatgpt-ads.md
     - references/creative-research-automation.md
     - references/google-ads-audit-checklist.md
     - references/google-search-playbook.md
-    - references/linkedin-b2b-playbook.md
   pack_total_skills: 25
   is_pack_primary: false
   clients:
@@ -123,12 +123,13 @@ This skill's depth lives in references — load by intent. For **any operational
 | Meta operations: when to kill/graduate/scale an ad, fatigue, testing structure, partnership/creator ads, declining reach | [meta-decision-system.md](https://github.com/coreyhaines31/marketingskills/blob/main/skills/ads/references/meta-decision-system.md) | TCPL-anchored decision tree, ad-count ceiling, 80/20 CBO structure, fatigue bands, lead forms, Advantage+ transition, partnership-ads playbook, rolling-reach signal |
 | LinkedIn operations: bidding, audience sizing, scaling, benchmarks, TLAs, formats | [linkedin-b2b-playbook.md](https://github.com/coreyhaines31/marketingskills/blob/main/skills/ads/references/linkedin-b2b-playbook.md) | Bidding progression, penetration scaling, sizing rules, funnel benchmarks, document/conversation ads, audit shortlist |
 | Google Search: what to spend on first, structure, match types, negatives, PMax | [google-search-playbook.md](https://github.com/coreyhaines31/marketingskills/blob/main/skills/ads/references/google-search-playbook.md) | Intent ladder, account structure, match-type gates (incl. AI Max), negatives, bidding by volume, offline conversions, PMax guardrails |
+| ChatGPT Ads: platform fit, targeting, formats, Sponsored Business Agents, measurement limits | [chatgpt-ads.md](https://github.com/coreyhaines31/marketingskills/blob/main/skills/ads/references/chatgpt-ads.md) | Dated platform controls, first test, reporting freshness, and Ads Manager/plugin differences |
 | Named-account targeting, pipeline acceleration, cross-channel retargeting | [abm-playbook.md](https://github.com/coreyhaines31/marketingskills/blob/main/skills/ads/references/abm-playbook.md) | LinkedIn/Meta ABM, list mechanics, acceleration campaigns, UTM cross-channel remarketing, ABM measurement |
 | Generating Google RSAs | [rsa-output-spec.md](https://github.com/coreyhaines31/marketingskills/blob/main/skills/ads/references/rsa-output-spec.md) | Mandatory output spec — limits, sidecars, template, self-check |
 | Weekly or daily account check, "what changed," stakeholder readout | [operating-check.md](https://github.com/coreyhaines31/marketingskills/blob/main/skills/ads/references/operating-check.md) | Ordered six-step check, HOLD/FIX/TEST/INVESTIGATE calls, facts/hypotheses/missing data, one-minute Friday readout |
 | Auditing a live account, grading account health, quoting benchmarks, recommending changes | [audit-guardrails.md](https://github.com/coreyhaines31/marketingskills/blob/main/skills/ads/references/audit-guardrails.md) | Pass/fail/unknown scoring, evidence coverage, recommendation safety, hard stops, benchmark discipline |
 | Analyzing or reporting on Google Ads data, search-term waste, pause/keep/scale on low volume, client-facing findings | [reading-google-ads-data.md](https://github.com/coreyhaines31/marketingskills/blob/main/skills/ads/references/reading-google-ads-data.md) | Withheld search terms (disclosed vs total clicks), conversions vs all_conversions, click-date attribution, experiment arms, 30-day change history, zero-in-N table, break-even CVR, verified/inferred/stale, "conclusions that sound right" |
-| Itemized Google Ads / ecommerce account audit (Search + Shopping + PMax + GMC + Demand Gen) | [google-ads-audit-checklist.md](https://github.com/coreyhaines31/marketingskills/blob/main/skills/ads/references/google-ads-audit-checklist.md) | 32 checks across 11 categories — feed/GMC quality, Shopping segmentation, PMax signals/budget, DG format splits, lander funnels; each scored pass/fail/unknown/NA via audit-guardrails; deep dives for conversion signals and wasted-spend negatives |
+| Itemized Google Ads / ecommerce account audit (Search + Shopping + PMax + GMC + Demand Gen) | [google-ads-audit-checklist.md](https://github.com/coreyhaines31/marketingskills/blob/main/skills/ads/references/google-ads-audit-checklist.md) | 34 checks — feed/GMC quality, Shopping segmentation, PMax controls, DG format splits, lander funnels, and December 2026 image-extraction/Italy changes; scored via audit-guardrails, with conversion and wasted-spend deep dives |
 | Agentic creative/competitive research: ad-library teardown, weekly competitor ad tracker, review→persona mapping, organic competitor teardown | [creative-research-automation.md](https://github.com/coreyhaines31/marketingskills/blob/main/skills/ads/references/creative-research-automation.md) | Ad Library output schema (format split, % partnership, inferred personas, top-10 by impressions), reviews→CSV→personas doc→deck, "who creatives target vs. who buys," connectors + scheduled-to-Slack workflow |
 | Audience setup, tracking setup, launch checklists, copy formulas | [audience-targeting.md](https://github.com/coreyhaines31/marketingskills/blob/main/skills/ads/references/audience-targeting.md) · [platform-setup-checklists.md](https://github.com/coreyhaines31/marketingskills/blob/main/skills/ads/references/platform-setup-checklists.md) · [ad-copy-templates.md](https://github.com/coreyhaines31/marketingskills/blob/main/skills/ads/references/ad-copy-templates.md) | Existing foundations |
 
@@ -139,6 +140,7 @@ This skill's depth lives in references — load by intent. For **any operational
 | Platform | Best For | Use When |
 |----------|----------|----------|
 | **Google Ads** | High-intent search traffic | People actively search for your solution |
+| **ChatGPT Ads** | Relevant offers during research and comparison | Eligible account/market, a concrete use case, and a measurable test; load the ChatGPT Ads reference first |
 | **Meta** | Demand generation, visual products | Creating demand, strong creative assets |
 | **LinkedIn** | B2B, decision-makers | Job title/company targeting matters, higher price points |
 | **Twitter/X** | Tech audiences, thought leadership | Audience is active on X, timely content |

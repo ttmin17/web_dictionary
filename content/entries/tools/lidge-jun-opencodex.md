@@ -15,29 +15,29 @@ tags:
   - anthropic
   - chatgpt
 status: active
-quality_percentile: 69
+quality_percentile: 66
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: lidge-jun/opencodex
   official_vendor: false
   license: MIT
 signals:
-  stars: 18803
-  last_commit: 2026-11-30T08:42:57Z
-  stars_delta_7d: 82
-  stars_growth_pct: 0.4
-  trending_score: 82.36
-  rank_current: 58
-  rank_delta: -15
+  stars: 18901
+  last_commit: 2026-12-07T10:42:03Z
+  stars_delta_7d: 98
+  stars_growth_pct: 0.5
+  trending_score: 98.51
+  rank_current: 52
+  rank_delta: 6
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 18311
     - 18588
     - 18721
     - 18803
+    - 18901
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: lidge-jun/opencodex
   path: README.md
   branch: dev
-  fetched_at: 2026-11-30T11:21:16.358Z
+  fetched_at: 2026-12-07T11:14:01.961Z
   truncated: false
 type: agent_tool
 tool:
@@ -181,6 +181,8 @@ Connect the tool you already use:
 | Claude Code | With the `claude` CLI installed, run `ocx claude`. It starts the proxy if needed and launches Claude Code through it. |
 | Claude Desktop | Run `ocx claude desktop`. On a new install it sets up the gateway profile for the whole app; an existing first-party setup is kept, and `ocx claude desktop apply --gateway` switches explicitly. See the [Claude Code guide](https://opencodex.me/guides/claude-code/). Fully quit and reopen Claude Desktop after a switch. |
 | Grok Build | On a local listener with Grok integration enabled, `ocx start` registers the models when `~/.grok` exists; pick an `ocx-*` model in Grok Build. Remote setups: see the [Grok Build guide](https://opencodex.me/guides/grok-build/). After adding providers, restart the proxy (or run `ocx ensure` when Codex autostart is enabled) to refresh the list. |
+| Google Antigravity (desktop) | On the dashboard, open **Route → Antigravity** (also linked from **Route → Clients**), or run `ocx connect antigravity` on the machine where it is installed. |
+| agy (CLI) | Use **Route → Antigravity** or run `ocx connect agy` on the machine where it is installed. Reload the indicated shell profile before running `agy`. |
 | Tools with a managed integration | Use the dashboard **Route** page, or `ocx integration client enable --client <id>`. |
 | Any other tool | Set a custom OpenAI-compatible base URL of `http://localhost:10100/v1`, or an Anthropic base URL of `http://localhost:10100`. |
 
@@ -232,8 +234,8 @@ See [SPONSORS.md](https://github.com/lidge-jun/opencodex/blob/dev/SPONSORS.md).
 <td>Thanks to <a href="https://tokenlab.sh/r/OPENCODEX">TokenLab</a> for sponsoring this project! TokenLab gives coding agents one API key for leading models, supporting OpenAI Responses and Chat Completions, Anthropic Messages, and Gemini's native API formats, with streaming and tool calling. It also provides an MCP server and agent Skills for easy integration. Choose your delivery mode and pay as you go. Pick <code>TokenLab</code> in the Add provider picker or run <code>ocx provider add tokenlab</code>.<br><sub>TokenLab 为编程智能体提供统一的多模型 API，一枚 API Key 即可接入主流模型，支持 OpenAI Responses、Chat Completions、Anthropic Messages 和 Gemini 原生 API 格式，以及流式输出和工具调用。同时提供 MCP 服务器和 Agent Skills，方便接入现有工作流；交付模式可选，按量付费。</sub></td>
 </tr>
 <tr>
-<td width="180"><a href="https://runapi.co"><img src="https://raw.githubusercontent.com/lidge-jun/opencodex/dev/assets/sponsors/runapi.png" alt="RunAPI" width="64"></a></td>
-<td>Thanks to <a href="https://runapi.co">RunAPI</a> for sponsoring this project! RunAPI is a unified AI API gateway: one API key opens a catalog of 200+ models from OpenAI, Anthropic, Google, xAI, DeepSeek, Alibaba, Moonshot and more, served over the OpenAI Chat Completions and Responses, Anthropic Messages, and Gemini native API formats, with the formats available varying by model. Smart routing sends each request to a fast, stable provider node with automatic failover, and pricing is pay-as-you-go, typically well below standard rates. Pick <code>RunAPI</code> in the Add provider picker or run <code>ocx provider add runapi</code>.</td>
+<td width="180"><a href="https://runapi.host/register?aff=5RJC"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/sponsors/runapi-dark.svg"><img src="https://raw.githubusercontent.com/lidge-jun/opencodex/dev/assets/sponsors/runapi-light.svg" alt="RunAPI" width="150"></picture></a></td>
+<td>Thanks to <a href="https://runapi.host/register?aff=5RJC">RunAPI</a> for sponsoring this project! RunAPI is a unified AI API gateway: one API key opens a catalog of 200+ models from OpenAI, Anthropic, Google, xAI, DeepSeek, Alibaba, Moonshot and more. It supports OpenAI Chat Completions and Responses, Anthropic Messages, and Gemini native API formats, depending on the model. Smart routing ensures fast and stable access with automatic failover. Pricing is pay-as-you-go, with prices as low as 10% of official API rates. Pick <code>RunAPI</code> in the Add provider picker or run <code>ocx provider add runapi</code>.</td>
 </tr>
 </tbody>
 </table>
@@ -440,7 +442,7 @@ A JEV Combo can instead ask a self-hosted decision model, such as Ollama's keyle
 <!-- sponsors:main-first-mention -->
 OpenAI (ChatGPT login or API key), Anthropic, Google Gemini, xAI, Kimi, Azure OpenAI, Ollama
 (local + Cloud), Cursor (experimental), and every OpenAI-compatible endpoint — plus DeepSeek,
-Groq, OpenRouter, OpenGateway, Together, Fireworks, Cerebras, Mistral, Hugging Face, NVIDIA NIM, MiniMax,
+Groq, OpenRouter, [OpenDesign Go](https://go.open-design.ai/), OpenGateway, Together, Fireworks, Cerebras, Mistral, Hugging Face, NVIDIA NIM, MiniMax,
 Qwen Cloud, Qoder Global and CN (official PAT + CLI), SiliconFlow, and more. Full list: `ocx init` or the
 [provider docs](https://opencodex.me/guides/providers/).
 

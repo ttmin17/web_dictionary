@@ -13,10 +13,10 @@ tags:
   - agent-skills
   - ai-coding
 status: active
-quality_percentile: 61
+quality_percentile: 58
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: mvschwarz/openrig
@@ -24,17 +24,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 9014
-  last_commit: 2026-11-30T11:15:11Z
-  stars_delta_7d: 61
-  stars_growth_pct: 0.7
-  trending_score: 61.42
+  stars: 9050
+  last_commit: 2026-12-07T11:07:27Z
+  stars_delta_7d: 36
+  stars_growth_pct: 0.4
+  trending_score: 36.14
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 8774
     - 8867
     - 8953
     - 9014
+    - 9050
 language: en
 needs_keys: false
 prerequisites: []
@@ -42,7 +42,7 @@ readme_source:
   repo: mvschwarz/openrig
   path: packages/daemon/assets/plugins/openrig-core/skills/openrig-user/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:43.797Z
+  fetched_at: 2026-12-07T11:14:20.551Z
   truncated: true
 type: agent_skill
 skill:
@@ -87,8 +87,8 @@ external or irreversible boundaries — public push / PR / publish, and destruct
 ## Running `rig` in Claude Code's Bash tool
 
 Run one plain `rig` command per Bash tool call, without shell variable assignments, command
-substitutions (`$(...)`) or loops. Put queue-row text in a file and pass `--body-file` with its
-literal absolute path. A compound command can stop at a permission prompt even when `Bash(rig:*)`
+substitutions (`$(...)`) or loops. Put message and queue-row text in a file and pass it with its file flag
+(`--body-file`, `--note-file`, `--text-file`) and its literal absolute path. A compound command can stop at a permission prompt even when `Bash(rig:*)`
 is allowed, with nobody at the seat to answer. Prepare the file in a separate tool call, then run
 the `rig` command by itself. The send and queue examples below show this shape.
 
@@ -103,7 +103,7 @@ Use when you need to ask a quick question or give a teammate context that does n
 carry handoff semantics. **NOT for durable work.** NOT for state that must survive
 across turns. The message lands in the target's pane; there is no durable queue
 record. The CLI prints `Sent to ...`, or `Typed into <seat>, unconfirmed: …` when it can't confirm a
-Claude Code seat took it (and `Verified: yes/no` with `--verify`). For an unconfirmed one, look with
+Claude Code or Codex seat took it (and `Verified: yes/no` with `--verify`). For an unconfirmed one, look with
 `rig capture <seat>` before any resend (below); otherwise read
 the receipt and move on.
 
@@ -111,6 +111,15 @@ Example:
 
 ```bash
 rig send dev-reviewer@example-project "The import report is ready; the durable handoff names its evidence." --verify
+```
+
+For a message with backticks, `$(...)`, quotes or several lines, write it to a file and pass `--text-file <path>`
+(or `--text-file -` for stdin) instead of the text argument. Inside double quotes the shell runs backticks and
+`$(...)` as commands before `rig` starts, while text read from a file is never parsed by a shell. With `--to`, `--pod`
+or `--rig`, `--text-file` takes the message argument's place.
+
+```bash
+rig send dev-reviewer@example-project --text-file /tmp/review-ready.md --verify
 ```
 
 ### `rig queue create --destination <Y> --tags <...> --body-file <path>` — durable work item
@@ -154,6 +163,9 @@ rig queue handoff <qitem-id> \
   --tags "project:example-project,mission:data-import,slice:import-report" \
   --body-file /tmp/import-report-handoff.md
 ```
+
+A transition note longer than a short line goes through `--note-file <path>` the same way (`block`, `update` and
+`handoff-and-complete` take it too). Only one of the body and the note can read stdin (`-`).
 
 ### After a queue write — use the response; read back only when it doesn't show what you need
 
@@ -232,6 +244,10 @@ process does not require.
   → use `--body-file /tmp/<descriptive-name>.txt` (or `-` for stdin), the
   corruption-safe surface. The body parser does not tolerate raw backticks or
   flag-like tokens inline.
+- Putting backticks or `$(...)` in a double-quoted note, reason or message
+  (`--note`, `--reason`, a `rig send` argument) → the shell runs them as
+  commands before `rig` starts. Use `--note-file`, `--reason-file` or
+  `--text-file` with a path (or `-` for stdin).
 
 ## Runtime-Gated Coordination Primitives
 
@@ -919,6 +935,7 @@ rig send <session> "message" --raw
 rig send <session> "message" --dangerously-interact --reason "<why>"
 rig send <session> "message" --host <id>
 rig send <session> "message" --json
+rig send <session> --text-file <path|->
 ```
 
 **The send-guard (v0.4.0) — the default is SAFE.** A default `rig send` is guarded: it will NOT submit into an interactive prompt / permission block on the target pane. That includes Claude's MCP server approval menu (`N new MCP servers found in .mcp.json`, ending `Space to select · Enter to confirm · Esc to reject all`) while it is the current screen: the send is refused with reason `target_needs_input` and `Refused: '<session>' is at an interactive prompt (selection_prompt). A message must not select or approve it. … No text was sent.` Approving or rejecting those servers is the person's call; `--dangerously-interact` drives it only deliberately. Flags:
@@ -954,11 +971,17 @@ The legacy `Verified: yes/no` line is preserved verbatim (parser/test
 compatibility). A new `Delivery: <outcome>` line carries the named outcome
 above.
 
-A typed message to a Claude Code seat, with or without `--verify`, is also confirmed on Claude's
-own report that it took the prompt (#14). The JSON result's `submission` says `reported` (with
+A typed message to a Claude Code seat, with or without `--verify`, is also confirmed on Claude's own
+report that it took the prompt (#14). A Codex seat's is confirmed from its input box: OpenRig's own text
+still there gets Enter again, as below. A recognized empty box keeps the send's earlier result, with no `submission`
+field, or reads `reported` when Codex reported a prompt by then. A box it cannot read, or one showing different text,
+remains `unconfirmed`. Another queued message's report cannot confirm it. With `--verify`, only the input-box check's
+own before/after proof can verify that unconfirmed Codex send. The JSON result's `submission` says `reported` (with
 `verified: true`, except under `transport.verify_input_box` with `--verify`, whose own rule
-decides) or `unconfirmed` (the reason is in `warning`). An unconfirmed plain send reads `outcome: "rendered-unconfirmed"`. So does a `--verify` send, unless its own check verified that the text left the input box; then it reads `delivered`. If the first Enter never reached Claude, OpenRig pressed Enter again on
-its own message, at most twice, and the warning says so. An unconfirmed send, with or without `--verify`, prints
+decides) or `unconfirmed` (the reason is in `warning`). An unconfirmed plain send reads `outcome: "rendered-unconfirmed"`. So does a `--verify` send, unless its own check verified that the text left the input box; then it reads `delivered`. If the first Enter never reached the seat, OpenRig pressed Enter again on
+its own message, at most twice, and the warning says so. If that earlier message still remains after those attempts,
+a later send stops before typing its new text, even under `transport.draft_delivery: deliver`. Its result says
+`sent: false` and names the earlier message; inspect it before retrying. An unconfirmed send, with or without `--verify`, prints
 `Typed into <seat>, unconfirmed: OpenRig couldn't confirm the agent took it.` instead of
 `Sent to <seat>`. A plain one still exits 0. The message may be there, so look with `rig capture` before
 any resend. `ownPasteSubmitted: true` means OpenRig first submitted its own earlier message that
@@ -995,6 +1018,7 @@ rig broadcast --rig <name> "message"
 rig broadcast --pod <name> "message"
 rig broadcast "message"
 rig broadcast --rig <name> "message" --json
+rig broadcast --rig <name> --text-file <path|->
 ```
 
 **Use `rig broadcast` sparingly — prefer `rig send` fan-out.** Without `--rig` or `--pod`, broadcast targets
@@ -1039,6 +1063,7 @@ working:
 
 ```bash
 rig stream emit --source <your-session> --body "what you noticed"
+rig stream emit --source <your-session> --body-file <path|->
 ```
 
 That's the whole reflex. **Don't** decide where it goes or who it's for — the intake router triages
@@ -1057,37 +1082,5 @@ narration — a good observation beats ten noisy ones. It's a passing thought yo
 5. Post: `rig chatroom send my-rig "position..." --sender <session>`
 6. Monitor: `rig chatroom wait my-rig --timeout 120`
 7. Close: `rig chatroom topic my-rig "ROUND CLOSED"`
-
-### `rig ask`
-
-```bash
-rig ask <rig> "question"
-rig ask <rig> "question" --json
-```
-
-Current shipped behavior:
-- queries the daemon for evidence
-- returns rig summary
-- returns transcript excerpts
-- may return chat excerpts
-- returns insufficiency state and optional guidance
-
-This is an evidence/context command. It is not a hidden second-LLM call.
-
-### `rig auth` — agent auth-profile management (v0.4.1, product-native)
-
-Product-native switching of agent auth profiles from the CLI. The runtime is a **flag** (`--runtime <codex>`), not a command noun — never `rig codex-auth`.
-
-```bash
-rig auth status --runtime codex          # presence / mode / parseability / login-state (never prints token contents)
-rig auth list --runtime codex            # saved profiles
-rig auth save <profile> --runtime codex  # snapshot the auth FILE (mode-guarded), never echoes contents
-rig auth switch <profile> --runtime codex
-rig auth validate <profile> --runtime codex
-rig auth sign-out --runtime codex [--profile <p>] [--codex-home <home>]  # remove that login's matching auth.json and auth-profiles/*.json from one home (not the OS keyring; can end incomplete, exit 1); revokes nothing at OpenAI
-rig auth seats … --runtime codex         # seat -> profile registry (metadata only; NOT proof of a live account)
-```
-
-**Hard secret boundary:** no token value is ever printed, logged, queued, streamed, or committed; status/validate report presence/mode/login-state only; seat labels are metadata, not live-account proof. MVP is `--runtime codex`; other runtimes use the same surface with a different `--runtime`, never a parallel command.
 
 *(README truncated for display. [Read the full README on GitHub](https://github.com/mvschwarz/openrig)).*

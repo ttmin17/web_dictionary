@@ -15,10 +15,10 @@ tags:
   - autonomous-pentest
   - c2
 status: active
-quality_percentile: 82
+quality_percentile: 84
 selection_reason: quality_percentile
 first_seen: 2026-11-23
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: chu0119/Pojun
@@ -26,15 +26,16 @@ source:
   official_vendor: false
   license: AGPL-3.0
 signals:
-  stars: 618
-  last_commit: 2026-11-29T03:03:18Z
-  stars_delta_7d: 154
-  stars_growth_pct: 33.2
-  trending_score: 205.11
+  stars: 791
+  last_commit: 2026-12-05T18:39:05Z
+  stars_delta_7d: 173
+  stars_growth_pct: 28
+  trending_score: 221.43
   velocity_source: snapshot_delta
   sparkline_4w:
     - 464
     - 618
+    - 791
 language: zh
 needs_keys: false
 prerequisites: []
@@ -42,7 +43,7 @@ readme_source:
   repo: chu0119/Pojun
   path: skills/ai-llm-app-attack/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:22:22.288Z
+  fetched_at: 2026-12-07T11:14:50.646Z
   truncated: false
 type: agent_skill
 skill:

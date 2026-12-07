@@ -14,29 +14,29 @@ tags:
   - chrome-devtools
   - debugging
 status: active
-quality_percentile: 77
+quality_percentile: 69
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: ChromeDevTools/chrome-devtools-mcp
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 59898
-  last_commit: 2026-11-30T11:07:41Z
-  stars_delta_7d: 961
-  stars_growth_pct: 1.6
-  trending_score: 976.67
+  stars: 61581
+  last_commit: 2026-12-03T15:55:33Z
+  stars_delta_7d: 1683
+  stars_growth_pct: 2.8
+  trending_score: 1730.29
   rank_current: 4
-  rank_delta: -2
+  rank_delta: 0
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 55005
     - 57311
     - 58937
     - 59898
+    - 61581
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: ChromeDevTools/chrome-devtools-mcp
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:12.357Z
+  fetched_at: 2026-12-07T11:13:15.679Z
   truncated: false
 type: mcp_server
 launch:

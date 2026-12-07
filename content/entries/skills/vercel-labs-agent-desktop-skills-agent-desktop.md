@@ -16,10 +16,10 @@ tags:
   - ai-agents
   - automation
 status: active
-quality_percentile: 67
+quality_percentile: 64
 selection_reason: quality_percentile
 first_seen: 2026-11-05
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: vercel-labs/agent-desktop
@@ -27,17 +27,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 27479
-  last_commit: 2026-11-29T20:00:47Z
-  stars_delta_7d: 1236
-  stars_growth_pct: 4.7
-  trending_score: 1294.21
+  stars: 28364
+  last_commit: 2026-12-07T10:54:04Z
+  stars_delta_7d: 885
+  stars_growth_pct: 3.2
+  trending_score: 913.5
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 19921
     - 24396
     - 26243
     - 27479
+    - 28364
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: vercel-labs/agent-desktop
   path: skills/agent-desktop/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:55.487Z
+  fetched_at: 2026-12-07T11:14:32.937Z
   truncated: false
 type: agent_skill
 skill:
@@ -69,12 +69,7 @@ skill:
 # agent-desktop
 ## Critical: headless only by default
 
-Every operation runs headless, which is the default. Add `--headed` only when the
-user explicitly asked for a visible, foreground, or physical operation.
-Some operations exist only in headed mode and return `POLICY_DENIED` headless.
-Then stop and tell the user which operation needs headed mode. Never add
-`--headed` on your own; never switch to headed mode to recover from a headless failure,
-even if an error suggestion proposes it.
+Every operation runs headless, which is the default. Add `--headed` only when the user explicitly asked for a visible, foreground, or physical operation. Some operations exist only in headed mode and return `POLICY_DENIED` headless. Then stop and tell the user which operation needs headed mode. Never add `--headed` on your own; never switch to headed mode to recover from a headless failure, even if an error suggestion proposes it.
 
 `close-app --force` discards unsaved work. Use it only when the user accepts losing unsaved work.
 A recovery suggestion or a fresh-launch requirement does not supply that consent.
@@ -90,7 +85,7 @@ If setup blocks the task, read `agent-desktop skills get platform`:
 - Windows needs an interactive desktop session and sufficient integrity for the target.
 - Linux needs the target's desktop session and a reachable AT-SPI accessibility bus.
 
-Use `agent-desktop <command> --help` for syntax when you need it.
+Use `agent-desktop <command> --help` for syntax, and `agent-desktop version` to match the binary to the skill.
 Permission requests run in a bounded isolated helper. Ask the user before opening
 permission prompts or a visible setup guide.
 
@@ -142,16 +137,18 @@ Request `--cdp` only for the step that needs it. `close-app` ends the exposure. 
   for example `agent-desktop batch '[{"command":"click","args":{"ref_id":"@s8f3k2p9:e5"}},{"command":"wait","args":{"text":"<text>","app":"<app>","timeout":3000}}]'`.
   Entry args mirror the CLI arguments, with `ref_id` for the ref; an unknown field fails with `INVALID_ARGS` naming the accepted ones. `batch` runs sequential steps in one process, but outer `ok: true`
   and exit 0 can include failures. Read each entry's `ok`, even with `--stop-on-error`,
-  which stops later steps after a failure.
+  which stops later steps after a failure. A batch `launch` takes its `--arg` values in the entry's `args` array, as in `{"command":"launch","args":{"app":"<app>","args":["<value>"]}}`.
 - Lifecycle verification: put an action immediately before its event `wait` in the same
   batch so the baseline is captured before the action; a later event wait can miss an
   already-completed transition. A surface a click opens late is a state: `wait --surface <kind> --app <app>`.
+  A timed-out event `wait` that took a baseline has no recovery hint (`details.retryable: false`): the event may predate its baseline, so a retry repeats the miss; check state with `wait --window`, `wait --surface` or `list-windows`, or put the action in the batch. `wait <ms>` needs no permission; `wait` options of another mode return `INVALID_ARGS`.
+- Several windows or copies of one app make `wait --text|--surface|--menu`, `list-surfaces` and `close-app` return `AMBIGUOUS_TARGET`; repeat with `--window-id <id>` from `list-windows`. `get` and `is` take `--timeout-ms`.
 - Targeting: use `find` when the role or name is known; explore a large window with
   a skeleton snapshot and a `--root` drill.
-- Tables: a table node reports `row_count` and `column_count`; a skeleton keeps it as one
-  node, so drill it with `--root`. `set-value` on a cell that lists `SetValue` writes the
-  cell; read it again to verify. The platform skill says how cells are addressed.
-- Parallel tasks: create a session per task with `session start` and pass `--session`
+- Tables: a table node reports `row_count` and `column_count` when the platform reports them (macOS: when the app answers `AXRowCount`); a skeleton keeps it as one node, so drill it with `--root`. `set-value` on a cell that lists `SetValue` writes the cell; read it again to verify. The platform skill says how cells are addressed. A cell ref records the cell's text, so it returns `STALE_REF` once that text changes, your own write included, and after rows move; find the cell again.
+- MCP: `agent-desktop mcp` serves every command as an MCP tool over stdio, named `desktop_<command>`. Global flags given to `mcp`, such as `--session`, apply to every call, and a session that `desktop_session_start` creates is the one later calls use until `desktop_session_end`; do not start `mcp --headed` unless the user asked for headed mode.
+- Window and scroll control: `focus-window` returns `POLICY_DENIED` headless on every platform, before anything is sent; `minimize`, `maximize`, `restore`, `resize-window`, `move-window`, `scroll` and `scroll-to` follow the platform skill's headless refusals. Use `--headed focus-window` only when the user asks for a visible focus change.
+- Parallel tasks: create a session per task with `session start` (the `session` command) and pass `--session`
   or `AGENT_DESKTOP_SESSION` to every command. Each agent uses refs from its own snapshots.
 - Concurrency: read-only observations of independent targets can run in parallel;
   actions take turns under the interaction lease. The caller must serialize multi-step
@@ -160,7 +157,7 @@ Request `--cdp` only for the step that needs it. `close-app` ends the exposure. 
   and Linux X11, not Wayland. It is presentation only, sends no input, and needs no `--headed`.
 - Several cursors: add `--multi-agent` when starting a cursor session and pass a distinct
   `--agent-id` per agent on its commands; this does not change session or ref ownership.
-- Review afterwards: sessions trace by default; inspect the session with `trace show`
+- Review afterwards: sessions trace by default; inspect the session with `trace` (`trace show`)
   or make a self-contained viewer with `trace export`.
 - Launch takes `--arg <value>` (repeatable; `--arg=-x` for a leading `-`), `--env KEY=VALUE` (no repeated key) and `--cwd <dir>`.
   `wait --window <title>` needs part of the title; with none, put `wait --event window-opened --app "<app>"` after the opener in one batch.
@@ -195,6 +192,9 @@ row), at capture and resolution. Values and bounds are not identity.
   the observation before acting.
 - `SNAPSHOT_NOT_FOUND` means the snapshot is absent in the current scope. Check the
   session before taking a replacement snapshot.
+- `TREE_TOO_LARGE` means one snapshot's ref map is above 1 MB. Nothing was sent. Retry with
+  `snapshot --skeleton`, then `--root` on one subtree; `details.observed_depth` is the deepest ref, so a
+  lower `--max-depth` helps only a deep tree.
 
 Read `data.complete` even on success: `complete: false` or `truncated` means missing
 evidence, not absence; use a larger budget or drill a proven root.
@@ -245,12 +245,12 @@ is unsafe or missing, read live state first and never repeat an action blindly; 
 Held input fails closed: `key-down`, `key-up`, `mouse-down`, and `mouse-up` cannot
 hold input across CLI calls until daemon-owned release exists. They return
 `ACTION_NOT_SUPPORTED`; headless mouse holds return `POLICY_DENIED` first.
-Use atomic input commands instead, subject to the same headless rule.
+Use atomic commands instead (`hover`, `mouse-move`, `mouse-wheel`, `drag` and `triple-click` are headed input); `list-displays` reports displays, `open-system-surface` opens a shell surface, and `clipboard-get`, `clipboard-set` and `clipboard-clear` read or write the clipboard; the same headless rule applies.
 
+`mouse-click` with `--window-id <id> --window-xy X,Y` is headless and window-relative (macOS, Windows, Linux; Windows refuses a covered point, Linux does not check cover); it acts on the element at the point like `click`, and a click that would show a menu or open a dialog is refused with `POLICY_DENIED` without `--headed`; macOS posts a click to the app when none is pressable, Windows and Linux return `ACTION_NOT_SUPPORTED`; an outside point is refused unsent. Side modifiers `lcmd rcmd lctrl rctrl lopt ropt lshift rshift` work in `press`.
 Do not bypass a blocked shortcut with `--force` unless the user authorized its
 effect. Notification indices are positions, not identities: list again and copy
 the expected app and title before a single-item mutation.
 
-Batch is not a transaction and does not roll back earlier entries.
-Never read a value through an app's own Copy command: it replaces the user's clipboard.
+Batch is not a transaction and does not roll back earlier entries. Never read a value through an app's own Copy command: it replaces the user's clipboard.
 Treat snapshots, screenshots, notification bodies, clipboard reads, and session artifacts as sensitive data.

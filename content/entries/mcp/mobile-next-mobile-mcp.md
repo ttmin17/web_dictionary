@@ -16,29 +16,29 @@ tags:
   - appium-alternative
   - claude-code
 status: active
-quality_percentile: 84
+quality_percentile: 87
 selection_reason: quality_percentile
 first_seen: 2026-11-02
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: mobile-next/mobile-mcp
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 11000
-  last_commit: 2026-11-24T14:32:05Z
-  stars_delta_7d: 181
-  stars_growth_pct: 1.7
-  trending_score: 184.03
-  rank_current: 17
-  rank_delta: -2
+  stars: 11167
+  last_commit: 2026-12-06T18:51:08Z
+  stars_delta_7d: 167
+  stars_growth_pct: 1.5
+  trending_score: 169.54
+  rank_current: 23
+  rank_delta: -6
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 10425
     - 10610
     - 10819
     - 11000
+    - 11167
 language: en
 needs_keys: false
 prerequisites:
@@ -47,7 +47,7 @@ readme_source:
   repo: mobile-next/mobile-mcp
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:20.571Z
+  fetched_at: 2026-12-07T11:13:22.494Z
   truncated: false
 type: mcp_server
 launch:

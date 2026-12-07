@@ -14,29 +14,29 @@ tags:
   - ai-agents
   - android
 status: active
-quality_percentile: 92
+quality_percentile: 93
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: firerpa/lamda
   official_vendor: false
   license: MIT
 signals:
-  stars: 8778
-  last_commit: 2026-11-22T03:19:34Z
-  stars_delta_7d: 14
-  stars_growth_pct: 0.2
-  trending_score: 14.02
-  rank_current: 111
-  rank_delta: -7
+  stars: 8806
+  last_commit: 2026-12-06T05:18:10Z
+  stars_delta_7d: 28
+  stars_growth_pct: 0.3
+  trending_score: 28.09
+  rank_current: 93
+  rank_delta: 18
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 8718
     - 8745
     - 8764
     - 8778
+    - 8806
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: firerpa/lamda
   path: README.md
   branch: "10"
-  fetched_at: 2026-11-30T11:20:25.430Z
+  fetched_at: 2026-12-07T11:13:25.713Z
   truncated: false
 type: agent_tool
 tool:

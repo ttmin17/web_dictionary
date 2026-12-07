@@ -18,26 +18,26 @@ status: active
 quality_percentile: 99
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: taylorwilsdon/google_workspace_mcp
   official_vendor: false
   license: MIT
 signals:
-  stars: 3603
-  last_commit: 2026-11-29T20:07:49Z
-  stars_delta_7d: 36
-  stars_growth_pct: 1
-  trending_score: 36.36
-  rank_current: 57
-  rank_delta: -8
+  stars: 3637
+  last_commit: 2026-12-06T18:33:40Z
+  stars_delta_7d: 34
+  stars_growth_pct: 0.9
+  trending_score: 34.32
+  rank_current: 59
+  rank_delta: -2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3492
     - 3525
     - 3567
     - 3603
+    - 3637
 language: en
 needs_keys: false
 prerequisites:
@@ -47,7 +47,7 @@ readme_source:
   repo: taylorwilsdon/google_workspace_mcp
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:30.749Z
+  fetched_at: 2026-12-07T11:13:29.060Z
   truncated: false
 type: mcp_server
 launch:
@@ -367,7 +367,6 @@ Production tuning is all environment variables; the names below link to their re
 - **Text returned per call:** `get_drive_file_content` returns long content a page at a time by default, so a long file does not fill the model's context. `WORKSPACE_MCP_MAX_CONTENT_CHARS` sets the page size (default `40000`; `0` returns whole content by default). Each page ends with a note giving the `offset` to read on from. This is only the default: a client can always pass `full_content=true` to get the whole file in one call. Text being read page by page is kept in memory for ten minutes so later pages are not downloaded again, within `WORKSPACE_MCP_PAGED_CONTENT_CACHE_BYTES` per process (default `33554432`, 32 MiB; `0` keeps nothing).
 - **Sessions and health probes:** [`WORKSPACE_MCP_SESSION_IDLE_TIMEOUT`](https://workspacemcp.com/docs/deployment?utm_source=github.com&utm_medium=referral&utm_campaign=readme&utm_content=deploy-env-vars#WORKSPACE_MCP_SESSION_IDLE_TIMEOUT), [`WORKSPACE_MCP_READINESS_TIMEOUT_SECONDS`](https://workspacemcp.com/docs/deployment?utm_source=github.com&utm_medium=referral&utm_campaign=readme&utm_content=deploy-env-vars#WORKSPACE_MCP_READINESS_TIMEOUT_SECONDS)
 - **Several instances behind a load balancer:** `WORKSPACE_MCP_STATELESS_HTTP=true` serves streamable HTTP without MCP sessions, so any instance can answer any request, including from clients on the older session-based protocol. Unlike `WORKSPACE_MCP_STATELESS_MODE`, it keeps the configured auth mode and persistence; state that must survive between requests (OAuth proxy storage, for example) needs a shared backend such as Valkey. `WORKSPACE_MCP_SESSION_IDLE_TIMEOUT` has no effect with it on.
-- **Bind address:** `WORKSPACE_MCP_HOST`. Unset, OAuth 2.1 streamable HTTP listens on every IPv4 and IPv6 interface and legacy streamable HTTP listens on `127.0.0.1` only. Set `0.0.0.0` for IPv4 only or `::` for IPv6 only.
 - **DNS-rebinding protection:** `WORKSPACE_MCP_ALLOWED_HOSTS`, a comma-separated list of hostnames without ports (for example `workspace-mcp,10.0.0.5`). When set, requests whose `Host` is not loopback, listed, or the host of `WORKSPACE_EXTERNAL_URL` or an allowed origin get `403`, so include every name clients and health probes use. Unset, any `Host` is accepted.
 - **Hosted servers without access to the caller's disk:** [`WORKSPACE_MCP_DISABLE_LOCAL_FILES`](https://workspacemcp.com/docs/deployment?utm_source=github.com&utm_medium=referral&utm_campaign=readme&utm_content=deploy-env-vars#WORKSPACE_MCP_DISABLE_LOCAL_FILES)
   With local files disabled, `create_drive_file`, `update_drive_file` and the import tools offer `return_upload_url`: the caller PUTs the bytes to the returned URL. If the file sits in a cloud-mirrored folder (Drive for desktop), copy it to a local directory first, since mirrored paths can stall mid-upload.

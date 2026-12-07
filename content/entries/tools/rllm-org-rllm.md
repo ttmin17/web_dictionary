@@ -11,24 +11,27 @@ tags:
   - coding-agent
   - distributed-training
 status: active
-quality_percentile: 46
+quality_percentile: 40
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: rllm-org/rllm
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 5937
-  last_commit: 2026-11-25T23:36:40Z
-  stars_delta_7d: 59
+  stars: 5939
+  last_commit: 2026-12-01T23:56:40Z
+  stars_delta_7d: 2
   stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  trending_score: 2
+  rank_current: 129
+  rank_delta: null
+  velocity_source: snapshot_delta
   sparkline_4w:
     - 5937
+    - 5939
 language: en
 needs_keys: false
 prerequisites:
@@ -37,7 +40,7 @@ readme_source:
   repo: rllm-org/rllm
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:22:00.236Z
+  fetched_at: 2026-12-07T11:14:36.633Z
   truncated: false
 type: agent_tool
 tool:

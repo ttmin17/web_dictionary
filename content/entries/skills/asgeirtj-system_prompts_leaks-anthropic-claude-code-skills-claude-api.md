@@ -16,10 +16,10 @@ tags:
   - anthropic
   - chatbot
 status: active
-quality_percentile: 83
+quality_percentile: 82
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: asgeirtj/system_prompts_leaks
@@ -27,17 +27,17 @@ source:
   official_vendor: false
   license: CC0-1.0
 signals:
-  stars: 73756
-  last_commit: 2026-11-29T01:44:55Z
-  stars_delta_7d: 1279
-  stars_growth_pct: 1.8
-  trending_score: 1301.57
+  stars: 74224
+  last_commit: 2026-12-07T05:37:03Z
+  stars_delta_7d: 468
+  stars_growth_pct: 0.6
+  trending_score: 470.97
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 71063
     - 71532
     - 72477
     - 73756
+    - 74224
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: asgeirtj/system_prompts_leaks
   path: Anthropic/claude-code/skills/claude-api/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:07.183Z
+  fetched_at: 2026-12-07T11:13:55.179Z
   truncated: true
 type: agent_skill
 skill:
@@ -58,9 +58,9 @@ skill:
     (already started? read it now); don't skip because it "looks like a
     one-liner" — whenever: the prompt names Claude/Anthropic in any form
     (Claude, Anthropic, Fable, Opus, Sonnet, Haiku, `anthropic`,
-    `@anthropic-ai`, `claude-*`, `us.anthropic.*`, `[1m]`); the user asks about
-    an LLM (pricing/model choice/limits/caching) — never answer from memory; OR
-    the task is LLM-shaped with provider unstated
+    `@anthropic-ai`, `claude-*`, `us.anthropic.*`, `[1m]`, `agent_01…`); the
+    user asks about an LLM (pricing/model choice/limits/caching) — never answer
+    from memory; OR the task is LLM-shaped with provider unstated
     (agent/MCP/tool-definition/multi-agent/RAG/LLM-judge/computer-use;
     generate/summarize/extract/classify/rewrite/converse over NL; debugging
     refusals/cutoffs/streaming/tool-calls/tokens).
@@ -75,6 +75,7 @@ skill:
   extra_files:
     - csharp/claude-api/README.md
     - csharp/claude-api/batches.md
+    - csharp/claude-api/content-and-headers.md
     - csharp/claude-api/files-api.md
     - csharp/claude-api/opentelemetry.md
     - csharp/claude-api/streaming.md
@@ -82,7 +83,6 @@ skill:
     - curl/examples.md
     - curl/managed-agents.md
     - go/claude-api/README.md
-    - go/claude-api/files-api.md
   pack_total_skills: 24
   is_pack_primary: false
   clients:
@@ -95,7 +95,7 @@ This skill helps you build LLM-powered applications with Claude. Choose the righ
 
 ## Before You Start
 
-Scan the target file (or, if no target file, the prompt and project) for non-Anthropic provider markers - `import openai`, `from openai`, `langchain_openai`, `OpenAI(`, `gpt-4`, `gpt-5`, file names like `agent-openai.py` or `*-generic.py`, or any explicit instruction to keep the code provider-neutral. If you find any, stop and tell the user that this skill produces Claude/Anthropic SDK code; ask whether they want to switch the file to Claude or want a non-Claude implementation. Do not edit a non-Anthropic file with Anthropic SDK calls. (Exception: the `prompt-audit` subcommand is non-interactive and does not stop here - it records non-Anthropic provider markers in its report's stated assumptions and never proposes switching a non-Anthropic file to the Anthropic SDK.)
+Scan the target file (or, if no target file, the prompt and project) for non-Anthropic provider markers - `import openai`, `from openai`, `langchain_openai`, `OpenAI(`, `gpt-4`, `gpt-5`, file names like `agent-openai.py` or `*-generic.py`, or any explicit instruction to keep the code provider-neutral. If you find any, stop and tell the user that this skill produces Claude/Anthropic SDK code; ask whether they want to switch the file to Claude or want a non-Claude implementation. Do not edit a non-Anthropic file with Anthropic SDK calls. (Exception: the `prompt-audit` and `harness-audit` subcommands are non-interactive and do not stop here - they record non-Anthropic provider markers in the report's stated assumptions and never propose switching a non-Anthropic file to the Anthropic SDK. `harness-audit` leaves this scan to Step 0 of its guide, whose rules decide what it may read.)
 
 ## Output Requirement
 
@@ -116,6 +116,8 @@ If you cannot call WebFetch yet and ToolSearch is among your tools, call ToolSea
 
 Unless the user requests otherwise:
 
+For credentials on the user's own machine, default to the browser sign-in `ant auth login` (a Claude Console account, separate from claude.ai; no API key to create; the zero-arg client picks it up). Whenever you tell someone how to authenticate or get set up there, or where to get a key, give that first and an API key second, in a line or two. As a run step at the end of other work, a short form will do: `ant auth login   # or set ANTHROPIC_API_KEY`. They run it themselves (`! ant auth login` at the Claude Code prompt, or their own terminal) and paste no code or key here. Tell them too, and don't leave this out: if Claude Code warns that its own `/login` is expiring or has ended, run `/login` before going on, or Claude Code can switch to this sign-in without asking, which sends the conversation so far to the Console organization and bills it. A key or sign-in that already works stays (read all of `ant auth status`), code that only runs elsewhere takes a key, and when nothing needs credentials, say nothing. `ant` missing, no browser, no account: `shared/api-sign-in.md`.
+
 For the Claude model version, please use Claude Opus 5.5, which you can access via the exact model string `claude-opus-5-5`. Please default to using adaptive thinking (`thinking: {type: "adaptive"}`) for anything remotely complicated. And finally, please default to streaming for any request that may involve long input, long output, or high `max_tokens` - it prevents hitting request timeouts. Use the SDK's `.get_final_message()` / `.finalMessage()` helper to get the complete response if you don't need to handle individual stream events. When a streaming request defines user-defined (client) tools, set `eager_input_streaming: true` on each of those tools so large tool inputs (file contents, code, documents) stream as they are generated instead of arriving in one burst after the server finishes buffering them; the client then owns validation: the SDKs' tolerant parsers can return a silently truncated input instead of raising, so validate each parsed tool input against its schema before running it (the typed runner helpers such as `betaZodTool` / typed `@beta_tool` do this; `betaTool()` JSON-Schema tools and manual loops must validate themselves), treat a failure like invalid JSON (`INVALID_JSON` error `tool_result` when you hold the block, re-issue otherwise), check `max_tokens` / `refusal` stop reasons before running tools, and catch only the SDK's JSON error, never its typed API errors - pattern in `shared/tool-use-concepts.md` -> Eager input streaming. Leave it off for non-streaming requests, for server tools, and when the request goes through a proxy or an older Bedrock model deployment that rejects the field.
 
 ## Warning: API Drift - Your Training Prior May Be Stale
@@ -125,7 +127,7 @@ Several common Claude API shapes changed in 2025-2026. If you recall a pattern f
 | Area | Stale prior | Current API |
 |---|---|---|
 | Extended thinking | `thinking: {type: "enabled", budget_tokens: N}` | On Claude 4.6+ models: `thinking: {type: "adaptive"}`. `budget_tokens` is deprecated on Opus 4.6 / Sonnet 4.6 and **rejected with a 400** on Fable 5/5.1/5.2 / Sonnet 5.5 / Sonnet 5 / Opus 5.5 / 5 / 4.8 / 4.7. Pre-4.6 models still use `budget_tokens`. |
-| Web search / web fetch tool type | `web_search_20250305`, `web_fetch_20250910` | `web_search_20260209`, `web_fetch_20260209` (dynamic filtering) on Fable and Mythos models, Opus 5.5/5/4.8/4.7/4.6, Sonnet 5.5, Sonnet 5, and Sonnet 4.6. Older models keep the basic variants; on Vertex AI only basic `web_search_20250305` is available (web fetch is not on Vertex) - see the Server Tools QR below. |
+| Web search / web fetch tool type | `web_search_20250305`, `web_fetch_20250910` | `web_search_20260318`, `web_fetch_20260318` (dynamic filtering) on Claude 4.6 and later. Older models keep the basic variants; on Vertex AI only basic `web_search_20250305` is available (web fetch is not on Vertex), and Foundry deployments hosted on Azure have only `web_search_20250305` and `web_fetch_20250910` - see the Server Tools QR below. |
 | PHP parameter names | snake_case wire names as named args (`max_tokens`) | Top-level named args are camelCase (`maxTokens`). Nested array keys vary by feature (e.g. `'taskBudget'`, `'skillID'`, `'mcp_server_name'`) - copy the exact key from the documented example; do not bulk-convert. |
 | Managed Agents credentials | Keep secrets host-side via custom tools (the only option before vaults shipped) | Vault `environment_variable` credentials - stored by Anthropic, substituted at egress, so the sandbox holds only a placeholder unless a service sends the secret back (`shared/managed-agents-tools.md` -> Vaults). Host-side custom tools remain the fallback for self-hosted sandboxes. |
 | Files API / Skills | `client.beta.files.*` / `client.beta.skills.*` with beta `files-api-2025-04-14` / `skills-2025-10-02` | Out of beta: `client.files.*` / `client.skills.*`, no beta header. In current SDKs `client.beta.files` / `client.beta.skills` have breaking shape changes from previous versions, matching the stable namespaces - migrate per `shared/live-sources.md` -> Files API / Skills Guide. |
@@ -140,6 +142,7 @@ If the User Request at the bottom of this prompt is a bare subcommand string (no
 |---|---|
 | `migrate` | Migrate existing Claude API code to a newer model. **Read `shared/model-migration.md` immediately** and follow it in order: Step 0 (confirm scope - ask which files/directories before any edit), Step 1 (classify each file), then the per-target breaking-changes section. Do not summarize the guide - execute it. If the user did not name a target model, ask which model to migrate to in the same turn as the scope question. After the per-target changes are applied, audit the in-scope prompt text, tool descriptions, and request code against `shared/prompt-audit.md` - prompting written for the source model is part of every migration, and it does not announce itself. |
 | `prompt-audit` | Audit existing prompts, tool descriptions, skills, and agent configuration files (`CLAUDE.md`, rule files, commands, subagents) for dated patterns ("cruft"): text written for older models, and instructions the repository has outgrown or that contradict each other. **Read `shared/prompt-audit.md` immediately** and follow it in order: Step 0 (establish scope and target model from the request and the repository - state the assumptions in the report, do not stop to ask), inventory, provenance, then the pattern scan. Produce both deliverables in full - the audit report (findings with `file:line`, pattern, why it's obsolete, confidence) and a proposed diff - without pausing for confirmation; apply edits only if the request explicitly asked for them. Do not summarize the guide - execute it. |
+| `harness-audit` | Audit an agent harness (loop limits, tools and their results, context management, sub-agents, injected reminders, request settings) for code written for older models. **Read `shared/harness-audit.md` immediately** and follow it in order. Like `prompt-audit`, it states its assumptions instead of asking and produces the report and the proposed diff without pausing; it gives `effort`, `max_tokens` or a cap a new value only where the target rejects the old one, and applies edits only if the request explicitly asked for them. Do not summarize the guide - execute it. |
 | `upgrade` | Upgrade the project's Anthropic SDK dependency across a major version. Trailing words may name the language and/or a scope (`upgrade python`, `upgrade python sdk src/`). Read the declared version first. Every SDK, Python 0.x included, and the `ant` CLI: follow the `api-version` row if the upgrade reaches or passes the release in its guide's "Set the version" table (an upgrade to the newest release does); if not, point the user at that SDK's CHANGELOG (repositories in `shared/live-sources.md`), except Python 0.x to 1.x, below. Don't improvise from the Python guide. Python 0.x to 1.x (the user's choice, or where `shared/api-version-migration.md` sends you): **read `python/claude-api/sdk-upgrade.md` immediately** and follow it in order: Step 0 (confirm scope, then establish the current and target versions - a published 1.x must exist before you write a pin), the Step 1 inventory, each numbered section, then verification and the report. Do not summarize the guide - execute it. This is not model migration - to move code to a newer Claude model, use `migrate`. |
 | `api-version` | Move code to a newer API version (`anthropic-version` header). **Read `shared/api-version-migration.md` immediately** and follow it in order. |
 | `cost-optimize` | Reduce what existing Claude API code costs to run, without sacrificing output quality. **Read `shared/cost-optimization.md` immediately** and follow it in order: Step 0 (establish scope, quality bar, and baseline), the token profile - measured through the Usage and Cost Analytics API when the user has access, from the app's own `response.usage` logs when it has those (ask), or estimated from the code otherwise - then a savings-ranked shortlist of levers (quoted in dollars, % of bill, or relative buckets depending on which of those data sources you have), free wins (caching, input-token hygiene, loop hygiene, output-token hygiene, batch) before tradeoffs (budgets, effort, model choice, multi-model); any lever that earns a place becomes its own diff - proposed by default, applied and measured against the eval covering the traffic it touches when the user asks and approves - and "no changes recommended" is a valid outcome. Two standing rules: every run that exercises the model spends real money, so get the user's approval first; and when context for a lever is missing, work through it interactively with the user - this workflow is not expected to one-shot the audit. Do not summarize the guide - execute it; presenting the profile and the ranked plan to the user is part of executing it. |
@@ -152,7 +155,7 @@ If the User Request at the bottom of this prompt is a bare subcommand string (no
 
 ## Language Detection
 
-Before reading code examples, determine which language the user is working in (exception: for the `prompt-audit` subcommand, skip this section's ask steps - the audit is non-interactive and its inventory is language-agnostic; when no language is inferable, proceed without asking and state the assumption in the report):
+Before reading code examples, determine which language the user is working in (exception: for the `prompt-audit` and `harness-audit` subcommands, skip this section's ask steps - the audits are non-interactive and their inventories are language-agnostic; when no language is inferable, proceed without asking and state the assumption in the report):
 
 1. **Look at project files** to infer the language:
 
@@ -194,16 +197,16 @@ Every SDK language above supports both the beta Tool Runner and Managed Agents (
 
 > **Start simple.** Default to the simplest tier that meets your needs. Single API calls and workflows handle most use cases - only reach for agents when the task genuinely requires open-ended, model-driven exploration, or the user asks for an agent. "Simplest" means the least code you own: for an agent, that is usually Managed Agents (no harness to host, no state files, no scheduler).
 
-| Use Case                                        | Tier            | Recommended Surface       | Why                                                          |
-| ----------------------------------------------- | --------------- | ------------------------- | ------------------------------------------------------------ |
-| Classification, summarization, extraction, Q&A  | Single LLM call | **Claude API**            | One request, one response                                    |
-| Batch processing or embeddings                  | Single LLM call | **Claude API**            | Specialized endpoints                                        |
-| Multi-step pipelines with code-controlled logic | Workflow        | **Claude API + tool use** | You orchestrate the loop                                     |
+| Use Case | Tier | Recommended Surface | Why |
+|---|---|---|---|
+| Classification, summarization, extraction, Q&A | Single LLM call | **Claude API** | One request, one response |
+| Batch processing or embeddings | Single LLM call | **Claude API** | Specialized endpoints |
+| Multi-step pipelines with code-controlled logic | Workflow | **Claude API + tool use** | You orchestrate the loop |
 | Agent whose loop and compute the user hosts | Agent | **Claude API + tool use** | Maximum flexibility |
 | Any other agent | Agent | **Managed Agents** | Anthropic runs the loop and hosts the tool-execution sandbox |
-| Persisted, versioned agent configs              | Agent           | **Managed Agents**        | Agents are stored objects; sessions pin to a version         |
-| Long-running multi-turn agent with file mounts  | Agent           | **Managed Agents**        | Per-session containers, SSE event stream, Skills + MCP       |
-| Agent that runs on a schedule (cron, "every night") | Agent       | **Managed Agents** - scheduled deployments | Deployments fire sessions autonomously; no client-side scheduler |
+| Persisted, versioned agent configs | Agent | **Managed Agents** | Agents are stored objects; sessions pin to a version |
+| Long-running multi-turn agent with file mounts | Agent | **Managed Agents** | Per-session containers, SSE event stream, Skills + MCP |
+| Agent that runs on a schedule (cron, "every night") | Agent | **Managed Agents** - scheduled deployments | Deployments fire sessions autonomously; no client-side scheduler |
 | One deliverable that must meet a quality bar ("until it's right") | Agent | **Managed Agents** - outcomes | A separate grader iterates the agent against your rubric until it passes |
 | Agent work split across several agents | Agent | **Managed Agents** - dynamic workflows | Many agents in phases |
 
@@ -216,9 +219,9 @@ Every SDK language above supports both the beta Tool Runner and Managed Agents (
 There are four ways to build an agent. Two independent questions separate them: **who supplies the harness** (the agent loop + context management) and **who supplies the deployment** (the infra the agent runs on).
 
 | # | Approach | You write | Harness & deployment | Tools available | Use when |
-|---|----------|-----------|----------------------|-----------------|----------|
-| 1 | **Claude API - manual loop** | The `while stop_reason == "tool_use"` loop yourself | You build the harness; you host | Only tools you define | You want to own the *entire* loop - no beta dependency, or a control flow the Tool Runner's per-turn hooks don't fit |
-| 2 | **Claude API - Tool Runner** (`client.beta.messages.tool_runner` + `@beta_tool` / `betaZodTool`) | Just the tool functions | SDK supplies the loop (**harness only**); you host | Only tools you define | You host the agent and don't want to write the loop. Per-turn hooks still give you approval gates, error interception, result modification (e.g. `cache_control`), retries, streaming, and compaction |
+|---|---|---|---|---|---|
+| 1 | **Claude API - manual loop** | The `while stop_reason == "tool_use"` loop yourself | You build the harness; you host | Only tools you define | You need human-in-the-loop approval, custom logging or conditional execution (the tool runner docs recommend the manual loop for these), or want to own the *entire* loop - no beta dependency, or a control flow the Tool Runner's per-turn hooks don't fit |
+| 2 | **Claude API - Tool Runner** (`client.beta.messages.tool_runner` + `@beta_tool` / `betaZodTool`) | Just the tool functions | SDK supplies the loop (**harness only**); you host | Only tools you define | You host the agent and don't want to write the loop. Per-turn hooks still give you error interception, result modification (e.g. `cache_control`), retries, streaming, and compaction |
 | 3 | **Managed Agents** (REST, beta) | Agent config + your tool results | Anthropic supplies the harness **and** hosts a per-session sandbox (**harness + deployment**) | Anthropic-hosted sandbox (bash, files, code exec) + Skills/MCP + your tools | Default: Anthropic runs the loop *and* hosts the per-session workspace; persisted/versioned configs; long-running sessions |
 | 4 | **Claude Agent SDK** - *separate product* (`claude-agent-sdk` / `@anthropic-ai/claude-agent-sdk`) | A prompt + options | SDK supplies the Claude Code harness + built-in tools (**harness only**); you host | Built-in Read/Write/Edit/Bash/Glob/Grep/WebSearch/WebFetch + MCP + subagents | You want a batteries-included coding/filesystem agent running on your own infra |
 
@@ -226,7 +229,7 @@ There are four ways to build an agent. Two independent questions separate them: 
 > - **Tool Runner** is part of the regular Anthropic API SDK (`anthropic` / `@anthropic-ai/sdk`), reached via `client.beta.messages.tool_runner`. It automates the request -> execute -> loop cycle *for tools you define*. No built-in tools, no filesystem access, no sandbox - you supply every tool and host the compute. It is option 2 above, a thin helper over `POST /v1/messages`.
 > - **Claude Agent SDK** (`claude-agent-sdk` / `@anthropic-ai/claude-agent-sdk`) is Claude Code packaged as a library. It ships built-in tools (file read/write/edit, bash, grep, web search), the full agent loop, context management, hooks, subagents, permissions, and sessions. You call `query(prompt, options)` and it drives everything.
 >
-> Both are **harness-only - you host and deploy them.** The difference is scope of harness: the Tool Runner loops over tools *you* define (with per-turn hooks for approval, interception, result modification, and retries - but no built-in tools); the Agent SDK is the full Claude Code harness with built-in tools. Neither provides managed deployment - that's what **Managed Agents (CMA)** adds (Anthropic hosts the loop and a per-session sandbox).
+> Both are **harness-only - you host and deploy them.** The difference is scope of harness: the Tool Runner loops over tools *you* define (with per-turn hooks for interception, result modification, and retries - but no built-in tools); the Agent SDK is the full Claude Code harness with built-in tools. Neither provides managed deployment - that's what **Managed Agents (CMA)** adds (Anthropic hosts the loop and a per-session sandbox).
 >
 > **This skill covers the Claude API and Managed Agents (options 1-3); it does not generate Claude Agent SDK code.** If the user actually wants the Claude Agent SDK, point them to its docs (`code.claude.com/docs/en/agent-sdk`) - don't substitute the API Tool Runner for it, or vice-versa.
 
@@ -259,23 +262,23 @@ Everything goes through `POST /v1/messages`. Tools and output constraints are fe
 
 ## Current Models (cached: 2026-11-03)
 
-| Model             | Model ID            | Context        | Input $/1M | Output $/1M |
-| ----------------- | ------------------- | -------------- | ---------- | ----------- |
+| Model | Model ID | Context | Input $/1M | Output $/1M |
+|---|---|---|---|---|
 | Claude Fable 5.2 | `claude-fable-5-2` | 1M | $8.00 | $40.00 |
 | Claude Mythos 5.2 (verified organizations only) | `claude-mythos-5-2` | 1M | $8.00 | $40.00 |
-| Claude Fable 5.1    | `claude-fable-5-1`      | 1M             | $10.00     | $50.00      |
-| Claude Mythos 5.1 (verified organizations only) | `claude-mythos-5-1` | 1M | $10.00     | $50.00      |
-| Claude Fable 5 | `claude-fable-5` | 1M             | $10.00     | $50.00      |
+| Claude Fable 5.1 | `claude-fable-5-1` | 1M | $10.00 | $50.00 |
+| Claude Mythos 5.1 (verified organizations only) | `claude-mythos-5-1` | 1M | $10.00 | $50.00 |
+| Claude Fable 5 | `claude-fable-5` | 1M | $10.00 | $50.00 |
 | Claude Opus 5.5 | `claude-opus-5-5` | 1M | $4.00 | $20.00 |
 | Claude Opus 5     | `claude-opus-5`       | 1M             | $5.00      | $25.00      |
 | Claude Opus 4.8 | `claude-opus-4-8`  | 1M             | $5.00      | $25.00      |
 | Claude Opus 4.7   | `claude-opus-4-7`   | 1M             | $5.00      | $25.00      |
 | Claude Opus 4.6   | `claude-opus-4-6`   | 1M             | $5.00      | $25.00      |
 | Claude Sonnet 5.5 | `claude-sonnet-5-5` | 1M | $2.00 | $10.00 |
-| Claude Sonnet 5   | `claude-sonnet-5`   | 1M             | $2.00      | $10.00      |
-| Claude Sonnet 4.6 | `claude-sonnet-4-6` | 1M             | $3.00      | $15.00      |
+| Claude Sonnet 5 | `claude-sonnet-5` | 1M | $2.00 | $10.00 |
+| Claude Sonnet 4.6 | `claude-sonnet-4-6` | 1M | $3.00 | $15.00 |
 | Claude Haiku 5.5 | `claude-haiku-5-5` | 1M | $0.10 | $0.50 |
-| Claude Haiku 4.5  | `claude-haiku-4-5`  | 200K           | $1.00      | $5.00       |
+| Claude Haiku 4.5 | `claude-haiku-4-5` | 200K | $1.00 | $5.00 |
 
 **Partner pricing:** The prices above are Anthropic first-party API rates - they also apply to Claude on Microsoft Foundry, which is billed through the Microsoft Marketplace at standard API rates. Claude on Amazon Bedrock and Vertex AI is partner-operated with separate pricing - see [Bedrock](https://aws.amazon.com/bedrock/pricing/) or [Vertex AI](https://cloud.google.com/vertex-ai/generative-ai/pricing#claude-models). For current prices, use the Pricing row in `shared/live-sources.md`.
 
@@ -288,7 +291,7 @@ Claude Fable 5.2 is Anthropic's most capable widely released model, for the most
 - **Thinking is always on** - omit the `thinking` parameter entirely (or send `{type: "adaptive"}`). Any other explicit configuration is rejected: `{type: "disabled"}` and `{type: "enabled", budget_tokens: N}` both return a 400. Control depth with `output_config.effort` (supports `low` through `xhigh` and `max`).
 - **The raw chain of thought is never returned** - responses carry regular `thinking` blocks (not `redacted_thinking`): `display: "summarized"` returns a readable summary, `"omitted"` (the default) leaves the `thinking` field as an empty string. Replay rules: pass thinking blocks back unchanged on the same model; other models drop them silently (unbilled - nothing to strip; Claude Mythos 5.2 instead reads them); details in `shared/model-migration.md`.
 - **Tokenizer** - same tokenizer as Opus 4.8 (introduced with Opus 4.7). Token counts are roughly unchanged when migrating from Opus 4.7/4.8; per-token pricing differs. Coming from Opus 4.6, Sonnet 4.6, Haiku 4.5, or older, re-baseline with `count_tokens` (the Opus 4.7 tokenizer uses ~1×-1.35× as many tokens).
-- **`refusal` stop reason - handle it, and opt into fallbacks by default** - safety classifiers may decline a request (HTTP 200, `stop_reason: "refusal"`, with a `stop_details` category); always check `stop_reason` before reading `content`. **When you write `claude-fable-5-2`, `claude-fable-5-1`, `claude-opus-5-5`, `claude-opus-5`, or `claude-sonnet-5-5` code, include the server-side `fallbacks` parameter by default** (for `claude-sonnet-5-5`, prefer the `"default"` form: the array form may name only `claude-sonnet-5`; on platforms without server-side `fallbacks` use the SDK middleware below, except when the request sends `between_tools`: only Claude Sonnet 5.5 accepts it and the middleware re-sends the same request body on the fallback model, so write the retry yourself and send it without `between_tools` - see `shared/model-migration.md` -> Migrating to Claude Sonnet 5.5 -> Safeguards and fallback). Simplest form: `betas: ["server-side-fallback-2026-07-01"]` + `fallbacks: "default"`, which routes by refusal category so you never maintain a model list. (With the array form you name the fallback model yourself: the same beta with `fallbacks: [{"model": "claude-opus-4-8"}]`, or `claude-sonnet-5` for `claude-sonnet-5-5`. On Bedrock, Vertex and Foundry, use the SDKs' client-side `BetaRefusalFallbackMiddleware` + `BetaFallbackState`.) Tell the user you've enabled it; drop it only if they decline. Full semantics (billing, mid-stream refusals, credit repricing) in `shared/model-migration.md` -> refusal section. **Per-language code examples in `{lang}/claude-api/README.md` § Refusal Fallbacks cover the array form only** - for the `"default"` mode, send the same request with `fallbacks: "default"` (Go: `anthropic.BetaFallbacksParamOfDefault()`; C#: `new Default()`); the header doesn't change.
+- **`refusal` stop reason - handle it, and opt into fallbacks by default** - safety classifiers may decline a request (HTTP 200, `stop_reason: "refusal"`, with a `stop_details` category); always check `stop_reason` before reading `content`. **When you write `claude-fable-5-2`, `claude-fable-5-1`, `claude-opus-5-5`, `claude-opus-5`, or `claude-sonnet-5-5` code, include the server-side `fallbacks` parameter by default** (for `claude-sonnet-5-5`, prefer the `"default"` form: the array form may name only `claude-sonnet-5`; on platforms without server-side `fallbacks` use the SDK middleware below, except when the request sends `between_tools`: only Claude Sonnet 5.5 accepts it and the middleware re-sends the same request body on the fallback model, so write the retry yourself and send it without `between_tools` - see `shared/model-migration.md` -> Migrating to Claude Sonnet 5.5 -> Safeguards and fallback). Simplest form: `betas: ["server-side-fallback-2026-07-01"]` + `fallbacks: "default"`, which routes by refusal category so you never maintain a model list. (With the array form you name the fallback model yourself: the same beta with `fallbacks: [{"model": "claude-opus-4-8"}]`, or `claude-sonnet-5` for `claude-sonnet-5-5`. On Claude Platform on AWS, Bedrock, Vertex and Foundry, use the SDKs' client-side `BetaRefusalFallbackMiddleware` + `BetaFallbackState`.) Tell the user you've enabled it; drop it only if they decline. Full semantics (billing, mid-stream refusals, credit repricing) in `shared/model-migration.md` -> refusal section. **Per-language code examples in `{lang}/claude-api/README.md` § Refusal Fallbacks cover the array form only, except C#'s and Java's** - for the `"default"` mode, send the same request with `fallbacks: "default"` (Go: `anthropic.BetaFallbacksParamOfDefault()`); the header doesn't change.
 - **No assistant prefill** - same as the rest of the 4.6+ family.
 - **30-day data retention required** - Claude Fable 5.2 is not available under zero data retention unless expressly authorized by Anthropic; requests from an org whose retention configuration doesn't meet the requirement return `400 invalid_request_error`.
 - **Longer turns, different prompting** - single requests on hard tasks can run many minutes (plan timeouts/streaming/progress UX); effort sweeps should include low/medium for routine work; prompts written for prior models are often too prescriptive and reduce output quality. See `shared/model-migration.md` -> Migrating to Claude Fable 5.2 -> Choosing an effort level and Behavioral shifts (prompt-tunable) for the recommended prompt snippets, and Migrating to Claude Fable 5.1 -> Behavioral shifts -> Longer turns by default for planning long turns.
@@ -296,11 +299,11 @@ Claude Fable 5.2 is Anthropic's most capable widely released model, for the most
 
 ### Claude Opus 5.5 (`claude-opus-5-5`) - the current Opus and the default model
 
-Successor to Claude Opus 5 in the Opus line at a lower price ($4 / $20 per MTok, cache reads $0.20), same 1M context / 128K output / tokenizer / feature set. Four breaking changes for code running on Claude Opus 5: **thinking can't be disabled** (`{type: "disabled"}` and `budget_tokens` both 400 at every effort level - effort is the only control, and its **default is `medium`**, one level below Claude Opus 5's `high`, so set it explicitly); **forced `tool_choice` `any`/`tool` returns a 400** (use `auto` + `strict: true` and steer from the prompt, or structured outputs); **thinking blocks are tied to the model and the conversation** (preserved thinking: only these read its blocks: Fable 5.2 and Mythos 5.2, and on the Claude API Fable 5.1 and Mythos 5.1; so a fallback to Claude Opus 5 runs without them; accounts created on or after 2026-08-31 are enforced on the history-editing check); and **on the Claude API and Google Cloud, computer use only through `computer_toolset_20260801`** (`computer_20251124` 400s there; Amazon Bedrock still accepts it). Text between tool calls comes back as progress-update `thinking` blocks (empty by default - set `display: "updates"`). Broader safety classifiers: `bio` joins `cyber` and `reasoning_extraction`. Fast mode: $8 / $40 per MTok (2x standard), platforms in § Fast Mode. See `shared/model-migration.md` -> Migrating to Claude Opus 5.5.
+Successor to Claude Opus 5 in the Opus line at a lower price ($4 / $20 per MTok, cache reads $0.20), same 1M context / 128K output / tokenizer / feature set. Four breaking changes for code running on Claude Opus 5: **thinking can't be disabled** (`{type: "disabled"}` and `budget_tokens` both 400 at every effort level - effort is the only control, and its **default is `medium`**, one level below Claude Opus 5's `high`, so set it explicitly); **forced `tool_choice` `any`/`tool` returns a 400** (use `auto` + `strict: true` and steer from the prompt, or structured outputs); **thinking blocks are tied to the model and the conversation** (preserved thinking: only these read its blocks: Fable 5.2 and Mythos 5.2, and on the Claude API Fable 5.1 and Mythos 5.1; so a fallback to Claude Opus 5 runs without them; failing the history-editing check with `prefix_mismatch_behavior` unset might or might not return a 400; on Bedrock and Vertex, the 400 applies to accounts and projects that first used Claude there on or after August 31, 2026; earlier ones might or might not get it); and **on the Claude API and Google Cloud, computer use only through `computer_toolset_20260801`** (`computer_20251124` 400s there; Amazon Bedrock still accepts it). Text between tool calls comes back as progress-update `thinking` blocks (empty by default - set `display: "updates"`). Broader safety classifiers: `bio` joins `cyber` and `reasoning_extraction`. Fast mode: $8 / $40 per MTok (2x standard), platforms in § Fast Mode. See `shared/model-migration.md` -> Migrating to Claude Opus 5.5.
 
 ### Claude Sonnet 5.5 (`claude-sonnet-5-5`) - the current Sonnet: speed and capability for everyday coding, agent, and enterprise work (Claude Opus 5.5 stays the default)
 
-Successor to Claude Sonnet 5 in the Sonnet line at the same prices ($2 / $10 per MTok), except cache reads at $0.10, with the same tokenizer, 1M context and 128K output. Five breaking changes for code running on Claude Sonnet 5: **`thinking: {type: "disabled"}` returns a 400** - to turn thinking off, send `thinking: {type: "between_tools"}`, which is accepted only at effort `high` or below, takes no other field (`display`, `budget_tokens`, or `block_binding` alongside it is a 400), and doesn't allow per-message effort changes; **forced `tool_choice` `any`/`tool` returns a 400** (use `auto` + `strict: true` and steer from the prompt, or structured outputs); **thinking blocks are tied to the model and the conversation** (only Claude Opus 5.5 on the Claude API and Google Cloud Vertex AI, and Fable / Mythos 5.2, read its blocks; accounts created on or after 2026-08-31 are enforced on the history-editing check); **on the Claude API and Google Cloud, computer use only through `computer_toolset_20260801`** (`computer_20251124` 400s there; Amazon Bedrock still accepts it); and **the advisor tool rejects Claude Opus 4.8, Claude Opus 4.7, and Claude Sonnet 5 advisors** (every advisor it accepts returns encrypted advice). Effort still defaults to `high`, but the levels are recalibrated - re-run the effort sweep (start at `medium` for agentic coding and multistep tool use, `low` for chat). Text between tool calls comes back as progress-update `thinking` blocks (empty by default - set `display: "updates"`, or use `between_tools`). Safety classifiers decline in five `stop_details` categories: `cyber`, `bio`, `frontier_llm`, `reasoning_extraction`, `general_harms`. See `shared/model-migration.md` -> Migrating to Claude Sonnet 5.5.
+Successor to Claude Sonnet 5 in the Sonnet line at the same prices ($2 / $10 per MTok), except cache reads at $0.10, with the same tokenizer, 1M context and 128K output. Five breaking changes for code running on Claude Sonnet 5: **`thinking: {type: "disabled"}` returns a 400** - to turn thinking off, send `thinking: {type: "between_tools"}`, which is accepted only at effort `high` or below, takes no other field (`display`, `budget_tokens`, or `block_binding` alongside it is a 400), and doesn't allow per-message effort changes; **forced `tool_choice` `any`/`tool` returns a 400** (use `auto` + `strict: true` and steer from the prompt, or structured outputs); **thinking blocks are tied to the model and the conversation** (only Claude Opus 5.5 on the Claude API and Google Cloud Vertex AI, and Fable / Mythos 5.2, read its blocks; failing the history-editing check with `prefix_mismatch_behavior` unset might or might not return a 400; on Bedrock and Vertex, the 400 applies to accounts and projects that first used Claude there on or after August 31, 2026; earlier ones might or might not get it); **on the Claude API and Google Cloud, computer use only through `computer_toolset_20260801`** (`computer_20251124` 400s there; Amazon Bedrock still accepts it); and **the advisor tool rejects Claude Opus 4.8, Claude Opus 4.7, and Claude Sonnet 5 advisors** (every advisor it accepts returns encrypted advice). Effort still defaults to `high`, but the levels are recalibrated - re-run the effort sweep (start at `medium` for agentic coding and multistep tool use, `low` for chat). Text between tool calls comes back as progress-update `thinking` blocks (empty by default - set `display: "updates"`, or use `between_tools`). Safety classifiers decline in five `stop_details` categories: `cyber`, `bio`, `frontier_llm`, `reasoning_extraction`, `general_harms`. See `shared/model-migration.md` -> Migrating to Claude Sonnet 5.5.
 
 ### Claude Haiku 5.5 (`claude-haiku-5-5`) - the current Haiku
 
@@ -319,7 +322,7 @@ If any model strings above look unfamiliar, that just means they were released a
 **When you need to call the API and `ANTHROPIC_API_KEY` is unset, don't ask the user for a key.** First run `ant auth status` and read its `Credentials` block, not the `Active profile:` line. If the block has an `(active)` row:
 
 - **SDK code or `ant` CLI:** just run it. The zero-arg client constructor and every `ant ...` subcommand pick up that credential automatically (a platform row needs that platform's SDK client).
-- **Raw `curl` / HTTP (`Profile` row):** get a short-lived token with `ant auth print-credentials --access-token` and send it as `Authorization: Bearer <token>` **plus** the header `anthropic-beta: oauth-2025-04-20` (OAuth tokens go on `Authorization: Bearer`, not `x-api-key:` - converting a curl from an API key is a header change, not a key swap). Always pass `--access-token`; the no-flag form prints JSON, not a bare token.
+- **Raw `curl` / HTTP (`Profile` row):** get a short-lived token with `ant auth print-credentials --access-token` and send it as `Authorization: Bearer <token>` (not `x-api-key:` - converting a curl from an API key is a header change, not a key swap). Always pass `--access-token`; the no-flag form prints JSON, not a bare token.
 
 Only ask the user for a key if `ant auth status` reports no `(active)` credential (or `ant` itself isn't installed). Suggest `ant auth login` as the first option - it stores a profile under `~/.config/anthropic/` that the SDKs read automatically - and an exported `ANTHROPIC_API_KEY` as the alternative.
 
@@ -341,7 +344,7 @@ Use adaptive thinking (`thinking: {type: "adaptive"}`) on every current model ex
 | Sonnet 5 | `{type: "adaptive"}` is the only on-mode; `{type: "disabled"}` accepted | Runs adaptive | Removed - 400 | Removed - 400 | `low`/`medium`/`high`/`xhigh`/`max` |
 | Claude Haiku 5.5 | `{type: "adaptive"}` or omit; `disabled` only at `high` or below | Runs adaptive (on by default) | Removed - 400 | Non-default values - 400 | `low`-`max`, **default `medium`** |
 | Opus 4.6 / Sonnet 4.6 | `{type: "adaptive"}` (recommended; auto-enables interleaved thinking, no beta header) | Set `{type: "adaptive"}` explicitly | Deprecated - do not use in new code; transitional escape hatch only (see below) | Allowed (400 on `2026-10-21`) | `low`/`medium`/`high`/`max` (`xhigh` arrived with Opus 4.7) |
-| Haiku 4.5; older models (Sonnet 4.5, ...) only if explicitly requested | `{type: "enabled", budget_tokens: N}` | No thinking | Required for thinking; must be less than `max_tokens`, minimum 1024 - errors otherwise | Allowed (400 on `2026-10-21`) | `effort` works on Opus 4.5 (`low`/`medium`/`high` only - no `xhigh`/`max`); errors on Sonnet 4.5 / Haiku 4.5 |
+| Haiku 4.5; older models (Sonnet 4.5 on Amazon Bedrock's `bedrock-runtime`, ...) only if explicitly requested | `{type: "enabled", budget_tokens: N}` | No thinking | Required for thinking; must be less than `max_tokens`, minimum 1024 - errors otherwise | Allowed (400 on `2026-10-21`) | `effort` works on Opus 4.5 (`low`/`medium`/`high` only - no `xhigh`/`max`); errors on Sonnet 4.5 / Haiku 4.5 |
 
 On `2026-10-21`, a Messages request sending `temperature`, `top_p` or `top_k` returns a 400 on every model; read `shared/api-version-migration.md` before removing them.
 
@@ -386,7 +389,7 @@ For placement patterns, architectural guidance, and the silent-invalidator audit
 
 ## Fast Mode (Quick Reference)
 
-Fast mode runs the same model at up to 2.5x higher output tokens per second, at premium pricing. **Available on Claude Opus 5.5**, at $8 / $40 per MTok: on the Claude API and Managed Agents, and in Messages API requests on Claude Models on Google Cloud (Anthropic managed) and Foundry hosted on Azure. Except on Foundry (see below), set `speed: "fast"` as a top-level request parameter (not a header, not in `extra_body`; in Managed Agents, on the agent's model object), no beta flag. **Research preview on Claude Opus 5 and Opus 4.8**, at $10 / $50, Claude API and Managed Agents only: these also need the **beta** messages endpoint (`client.beta.messages....`) and the beta flag `fast-mode-2026-02-01`, and Claude Opus 5 needs access (ask your account manager or join the waitlist). Fast mode on Opus 4.8 is removed on 2026-11-30; after that `speed: "fast"` on it returns an error, as it does on Opus 4.7.
+Fast mode runs the same model at up to 2.5x higher output tokens per second, at premium pricing. **Available on Claude Opus 5.5**, at $8 / $40 per MTok: on the Claude API and Claude Models on Google Cloud (Anthropic managed), Managed Agents included, and in Messages API requests on Foundry hosted on Azure. Except on Foundry (see below), set `speed: "fast"` as a top-level request parameter (not a header, not in `extra_body`; in Managed Agents, on the agent's model object), no beta flag. **Research preview on Claude Opus 5**, at $10 / $50, Claude API and Managed Agents only: in Messages API requests it also needs the **beta** messages endpoint (`client.beta.messages....`) and the beta flag `fast-mode-2026-02-01`, and it needs access (ask your account manager or join the waitlist). Fast mode on Opus 4.8 was removed on 2026-11-30: `speed: "fast"` on it returns an error, as it does on Opus 4.7, and Opus 4.8 itself stays available.
 
 **Claude Fable 5.2 and Claude Mythos 5.2 also support fast mode** (not a research preview) in Messages API requests on the Claude API, not in Managed Agents, at $16 / $80 per MTok: set `speed: "fast"` on a plain Messages request, no beta flag needed, though a request that sends the flag still works.
 

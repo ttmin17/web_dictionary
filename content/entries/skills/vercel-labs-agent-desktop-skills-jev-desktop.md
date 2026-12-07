@@ -15,10 +15,10 @@ tags:
   - ai-agents
   - automation
 status: active
-quality_percentile: 67
+quality_percentile: 64
 selection_reason: quality_percentile
 first_seen: 2026-11-05
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: vercel-labs/agent-desktop
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 27479
-  last_commit: 2026-11-29T20:00:47Z
-  stars_delta_7d: 1236
-  stars_growth_pct: 4.7
-  trending_score: 1294.21
+  stars: 28364
+  last_commit: 2026-12-07T10:54:04Z
+  stars_delta_7d: 885
+  stars_growth_pct: 3.2
+  trending_score: 913.5
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 19921
     - 24396
     - 26243
     - 27479
+    - 28364
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: vercel-labs/agent-desktop
   path: skills/jev-desktop/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:55.487Z
+  fetched_at: 2026-12-07T11:14:32.938Z
   truncated: false
 type: agent_skill
 skill:

@@ -15,10 +15,10 @@ tags:
   - ai-workflows
   - airflow-alternative
 status: active
-quality_percentile: 76
+quality_percentile: 79
 selection_reason: quality_percentile
 first_seen: 2022-04-22T13:00:42
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: dagucloud/dagu
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: GPL-3.0
 signals:
-  stars: 4722
-  last_commit: 2026-11-30T11:04:49Z
-  stars_delta_7d: 74
-  stars_growth_pct: 1.6
-  trending_score: 75.18
+  stars: 4774
+  last_commit: 2026-12-07T11:09:03Z
+  stars_delta_7d: 52
+  stars_growth_pct: 1.1
+  trending_score: 52.57
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 4568
     - 4615
     - 4648
     - 4722
+    - 4774
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: dagucloud/dagu
   path: skills/dagu/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:20:27.900Z
+  fetched_at: 2026-12-07T11:13:28.518Z
   truncated: false
 type: agent_skill
 skill:
@@ -66,7 +66,7 @@ skill:
     - references/harnesses.md
     - references/server-operations.md
     - references/steptypes.md
-  pack_total_skills: 2
+  pack_total_skills: 7
   is_pack_primary: false
   clients:
     - claude-code
@@ -88,6 +88,7 @@ Load only the reference file that matches the task.
 - For requests against a running Dagu server (list, create, run, stop, schedule), follow `references/server-operations.md`: detect whether a server exists without asking, then prefer MCP, then REST, then a CLI remote context, and use the local CLI or file edits only as a stated last resort. With no server detected, work locally as usual. A local CLI pointed at the server's data directory is not a server request.
 - Prefer `action: template.render` when generating text files, prompts, or artifacts instead of assembling them with shell `echo` or heredocs.
 - Prefer `action: js.run` for transforming data between steps (parsing, filtering, reshaping, extracting with regular expressions, computing values) instead of `python -c`, Python or Node heredocs, or `awk`, `sed`, and `jq` pipelines in `run:`. It needs no interpreter on the host or worker, Dagu passes its script as written so `${...}` and `$` need no escaping, syntax errors fail validation before a run, and its returned value is clean stdout for `output:`. Pass data in with `with.input` or `with.input_file`. Keep `run:` for invoking CLIs and for work that needs the network, the filesystem, environment variables, or a library; `js.run` has none of these. A single jq path such as `.items[].id` is fine in `jq.filter`.
+- Prefer `action: router.route` to choose which steps run next. `with.routes` maps patterns (exact text, `re:`, or `num:`) to target steps. Every matching pattern's targets run, the other targets are skipped, and a value that matches nothing skips them all while the run still succeeds. Targets need no `depends` on the router, but the router needs `depends` on the step that computes its value unless the value is a `${steps.<id>.outputs.<name>}` reference. When several checks decide the branch, compute the route value in a `js.run` step from upstream outputs and route on it, instead of a `run:` script that both decides and acts. Use step `preconditions` to gate one step, not to choose between steps.
 - Prefer `file.*` actions for local file operations such as stat, read, write, copy, move, delete, mkdir, and list instead of shelling out to `cp`, `mv`, `rm`, or `mkdir`.
 - Prefer `xlsx.*` actions for `.xlsx` workbooks: `xlsx.read` for rows, `xlsx.validate` before acting on them, `xlsx.write` or `xlsx.append` for reports, `xlsx.update_rows` to write per-row results back, `xlsx.write_cells` to fill a template, `xlsx.sheet` to manage sheets, `xlsx.convert` to hand a sheet to a tool that reads CSV, and `xlsx.extract` to read named fields out of a form-like sheet whose layout differs by sender, instead of a Python or PowerShell script. Inspect a workbook first with `dagu xlsx inspect` or the MCP `workbook` read target.
 - Prefer `git.worktree.add` and `git.worktree.remove` when steps need isolated branches inside an existing local Git repository. Add an explicit remove step when the workflow should delete the worktree.
@@ -282,7 +283,7 @@ Complete the task from a local CLI context with `dagu human-task complete --run-
 
 Load only the file you need:
 
-- `references/steptypes.md` when choosing an action or checking action-specific behavior such as `human.task`, `dag.run`, `parallel`, `git.worktree.*`, `jq.filter`, `js.run`, `file.*`, `xlsx.*`, `state.*`, `template.render`, `chat.completion`, `browser.*`, or `computer.*`
+- `references/steptypes.md` when choosing an action or checking action-specific behavior such as `human.task`, `dag.run`, `parallel`, `git.worktree.*`, `jq.filter`, `js.run`, `router.route`, `file.*`, `xlsx.*`, `state.*`, `template.render`, `chat.completion`, `browser.*`, or `computer.*`
 - `references/dagu-action.md` when creating a reusable `dagu-action.yaml` package or checking action input/output schema behavior
 - `references/cli.md` when choosing or using Dagu CLI commands, including workflow inspection, execution, and cleanup operations, writing or running workflow tests (`*.test.yaml` files and `dagu test`), and browser sessions for building a browser step on a site you have not seen
 - `references/server-operations.md` when the task targets a running Dagu server: reading or changing DAGs, starting, stopping or retrying runs, or checking run status and logs through MCP, REST, or a remote context

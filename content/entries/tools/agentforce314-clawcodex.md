@@ -13,26 +13,28 @@ tags:
   - claude
   - claude-code
 status: active
-quality_percentile: 46
+quality_percentile: 44
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: agentforce314/clawcodex
   official_vendor: false
   license: MIT
 signals:
-  stars: 927
-  last_commit: 2026-11-28T09:21:11Z
-  stars_delta_7d: 28
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 928
+  last_commit: 2026-12-02T08:41:08Z
+  stars_delta_7d: 1
+  stars_growth_pct: 0.1
+  trending_score: 1
+  rank_current: 133
+  rank_delta: null
+  velocity_source: snapshot_delta
   sparkline_4w:
-    - 926
     - 927
     - 927
+    - 928
 language: en
 needs_keys: false
 prerequisites:
@@ -41,7 +43,7 @@ readme_source:
   repo: agentforce314/clawcodex
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:22:13.596Z
+  fetched_at: 2026-12-07T11:14:42.281Z
   truncated: true
 type: agent_tool
 tool:

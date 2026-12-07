@@ -13,27 +13,28 @@ tags:
   - ai-agents
   - ai-harness
 status: active
-quality_percentile: 94
+quality_percentile: 93
 selection_reason: quality_percentile
 first_seen: 2026-11-23
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: eclipse-theia/theia
   official_vendor: false
   license: EPL-2.0
 signals:
-  stars: 21801
-  last_commit: 2026-11-30T10:13:46Z
-  stars_delta_7d: 18
-  stars_growth_pct: 0.1
-  trending_score: 18.01
-  rank_current: 105
-  rank_delta: null
+  stars: 21808
+  last_commit: 2026-12-07T00:33:30Z
+  stars_delta_7d: 7
+  stars_growth_pct: 0
+  trending_score: 7
+  rank_current: 116
+  rank_delta: -11
   velocity_source: snapshot_delta
   sparkline_4w:
     - 21783
     - 21801
+    - 21808
 language: en
 needs_keys: false
 prerequisites:
@@ -42,7 +43,7 @@ readme_source:
   repo: eclipse-theia/theia
   path: README.md
   branch: master
-  fetched_at: 2026-11-30T11:20:35.803Z
+  fetched_at: 2026-12-07T11:13:32.833Z
   truncated: false
 type: agent_tool
 tool:

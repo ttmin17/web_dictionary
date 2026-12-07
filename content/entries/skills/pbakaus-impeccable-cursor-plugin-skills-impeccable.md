@@ -16,10 +16,10 @@ tags:
   - design
   - slop
 status: active
-quality_percentile: 57
+quality_percentile: 59
 selection_reason: quality_percentile
 first_seen: 2026-11-02
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: pbakaus/impeccable
@@ -27,19 +27,19 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 119240
-  last_commit: 2026-11-29T01:13:39Z
-  stars_delta_7d: 3953
+  stars: 123253
+  last_commit: 2026-12-07T10:03:11Z
+  stars_delta_7d: 4013
   stars_growth_pct: 3.4
-  trending_score: 4088.54
+  trending_score: 4148.06
   rank_current: 7
-  rank_delta: -1
+  rank_delta: 0
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 106468
     - 110998
     - 115287
     - 119240
+    - 123253
 language: en
 needs_keys: false
 prerequisites: []
@@ -47,7 +47,7 @@ readme_source:
   repo: pbakaus/impeccable
   path: cursor-plugin/skills/impeccable/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:31.105Z
+  fetched_at: 2026-12-07T11:14:10.802Z
   truncated: false
 type: agent_skill
 skill:

@@ -14,10 +14,10 @@ tags:
   - ai-second-brain
   - claude-code
 status: active
-quality_percentile: 58
+quality_percentile: 66
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-09T09:28:46.976Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: AgriciDaniel/claude-obsidian
@@ -25,17 +25,14 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 16274
-  last_commit: 2026-10-25T22:24:31Z
-  stars_delta_7d: 89
-  stars_growth_pct: 0.5
-  trending_score: 89.49
-  velocity_source: snapshot_delta
+  stars: 17012
+  last_commit: 2026-12-06T22:22:13Z
+  stars_delta_7d: 485
+  stars_growth_pct: 0
+  trending_score: 0
+  velocity_source: age_velocity
   sparkline_4w:
-    - 15634
-    - 15827
-    - 16185
-    - 16274
+    - 17012
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +40,7 @@ readme_source:
   repo: AgriciDaniel/claude-obsidian
   path: skills/save/SKILL.md
   branch: main
-  fetched_at: 2026-11-09T09:27:40.506Z
+  fetched_at: 2026-12-07T11:14:03.957Z
   truncated: false
 type: agent_skill
 skill:
@@ -170,8 +167,8 @@ the same bundle must be linked from an active catalog write that is also
 declared in `workflow.catalogs`: list `wiki/index.md` beside the new MOC, or
 link it from an existing declared MOC. An undeclared index write does not
 count. Log and hot-cache writes remain required; keep the hot cache at most
-500 words and 32 KiB. See the
-[workflow acceptance guide](https://github.com/AgriciDaniel/claude-obsidian/blob/main/skills/save/../../docs/workflow-acceptance.md).
+500 words and 8 KiB. See `$PRODUCT_ROOT/docs/workflow-acceptance.md` for the
+workflow acceptance guide.
 
 Show the note title, destination, create/replace modes, and changed paths after
 inspection. Apply only the reviewed scope. Report the resulting operation ID and

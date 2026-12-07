@@ -13,29 +13,29 @@ tags:
   - agentic-workflow
   - ai-chat
 status: active
-quality_percentile: 49
+quality_percentile: 47
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: mario-andreschak/FLUJO
   official_vendor: false
   license: MIT
 signals:
-  stars: 676
-  last_commit: 2026-11-29T20:48:41Z
-  stars_delta_7d: 2
-  stars_growth_pct: 0.3
-  trending_score: 2.01
-  rank_current: 103
-  rank_delta: 12
+  stars: 677
+  last_commit: 2026-12-06T18:25:40Z
+  stars_delta_7d: 1
+  stars_growth_pct: 0.1
+  trending_score: 1
+  rank_current: 111
+  rank_delta: -8
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 673
     - 675
     - 674
     - 676
+    - 677
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: mario-andreschak/FLUJO
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:22:18.104Z
+  fetched_at: 2026-12-07T11:14:47.494Z
   truncated: false
 type: mcp_server
 launch:
@@ -70,7 +70,7 @@ launch:
 [**Install FLUJO ↓**](#-quick-install-recommended) · [**Explore features ↓**](#-key-features) · [**Watch the walkthrough →**](https://flujo.com.co/film/) · [**Website →**](https://flujo.com.co/) · [**Online demo →**](https://try.flujo.com.co/)
 
 [![MIT License](https://img.shields.io/badge/License-MIT-blue.svg)](https://raw.githubusercontent.com/mario-andreschak/FLUJO/main/LICENSE)
-[![Version](https://img.shields.io/badge/version-3.48.11-green.svg)](https://raw.githubusercontent.com/mario-andreschak/FLUJO/main/package.json)
+[![Version](https://img.shields.io/badge/version-3.48.13-green.svg)](https://raw.githubusercontent.com/mario-andreschak/FLUJO/main/package.json)
 
 </div>
 
@@ -124,7 +124,7 @@ Open [localhost:4200](http://localhost:4200) and keep the FLUJO server running. 
 
 - **Choose your provider:** OpenAI, Azure OpenAI, Anthropic, Google Gemini, X.ai, OpenRouter, supported subscription connections, or local models through Ollama.
 - **Guided or expert setup:** use a gentle walkthrough, a faster guided path or the complete configuration form. Test the saved connection before using it.
-- **Subscription and CLI options:** Claude Subscription uses the Claude Agent SDK; Codex and the bundled Antigravity CLI have their own login and host requirements. Provider access and allowance still apply.
+- **Subscription and CLI options:** Claude Subscription uses the Claude Agent SDK; Codex and Google's official Antigravity CLI have their own login and host requirements. Provider access and allowance still apply. An Antigravity Google sign-in serves only your own flows and chats, as [Google's terms](https://github.com/mario-andreschak/FLUJO/blob/main/docs/features/models/antigravity-runtime.md#staying-within-googles-terms) require; other apps and other people need a Gemini API key.
 - **Reuse and organize:** keep connections in folders, mark favorites and select different models for different AI steps.
 - **Fallback policies:** try ordered backup connections for selected limits or outages, before output or tool activity begins.
 
@@ -288,6 +288,8 @@ Reuse FLUJO from Cline, Roo Code, Cursor, an OpenAI SDK client or another compat
 | `http://localhost:4200/mcp-flows` | Access flows through FLUJO's MCP transport |
 | `http://localhost:4200/mcp-proxy/<server-name>` | Reuse an explicitly exposed MCP server's tools and resources; the proxy is currently localhost-only |
 
+A flow that uses an Antigravity model without an API key does not answer other apps through `/v1`: Google's terms do not allow its sign-in as the model of another app's agent. Give that model a Gemini API key, or call the flow as a tool through `/mcp-flows`. See [Staying within Google's terms](https://github.com/mario-andreschak/FLUJO/blob/main/docs/features/models/antigravity-runtime.md#staying-within-googles-terms).
+
 The default local profile accepts a compatibility API-key value; that value is not authentication. An explicitly enabled owner policy requires an issued, scoped bearer. These interfaces have exposure and workspace-access rules; see the [API reference](https://github.com/mario-andreschak/FLUJO/blob/main/docs/api-reference/README.md).
 
 FLUJO connects **to Ollama** as a model provider. It does not expose an Ollama-compatible server endpoint.
@@ -390,7 +392,7 @@ Contributions, bug reports and ideas are welcome. [Read the contributor guide](h
 - [Original product film and studio](https://flujo.com.co/short/) · [Guided walkthrough](https://flujo.com.co/film/)
 - [Developer notes, response formatting and debugging options](https://github.com/mario-andreschak/FLUJO/blob/main/docs/start-here/developers.md#response-and-debugging-options)
 
-FLUJO is [MIT licensed](https://github.com/mario-andreschak/FLUJO/blob/main/LICENSE), powered by [PocketFlow](https://the-pocket-world.github.io/Pocket-Flow-Framework/), and built with Cline, Claude Code and a lot of love.
+FLUJO is [MIT licensed](https://github.com/mario-andreschak/FLUJO/blob/main/LICENSE), powered by [PocketFlow](https://the-pocket.github.io/PocketFlow/), and built with Cline, Claude Code and a lot of love.
 
 ### Bonus: “A sad song about MCP”
 

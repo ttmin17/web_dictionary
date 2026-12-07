@@ -15,10 +15,10 @@ tags:
   - agent-skills
   - agentic-ai
 status: active
-quality_percentile: 97
+quality_percentile: 96
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: paperclipai/paperclip
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 118333
-  last_commit: 2026-11-30T10:17:01Z
-  stars_delta_7d: 2211
-  stars_growth_pct: 1.9
-  trending_score: 2253.1
+  stars: 120111
+  last_commit: 2026-12-07T10:36:39Z
+  stars_delta_7d: 1778
+  stars_growth_pct: 1.5
+  trending_score: 1804.72
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 112446
     - 114216
     - 116122
     - 118333
+    - 120111
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: paperclipai/paperclip
   path: packages/skills-catalog/catalog/bundled/paperclip-operations/task-planning/SKILL.md
   branch: master
-  fetched_at: 2026-11-30T11:21:00.617Z
+  fetched_at: 2026-12-07T11:13:50.054Z
   truncated: false
 type: agent_skill
 skill:

@@ -13,10 +13,10 @@ tags:
   - ai-novel-writing
   - ai-writing
 status: active
-quality_percentile: 79
+quality_percentile: 76
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: zenstory-ai/oh-story-claudecode
@@ -24,17 +24,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 9021
-  last_commit: 2026-11-29T03:25:37Z
-  stars_delta_7d: 176
-  stars_growth_pct: 2
-  trending_score: 179.5
+  stars: 9217
+  last_commit: 2026-12-06T05:53:29Z
+  stars_delta_7d: 196
+  stars_growth_pct: 2.2
+  trending_score: 200.26
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 8448
     - 8649
     - 8845
     - 9021
+    - 9217
 language: zh
 needs_keys: false
 prerequisites: []
@@ -42,7 +42,7 @@ readme_source:
   repo: zenstory-ai/oh-story-claudecode
   path: skills/story-setup/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:41.541Z
+  fetched_at: 2026-12-07T11:14:19.287Z
   truncated: false
 type: agent_skill
 skill:
@@ -88,7 +88,7 @@ skill:
 
 ## Phase 1：判断宿主与项目
 
-**先自检参考目录**：以正在执行的本 `SKILL.md` 所在目录为准，列出与它同级的 `references/` 下的子目录，核对下面 9 个名字是否都在**且都非空**——`agent-references`、`templates`、`opencode`、`codex`、`antigravity`、`zcode`、`openclaw`、`reasonix`、`generic`；同级 `references/deploy-*.md`（8 份宿主部署文件）、`scripts/merge-hooks.js`、`scripts/generate-antigravity-agents.mjs`、`scripts/deploy-antigravity-skills.js`、`scripts/merge-project-instructions.js` 与 `scripts/copy-path-safety.js` 也必须存在（宿主部署步骤、Claude/Codex/Antigravity hooks 合并、Antigravity Skills 物化与 agent 生成、项目指令合并、递归复制安全检查依赖它们）。有缺即 skill 包没装全，**立即停止，不写任何部署文件**，报告里区分「缺目录」「目录为空」和「缺脚本或部署文件」，并给修复指令：「story-setup 参考资料包不完整，缺 {路径}。按你的安装方式重装 oh-story-claudecode（命令行装的重跑 `npx skills add zenstory-ai/oh-story-claudecode -y -g`，marketplace / Plugin Management 装的在面板里重装），再执行 /story-setup。」
+**先自检参考目录**：以正在执行的本 `SKILL.md` 所在目录为准，列出与它同级的 `references/` 下的子目录，核对下面 9 个名字是否都在**且都非空**——`agent-references`、`templates`、`opencode`、`codex`、`antigravity`、`zcode`、`openclaw`、`reasonix`、`generic`；同级 `references/deploy-*.md`（8 份宿主部署文件）、`scripts/agent-gen-utils.mjs`、`scripts/merge-hooks.js`、`scripts/generate-codex-agents.mjs`、`scripts/generate-opencode-assets.mjs`、`scripts/generate-antigravity-agents.mjs`、`scripts/deploy-antigravity-skills.js`、`scripts/merge-project-instructions.js` 与 `scripts/copy-path-safety.js` 也必须存在（宿主部署、多端 hooks/指令合并、Codex/OpenCode/Antigravity 部署期生成、Skills 物化与复制安全检查依赖它们）。有缺即 skill 包没装全，**立即停止，不写任何部署文件**，报告里区分「缺目录」「目录为空」和「缺脚本或部署文件」，并给修复指令：「story-setup 参考资料包不完整，缺 {路径}。按你的安装方式重装 oh-story-claudecode（命令行装的重跑 `npx skills add zenstory-ai/oh-story-claudecode -y -g`，marketplace / Plugin Management 装的在面板里重装），再执行 /story-setup。」
 
 > 判据是「有没有 `SKILL.md`」：只看正在执行的 `SKILL.md` 同级的 `references/`。项目内 `.claude/skills/story-setup/`、`.codex/skills/story-setup/` 和 OpenCode 的 `skills/story-setup/` 只有 `references/agent-references/`、不含 `SKILL.md`，不会是执行目录，也不要拿它们核对。Antigravity / ZCode / OpenClaw / Reasonix / generic 的项目副本是整份 skill 拷贝、自带 `SKILL.md`，9 个子目录本就齐全，照常核对即可。
 

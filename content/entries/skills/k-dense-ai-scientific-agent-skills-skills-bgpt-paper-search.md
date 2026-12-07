@@ -15,10 +15,10 @@ tags:
   - bioinformatics
   - chemoinformatics
 status: active
-quality_percentile: 68
+quality_percentile: 65
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: K-Dense-AI/scientific-agent-skills
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 59008
-  last_commit: 2026-11-30T09:18:39Z
-  stars_delta_7d: 840
+  stars: 59809
+  last_commit: 2026-12-07T09:22:48Z
+  stars_delta_7d: 801
   stars_growth_pct: 1.4
-  trending_score: 852.13
+  trending_score: 811.87
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 56545
     - 57384
     - 58168
     - 59008
+    - 59809
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: K-Dense-AI/scientific-agent-skills
   path: skills/bgpt-paper-search/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:35.316Z
+  fetched_at: 2026-12-07T11:14:17.349Z
   truncated: false
 type: agent_skill
 skill:

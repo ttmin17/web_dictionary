@@ -10,10 +10,10 @@ categories:
 tags:
   - xiaohongshu-mcp
 status: active
-quality_percentile: 89
+quality_percentile: 88
 selection_reason: quality_percentile
 first_seen: 2025-08-03T09:08:45
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: xpzouying/xiaohongshu-mcp
@@ -21,19 +21,19 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 17395
-  last_commit: 2026-11-30T04:39:11Z
-  stars_delta_7d: 103
-  stars_growth_pct: 0.6
-  trending_score: 103.61
-  rank_current: 83
-  rank_delta: -11
+  stars: 17511
+  last_commit: 2026-12-07T04:38:38Z
+  stars_delta_7d: 116
+  stars_growth_pct: 0.7
+  trending_score: 116.77
+  rank_current: 81
+  rank_delta: 2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 17036
     - 17148
     - 17292
     - 17395
+    - 17511
 language: zh
 needs_keys: false
 prerequisites: []
@@ -41,7 +41,7 @@ readme_source:
   repo: xpzouying/xiaohongshu-mcp
   path: skills/post-to-xhs/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:20:18.244Z
+  fetched_at: 2026-12-07T11:13:19.392Z
   truncated: false
 type: agent_skill
 skill:

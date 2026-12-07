@@ -14,29 +14,29 @@ tags:
   - agent-runtime
   - ai-agents
 status: active
-quality_percentile: 40
+quality_percentile: 42
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: ucsandman/DashClaw
   official_vendor: false
   license: MIT
 signals:
-  stars: 318
-  last_commit: 2026-11-28T01:53:10Z
-  stars_delta_7d: 0
-  stars_growth_pct: 0
-  trending_score: 0
-  rank_current: 119
-  rank_delta: -2
+  stars: 319
+  last_commit: 2026-12-07T01:24:25Z
+  stars_delta_7d: 1
+  stars_growth_pct: 0.3
+  trending_score: 1
+  rank_current: 114
+  rank_delta: 5
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 316
     - 318
     - 318
     - 318
+    - 319
 language: en
 needs_keys: true
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: ucsandman/DashClaw
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:22:27.552Z
+  fetched_at: 2026-12-07T11:14:54.084Z
   truncated: false
 type: mcp_server
 launch:

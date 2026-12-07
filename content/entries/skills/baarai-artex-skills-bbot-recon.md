@@ -19,7 +19,7 @@ status: active
 quality_percentile: 100
 selection_reason: quality_percentile
 first_seen: 2026-11-23
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: BaaRai/ARTEX
@@ -27,15 +27,16 @@ source:
   official_vendor: false
   license: AGPL-3.0
 signals:
-  stars: 26311
-  last_commit: 2026-11-30T02:56:55Z
-  stars_delta_7d: 9477
-  stars_growth_pct: 56.3
-  trending_score: 14812.25
+  stars: 33767
+  last_commit: 2026-12-07T10:59:14Z
+  stars_delta_7d: 7456
+  stars_growth_pct: 28.3
+  trending_score: 9568.88
   velocity_source: snapshot_delta
   sparkline_4w:
     - 16834
     - 26311
+    - 33767
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +44,7 @@ readme_source:
   repo: BaaRai/ARTEX
   path: skills/bbot-recon/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:56.781Z
+  fetched_at: 2026-12-07T11:14:32.269Z
   truncated: false
 type: agent_skill
 skill:
@@ -57,7 +58,7 @@ skill:
     active modules only when the program allows them."
   folder_path: skills/bbot-recon
   extra_files: []
-  pack_total_skills: 12
+  pack_total_skills: 13
   is_pack_primary: false
   clients:
     - claude-code
@@ -72,7 +73,8 @@ bbot (blacklanternsecurity/bbot, AGPL-3.0 like ARTEX, pinned v3.0.2 at
 the image) chains every discovery into an event graph and emits structured
 JSON. Use it for breadth. Keep the single-purpose tools (subfinder, httpx,
 katana, ffuf, nuclei) when you need exact control over individual requests or
-a single host.
+a single host. ffuf wordlists are bundled at `/opt/wordlists/` in the image
+(`./wordlists/` locally): `common.txt`, `api.txt`, `subdomains.txt`, `params.txt`.
 
 ## Hard gates (read before running anything)
 

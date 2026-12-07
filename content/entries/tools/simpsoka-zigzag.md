@@ -13,24 +13,27 @@ tags:
   - embroidery-digitizing
   - embroidery-software
 status: active
-quality_percentile: 48
+quality_percentile: 50
 selection_reason: quality_percentile
 first_seen: 2026-11-30
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: simpsoka/zigzag
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 1278
-  last_commit: 2026-11-30T07:34:32Z
-  stars_delta_7d: 284
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 1388
+  last_commit: 2026-12-07T07:16:55Z
+  stars_delta_7d: 110
+  stars_growth_pct: 8.6
+  trending_score: 119.47
+  rank_current: 44
+  rank_delta: null
+  velocity_source: snapshot_delta
   sparkline_4w:
     - 1278
+    - 1388
 language: en
 needs_keys: false
 prerequisites:
@@ -39,7 +42,7 @@ readme_source:
   repo: simpsoka/zigzag
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:51.224Z
+  fetched_at: 2026-12-07T11:13:43.229Z
   truncated: true
 type: agent_tool
 tool:
@@ -233,7 +236,7 @@ Planner features:
 - **Cap order:** center-out, bottom-up, grouped by color, still respecting layering.
 - **Routing:** travel stitches stay out of sight: straight across where a straight line stays inside the fill, otherwise round the inside of its outline (Ink/Stitch's underpath), otherwise any way through the fill (round its holes, through its necks), under a satin that's about to be sewn, or under whatever is sewn later on top. An object's last piece is sewn toward the end the next object can be reached from. So satin lettering sewn stroke by stroke needs cuts only between letters when each stroke is followed by one that covers the way to it (a T's stem before its bar; an E's bars before its stem). A fill in separate parts is sewn part by part, each part's underlay and top together. So a fill with cut-outs, or a dither in scattered blocks under another color, is sewn with few or no cuts. Trims only where none of that works (up to 50 mm of travel).
 - **Sewing control per object:** a start and an end point (where the thread comes in and leaves, so the next object is close), trim after, stop after (to lay foam or trim appliqué). What's left to cut is the document's Connect bar (Object › Simplify Design…): drag it to sew across gaps up to N mm (between objects, or the parts of one) with running stitches instead of cuts. Those stitches show, so the window counts the cuts saved as you drag and the canvas lights up what would be sewn.
-- **Fabric presets:** standard, thin cotton cap, structured cap, knit.
+- **Fabric presets:** standard, light woven, thin cotton cap, structured cap, knit, performance knit, towel and high pile, leather and vinyl.
 - **Checks:** narrow fills, wide/narrow satins, small lettering, tiny gaps, fully covered objects, hoop fit.
 - **Group colors:** reorder to cut thread changes without breaking layering.
 
@@ -280,9 +283,11 @@ zigzag-studio [design.svg|logo.png ...] [--new-window] [--mcp-port 7878 | --no-m
 ```
 
 Laid out like Illustrator, styled like a Mac app:
-- **Tools** down the left edge: Select (V), Direct Selection (A), Hand (H), Pen (P): click for corners, drag for curves (Option breaks the handles, Shift keeps 45°, Space moves the point being placed); while drawing, Option lends it the Anchor Point tool (drag a segment to bend it, a handle to move it alone, click a smooth point for a corner) and ⌘ lends Direct Selection (drag a point or handle, then keep drawing), and on a selected path Option-drag bends a segment too. Illustrator's Pen group is behind it: Add Anchor Point (+) clicks a point onto an outline without changing its shape, Delete Anchor Point (-) clicks one out (Option swaps the two while held), and Anchor Point (Shift+C) converts points between smooth and corner and drags one handle alone. Press and hold the Pen (or right-click it) for the group's flyout, Option-click it to step through the group, or tear the group off into a toolbar of its own with the strip at the flyout's edge; the Shape tools work the same way. Brush (B), with VectorCraft's path clean-up tools in its group: Smooth (drag along a path to take the wobble out: fewer points, smoother curves; Smoothness in the bar above), Path Eraser (drag across a path to cut that part away) and Join (scrub between two open ends to join them, or an open path's two ends to close it). Shapes (M rectangle, L ellipse, \\ line; hold or right-click for polygon and star), Rotate (Shift+R; R alone is the Run stitch), Fill Angle (G), Measure (I), Text (T). Below them, the selection's thread swatch: click it for the thread color picker.
+- **Tools** down the left edge: Select (V), Direct Selection (A), Hand (H), Pen (P): click for corners, drag for curves (Option breaks the handles, Shift keeps 45°, Space moves the point being placed); while drawing, Option lends it the Anchor Point tool (drag a segment to bend it, a handle to move it alone, click a smooth point for a corner) and ⌘ lends Direct Selection (drag a point or handle, then keep drawing), and on a selected path Option-drag bends a segment too. Illustrator's Pen group is behind it: Add Anchor Point (+) clicks a point onto an outline without changing its shape, Delete Anchor Point (-) clicks one out (Option swaps the two while held), and Anchor Point (Shift+C) converts points between smooth and corner and drags one handle alone. Satin Column (Shift+P) is in the group too: it draws a satin as a ladder (see Satin columns and their rungs, below). Press and hold the Pen (or right-click it) for the group's flyout, Option-click it to step through the group, or tear the group off into a toolbar of its own with the strip at the flyout's edge; the Shape tools work the same way. Brush (B), with VectorCraft's path clean-up tools in its group: Smooth (drag along a path to take the wobble out: fewer points, smoother curves; Smoothness in the bar above), Path Eraser (drag across a path to cut that part away) and Join (scrub between two open ends to join them, or an open path's two ends to close it). Shapes (M rectangle, L ellipse, \\ line; hold or right-click for polygon and star), Rotate (Shift+R; R alone is the Run stitch), Fill Angle (G), Measure (I), Text (T). Below them, the selection's thread swatch: click it for the thread color picker.
 - **Curves, the Illustrator way:** the Pen clicks corners and click-drags curves (Option while dragging breaks the handle for a sharp turn; Shift keeps points and handles at 45°; hold Space to move the point you're placing). Click the last point to make it a corner, or drag from it to start the next curve in a new direction. Click the first point to close a shape; Enter, Esc, ⌘-click or another tool ends a line and keeps it. With a path selected, the Pen continues it from an open end, adds a point on its outline, deletes a point you click, and Option-click turns a point corner ↔ smooth (Option-drag pulls out new handles). While drawing, click another open path's end to join the two into one. The cursor shows what a click will do. Direct Selection drags points and handles of any shape from your SVG (circles and rects become paths); dragging a curve bends it under the pointer (Option-drag bends a straight one; a plain drag moves it); Delete removes points, arrows nudge them. Shift-click another object to select it too (again to let go of it), and a drag on any of them moves them all together.
 - **Smart guides while drawing** (View › Smart Guides, ⌘U): Pen points, shape corners and dragged points land on other objects' anchors and centers, where two outlines cross, on an outline, on 45° rays from the last point (level and upright handles too), or in line with any of those, with a magenta label saying which ("anchor", "intersect", "path", "align"…). With Shift, a point keeps its 45° angle and slides into line with the nearest target.
+- **Direction lines and connections, told apart and out of the way:** a selected fill's direction line is yellow with an arrowhead, the connection the thread arrives by is green. With Direct Selection both step aside while points of the outline are picked. View › Editable Stitch Direction and View › Editable Connections turn off taking hold of them with the pointer (they're still drawn), for working on the shapes under them. In the Shapes view neither is drawn.
+- **Satin columns and their rungs:** the Satin Column tool (Shift+P, in the Pen's group) draws a satin as a ladder: click one edge of the column, then the other, and go on down it pair by pair. Each pair is a rung, the line one stitch lies along, and the stitches between turn from one rung to the next. On Windows and Linux the clicks are Wilcom's and Hatch's (click for a corner point, right-click or Alt-click for a curve point); on a Mac they're Embrilliance's (click for a curve point, Option-click or Control-click for a corner, and a right-click ends the column). Drag a point to move it, double-click it to turn it between corner and curve, Backspace takes back the last one, Enter ends the column. For a satin shape you already have (a letter, a bar, a ring), Object › Break into Columns makes it the two-rail columns it's sewn as, each an object of its own in one group. Either way, Direct Selection (A) then moves a rung's ends or a rail's points. The Fill Angle tool and `a=` are for fills and do nothing to a satin: its stitches lie along its rungs, or lean from square across with Lean in the Stitch panel (`lean=`).
 - **Round corners:** in Direct Selection a small circle sits inside each sharp corner; drag it in to round the corners (the selected points', or all of them), each only as far as its sides allow. Object › Path › Round Corners… does the same with a radius and Round, Inverted or Chamfer, previewed live.
 - **Brush** (B), after Illustrator's Paintbrush: paint a line freehand and it comes out smooth, sewn as a satin column at the width you set (or as a running stitch). Smoothness takes out the hand's wobble; sharp turns stay sharp; end where you began to close the line. The cursor is a circle as wide as the satin.
 - **Curvature** (Shift+`, in the Pen's group), after VectorCraft's and Illustrator's: click points and the curve runs smoothly through them, with no handles to pull. Option-click (or double-click a point) for a corner; drag a point and the whole curve follows; click the first point to close a shape, or Enter to end a line.
@@ -293,8 +298,9 @@ Laid out like Illustrator, styled like a Mac app:
 - **Shapes, the Illustrator way:** Rectangle (M), Ellipse (L), Polygon, Star and Line (\\). Drag from a corner; Option draws from the center, Shift makes a square or circle, keeps a polygon or star upright and a line at 45°. While dragging a polygon or star, ↑/↓ add or remove sides or points. Click without dragging to type an exact size. The bar at the top of the canvas switches shapes and sets corner radius, sides, points and the star's inner radius. Closed shapes come in as fills, lines as runs, in the current thread.
 - **Path tools:** Object › Pathfinder (Unite, Minus Front, Intersect, Exclude; also buttons in the Transform panel when two or more objects are selected) and Object › Path (Offset Path…, Add Outline, Outline Stroke, Simplify…, Round Corners…, Clean Up…). Simplify… is VectorCraft's slider, from fewest points to closest to the original, previewed live, with Auto-Simplify picking the level for the selection's size. Clean Up… removes stray points, objects too small to sew (under 1 mm by default) and extra points (points on top of each other, points in the middle of straight lines), showing how many of each it found first. Results come back as smooth curves with their real corners (least-squares curve fitting), not as many-sided polygons.
 - **Logos from images (Image Trace):** open, drop or place a PNG, JPEG, WebP, GIF, BMP or TIFF and the Trace Image window traces it into flat-color shapes, previewed on your hat's color. Choose how many colors (or Auto), the width, detail and the smallest speck to keep; remove the white background; snap every color to your Brother, Janome or own palette's threads; and sew thin lines as single lines. Flat logos trace exactly (edges placed to a fraction of a pixel, corners restored, circles and straight lines exact); photos are posterized. The command line traces too: `zigzag convert logo.png -o logo.pes`.
+- **Reference images:** File › Import Reference Image… puts a picture under the stitches to trace over, in the middle of the hoop and locked. It isn't sewn. Its row in Layers has its opacity (35% to start with: click it) and, with a right-click or a Compact row's ⋮, a menu to set that, hide it or unlock it, whether it's locked or not. Unlocked, it moves and scales like anything else. It's saved in your SVG file, and left out of shares and cloud uploads.
 - **Contextual task bar:** under the selection, the next things you'd do: its stitch type, its thread, Edit Points, Round Corners, Simplify, Unite (two or more), Duplicate. Drag the grip at its left end to move it off the art: it keeps that distance as it follows the selection, or stays put with Pin Bar Position in its ••• menu (Reset Bar Position puts it back). View › Contextual Task Bar (or its ••• menu) hides it.
-- **Ask an agent:** the Agent panel floats over the canvas's lower left (the sparkle at the bottom of the tool strip opens and closes it, and ⌘K or Window › Ask Agent… opens it with the prompt ready). It runs Claude Code, Codex or Antigravity in the background, connected to this studio's MCP server, so you watch it build the design. It can only use the design tools (no shell, no file edits). The transcript shows what it said and each step; on the canvas, the objects it's working on get a moving outline, a shimmer and a label saying what it's doing (Drawing, Placing, Restyling…), for any agent connected over MCP, not just the panel's. Before it finishes it reviews the design as an embroiderer would (underlay, row spacing, fill directions, outlines with nothing inside, a patch's border, lettering size, cost to sew) and fixes what it can; a trade-off that's yours to make comes back as a card of choices you answer with a click. Pin notes on the canvas (the speech-bubble button, or N) to say where you mean; attach images; ask for a few versions and pick one side by side. What you type while it works waits in a queue (send one now from its row, or take it back); Return sends, Shift-Return makes a new line, and `/` lists commands such as `/model`. Each design's chats are kept on this computer (the clock in its header). The panel is named for the agent (switch in its header); + starts a new chat, Stop ends a run, and its ≡ menu's Auto-Hide (on unless you turn it off) puts it away when you click the canvas or pick a tool, the sparkle bringing it back with a dot for a reply. Uses the `claude`, `codex` or `agy` command; if it isn't installed or signed in, the panel's Setup page (also in the agent menu in its header) installs it with its maker's installer and signs in through your browser, with no terminal. Like any panel it can dock or join another as a tab.
+- **Ask an agent:** the Agent panel floats over the canvas's lower left (the sparkle at the bottom of the tool strip opens and closes it, and ⌘K or Window › Ask Agent… opens it with the prompt ready). It runs Claude Code, Codex or Antigravity in the background, connected to this studio's MCP server, so you watch it build the design. It can only use the design tools (no shell, no file edits). The transcript shows what it said and each step; on the canvas, the objects it's working on get a moving outline, a shimmer and a label saying what it's doing (Drawing, Placing, Restyling…), for any agent connected over MCP, not just the panel's. Before it finishes it reviews the design as an embroiderer would (underlay, row spacing, fill directions, outlines with nothing inside, a patch's border, lettering size, cost to sew) and fixes what it can; a problem it can't fix it's told to leave, and say so, rather than go round and round on it; a trade-off that's yours to make comes back as a card of choices you answer with a click. A turn wraps up after 10 minutes (Keep Going gives it 10 more) and is stopped 5 minutes after that, its changes kept. Pin notes on the canvas (the speech-bubble button, or N) to say where you mean; attach images; ask for a few versions and pick one side by side. What you type while it works waits in a queue (send one now from its row, or take it back); Return sends, Shift-Return makes a new line, and `/` lists commands such as `/model`. Each design's chats are kept on this computer (the clock in its header). The panel is named for the agent (switch in its header); + starts a new chat, Stop ends a run, and its ≡ menu's Auto-Hide (on unless you turn it off) puts it away when you click the canvas or pick a tool, the sparkle bringing it back with a dot for a reply. Uses the `claude`, `codex` or `agy` command; if it isn't installed or signed in, the panel's Setup page (also in the agent menu in its header) installs it with its maker's installer and signs in through your browser, with no terminal. Like any panel it can dock or join another as a tab.
 - **Thread colors and palettes:** the picker shows the nearest Brother/Janome thread, a palette to click (Brother, Janome or your own), and a small custom color field. Make palettes from scratch, from the design, or from a thread kit you own (the palette's ≡ menu › New Palette from Thread Kit: Brother's 12, 40 and 22 color sets, or 40 + 22 for all 61; then Match All keeps a design to the threads in your box), add the selection's thread with +, right-click to remove; they're remembered between launches.
 - **Threads panel:** each of the design's threads once, with how many objects use it. Click a row to select everything in that thread; click a swatch to change that thread everywhere. The panel's ≡ menu has Group Colors, Match All to the chosen palette, and Show Palette puts a palette to click under the list (off by default, since the thread picker has the same palettes).
 - **Sequence panel** (a tab beside Layers): the design as it's sewn, as Tajima's Sequence View and Wilcom's Color-Object List show it. A numbered bar for each color block, with its thread and stitches ("stop" where the machine stops and the same thread goes on), and the objects it sews under it. Drag an object, or a bar with everything it sews, to another place in the sewing order; an order you set within one thread stays (otherwise objects of one thread that don't overlap are sewn the shortest way round), and Reset Sequence Order in the panel's ≡ menu hands it back. That menu also has Back 1 Color, Forward 1 Color, Sequence by Selection (sew the selected layers in the order you selected them), Group Colors, and Collapse All for the color blocks alone. Click a bar's swatch to change that block's thread. The color blocks and trims are counted under the list.
@@ -319,206 +325,30 @@ Laid out like Illustrator, styled like a Mac app:
 - **Pick a stitch type per object:** big buttons, the task bar, right-click, or F/S/R/C/X (Blanket and Manual from the Stitch panel). The preview re-plans live.
 - **Layout, the Illustrator way:** drag to move (Shift: 45° steps; Option: drag a copy). Handles resize freely (Shift keeps proportions, Option resizes from the center, drag past the far side to flip); just outside a corner rotates (Shift: 45°). Smart guides snap edges and centers to other objects and the hoop (View › Smart Guides, ⌘U). ⌘D is Transform Again: Option-drag a copy, then ⌘D for more at the same spacing. Hold Space to pan with any tool (a tap plays the stitch-out). The Transform panel has Illustrator's reference point: X/Y show the chosen point and W/H resize around it. Also rotate, flip, center in hoop, fit to hoop (artwork bigger than the hoop is scaled down to fit when you open or place it; Undo restores full size), ⌘C/⌘V, arrows nudge 0.5 mm (Shift 5 mm). Edits are saved as SVG transforms.
 - **Groups work like Illustrator:** a click or drag takes the whole group; double-click goes into it (the rest dims and a breadcrumb shows where you are), double-click again to go deeper; Esc or double-click on empty canvas comes back out. ⌘-click picks one object without going in. Layers (Illustrator's "Layer 1", Inkscape layers, Figma frames) aren't groups. Copy, paste and duplicate keep groups.
+- **Edit Stitches:** Object › Edit Stitches, or a double-click on an object that isn't a group or text (with Direct Selection, on any object but text: on its fill or its outline, not on a point), goes into its stitches as a double-click goes into a group: the rest of the design dims, a breadcrumb shows where you are, and the object's needle points are there to edit with Direct Selection (drag, arrows, Backspace), Add and Delete Anchor Point and the Lasso. Esc, Done or a double-click off the object comes back out. The points shown are the stitching on top (a fill's rows, the stitches across a satin); the underlay beneath it and the thread carried under the object between its parts are kept as they are, out of sight, unless the bar's Underlay box is ticked, which shows them fainter and lets them be edited too. Going in changes nothing; the first edit keeps the object's stitches as they are, with your change, and from then on it's sewn exactly so. The object is still a fill or a satin with its shape and settings (Wilcom's and Hatch's model, not a one-way conversion to stitches): the edited stitches are saved with it (`data-zigzag-stitches` on its element, hundredths of a millimetre from the object's origin; a `u` or a `t` among the points says the ones after it are underlay or thread carried under the object, an `s` that they're the top stitching again), move, turn and scale with it, and aren't touched when anything else in the design changes. Changing its outline or a stitch setting makes its stitches again and the edits are gone (the status line says so; Undo brings them back), as does Object › Discard Stitch Edits; its thread, order, trims and stops don't. Layers shows a blue Edited mark in place of its stitch type's picture. An appliqué's stitches are edited too: the stitching on top is its satin cover, its placement line and tack-down come with the Underlay box, and the two machine stops between its steps are kept with the edited stitches (a run that begins with `stop` in the attribute is sewn after one). Not for text, tartan or objects sewn in several threads; Manual Stitches objects are edited through their points as before.
 - **Rotate** (Shift+R, or Object › Rotate Tool), as in VectorCraft and Illustrator: the selection turns about a reference point, drawn as a small target. It starts at the selection's center; click to put it anywhere (it snaps to the nearest anchor or center, labelled as you hover), then drag from anywhere to turn the selection about it, the stitches following and the angle beside the pointer. Shift turns in 45° steps; hold Option as you let go to leave the original and drop a turned copy. Option-click sets the point and opens the Rotate dialog for an exact angle, laid out as VectorCraft's: the angle, Copy (leave the original and turn a copy), Preview (see the turn on the canvas before OK), then Cancel and OK. A double-click on the canvas opens it too, and so do Return, a double-click on the tool's button and Object › Rotate…, about the point as it is. ⌘D repeats the turn about the same point, copy and all: set the point, Option-drag one copy, then ⌘D round the ring. The point belongs to the selection it was set for and goes back to the center when the selection changes. Text and shapes with live corners stay text and stay live.
-- **Type** (T), as in VectorCraft and Illustrator: click where the text should go and type straight onto the canvas (Enter for a new line, Esc or a click elsewhere when done); click text, or between its letters, to edit it with the caret where you clicked (or double-click it with the Selection tool, which picks text anywhere in its box and shows it as a box, not its letters' points; delete every letter and finish, and the text is removed) (←/→, ↑/↓, Home/End and ⌘←/→ move it; Backspace and Delete remove either side; Shift with any of those, a drag, a double-click for a word, a triple-click or ⌘A for the lot selects text, which typing replaces and ⌘C/⌘X/⌘V copy, cut and paste); click a selected path to put text on it. The Lettering panel is a compact Character panel (hat text isn't long copy): font (with search), bold/italic, letter height, tracking, pair kerning (pick the pair, or Option+←/→ while typing kerns the pair at the caret), horizontal and vertical scale, case (as typed, UPPER, lower, Title), alignment and leading for two-line text, baseline (straight, arc over, arc under, or on a path with offset and flip), and the stitch type. The Type menu has Type on a Path, Change Case, Align and Create Outlines (⇧⌘O). Text is a shape like any other: Direct Selection, Round Corners, Simplify, Pathfinder and Clean Up all work on it (it quietly becomes plain paths at the first point-level edit, one undo step), and it saves as real SVG text until then.
+- **Type** (T), as in VectorCraft and Illustrator: click where the text should go and type straight onto the canvas (Enter for a new line, Esc or a click elsewhere when done); click text, or between its letters, to edit it with the caret where you clicked (or double-click it with the Selection tool, which picks text anywhere in its box and shows it as a box, not its letters' points; delete every letter and finish, and the text is removed) (←/→, ↑/↓, Home/End and ⌘←/→ move it; Backspace and Delete remove either side; Shift with any of those, a drag, a double-click for a word, a triple-click or ⌘A for the lot selects text, which typing replaces and ⌘C/⌘X/⌘V copy, cut and paste); click an open line to put text along it (it lights up first, and is no longer sewn; hold Option for ordinary text there), or a closed shape's edge once it's selected. Deleting the last text on a path deletes the path too, unless it's been set to sew again, locked or hidden. The Lettering panel is a compact Character panel (hat text isn't long copy): font (with search), bold/italic, letter height, tracking, pair kerning (pick the pair, or Option+←/→ while typing kerns the pair at the caret), horizontal and vertical scale, case (as typed, UPPER, lower, Title), alignment and leading for two-line text, baseline (straight, arc over, arc under, or on a path with offset and flip), and the stitch type. The Type menu has Type on a Path, Change Case, Align and Create Outlines (⇧⌘O). Text is a shape like any other: Direct Selection, Round Corners, Simplify, Pathfinder and Clean Up all work on it (it quietly becomes plain paths at the first point-level edit, one undo step), and it saves as real SVG text until then.
 - **Pen** (P): draw filled shapes or lines with corners and curves, or place manual stitches one by one. Snaps to the grid when it's showing, else to smart guides.
 - **Shapes** (M, L, \\): rectangles (with rounded corners), ellipses, polygons, stars and lines.
 - **Measure**, **mm grid**, **needle points**, **First/Last**, **Group colors**.
 - **Open machine files** (PES, PEC, DST, EXP, JEF, VP3, and Coloreel CSE in its thread colors) to view, resize and re-export them, or **Place** them into a design that's already open: a placed file keeps the size it was digitized at and comes in as one group named after the file (the whole name, even words that are also stitch types, like "Red Cross Logo"); **images** open to trace.
-- **Settings per type:** fill angle (with a drag-to-set **angle tool**, `A`), spacing, length, pull, underlay. Satin options: column vs border, stitch (satin, S-stitch, zig-zag), threads across the column, width, underlay passes, short stitches. Contour and ripple: rings or spiral. Cross-stitch: cell size. Tartan: the stripes (color and width each, mirrored), angle, row spacing. Run options: single or triple.
+- **Settings per type:** fill angle (with the drag-to-set **Fill Angle** tool, `G`), spacing, length, pull, underlay. Satin options: column vs border, stitch (satin, S-stitch, zig-zag), threads across the column, width, underlay passes, short stitches. Contour and ripple: rings or spiral. Cross-stitch: cell size. Tartan: the stripes (color and width each, mirrored), angle, row spacing. Run options: single or triple.
 - **Lean** in the Stitch panel, for satins: how far the stitches lean from square across the column (a few degrees keeps them from sinking between a knit's rows; more shows a slant, like a leaf's veins).
 - **Zigzag: Even** in the Stitch panel, for satins: each step along the column is shared between the stitch over and the stitch back, so both slant the same and a narrow stem's edges are clean. Off, one stitch goes straight across and the next takes the whole step.
 - **Sewing row** in the Stitch panel: Start and End (click the outline; green and red markers you can drag), Trim and Stop after the object. Edit › Copy / Paste Stitch Settings carries one object's type and settings to others (each keeps its thread and start/end); Edit › Select Same Stitch Type; Object › Path › Reverse Direction sews a path from its other end.
 - **Test swatches** (Object › Test Swatches…): copies of the selection in a grid, one setting (spacing, length, pull compensation, satin width, fill angle) stepped from a value to another, each lettered with its value, to stitch out and compare on the real fabric.
+- **Shapes · Thread · Stitch Lines** in the status bar (also View › Shapes, and Stitch Lines, ⌘Y) is how the design is shown. Shapes is for designing: flat shapes in their thread colors that change at once, with the stitches updated when you pause. Check Thread before you sew.
 - **View › Density Map** tints where stitches pile up (yellow from 2.5 per mm², red at 4), and **View › Sewing Order** numbers the objects on the canvas.
 - **Machine** in the Document panel: choose the machine a design is for, by brand (the menu lists Brother, BERNINA, Janome, Husqvarna Viking, PFAFF, Singer, Melco, ZSK, commercial machines that read DST, and your own, each with its own menu of models) and its hoops lead the Hoop menu, Export offers the file it reads first, and new documents start set up for it. What the machine asks of the stitches (a shortest stitch, its own locks) shows under the row. The gear beside it, and Machine Settings… in the menu, open Settings. A machine is a name for ordinary settings, saved into the design, so a file opens the same anywhere.
-- **Settings** (ZigZag › Settings…, ⌘, ; at the foot of Edit on Windows and Linux): what's set once for this computer. **Machines:** ZigZag's and yours; + makes one from the document's hoop, Duplicate copies one (ZigZag's own can't be changed, but a copy can); each has its name, hoops (and the one new documents start in), the file it reads, a shortest stitch for machines that drop short ones, and its lock stitches (back and forth, a triangle or none, with their length and number). With a shortest stitch, nothing in the plan or the file is shorter: fill rows closer together than that are sewn every second row and then the rows between (the same needle points, longer turns), other short stitches are merged into their neighbours, and locks are never shorter than it. **General:** units, light or dark, and whether stitches are drawn on the GPU. **Agent:** which agent the Agent panel runs, whether chats are kept, and the server other agents connect to (on or off, and its port; from the next launch). **Account:** signing in to zigzag.diy (see Account above).
+- **Settings** (ZigZag › Settings…, ⌘, ; at the foot of Edit on Windows and Linux): what's set once for this computer. **Machines:** ZigZag's and yours; + makes one from the document's hoop, Duplicate copies one (ZigZag's own can't be changed, but a copy can); each has its name, hoops (and the one new documents start in), the file it reads, a shortest stitch for machines that drop short ones, and its lock stitches (back and forth, a triangle or none, with their length and number). With a shortest stitch, nothing in the plan or the file is shorter: fill rows closer together than that are sewn every second row and then the rows between (the same needle points, longer turns), other short stitches are merged into their neighbours, and locks are never shorter than it. **General:** units, light or dark, whether stitches are drawn on the GPU, and whether ZigZag has its AI features (off, the Agent panel and everything else for agents is hidden, agents stop, and none can connect, with `--mcp-port` or `--mcp-stdio` too). **Agent:** which agent the Agent panel runs, whether chats are kept, and the server other agents connect to (on or off, and its port; from the next launch). **Account:** signing in to zigzag.diy (see Account above).
 - **Advanced settings:** the Stitch and Document panels show every setting. Turn off Show advanced settings in Settings › General and they show the few most designs need, leaving the rest to the fabric; a setting that's been changed still shows, marked with a dot, and each panel says how many more there are.
 - **Narrow satin** in the Document panel: satins narrower than this (1 mm unless you say) get the too-narrow warning. Set it to what sews cleanly on your fabric.
 - **Fabric preset, hoop, Remove overlaps and Cap order** in the Document panel. The hoop menu has the standard sizes from 1×2.5 in (20 × 60 mm) to 9.5×14 in (240 × 360 mm), the Skitch's two and Janome's A and B; Custom takes any width and height, for magnetic and other frames. Preview on your hat's color.
 - **Issues list** (status bar): problems link to the object. Satins show their rails on the canvas. Besides sizes and satin widths it checks the stitches themselves, as a shop's pre-flight check does before a file goes on the machine: stitches shorter than the document's shortest (a machine drops them), stitches over 12.1 mm, pieces between cuts too short for a trimmer to catch, and (as notes) needle points piled in one spot and thread piled too thick.
 - **Sewing order:** Earlier/Later. **Stitch player** (Space). Undo/redo everything.
-- **Save** (Ctrl/⌘ S) writes settings into the SVG; **Export** PES/DST/EXP/JEF/VP3/PEC/PEN or a **worksheet** (HTML: picture, size, time, and every color stop with a picture of what it sews, its thread from the chosen chart, stitches, trims and time); **Print Worksheet** (⌘ P) opens it in the browser to print or save as a PDF, with speed and change/trim times set on the page and an optional client proof page; **Send to Skitch**.
+- **Save** (Ctrl/⌘ S) writes settings into the SVG; **Export** PES/DST/EXP/JEF/VP3/PEC/PEN or a **worksheet** (HTML: picture, size, time, and every color stop with a picture of what it sews, its thread from the chosen chart, stitches, trims and time); **Export All Formats…** writes every machine file at once (PES, DST, EXP with its INF, JEF, VP3, PEC), named after the design, into a folder or a `.zip` (keep `.zip` on the name in the save panel, or take it off for a folder), with a `README.txt` saying which machines read which file and the thread colors in order, the worksheet and a preview PNG: what a seller of embroidery files puts in every listing. It's written in the background (the status line says when it's done), and it's on the toolbar's Export list too; **Print Worksheet** (⌘ P) opens it in the browser to print or save as a PDF, with speed and change/trim times set on the page and an optional client proof page; **Send to Skitch**.
+- **Export Names…** (File menu) makes personalised copies for custom orders, such as an Etsy listing with a name on each: paste the names, one a line, or open a CSV (Etsy's sold-order-items export works: the personalisation is read from its own column or from Variations), choose the text they go in when the design has more than one, the format, a worksheet for each or not, and a folder. Each name is set in that text's font, height and settings, centered across where the text was (on its baseline), and written to its own file named after it with letters, numbers, `-` and `_` only (Brother machines don't list other names: Zoë → `Zoe.pes`). Every name is set and checked as the list is typed, before anything's written: the design wider or taller than the hoop, letters under 5 mm tall, characters the font hasn't got, letters left off the end of a path too short for the name are marked in the list (and written all the same). The widest name is previewed stitched. Setting, checking and writing run on worker threads, a name to a core, and only the rows in view are drawn, so a long list doesn't hold the window up.
 - **Measuring and units.** Measure (I) works like VectorCraft's: drag between two points to read the distance, angle, width and height. The ends snap to points, edges and the hoop (or to the grid when it's on), Shift keeps the line to 45°, and the reading stays until the next drag (Escape clears it). View › Units, or the unit menu in the status bar, shows sizes, positions, distances and the grid in millimeters, centimeters, inches, points or pixels (SVG pixels, 1/96 in, as files are read); it's remembered between launches. Any length field also takes a typed unit or a sum (`1/4 in`, `25.4mm`, `10+5`). The grid (⌘') follows the unit, inches in halves down to 1/32, and labels its major lines along the canvas's top and left edges from the hoop's center. Stitch settings (spacing, density, pull compensation) stay in millimeters.
 - **Picks up where you left off.** Quit (or crash) and reopen: the same files come back, every tab with any unsaved changes, the zoom and the selection, and the same tab in front. Changes are kept as you work (`session.json` and one recovery file per tab, `recovery.svg`, `recovery-2.svg`…, in ZigZag's settings folder (`~/Library/Application Support/ZigZag` on a Mac, `%APPDATA%\ZigZag` on Windows, `~/.config/zigzag` on Linux), each written whole or not at all), never written into your file until you save. Opening the app with a file (from the command line, or with Open With on Windows and Linux) opens it in a tab on top of the ones that come back, or brings its tab forward if it was open already. With ZigZag running already, the file opens in a tab of the window that's there, which comes to the front, rather than in a second window that would bring the same session back and write over the first one's (`instance.lock` and `instance.json` in the same folder say which window is running and where it takes files). For a second window on purpose (a development build next to the installed app, say), start it with `--new-window` or with `ZIGZAG_NEW_WINDOW=1` set; it keeps its session in the same folder, so the window that writes last decides what comes back. If the app went down while bringing a document back, the next launch keeps it aside as `recovery-crashed.svg` instead of trying again (and an unreadable one as `recovery-unreadable.svg`), and says so in the status bar. A job on the Skitch comes back too: the design last sent is kept (`sent.json`), the Skitch window reopens if it was open and reconnects, and once the machine reports that design its progress shows on it again (the machine keeps the design and where the needle is; Stop ends the job on both).
-
-## Agents (MCP)
-
-The studio runs an MCP server on `http://127.0.0.1:7878/mcp` (Streamable HTTP,
-localhost only, Origin-checked). Agents edit the live document you're looking at
-(the tab in front), and every call is one undo step.
-
-**MCP** in the status bar (bottom right, next to the Skitch) shows whether agents
-can reach the studio: a gray dot while it waits, green once a client has connected,
-blue and pulsing while calls come in, red if the server couldn't start. Click it for
-the address, the commands to connect Claude Code and Claude Desktop (with Copy
-buttons), the clients that have connected, the recent tool calls (failed ones in red,
-with the error on hover) and the tools on offer.
-
-**Claude Code:**
-```sh
-claude mcp add --transport http zigzag http://127.0.0.1:7878/mcp
-```
-
-**Claude Desktop / stdio clients** (`claude_desktop_config.json`):
-```json
-{ "mcpServers": { "zigzag": { "command": "/path/to/zigzag-mcp" } } }
-```
-`zigzag-mcp` forwards to the running studio. Use `--port N` if you changed it.
-With `"args": ["--headless"]` it works without the app open: the same tools on a
-document no one is watching (`zigzag-studio --mcp-stdio`), kept only when the
-agent saves or exports it.
-
-Tools:
-- `get_design`, `add_svg` (place/scale artwork in mm), `set_object`, `delete_object`, `move_object`, `rename_object`
-- `transform_objects` (size, scale, rotate, mirror, move), `duplicate_objects`, `align_objects`, `combine_shapes` (Pathfinder)
-- `add_text`, `edit_text`, `list_fonts`
-- `set_document` (machine, shortest stitch, lock stitches, how narrow a satin may be before it's warned about, fabric, hoop as a standard or any `WIDTHxHEIGHT` in mm, overlaps, cap order, preview color), `list_machines`, `group_colors`
-- `render_preview` (returns a PNG of the stitches), `check_design`, `get_svg`, `select`
-- `review_design` (the design as an embroiderer would look it over before sewing: underlay, spacing, fill directions, empty outlines, the border, lettering size, what it costs to sew and which settings would save trims), `get_cuts` (where the thread is cut, and why), `offer_choices` (a card of choices for the person, each made with one click)
-- `export` with `objects: true` also writes `FILE.objects.json`: which object each stitch, jump and trim in the machine file is for, so a checker can name the shape behind a fault
-- `place_file` (a machine file into the open design at its digitized size, as one group named after the file; or an SVG or image)
-- `open_file` (SVG, machine file or image, in a tab of its own), `list_documents`, `switch_document`, `new_document`, `undo`, `redo`, `save`, `export` (machine formats or `html` worksheet; without a format, the one the path ends in, or else the one the document's machine reads), `send_to_machine` (the Skitch over Bluetooth, or a Wireless LAN machine over the network, by the document's machine), `send_to_skitch`, `machine_status`
-- Any tool that changes the design takes `terse: true` for a short answer (ok, the names of objects added, and the design problems that are new) instead of the whole object; on `batch` it covers every step.
-- `trace_image` (PNG, JPEG, WebP, GIF, BMP or TIFF logo → shapes, colors snapped to a thread chart), `add_outline` (a satin or running-stitch outline on a filled shape, as an object of its own), `round_corners`, `simplify` (VectorCraft's 0–100 levels, or Auto), `clean_up`, `simplify_design` (fewer threads, small details and trims for the whole design; `dry_run` to see what it comes to)
-- `break_into_columns` (a satin shape as the two-rail columns it's sewn as), `create_outlines` (text into shapes), `get_path` and `edit_path` (an object's points: move, add or delete a point, add or delete a subpath, which is how a column's rails and rungs are adjusted), `measure_stitching` (what shows in satin stitching, counted: stitches outside the shape, bare cloth, crowded needle points, seams, piled satin, travel in sight, trims; given an earlier result as `before` it says what moved and whether it's better, so a change can be kept or undone)
-- `get_annotations` and `resolve_note` (the notes the person pinned on the canvas: where each is, what it says, the objects it's on; and marking one done), `start_variants`, `save_variant` and `show_comparison` (versions of the design for the person to compare side by side with the original and choose from)
-- `batch`: several calls in one, all or nothing and one undo step; later steps can use earlier results (`"$0.added.0.name"`)
-
-Arguments a tool doesn't take are refused with the ones it does (a misspelt
-`widht_mm` isn't silently ignored), and each tool says whether it only reads.
-
-Try asking: *"Draw a 50 mm round badge with mountains and a sun for my thin
-cotton cap, check it, and show me the preview."*
-
-## CLI
-
-```sh
-zigzag convert logo.svg -o logo.pes -o logo.jef -o preview.png -o sheet.html [--fabric thin-cap] [--hat]
-zigzag convert old.dst -o old.pes             # machine files convert too
-zigzag convert logo.png -o logo.pes           # PNG, JPEG, WebP… logos are traced first
-zigzag info logo.svg                     # stats + checks
-zigzag fabrics                           # list presets
-zigzag convert logo.svg -o logo.exp --machine melco-summit   # that machine's hoop and shortest stitch
-zigzag convert logo.svg -o logo.dst --min-stitch 0.4 --lock triangle:0.5:3
-zigzag convert logo.svg -o logo.exp --set "pc=0.3 ul=center"   # stitch settings (here pull compensation and satin underlay) for every object that doesn't set its own
-zigzag machines                          # list machines
-zigzag convert logo.svg -o logo.exp --objects   # and logo.exp.objects.json: which object each stitch is for
-zigzag convert frame.pes --place name.dst@0,25 --place heart.vp3 -o combined.pes   # place other files in it: machine files at their size, centered or at X,Y mm
-zigzag skitch info | status              # needs --features ble
-zigzag skitch send logo.svg --trace
-zigzag wlan find                         # Brother / Baby Lock machines with Wireless LAN on this network
-zigzag wlan send logo.svg --to 192.168.1.50   # as PES (or send a .pes/.dst as it is)
-zigzag usb list                          # Brother / Baby Lock machines plugged in by USB cable
-zigzag usb send logo.svg --eject         # in its machine's format, to the one machine plugged in
-```
-
-## Illustrator workflow
-
-Export with *File → Export → Export As → SVG* (Styling: Presentation Attributes,
-Object IDs: Layer Names). Outline text, or it falls back to system fonts.
-Opening the ZigZag-saved SVG back in Illustrator keeps the settings in the
-layer names.
-
-Name layers or objects to set their stitching. Illustrator's `_x3D_`-style
-escapes are decoded, and group settings apply to everything inside the group.
-
-| Token | Meaning |
-|---|---|
-| `fill` `satin` `run` `skip` | stitch type |
-| `a=45` | fill angle (degrees) |
-| `s=0.3` | row / zigzag spacing (mm) |
-| `l=3` | max stitch length (mm) |
-| `pc=0.2` | pull compensation (mm per side) |
-| `w=3` | satin width (mm) |
-| `border` | satin along a filled shape's outline instead of across it |
-| `u=0` | underlay off |
-| `ul=center+contour+zigzag` | satin underlay passes (`ul=none`) |
-| `ss=0` | short stitches off |
-| `r=3` | running passes (3 = bean) |
-| `contour` `blanket` `applique` `manual` | the other stitch types |
-| `split=7` | satin auto-split length (mm); `split=0` off |
-| `t=e8a33c` | thread color override |
-| `o=2` | sewing order |
-| `stroke.…` | applies only to the stroke of an object that also has a fill, e.g. `stroke.run` (the object's other settings are its fill's) |
-
-Example layer names: `logo fill a=45 s=0.35`, `title satin`, `outline stroke.satin stroke.w=1.5`.
-
-## Sending straight to a machine
-
-The toolbar's **Send** button (and File › Send to Machine…) shows for a
-document whose machine ZigZag sends to. A machine's **link** in Settings ›
-Machines says how:
-
-- **Bluetooth (Brother Skitch):** the Skitch window below, which follows
-  the whole job.
-- **Wi-Fi and USB cable (Brother, Baby Lock Wireless LAN):** Brother and
-  Baby Lock home machines with Wireless LAN (the SE700, SE2000, PE900,
-  Luminaire, Stellaire, Innov-is and others that Brother's Design Database
-  Transfer sends to), over the network or on their USB cable.
-- **USB cable (Brother, Baby Lock):** a Brother or Baby Lock machine plugged
-  into the computer by its USB cable, where it shows up as a drive (the
-  PE545/SE600 class, NQ1700E, PR machines).
-
-Give a machine of your own one of these links to send to it the same way.
-Other makers' machines connect by USB only through their own programs, so
-they take a file: Export it to a USB stick.
-
-Both go through the **Send to Machine** window: the design with its
-picture, where to send it (the machines found on the network and those
-plugged in by USB, each with its icon: green and "Connected" when
-picked, the outline traced in green while connecting, yellow when there's
-nothing), the threads to have ready, and Send Design. A machine on Wi-Fi
-also shows in the status bar.
-
-### USB cable
-
-A machine plugged in by its USB cable is listed by its name as a drive
-(looked for again every few seconds, so plugging it in is enough; a USB
-stick isn't listed: that's Export's). It's told from a stick by the maker
-its device reports (Brother, Baby Lock), which **hasn't yet been tried with
-a real machine plugged in**. Send Design writes the design at the top of
-the drive, in the machine's format, named after the design (`badge.pes`,
-then `badge-2.pes`: nothing is written over), and only says it's sent once
-it's there. On the machine, open the designs from the computer and pick
-it; they're gone when it turns off, so save one to the machine's memory to
-keep it. **Eject** before unplugging the cable. On the command line:
-`zigzag usb list` and `zigzag usb send design.svg [--to NAME] [--eject]`.
-
-A BERNINA design on a USB stick is an `.exp` with an `.inf` beside it
-holding its thread colors: ZigZag's Export writes both.
-
-### Wi-Fi (Brother and Baby Lock Wireless LAN)
-
-The **Send to Machine** window looks for machines on the computer's
-network (a few seconds) and lists each with its sewing field and free
-room, by the name set on the machine (Settings › Wireless LAN › Machine
-name), as Brother's Design Database Transfer does: there's no address to
-type. Join the machine to the same 2.4 GHz network first (Wireless LAN
-Enable on, then its Wireless LAN Setup Wizard); if it isn't found, wake it
-by touching its screen and click Refresh. A machine the search can't reach
-(on another part of the network) can be added by its address under
-Advanced Options (the machine shows it under Wireless LAN › Others). On a Mac,
-allow ZigZag to find devices on the local network when asked (Privacy &
-Security › Local Network).
-
-Send Design checks the design fits the machine's field and memory, sends
-it as a PES file (a DST for a machine set to read DST) into the machine's
-Wi-Fi pocket: on the machine, press the pocket key, then the Wi-Fi
-pocket, pick the design and press Set. The threads to have ready are
-listed in sewing order. The machine clears its Wi-Fi pocket when it's
-turned off or goes to sleep, so save a design in its memory to keep it.
-ZigZag remembers the machine last sent to. Agents use `send_to_machine`
-(with `host`, or `drive` for one on its USB cable, when there's more than
-one) and `machine_status`.
-
-The protocol is Brother's Design Database Transfer's, reverse-engineered
-by others (see NOTICE): HTTPS to the machine with no pairing or password,
-through the system's `curl`, which speaks the machine's old TLS. **Not
-yet tested from ZigZag on a real machine**; others' clients built from the
-same protocol send to an SE700 and an Innov-is BP1530L. Machines from other
-makers with Wi-Fi (Janome, Bernina, Husqvarna Viking and Pfaff's mySewnet,
-commercial machines on a network) use protocols that aren't public, so
-they take an exported file for now.
 
 *(README truncated for display. [Read the full README on GitHub](https://github.com/simpsoka/zigzag)).*

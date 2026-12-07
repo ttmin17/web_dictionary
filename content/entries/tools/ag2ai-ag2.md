@@ -14,29 +14,29 @@ tags:
   - agent-framework
   - agentic
 status: active
-quality_percentile: 89
+quality_percentile: 88
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: ag2ai/ag2
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 5094
-  last_commit: 2026-11-30T00:06:59Z
-  stars_delta_7d: 13
-  stars_growth_pct: 0.3
-  trending_score: 13.03
-  rank_current: 115
-  rank_delta: -5
+  stars: 5113
+  last_commit: 2026-12-07T01:20:34Z
+  stars_delta_7d: 19
+  stars_growth_pct: 0.4
+  trending_score: 19.07
+  rank_current: 98
+  rank_delta: 17
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 5053
     - 5068
     - 5081
     - 5094
+    - 5113
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: ag2ai/ag2
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:22:22.650Z
+  fetched_at: 2026-12-07T11:14:50.756Z
   truncated: false
 type: agent_tool
 tool:

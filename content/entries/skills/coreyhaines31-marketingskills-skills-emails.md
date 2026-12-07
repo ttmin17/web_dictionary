@@ -15,10 +15,10 @@ tags:
   - ai-seo
   - claude
 status: active
-quality_percentile: 80
+quality_percentile: 82
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: coreyhaines31/marketingskills
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 63517
-  last_commit: 2026-11-26T17:57:51Z
-  stars_delta_7d: 1377
+  stars: 64883
+  last_commit: 2026-12-06T21:58:19Z
+  stars_delta_7d: 1366
   stars_growth_pct: 2.2
-  trending_score: 1407.51
+  trending_score: 1395.38
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 59301
     - 60667
     - 62140
     - 63517
+    - 64883
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: coreyhaines31/marketingskills
   path: skills/emails/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:06.942Z
+  fetched_at: 2026-12-07T11:13:54.691Z
   truncated: false
 type: agent_skill
 skill:
@@ -60,6 +60,7 @@ skill:
     - evals/evals.json
     - references/copy-guidelines.md
     - references/email-types.md
+    - references/price-change-sequence.md
     - references/sequence-templates.md
   pack_total_skills: 25
   is_pack_primary: false
@@ -80,6 +81,7 @@ Load the matching reference before drafting or auditing the relevant part of a s
 | User intent | Load | Covers |
 |---|---|---|
 | Build a welcome, lead nurture, re-engagement, or product onboarding flow | [sequence-templates.md](https://github.com/coreyhaines31/marketingskills/blob/main/skills/emails/references/sequence-templates.md) | Sequence goals, timing, email order, and conversion actions |
+| Announce a price change to existing customers | [price-change-sequence.md](https://github.com/coreyhaines31/marketingskills/blob/main/skills/emails/references/price-change-sequence.md) | Heads-up, reminder, effective-date templates, grandfathering branches, and billing checks |
 | Identify missing lifecycle emails or audit onboarding, retention, billing, usage, win-back, or campaigns | [email-types.md](https://github.com/coreyhaines31/marketingskills/blob/main/skills/emails/references/email-types.md) | Email purposes, triggers, audiences, and the lifecycle audit checklist |
 | Write or edit individual emails within a sequence; improve CTA, personalization, or segmentation | [copy-guidelines.md](https://github.com/coreyhaines31/marketingskills/blob/main/skills/emails/references/copy-guidelines.md) | Structure, tone, length, merge fields, dynamic content, and copy testing |
 
@@ -382,6 +384,14 @@ What to measure and benchmarks
 
 ## Tool Integrations
 
+### Gmail Third-Party Send As Migration
+
+**Checked December 6, 2026:** [Google ends third-party "Send as" in January 2027](https://support.google.com/mail/answer/22370). Check whether any sequence depends on personal Gmail sending as a non-Google address. Google-hosted Gmail-to-Gmail identities and Workspace Send as remain supported. A sequence sent directly by an ESP through its own authenticated domain is outside this Gmail feature change.
+
+For affected senders, use the provider's native interface or a mail client/automation tool connected directly through the provider's supported SMTP/API, using its approved OAuth or SMTP credentials. Alternatively, intentionally migrate the domain to a Google-hosted Workspace mailbox/alias. Do not present adding external SMTP inside the retiring personal Gmail feature as the migration. [Google's transition guide](https://support.google.com/mail/answer/17101213) describes the supported options.
+
+Test From, Reply-To, replies, authentication alignment, bounces, and a small end-to-end sequence before switching all sends. Carry over suppression/unsubscribe lists and automation state so a reconnect neither re-enrolls customers nor duplicates queued messages. Classify bounces from provider evidence; do not infer a provider-wide incident from a single 550.
+
 For implementation, see the [tools registry](https://github.com/coreyhaines31/marketingskills/blob/main/tools/REGISTRY.md). Key email tools:
 
 | Tool | Fits | MCP | Guide |
@@ -392,6 +402,7 @@ For implementation, see the [tools registry](https://github.com/coreyhaines31/ma
 | **Resend** | Developer-friendly transactional | ✓ | [resend.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/resend.md) |
 | **SendGrid** | Transactional email at scale | - | [sendgrid.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/sendgrid.md) |
 | **Kit** | Creator/newsletter focused | ✓ | [kit.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/kit.md) |
+| **AXL** ◆ | Email inside an all-in-one CRM and sales platform | ✓ | [axl.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/axl.md) |
 
 ---
 

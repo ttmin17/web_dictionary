@@ -1,9 +1,9 @@
 ---
 slug: koala73-worldmonitor
 name: worldmonitor
-tagline: Real-time global intelligence dashboard. AI-powered news aggregation,
-  geopolitical monitoring, and infrastructure tracking in a unified situational
-  aw
+tagline: Open-source real-time global intelligence dashboard, REST API, and MCP
+  server — live geopolitics, conflicts, shipping chokepoints, markets, and
+  countr
 summary: Real-time global intelligence dashboard — AI-powered news aggregation,
   geopolitical monitoring, and infrastructure tracking in a unified situational
   awareness interface.
@@ -15,29 +15,29 @@ tags:
   - geopolitics
   - monitoring
 status: active
-quality_percentile: 96
+quality_percentile: 95
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: koala73/worldmonitor
   official_vendor: false
   license: AGPL-3.0
 signals:
-  stars: 91349
-  last_commit: 2026-11-30T11:00:36Z
-  stars_delta_7d: 259
-  stars_growth_pct: 0.3
-  trending_score: 259.74
+  stars: 91576
+  last_commit: 2026-12-07T11:01:25Z
+  stars_delta_7d: 227
+  stars_growth_pct: 0.2
+  trending_score: 227.56
   rank_current: 25
-  rank_delta: -8
+  rank_delta: 0
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 90401
     - 90730
     - 91090
     - 91349
+    - 91576
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: koala73/worldmonitor
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:12.483Z
+  fetched_at: 2026-12-07T11:13:15.618Z
   truncated: false
 type: agent_tool
 tool:
@@ -118,7 +118,7 @@ The World Monitor name and wordmark identify the official site at [www.worldmoni
 | **Desktop app** (Tauri) | Windows, macOS and Linux downloads above | [Desktop App](https://www.worldmonitor.app/docs/desktop-app) |
 | **Terminal dashboard** | `npx worldmonitor` | [Terminal Dashboard](https://www.worldmonitor.app/docs/cli-dashboard) |
 | **CLI** | `npm install -g worldmonitor` or `brew install worldmonitor` | [Command-Line Client](https://www.worldmonitor.app/docs/cli) |
-| **SDKs** | Python `worldmonitor-sdk`, Ruby `worldmonitor`, Go `sdk/go` | [SDKs](https://www.worldmonitor.app/docs/sdks) |
+| **SDKs** | `pip install worldmonitor-sdk` · `npm install worldmonitor` · `gem install worldmonitor` · `go get github.com/koala73/worldmonitor/sdk/go` · `cargo add worldmonitor` | [SDKs](https://www.worldmonitor.app/docs/sdks) |
 | **MCP server** | `https://worldmonitor.app/mcp` | [MCP Overview](https://www.worldmonitor.app/docs/mcp-overview) |
 
 The terminal dashboard runs the same live data in your shell: world map, news, markets, conflict, military flights, cyber, climate, prediction markets and live TV, with mouse support and colour themes. No API key needed.
@@ -218,7 +218,7 @@ World Monitor is built for agents and scripts as well as browsers:
 
 - **MCP server** — `https://worldmonitor.app/mcp` (Streamable HTTP). Public `tools/list`; `tools/call` authenticates with a `X-WorldMonitor-Key` header or OAuth.
   The server also publishes its Agent Skills through the draft `io.modelcontextprotocol/skills` extension (`skills/list`, `skills/get`, and `skill://…` resource reads).
-- **Google Antigravity and Gemini listing preparation** — install the standalone Antigravity plugin with `agy plugin install https://github.com/koala73/worldmonitor/tree/main/antigravity-plugin`. Gemini custom apps and Connected Apps sign in through Google's OAuth callbacks. See [Gemini and Antigravity](https://www.worldmonitor.app/docs/gemini-antigravity).
+- **Google Antigravity and Gemini listing preparation** — install the MIT-licensed Antigravity plugin with `agy plugin install https://github.com/koala73/worldmonitor-antigravity`. Gemini custom apps and Connected Apps sign in through Google's OAuth callbacks. See [Gemini and Antigravity](https://www.worldmonitor.app/docs/gemini-antigravity).
 - **REST API** — base `https://api.worldmonitor.app`, described by the [OpenAPI spec](https://worldmonitor.app/openapi.yaml).
 - **CLI** — the official [`worldmonitor`](https://www.npmjs.com/package/worldmonitor) npm package (source in [`cli/`](https://github.com/koala73/worldmonitor/blob/main/cli/)). Run it with no arguments in a terminal for the [terminal dashboard](https://www.worldmonitor.app/docs/cli-dashboard):
 

@@ -14,29 +14,29 @@ tags:
   - agent-orchestration
   - agentic-ai
 status: active
-quality_percentile: 67
+quality_percentile: 71
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: Mintplex-Labs/anything-llm
   official_vendor: false
   license: MIT
 signals:
-  stars: 68782
-  last_commit: 2026-11-24T21:12:02Z
-  stars_delta_7d: 251
-  stars_growth_pct: 0.4
-  trending_score: 251.92
-  rank_current: 26
-  rank_delta: 3
+  stars: 68979
+  last_commit: 2026-12-06T07:59:48Z
+  stars_delta_7d: 197
+  stars_growth_pct: 0.3
+  trending_score: 197.56
+  rank_current: 33
+  rank_delta: -7
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 68095
     - 68331
     - 68531
     - 68782
+    - 68979
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: Mintplex-Labs/anything-llm
   path: README.md
   branch: master
-  fetched_at: 2026-11-30T11:21:48.813Z
+  fetched_at: 2026-12-07T11:14:27.616Z
   truncated: false
 type: agent_tool
 tool:
@@ -87,10 +87,6 @@ tool:
    <a href="https://my.mintplexlabs.com/aio-checkout?product=anythingllm" target="_blank">
     Hosted Instance
   </a>
-</p>
-
-<p align="center">
-  <b>English</b> · <a href='https://github.com/Mintplex-Labs/anything-llm/blob/master/locales/README.zh-CN.md'>简体中文</a> · <a href='https://github.com/Mintplex-Labs/anything-llm/blob/master/locales/README.ja-JP.md'>日本語</a> · <a href='https://github.com/Mintplex-Labs/anything-llm/blob/master/locales/README.tr-TR.md'>Türkçe</a>
 </p>
 
 <p align="center">

@@ -13,29 +13,29 @@ tags:
   - claude
   - claude-code
 status: active
-quality_percentile: 76
+quality_percentile: 74
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: 54yyyu/zotero-mcp
   official_vendor: false
   license: MIT
 signals:
-  stars: 6128
-  last_commit: 2026-11-24T17:28:03Z
-  stars_delta_7d: 95
-  stars_growth_pct: 1.6
-  trending_score: 96.5
-  rank_current: 28
-  rank_delta: -4
+  stars: 6317
+  last_commit: 2026-12-02T21:17:50Z
+  stars_delta_7d: 189
+  stars_growth_pct: 3.1
+  trending_score: 194.83
+  rank_current: 20
+  rank_delta: 8
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 5816
     - 5931
     - 6033
     - 6128
+    - 6317
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: 54yyyu/zotero-mcp
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:25.592Z
+  fetched_at: 2026-12-07T11:13:25.841Z
   truncated: false
 type: mcp_server
 launch:

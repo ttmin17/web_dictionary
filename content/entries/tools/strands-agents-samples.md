@@ -11,29 +11,29 @@ tags:
   - agents
   - anthropic
 status: active
-quality_percentile: 93
+quality_percentile: 88
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: strands-agents/samples
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 951
-  last_commit: 2026-11-29T22:33:49Z
-  stars_delta_7d: 6
-  stars_growth_pct: 0.6
-  trending_score: 6.04
-  rank_current: 124
-  rank_delta: 5
+  stars: 958
+  last_commit: 2026-11-30T17:34:34Z
+  stars_delta_7d: 7
+  stars_growth_pct: 0.7
+  trending_score: 7.05
+  rank_current: 113
+  rank_delta: 11
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 928
     - 940
     - 945
     - 951
+    - 958
 language: en
 needs_keys: false
 prerequisites:
@@ -42,7 +42,7 @@ readme_source:
   repo: strands-agents/samples
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:22:18.055Z
+  fetched_at: 2026-12-07T11:14:47.471Z
   truncated: false
 type: agent_tool
 tool:

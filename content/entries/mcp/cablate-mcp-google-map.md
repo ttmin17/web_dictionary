@@ -14,29 +14,29 @@ tags:
   - codex-plugin
   - geocoding
 status: active
-quality_percentile: 36
+quality_percentile: 31
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: cablate/mcp-google-map
   official_vendor: false
   license: MIT
 signals:
-  stars: 507
+  stars: 508
   last_commit: 2026-10-22T07:11:22Z
-  stars_delta_7d: 4
-  stars_growth_pct: 0.8
-  trending_score: 4.03
-  rank_current: 97
-  rank_delta: 3
+  stars_delta_7d: 1
+  stars_growth_pct: 0.2
+  trending_score: 1
+  rank_current: 112
+  rank_delta: -15
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 490
     - 499
     - 503
     - 507
+    - 508
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: cablate/mcp-google-map
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:21:30.942Z
+  fetched_at: 2026-12-07T11:14:10.563Z
   truncated: false
 type: mcp_server
 launch:

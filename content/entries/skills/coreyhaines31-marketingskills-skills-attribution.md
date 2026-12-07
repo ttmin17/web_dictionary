@@ -16,10 +16,10 @@ tags:
   - ai-seo
   - claude
 status: active
-quality_percentile: 80
+quality_percentile: 82
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: coreyhaines31/marketingskills
@@ -27,17 +27,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 63517
-  last_commit: 2026-11-26T17:57:51Z
-  stars_delta_7d: 1377
+  stars: 64883
+  last_commit: 2026-12-06T21:58:19Z
+  stars_delta_7d: 1366
   stars_growth_pct: 2.2
-  trending_score: 1407.51
+  trending_score: 1395.38
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 59301
     - 60667
     - 62140
     - 63517
+    - 64883
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: coreyhaines31/marketingskills
   path: skills/attribution/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:06.938Z
+  fetched_at: 2026-12-07T11:13:54.687Z
   truncated: false
 type: agent_skill
 skill:
@@ -62,6 +62,7 @@ skill:
     - evals/evals.json
     - references/attribution-models.md
     - references/by-business-type.md
+    - references/demo-attribution.md
     - references/first-party-tracking.md
     - references/measurement-paradigms.md
   pack_total_skills: 25
@@ -151,9 +152,11 @@ The most underused signal, and often the most honest for long cycles and dark so
 
 - **When it beats tracking:** long consideration cycles, high word-of-mouth, brand/community-led, or heavy dark-social (see §5). If a big slice of your journeys are "direct," you have a self-reported-shaped hole.
 - **Ask at the moment of conversion** (signup, first purchase, demo request) — highest recall, before memory fades.
-- **Wording:** open-ended ("How did you first hear about us?") captures dark social; a short pick-list is easier to quantify but pre-biases the answer. Best practice: pick-list of your known channels **plus a free-text "other/tell us more."**
+- **Wording:** start with open text ("How did you first hear about us?") for B2B demos so buyers can name a person, podcast, or community. A short pick-list is easier to quantify but pre-biases answers; when needed for reporting, retain free text and an "other" option.
 - **Treat it as a triangulation input, not gospel** — recall is fuzzy and people credit the *memorable* touch, not the first. **Discount survey share when turning it into credit** (e.g. 22% recall of YouTube is evidence of awareness, not a claim that YouTube deserves 22% of conversions). Pair with incrementality / platform deltas before writing an allocation rule.
 - On the build side, this is a form field written to your CRM/analytics as a person property — see Pillar B and `references/first-party-tracking.md`.
+
+**B2B demo forms:** use the [demo attribution playbook](https://github.com/coreyhaines31/marketingskills/blob/main/skills/attribution/references/demo-attribution.md) for the required-versus-optional trade-off, a rep's first-call "why now?" follow-up, and comparison of named answers with tracked sources.
 
 ### 5. Reconciling conflicting sources
 

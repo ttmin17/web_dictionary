@@ -12,29 +12,29 @@ tags:
   - ai-agent
   - anthropic
 status: active
-quality_percentile: 64
+quality_percentile: 68
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: thClaws/thClaws
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 1272
-  last_commit: 2026-11-26T23:29:04Z
-  stars_delta_7d: 5
-  stars_growth_pct: 0.4
-  trending_score: 5.02
-  rank_current: 127
-  rank_delta: -1
+  stars: 1279
+  last_commit: 2026-12-06T03:54:08Z
+  stars_delta_7d: 7
+  stars_growth_pct: 0.6
+  trending_score: 7.04
+  rank_current: 114
+  rank_delta: 13
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1255
     - 1261
     - 1267
     - 1272
+    - 1279
 language: en
 needs_keys: false
 prerequisites:
@@ -43,7 +43,7 @@ readme_source:
   repo: thClaws/thClaws
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:50.588Z
+  fetched_at: 2026-12-07T11:13:43.744Z
   truncated: false
 type: agent_tool
 tool:

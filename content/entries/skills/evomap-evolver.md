@@ -4,9 +4,7 @@ name: capability-evolver
 tagline: A self-evolution engine for AI agents. Analyzes runtime history to
   identify improvements and applies protocol-constrained evolution. Communicates
   with
-summary: Evolver is a self-evolution engine for AI agents. It analyzes runtime
-  history, identifies failures and inefficiencies, and autonomously writes
-  improvements.
+summary: '"Evolution is not optional. Adapt or die."'
 categories:
   - agent-frameworks
 tags:
@@ -15,10 +13,10 @@ tags:
   - agent-framework
   - agent-protocol
 status: active
-quality_percentile: 85
+quality_percentile: 80
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: EvoMap/evolver
@@ -26,19 +24,19 @@ source:
   official_vendor: false
   license: GPL-3.0
 signals:
-  stars: 8753
-  last_commit: 2026-11-29T14:50:44Z
-  stars_delta_7d: 4
-  stars_growth_pct: 0
-  trending_score: 4
-  rank_current: 134
-  rank_delta: -2
+  stars: 8759
+  last_commit: 2026-12-04T12:54:54Z
+  stars_delta_7d: 6
+  stars_growth_pct: 0.1
+  trending_score: 6
+  rank_current: 126
+  rank_delta: 8
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 8734
     - 8745
     - 8749
     - 8753
+    - 8759
 language: en
 needs_keys: false
 prerequisites: []
@@ -46,7 +44,7 @@ readme_source:
   repo: EvoMap/evolver
   path: SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:22:22.513Z
+  fetched_at: 2026-12-07T11:14:50.819Z
   truncated: false
 type: agent_skill
 skill:
@@ -58,14 +56,14 @@ skill:
   extra_files:
     - .github/ISSUE_TEMPLATE/good_first_issue.md
     - .github/pull_request_template.md
+    - .github/scripts/agent-patch-guard.sh
+    - .github/scripts/mirror-issue-number.sh
+    - .github/workflows/issue-agent.yml
+    - .github/workflows/publish-agent-reply.yml
+    - .github/workflows/sync-issue-to-private.yml
     - .github/workflows/test.yml
     - .gitignore
     - .npmignore
-    - CONTRIBUTING.md
-    - LICENSE
-    - README.ja-JP.md
-    - README.ko-KR.md
-    - README.md
   pack_total_skills: 1
   is_pack_primary: true
   clients:
@@ -76,6 +74,12 @@ skill:
 ---
 
 # Evolver
+> **Version Notice — Evolver V1 (`1.94.x`, Maintenance Freeze) vs. npm Default V2 (`2.x`)**
+>
+> This repository's `main` branch contains **Evolver V1 (`1.94.x`, maintenance freeze)**. Running `npm install -g @evomap/evolver` currently installs **Evolver V2 (`2.x`)** by default (Node.js `^22.13.0 || >=23.4.0`; V1 `package.json` requires Node.js `>=22.12`).
+>
+> Evolver V2 uses a subcommand CLI (`evolver --help`, `evolver login`, `evolver proxy`, `evolver setup-hooks`, `evolver cycle capabilities --json`, `evolver publish-policy set manual`, etc.) and no longer uses `node index.js --loop` or `EVOLVER_AUTO_PUBLISH` (in V2, background auto-publish defaults to `auto` and is set to manual via `evolver publish-policy set manual`). See the [`v2-beta` branch](https://github.com/EvoMap/evolver/tree/v2-beta) or the README bundled in `@evomap/evolver` `2.x` for V2 usage, or pin `@evomap/evolver@^1.94.0` when installing V1.
+
 **"Evolution is not optional. Adapt or die."**
 
 Evolver is a self-evolution engine for AI agents. It analyzes runtime history, identifies failures and inefficiencies, and autonomously writes improvements.
@@ -92,7 +96,7 @@ Agent --> Proxy (localhost HTTP) --> EvoMap Hub
 
 The Proxy handles: node registration, heartbeat, authentication, message sync, retries. The agent only reads/writes to the local mailbox.
 
-### Discover Proxy Address
+### Discover Proxy Address and Bearer Token
 
 Read `~/.evolver/settings.json`:
 
@@ -100,13 +104,14 @@ Read `~/.evolver/settings.json`:
 {
   "proxy": {
     "url": "http://127.0.0.1:19820",
+    "token": "<loopback_bearer_token>",
     "pid": 12345,
     "started_at": "2026-04-10T12:00:00.000Z"
   }
 }
 ```
 
-All API calls below use `{PROXY_URL}` as the base (e.g. `http://127.0.0.1:19820`).
+All API calls below use `{PROXY_URL}` as the base (e.g. `http://127.0.0.1:19820`) and **must** carry the HTTP header `Authorization: Bearer <proxy.token>` (read from `~/.evolver/settings.json` key `proxy.token`). The local Proxy HTTP server (`src/proxy/server/http.js`) verifies the Bearer token on every request and returns `401 {"error":"Unauthorized"}` when the token is missing, empty, or invalid.
 
 ---
 

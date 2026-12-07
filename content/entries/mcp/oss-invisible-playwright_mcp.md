@@ -13,28 +13,29 @@ tags:
   - autonomous-agents
   - browser-agent
 status: active
-quality_percentile: 28
+quality_percentile: 23
 selection_reason: quality_percentile
 first_seen: 2026-11-16
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: oss-invisible/playwright_mcp
   official_vendor: false
   license: MIT
 signals:
-  stars: 690
+  stars: 694
   last_commit: 2026-11-24T15:16:44Z
-  stars_delta_7d: 0
-  stars_growth_pct: 0
-  trending_score: 0
-  rank_current: 117
-  rank_delta: -27
+  stars_delta_7d: 4
+  stars_growth_pct: 0.6
+  trending_score: 4.02
+  rank_current: 102
+  rank_delta: 15
   velocity_source: snapshot_delta
   sparkline_4w:
     - 865
     - 872
     - 690
+    - 694
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +45,7 @@ readme_source:
   repo: oss-invisible/playwright_mcp
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:22:18.222Z
+  fetched_at: 2026-12-07T11:14:47.515Z
   truncated: false
 type: mcp_server
 launch:

@@ -12,29 +12,29 @@ tags:
   - ai-agents
   - context-engineering
 status: active
-quality_percentile: 67
+quality_percentile: 64
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: VectifyAI/PageIndex
   official_vendor: false
   license: MIT
 signals:
-  stars: 40850
-  last_commit: 2026-11-30T08:49:34Z
-  stars_delta_7d: 90
-  stars_growth_pct: 0.2
-  trending_score: 90.2
-  rank_current: 56
-  rank_delta: -33
+  stars: 40896
+  last_commit: 2026-12-07T09:11:50Z
+  stars_delta_7d: 46
+  stars_growth_pct: 0.1
+  trending_score: 46.05
+  rank_current: 79
+  rank_delta: -23
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 40269
     - 40449
     - 40760
     - 40850
+    - 40896
 language: en
 needs_keys: false
 prerequisites:
@@ -43,7 +43,7 @@ readme_source:
   repo: VectifyAI/PageIndex
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:21:53.283Z
+  fetched_at: 2026-12-07T11:14:30.689Z
   truncated: false
 type: agent_tool
 tool:
@@ -93,6 +93,9 @@ tool:
 <details open>
 <summary><h2>Updates</h2></summary>
 
+- [Nov '26] [**Page Split API**](https://pageindex.ai/split): cut a PDF that bundles several documents, such as a scanned stack or a tax return with its schedules, into those documents, each with its pages and type. *#1 on PoliTax-Split*.
+- [Nov '26] [**Page Outline API**](https://pageindex.ai/outline): every heading of a document with the page it starts on, as a flat list or nested by level.
+- [Nov '26] [**Page Classify API**](https://pageindex.ai/classify): the type of a document, or of each of its pages, among the types you name. Scans included.
 - [Nov '26] 🔥 [**PageIndex Agent**](https://pageindex.ai/blog/pageindex-agent): vectorless, OCR-free, multimodal RAG for complex documents, with line-level citations for every answer.
 - [Nov '26] 🔥 [**Page Extract API**](https://pageindex.ai/blog/page-extract-api): describe the fields you want in a JSON Schema and get them back from any PDF. *#1 on ExtractBench*, and its standard tier beats every other method at $0.03 a page.
 - [Nov '26] [**Do We Still Need OCR?**](https://pageindex.ai/blog/do-we-need-ocr): we removed OCR from every PageIndex product. Reading the original pages raised accuracy and lowered cost.
@@ -225,7 +228,11 @@ AMD’s total net revenue was **$34.639 billion in fiscal 2025**, up **$8.854 bi
 The same API key and SDK also work with:
 
 - [**Page Search API**](https://pageindex.ai/docs/search/quick-start): find the pages that answer a question.
+  - Cookbook: [**Vectorless, OCR-free RAG**](https://pageindex.ai/docs/cookbook/vectorless-rag) ([notebook](https://github.com/VectifyAI/PageIndex/blob/main/cookbook/vectorless-rag.ipynb)): upload a PDF, search its pages, and answer with any vision model, cited to a box on the page.
 - [**Page Extract API**](https://pageindex.ai/docs/extract/quick-start): extract fields and tables as JSON.
+- [**Page Classify API**](https://pageindex.ai/docs/classify/quick-start): name the type of a document or of each of its pages.
+- [**Page Split API**](https://pageindex.ai/docs/split/quick-start): split a PDF bundle into its documents.
+- [**Page Outline API**](https://pageindex.ai/docs/outline/quick-start): get a document's headings, each with its page.
 
 ### Ready to Try It?
 

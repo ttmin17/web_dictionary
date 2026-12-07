@@ -3,7 +3,7 @@ slug: huangjunsen0406-py-xiaozhi
 name: py-xiaozhi
 tagline: Open-source AI assistant ecosystem with MCP integrations, multimodal
   workflows, IoT support, and cross-platform voice interaction.
-summary: Dynadot是ICANN认证，域名保有量全球前五的域名注册商，首屈一指的国际域名交易平台。为所有用户提供以域名为中心的域名注册，域名交易，域名管理，以及企业邮箱及建站服务。为所有用户提供多种域名优惠，并支持免费提交域名抢注需求。Dynadot黑五活动正式上线！探索我们的官方优惠页面，个位数价格注册域名，五折购入建站工具与专业版邮箱。
+summary: Dynadot是ICANN认证，域名保有量全球前五的域名注册商，首屈一指的国际域名交易平台。为所有用户提供以域名为中心的域名注册，域名交易，域名管理，以及企业邮箱及建站服务。为所有用户提供多种域名优惠，并支持免费提交域名抢注需求。访问集合多种类，低佣金，可分期且无保留价格的Dynadot域名市场，找到与您最匹配的心仪域名。
 categories:
   - productivity-ops
 tags:
@@ -12,29 +12,29 @@ tags:
   - embodied-ai
   - esp32
 status: active
-quality_percentile: 96
+quality_percentile: 93
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: huangjunsen0406/py-xiaozhi
   official_vendor: false
   license: MIT
 signals:
-  stars: 3570
-  last_commit: 2026-11-28T11:49:11Z
-  stars_delta_7d: 10
-  stars_growth_pct: 0.3
-  trending_score: 10.03
-  rank_current: 119
-  rank_delta: 4
+  stars: 3573
+  last_commit: 2026-12-01T03:12:39Z
+  stars_delta_7d: 3
+  stars_growth_pct: 0.1
+  trending_score: 3
+  rank_current: 128
+  rank_delta: -9
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3548
     - 3552
     - 3560
     - 3570
+    - 3573
 language: en
 needs_keys: false
 prerequisites:
@@ -43,7 +43,7 @@ readme_source:
   repo: huangjunsen0406/py-xiaozhi
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:30.771Z
+  fetched_at: 2026-12-07T11:13:29.100Z
   truncated: false
 type: agent_tool
 tool:
@@ -100,11 +100,11 @@ English | [简体中文](https://github.com/huangjunsen0406/py-xiaozhi/blob/main
 <details open>
 <summary>Click to collapse</summary>
 
-<a href="https://www.dynadot.com/zh/black-friday-sale?utm_source=github&amp;utm_medium=display&amp;utm_campaign=Promo&amp;drefid=5656">
+<a href="https://www.dynadot.com/zh/market?utm_source=github&amp;utm_medium=display&amp;utm_campaign=dm&amp;drefid=5656">
   <img src="https://raw.githubusercontent.com/huangjunsen0406/py-xiaozhi/main/assets/dynadot-logo.png" alt="Dynadot" width="220" />
 </a>
 
-Dynadot是ICANN认证，域名保有量全球前五的域名注册商，首屈一指的国际域名交易平台。为所有用户提供以域名为中心的域名注册，域名交易，域名管理，以及企业邮箱及建站服务。为所有用户提供多种域名优惠，并支持免费提交域名抢注需求。[Dynadot黑五活动](https://www.dynadot.com/zh/black-friday-sale?utm_source=github&utm_medium=display&utm_campaign=Promo&drefid=5656)正式上线！探索我们的官方优惠页面，个位数价格注册域名，五折购入建站工具与专业版邮箱。
+Dynadot是ICANN认证，域名保有量全球前五的域名注册商，首屈一指的国际域名交易平台。为所有用户提供以域名为中心的域名注册，域名交易，域名管理，以及企业邮箱及建站服务。为所有用户提供多种域名优惠，并支持免费提交域名抢注需求。访问集合多种类，低佣金，可分期且无保留价格的[Dynadot域名市场](https://www.dynadot.com/zh/market?utm_source=github&utm_medium=display&utm_campaign=dm&drefid=5656)，找到与您最匹配的心仪域名。
 
 ---
 

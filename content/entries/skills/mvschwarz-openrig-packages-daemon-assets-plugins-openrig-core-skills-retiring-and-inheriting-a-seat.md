@@ -14,10 +14,10 @@ tags:
   - agent-skills
   - ai-coding
 status: active
-quality_percentile: 61
+quality_percentile: 58
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: mvschwarz/openrig
@@ -25,17 +25,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 9014
-  last_commit: 2026-11-30T11:15:11Z
-  stars_delta_7d: 61
-  stars_growth_pct: 0.7
-  trending_score: 61.42
+  stars: 9050
+  last_commit: 2026-12-07T11:07:27Z
+  stars_delta_7d: 36
+  stars_growth_pct: 0.4
+  trending_score: 36.14
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 8774
     - 8867
     - 8953
     - 9014
+    - 9050
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: mvschwarz/openrig
   path: packages/daemon/assets/plugins/openrig-core/skills/retiring-and-inheriting-a-seat/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:43.798Z
+  fetched_at: 2026-12-07T11:14:20.552Z
   truncated: false
 type: agent_skill
 skill:
@@ -259,7 +259,19 @@ question can answer, and act, as if it still held the seat. Two rules close it:
   registry; absence from `rig ps` alone does not prove that history is gone.
 - **Recheck work at the boundary.** Queue items can arrive after the packet was
   frozen. The successor reads its current owned queue, reconciles transition-window
-  work and staged inputs, and records every remaining obligation.
+  work and staged inputs, and records every remaining obligation. The handover also
+  returns the retiring occupant's remaining in-progress claims stamped with its
+  generation to pending (transition note `released: claimant generation retired (seat
+  handover)`), so rows the packet lists as claimed come back unclaimed: the successor
+  claims again the ones it continues. A claim with no generation recorded, such as one
+  made before generation stamps were added, isn't released and stays in progress.
+- **Re-register the wakes the handover stopped.** It also stops the armed watchdog jobs the
+  retiring generation registered to wake this seat, so a stale reminder doesn't fire into the
+  successor's context. A stopped job stays stopped: the successor checks its active jobs
+  (`rig watchdog list --full`), then registers again the ones it still needs. Which jobs
+  stop, how to choose among the stopped ones, and how to register again a job that requires
+  another are in the "Across a restart or handover" section of
+  `docs/reference/keeping-a-watch.md` (installed: `$OPENRIG_HOME/reference/keeping-a-watch.md`).
 - **Verify identity across surfaces.** Canonical binding, provider history,
   process environment, queue identity and attached clients must agree. Correct a
   staged identity residue through the supported cutover/reconciliation path;

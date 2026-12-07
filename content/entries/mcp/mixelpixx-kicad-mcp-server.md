@@ -13,28 +13,29 @@ tags:
   - electronics
   - hardware
 status: active
-quality_percentile: 80
+quality_percentile: 83
 selection_reason: quality_percentile
 first_seen: 2026-11-16
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: mixelpixx/KiCAD-MCP-Server
   official_vendor: false
   license: MIT
 signals:
-  stars: 3640
-  last_commit: 2026-11-29T03:55:01Z
-  stars_delta_7d: 138
-  stars_growth_pct: 3.9
-  trending_score: 143.44
-  rank_current: 21
+  stars: 3830
+  last_commit: 2026-12-07T00:50:32Z
+  stars_delta_7d: 190
+  stars_growth_pct: 5.2
+  trending_score: 199.92
+  rank_current: 19
   rank_delta: 2
   velocity_source: snapshot_delta
   sparkline_4w:
     - 3374
     - 3502
     - 3640
+    - 3830
 language: en
 needs_keys: false
 prerequisites:
@@ -43,7 +44,7 @@ readme_source:
   repo: mixelpixx/KiCAD-MCP-Server
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:30.761Z
+  fetched_at: 2026-12-07T11:13:29.121Z
   truncated: true
 type: mcp_server
 launch:
@@ -119,6 +120,75 @@ The [Model Context Protocol](https://modelcontextprotocol.io/) is an open standa
 ## Try out Arduino MCP - now you can get Claude to help in the IDE, real time!:
 
 https://github.com/mixelpixx/arduino-ide
+
+## What's New in v2.10.0
+
+KiCad 10 assembly variants, a schematic legibility check, and a large batch of
+fixes for the live KiCad (IPC) board, Windows and macOS, and tools whose
+parameters were ignored. Thanks to @dp-web4, @Razepriv, @SerdarEvcil,
+@IG-ABHINAV, @danielboston38, @YORROY123, @karu2003, @alainchen6,
+@kunaltaydetayde7552-ship-it, @Ujas-PersistentCoder, @Chandra-Prakash-TS,
+@zerone0x, @devskale, @bentech and @andy83-projects.
+
+### New tools
+
+- A `variants` toolbox for KiCad 10 assembly variants: list and create
+  variants, set a part's DNP status or field overrides per variant, and export
+  a variant's BOM (@karu2003).
+- `check_schematic_legibility` finds what a reader trips over: text over text
+  or over a symbol, bodies on top of each other, wires through text, and items
+  off the frame (@dp-web4).
+- `set_schematic_paper` sets the sheet size and orientation, and
+  `create_project` and `create_schematic` take a `paper` option
+  (@danielboston38).
+- `list_schematic_rectangles` and `set_schematic_rectangle` (@Razepriv),
+  `add_copper_keepout` on the live board (@bentech), and
+  `uninstall_gui_driver` (@IG-ABHINAV).
+
+### Autorouting and board sync
+
+- `autoroute` passes the board's `.kicad_dru` and `.kicad_pro` rules and any
+  Freerouting settings, keeps what was routed when its time runs out, and
+  works on the board named by `boardPath` (@dp-web4).
+- `sync_schematic_to_board` can preview with `dryRun`, replace changed
+  footprints and delete removed ones. Net classes reach KiCad 9 and 10, and an
+  SES import keeps each via's drill (@dp-web4).
+
+### Live KiCad board (IPC)
+
+- Board commands with no IPC route are refused while KiCad owns the board,
+  instead of reporting success on a copy KiCad never shows (@SerdarEvcil).
+- `save_board`, `delete_trace`, `route_pad_to_pad` and `get_component_pads`
+  work on the live board, and IPC lists return bare UUIDs (@SerdarEvcil).
+- Backend failures reach the client as MCP errors (`isError: true`)
+  (@dp-web4).
+
+### Fixes
+
+- Tools now read the parameters their schemas declare: `run_drc`,
+  `export_gerber`, `export_pdf`, `add_board_text`, `search_footprints`,
+  `get_footprint_info` and `list_library_footprints`. `group_components` and
+  `replace_component` work, and `add_component_annotation`, which never
+  worked, is removed (@Razepriv).
+- Placement and courtyards match KiCad: `suggest_placement` rotates parts the
+  way KiCad does (@Chandra-Prakash-TS), and `check_courtyard_overlaps` agrees
+  with KiCad's DRC on courtyards that only touch (@YORROY123).
+- Fewer false reports from the schematic checks: LED wires,
+  bus entries, no-connect flags, and items inside `sheet_instances`
+  (@YORROY123, @Ujas-PersistentCoder, @IG-ABHINAV).
+- Windows: files keep LF line endings, no console window flashes, and the
+  setup scripts no longer stop at KiCad detection or on a Python warning
+  (@dp-web4, @IG-ABHINAV, @Razepriv). macOS: KiCad is found in
+  `/Applications/KiCad.app`, and process detection no longer matches this
+  server (@IG-ABHINAV, @danielboston38).
+- Schematic edits are atomic and keep line endings (@andy83-projects); new
+  symbol libraries match the project's KiCad version (@devskale);
+  `add_library_symbol_property` no longer breaks the file (@zerone0x); and
+  `batch_connect` explains PWR_FLAG instead of recommending one (@alainchen6).
+- Moving and autoplacing a symbol's fields handles rotated and mirrored
+  symbols (@kunaltaydetayde7552-ship-it).
+
+Full details in the [CHANGELOG](https://github.com/mixelpixx/KiCAD-MCP-Server/blob/main/CHANGELOG.md).
 
 ## What's New in v2.9.0
 
@@ -1170,104 +1240,5 @@ Look for a ready-made part before generating a custom one.
 - `import_pcb` - Load an existing `.kicad_pcb` into the session
 
 ## Prerequisites
-
-### Required Software
-
-**KiCAD 9.0 or higher**
-
-- Download from [kicad.org/download](https://www.kicad.org/download/)
-- Must include Python module (pcbnew)
-- Verify installation:
-  ```bash
-  python3 -c "import pcbnew; print(pcbnew.GetBuildVersion())"
-  ```
-
-**Node.js 18 or Higher**
-
-- Download from [nodejs.org](https://nodejs.org/)
-- Verify: `node --version` and `npm --version`
-
-**Python 3.9 or Higher**
-
-- Comes bundled with KiCAD (macOS builds ship Python 3.9; Linux/Windows builds ship Python 3.11)
-- Required packages (auto-installed):
-  - kicad-python (kipy) >= 0.5.0 (IPC API support, optional but recommended)
-  - kicad-skip >= 0.1.0 (schematic support)
-  - Pillow >= 9.0.0 (image processing)
-  - cairosvg >= 2.7.0 (SVG rendering)
-  - colorlog >= 6.7.0 (logging)
-  - pydantic >= 2.5.0 (validation)
-  - requests >= 2.32.5 (HTTP client)
-  - python-dotenv >= 1.0.0 (environment)
-
-**MCP Client**
-Choose one:
-
-- [Claude Desktop](https://claude.ai/download) - Official Anthropic desktop app
-- [Claude Code](https://docs.claude.com/claude-code) - Official CLI tool
-- [Cline](https://github.com/cline/cline) - VSCode extension
-- [OpenCode](https://opencode.ai/) - Terminal-based AI coding agent with MCP support
-
-### Supported Platforms
-
-- **Linux** (Ubuntu 22.04+, Fedora, Arch) - Primary platform, fully tested
-- **Windows 10/11** - Fully supported with automated setup
-- **macOS** - Experimental support
-
-## Installation
-
-These steps install the latest release from the `stable` branch, which only
-moves when a version is released. `main` also has fixes that are not released
-yet; clone without `--branch stable` to use it. To update an install later, run
-`git pull` in the clone, then `npm install` and `npm run build` again.
-
-### Linux (Ubuntu/Debian)
-
-```bash
-# Install KiCAD 9.0 or higher
-sudo add-apt-repository --yes ppa:kicad/kicad-9.0-releases
-sudo apt-get update
-sudo apt-get install -y kicad kicad-libraries
-
-# Install Node.js
-curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
-sudo apt-get install -y nodejs
-
-# Clone and build
-git clone --branch stable https://github.com/mixelpixx/KiCAD-MCP-Server.git
-cd KiCAD-MCP-Server
-npm install
-pip3 install -r requirements.txt
-npm run build
-
-# Verify
-python3 -c "import pcbnew; print(pcbnew.GetBuildVersion())"
-```
-
-#### Automated Claude Desktop configuration
-
-[`scripts/install-linux.sh`](https://github.com/mixelpixx/KiCAD-MCP-Server/blob/main/scripts/install-linux.sh) installs KiCad, Node.js,
-and dependencies; [`setup-linux.sh`](https://github.com/mixelpixx/KiCAD-MCP-Server/blob/main/setup-linux.sh) then configures the MCP client.
-
-After installing the dependencies and building the project, use the Linux setup
-script to detect KiCad's Python bindings and safely merge the MCP entry into
-Claude Desktop's configuration. It preserves virtual-environment package
-precedence and checks Python dependencies using the generated environment:
-
-```bash
-./setup-linux.sh --verify
-./setup-linux.sh --dry-run
-./setup-linux.sh --apply
-```
-
-`--verify` fails if a dependency is missing or cannot be imported and prints an
-installation command for the selected Python interpreter. `--dry-run` previews
-the configuration and reports dependency problems; `--apply` requires those
-problems to be fixed before writing the configuration.
-
-The default configuration path is
-`${XDG_CONFIG_HOME:-~/.config}/Claude/claude_desktop_config.json`. Use
-`--claude-config PATH` for a client using the same JSON format or a nonstandard location, and set
-`KICAD_PYTHON=/path/to/python3` if KiCad's Python cannot be detected automatically.
 
 *(README truncated for display. [Read the full README on GitHub](https://github.com/mixelpixx/KiCAD-MCP-Server)).*

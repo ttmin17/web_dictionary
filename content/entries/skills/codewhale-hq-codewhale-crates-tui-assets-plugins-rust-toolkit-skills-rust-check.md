@@ -1,20 +1,20 @@
 ---
 slug: codewhale-hq-codewhale-crates-tui-assets-plugins-rust-toolkit-skills-rust-check
 name: rust-check
-tagline: Agent skill from codewhale-hq/Codewhale
-summary: Agent skill from codewhale-hq/Codewhale
+tagline: Run cargo check on the current Rust project to find compile errors
+summary: Use this skill when you need to check for Rust compile errors.
 categories:
-  - coding-agents
+  - agent-frameworks
 tags:
+  - agent-client-protocol
   - agent-orchestration
   - ai-agent
-  - cli
-  - codewhale
+  - ai-coding
 status: active
-quality_percentile: 88
+quality_percentile: 84
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-10-26T07:46:02.721Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: codewhale-hq/Codewhale
@@ -22,16 +22,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 41118
-  last_commit: 2026-10-26T07:31:00Z
-  stars_delta_7d: 17
+  stars: 41217
+  last_commit: 2026-12-07T09:47:27Z
+  stars_delta_7d: 0
   stars_growth_pct: 0
-  trending_score: 17.01
-  rank_current: 116
+  trending_score: 0
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 41101
-    - 41118
+    - 41180
+    - 41194
+    - 41218
+    - 41217
 language: en
 needs_keys: false
 prerequisites: []
@@ -39,16 +40,16 @@ readme_source:
   repo: codewhale-hq/Codewhale
   path: crates/tui/assets/plugins/rust-toolkit/skills/rust-check/SKILL.md
   branch: main
-  fetched_at: 2026-10-26T07:45:45.748Z
+  fetched_at: 2026-12-07T11:14:36.472Z
   truncated: false
 type: agent_skill
 skill:
   skill_name: rust-check
-  description: Agent skill from codewhale-hq/Codewhale
+  description: Run cargo check on the current Rust project to find compile errors
   folder_path: crates/tui/assets/plugins/rust-toolkit/skills/rust-check
   extra_files: []
-  pack_total_skills: 73
-  is_pack_primary: true
+  pack_total_skills: 18
+  is_pack_primary: false
   clients:
     - claude-code
     - codex
@@ -56,4 +57,16 @@ skill:
   pack_slug: codewhale-hq-codewhale
 ---
 
-Agent skill from codewhale-hq/Codewhale
+Use this skill when you need to check for Rust compile errors.
+
+**How to use:**
+1. Run `cargo check` in the project root
+2. Analyze the output for errors and warnings
+3. Fix any issues found
+
+**Example:**
+```bash
+cargo check --all-targets
+```
+
+This skill is part of the rust-toolkit plugin.

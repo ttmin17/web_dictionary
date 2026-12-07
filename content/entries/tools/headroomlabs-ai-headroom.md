@@ -14,29 +14,29 @@ tags:
   - compression
   - context-engineering
 status: active
-quality_percentile: 87
+quality_percentile: 85
 selection_reason: quality_percentile
 first_seen: 2026-01-07T19:58:51
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: headroomlabs-ai/headroom
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 81184
-  last_commit: 2026-11-29T20:47:51Z
-  stars_delta_7d: 585
-  stars_growth_pct: 0.7
-  trending_score: 589.25
-  rank_current: 16
-  rank_delta: -4
+  stars: 81661
+  last_commit: 2026-12-07T05:45:29Z
+  stars_delta_7d: 477
+  stars_growth_pct: 0.6
+  trending_score: 479.8
+  rank_current: 18
+  rank_delta: -2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 79191
     - 79779
     - 80599
     - 81184
+    - 81661
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: headroomlabs-ai/headroom
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:21:01.120Z
+  fetched_at: 2026-12-07T11:13:50.715Z
   truncated: false
 type: agent_tool
 tool:
@@ -232,7 +232,11 @@ by default). For Claude Code, Serena is registered for the wrapped project only
 (as a `local`-scope MCP server in `~/.claude.json`); use `--code-memory-scope user`
 to make it available in every project. `headroom unwrap` removes either registration.
 
-`headroom wrap ...` is session-scoped: its proxy exits with the wrapped agent.
+`headroom wrap ...` is session-scoped: a proxy that wrap started stops itself
+once no wrapped agent is still running and it has seen no HTTP or WebSocket
+traffic (from any client) for a grace period, 15 minutes by default
+(`HEADROOM_WRAP_ORPHAN_GRACE_SECONDS`, minimum 60), so expect it to keep
+listening for a while after the agent quits.
 For a proxy that survives reboots, use the turnkey `headroom deploy` command.
 Use `headroom install apply` when you need to choose a specific persistent
 service, scheduled task, Docker runtime, scope, or provider target; see the

@@ -19,7 +19,7 @@ status: active
 quality_percentile: 98
 selection_reason: quality_percentile
 first_seen: 2022-08-07T08:33:41
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: zhayujie/CowAgent
@@ -27,19 +27,19 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 48143
-  last_commit: 2026-11-30T10:13:01Z
-  stars_delta_7d: 97
-  stars_growth_pct: 0.2
-  trending_score: 97.2
-  rank_current: 84
-  rank_delta: 2
+  stars: 48272
+  last_commit: 2026-12-07T09:42:58Z
+  stars_delta_7d: 129
+  stars_growth_pct: 0.3
+  trending_score: 129.35
+  rank_current: 78
+  rank_delta: 6
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 47849
     - 47948
     - 48046
     - 48143
+    - 48272
 language: en
 needs_keys: false
 prerequisites: []
@@ -47,7 +47,7 @@ readme_source:
   repo: zhayujie/CowAgent
   path: skills/image-generation/SKILL.md
   branch: master
-  fetched_at: 2026-11-30T11:21:02.735Z
+  fetched_at: 2026-12-07T11:13:52.138Z
   truncated: false
 type: agent_skill
 skill:

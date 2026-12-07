@@ -11,29 +11,29 @@ tags:
   - alphaevolve
   - coding-agent
 status: active
-quality_percentile: 60
+quality_percentile: 57
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: algorithmicsuperintelligence/openevolve
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 7897
-  last_commit: 2026-11-30T09:31:05Z
-  stars_delta_7d: 42
-  stars_growth_pct: 0.5
-  trending_score: 42.22
-  rank_current: 87
-  rank_delta: -16
+  stars: 7956
+  last_commit: 2026-12-05T02:10:47Z
+  stars_delta_7d: 59
+  stars_growth_pct: 0.7
+  trending_score: 59.44
+  rank_current: 74
+  rank_delta: 13
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 7739
     - 7789
     - 7855
     - 7897
+    - 7956
 language: en
 needs_keys: false
 prerequisites:
@@ -42,7 +42,7 @@ readme_source:
   repo: algorithmicsuperintelligence/openevolve
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:22:00.198Z
+  fetched_at: 2026-12-07T11:14:36.615Z
   truncated: false
 type: agent_tool
 tool:

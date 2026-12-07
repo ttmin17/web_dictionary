@@ -15,10 +15,10 @@ tags:
   - claude-code
   - codex
 status: active
-quality_percentile: 70
+quality_percentile: 67
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: addyosmani/agent-skills
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 121489
-  last_commit: 2026-11-24T07:11:17Z
-  stars_delta_7d: 1602
-  stars_growth_pct: 1.3
-  trending_score: 1623.41
+  stars: 123183
+  last_commit: 2026-12-03T05:46:19Z
+  stars_delta_7d: 1694
+  stars_growth_pct: 1.4
+  trending_score: 1717.62
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 114287
     - 118091
     - 119887
     - 121489
+    - 123183
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: addyosmani/agent-skills
   path: skills/documentation-and-adrs/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:00.443Z
+  fetched_at: 2026-12-07T11:13:50.029Z
   truncated: false
 type: agent_skill
 skill:
@@ -335,13 +335,17 @@ A document that was true when written still reads as authoritative after the cod
 ```bash
 code=$(git log -1 --format=%H -- src/rate-limiter.js)
 doc=$(git log -1 --format=%H -- docs/rate-limiter.md)
-if [ "$code" = "$doc" ]; then echo "current: changed together"
+shallow=$(git rev-parse --git-path shallow)
+if [ -z "$code" ] || [ -z "$doc" ]; then echo "can't tell: no commit touches one of the paths"
+elif [ -f "$shallow" ] && grep -qx -e "$code" -e "$doc" "$shallow"; then
+  echo "can't tell: shallow boundary commit, older history was not fetched"
+elif [ "$code" = "$doc" ]; then echo "current: changed together"
 elif git merge-base --is-ancestor "$doc" "$code"; then echo "stale: code changed after the doc"
 elif git merge-base --is-ancestor "$code" "$doc"; then echo "current: doc changed after the code"
 else echo "can't tell"; fi
 ```
 
-Unordered history (divergent branches, a rebase, a shallow clone) means "can't tell". Say that; never report it as current.
+Unordered history (divergent branches, a rebase, a pair cut apart by a shallow boundary) means "can't tell". Say that; never report it as current. A shallow clone fails at its boundary, where git treats the oldest fetched commit as a root: every path last changed below the cut resolves to that commit, so two such paths compare equal and the check reports "current: changed together" for files that never moved together. With `--depth 1` that boundary is the tip, which is why every path resolves to it. When both commits are newer than the boundary, nothing the check reads was cut off and the normal answer stands, so don't bail out on the clone merely being shallow. CI checkouts are shallow by default, so ask for history (`git fetch --unshallow`) before answering when the answer matters. Two empty answers — a path that was renamed, a typo, an untracked file — are no evidence of a shared change either.
 
 When you correct a doc that has a change log, append a dated entry that says why it changed. Never rewrite or collapse earlier entries: git keeps the old text, but the log is the only record of the reasons.
 

@@ -4,9 +4,8 @@ name: config
 tagline: "Show or change TokenEconomizer's settings: turn micro-skills, tool
   pruning or the loop guard on or off, or tune them, for this repository or
   (with --g"
-summary: Use show as ARGS unless the user asked to change a setting; then set
-  KEY=VALUE ... or unset KEY ..., adding --global only if they asked for every
-  repository. Show the output verbatim in a code block; if a setting was...
+summary: The extensionless te file is a shell script. Use the Python launcher
+  recorded by the hook.
 categories:
   - coding-agents
 tags:
@@ -15,10 +14,10 @@ tags:
   - ai-coding
   - ai-coding-assistant
 status: active
-quality_percentile: 95
+quality_percentile: 96
 selection_reason: official_vendor
 first_seen: 2026-11-16
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: microsoft/TokenEconomizer
@@ -26,18 +25,19 @@ source:
   official_vendor: true
   license: MIT
 signals:
-  stars: 8255
-  last_commit: 2026-11-25T22:46:46Z
-  stars_delta_7d: 265
-  stars_growth_pct: 3.3
-  trending_score: 273.79
-  rank_current: 61
-  rank_delta: -34
+  stars: 8443
+  last_commit: 2026-12-01T06:30:32Z
+  stars_delta_7d: 188
+  stars_growth_pct: 2.3
+  trending_score: 192.28
+  rank_current: 69
+  rank_delta: -8
   velocity_source: snapshot_delta
   sparkline_4w:
     - 6819
     - 7990
     - 8255
+    - 8443
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: microsoft/TokenEconomizer
   path: plugin/codex-skills/config/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:22:00.910Z
+  fetched_at: 2026-12-07T11:14:37.069Z
   truncated: false
 type: agent_skill
 skill:
@@ -65,13 +65,30 @@ skill:
 ---
 
 # TokenEconomizer: config
-Run this command in the repository's root directory:
+Run the block for your shell from the repository root.
 
-```
-"${TOKENECONOMIZER_HOME:-$HOME/.tokeneconomizer}/bin/te" --host codex --cwd "$(pwd)" config ARGS
+## Windows PowerShell
+
+The extensionless `te` file is a shell script. Use the Python launcher recorded by the hook.
+
+```powershell
+$root = if ($env:TOKENECONOMIZER_HOME) { $env:TOKENECONOMIZER_HOME } else { Join-Path $HOME '.tokeneconomizer' }
+$meta = Join-Path $root 'bin\te.json'
+if (-not (Test-Path -LiteralPath $meta -PathType Leaf)) {
+    throw "Missing $meta. Start a new Codex session in this repository to initialize TokenEconomizer."
+}
+$launcher = Get-Content -LiteralPath $meta -Encoding UTF8 -Raw -ErrorAction Stop | ConvertFrom-Json -ErrorAction Stop
+[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
+& $launcher.python -X utf8 $launcher.bootstrap cli --host codex --cwd (Get-Location).Path config show
 ```
 
-Use `show` as ARGS unless the user asked to change a setting; then `set KEY=VALUE ...` or `unset KEY ...`, adding `--global` only if they asked for every repository. Show the output verbatim in a code block; if a setting was rejected, say why in one sentence.
+## Bash or sh
+
+```sh
+"${TOKENECONOMIZER_HOME:-$HOME/.tokeneconomizer}/bin/te" --host codex --cwd "$(pwd)" config show
+```
+
+Use `show` unless the user asked to change a setting; then `set KEY=VALUE ...` or `unset KEY ...`, adding `--global` only if they asked for every repository. Show the output verbatim in a code block; if a setting was rejected, say why in one sentence.
 
 Changing a setting (`set`, `unset`) writes TokenEconomizer's own state under `~/.tokeneconomizer`, outside the workspace, which the sandbox keeps read-only: run that command with `sandbox_permissions` set to `"require_escalated"` and a one-line `justification`, so that Codex asks the user to approve it. `show` reads only and needs no approval.
 

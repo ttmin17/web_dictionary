@@ -13,29 +13,29 @@ tags:
   - discovery
   - distributed-evolutionary-algorithms
 status: active
-quality_percentile: 51
+quality_percentile: 54
 selection_reason: quality_percentile
 first_seen: 2026-11-09
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: gepa-ai/gepa
   official_vendor: false
   license: MIT
 signals:
-  stars: 7643
-  last_commit: 2026-11-21T03:09:15Z
-  stars_delta_7d: 99
-  stars_growth_pct: 1.3
-  trending_score: 100.3
-  rank_current: 54
-  rank_delta: 0
+  stars: 7721
+  last_commit: 2026-11-30T12:46:17Z
+  stars_delta_7d: 78
+  stars_growth_pct: 1
+  trending_score: 78.8
+  rank_current: 61
+  rank_delta: -7
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 7343
     - 7442
     - 7544
     - 7643
+    - 7721
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: gepa-ai/gepa
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:21:44.332Z
+  fetched_at: 2026-12-07T11:14:20.655Z
   truncated: false
 type: agent_tool
 tool:

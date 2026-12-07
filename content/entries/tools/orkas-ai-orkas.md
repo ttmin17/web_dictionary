@@ -15,29 +15,29 @@ tags:
   - agent-orchestration
   - agent-team
 status: active
-quality_percentile: 55
+quality_percentile: 52
 selection_reason: quality_percentile
 first_seen: 2026-11-02
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: Orkas-AI/Orkas
   official_vendor: false
   license: MIT
 signals:
-  stars: 8145
-  last_commit: 2026-11-29T22:25:55Z
+  stars: 7701
+  last_commit: 2026-12-06T22:28:56Z
   stars_delta_7d: 0
   stars_growth_pct: 0
   trending_score: 0
-  rank_current: 137
-  rank_delta: -102
+  rank_current: 138
+  rank_delta: -1
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 9126
     - 9395
     - 9552
     - 8145
+    - 7701
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: Orkas-AI/Orkas
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:22:13.638Z
+  fetched_at: 2026-12-07T11:14:42.576Z
   truncated: false
 type: agent_tool
 tool:

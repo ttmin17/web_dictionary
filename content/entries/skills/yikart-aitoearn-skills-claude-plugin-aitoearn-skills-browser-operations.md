@@ -4,9 +4,8 @@ name: browser-operations
 tagline: Drive the user's Cloud Space browser - start or stop the space,
   navigate, click, type, and extract web content with natural-language actions.
   Use when
-summary: "- listcloudspaces / getcloudspace: find the user's spaces and their
-  status. Never guess a cloudSpaceId. - startcloudspace: start a stopped space,
-  or attach if already running. Consumes credits (积分) and may need user a..."
+summary: Operate the user's Cloud Space browser. Page actions are
+  natural-language instructions executed by Stagehand on the live browser.
 categories:
   - browser-web
 tags:
@@ -15,10 +14,10 @@ tags:
   - codex-skills
   - douyin
 status: active
-quality_percentile: 89
+quality_percentile: 88
 selection_reason: quality_percentile
 first_seen: 2026-11-05
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: yikart/AiToEarn
@@ -26,17 +25,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 28897
-  last_commit: 2026-11-27T13:58:30Z
-  stars_delta_7d: 278
-  stars_growth_pct: 1
-  trending_score: 280.7
+  stars: 29121
+  last_commit: 2026-12-04T08:54:19Z
+  stars_delta_7d: 224
+  stars_growth_pct: 0.8
+  trending_score: 225.74
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 27517
     - 28050
     - 28619
     - 28897
+    - 29121
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +43,7 @@ readme_source:
   repo: yikart/AiToEarn
   path: skills/claude-plugin-aitoearn/skills/browser-operations/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:20:18.004Z
+  fetched_at: 2026-12-07T11:13:19.244Z
   truncated: false
 type: agent_skill
 skill:
@@ -63,7 +62,11 @@ skill:
   pack_slug: yikart-aitoearn
 ---
 
+> Check the current AiToEarn MCP tool list before using this skill. Cloud Space operations are Agent-only on the current connector. If the required tools are absent, report that the connection cannot perform the browser operation.
+
+
 # Browser Operations
+
 Operate the user's Cloud Space browser. Page actions are natural-language instructions executed by Stagehand on the live browser.
 
 ## Tools

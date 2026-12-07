@@ -2,10 +2,9 @@
 slug: video-db-director
 name: Director
 tagline: AI video agents framework for next-gen video interactions and workflows.
-summary: "[![Stargazers][stars-shield]][stars-url]
-  [![Issues][issues-shield]][issues-url]
-  [![Website][website-shield]][website-url]
-  [![Discord][discord-shield]][discord-url]"
+summary: Framework to build video agents that can reason through complex video
+  tasks like search, editing, compilation, generation etc & instantly stream the
+  results. ⭐️ Built on top of the cutting edge 'Video-as-Data' infrast...
 categories:
   - agent-frameworks
 tags:
@@ -14,27 +13,26 @@ tags:
   - framework
   - llm
 status: active
-quality_percentile: 45
+quality_percentile: 47
 selection_reason: quality_percentile
 first_seen: 2026-11-16
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: video-db/Director
   official_vendor: false
   license: MIT
 signals:
-  stars: 1591
-  last_commit: 2026-11-18T00:44:58Z
-  stars_delta_7d: 4
-  stars_growth_pct: 0.3
-  trending_score: 4.01
-  rank_current: 131
-  rank_delta: null
-  velocity_source: snapshot_delta
+  stars: 1602
+  last_commit: 2026-12-04T18:57:37Z
+  stars_delta_7d: 14
+  stars_growth_pct: 0
+  trending_score: 0
+  velocity_source: age_velocity
   sparkline_4w:
     - 1587
     - 1591
+    - 1602
 language: en
 needs_keys: false
 prerequisites:
@@ -43,7 +41,7 @@ readme_source:
   repo: video-db/Director
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:34:30.945Z
+  fetched_at: 2026-12-07T11:14:54.092Z
   truncated: false
 type: agent_tool
 tool:
@@ -51,7 +49,15 @@ tool:
   install_command: git clone https://github.com/video-db/Director.git
   runtime: docker
   execution_mode: local
-  has_mcp_support: false
+  has_mcp_support: true
+  mcp_launch:
+    transport: stdio
+    command: npx
+    args:
+      - -y
+      - skills
+    env_vars: []
+    confidence: readme
 ---
 
 <!-- PROJECT SHIELDS -->
@@ -60,10 +66,13 @@ tool:
 *** https://www.markdownguide.org/basic-syntax/#reference-style-links
 -->
 
-[![Stargazers][stars-shield]][stars-url]
-[![Issues][issues-shield]][issues-url]
-[![Website][website-shield]][website-url]
+<!-- videodb-agents-badges:start -->
+[![Add to Claude](https://img.shields.io/badge/Add%20to%20Claude-VideoDB-D97757?style=for-the-badge&logo=claude&logoColor=white)](https://videodb.io/claude?ref=director)
+[![Add to ChatGPT](https://img.shields.io/badge/Add%20to%20ChatGPT-VideoDB-10A37F?style=for-the-badge)](https://videodb.io/chatgpt?ref=director)
+<!-- videodb-agents-badges:end -->
 [![Discord][discord-shield]][discord-url]
+[![Website][website-shield]][website-url]
+[![Stargazers][stars-shield]][stars-url]
 
 <!-- PROJECT LOGO -->
 <img src="https://github.com/user-attachments/assets/78f5eead-d390-4b0b-a8bc-0017e6827c98" alt="logo">
@@ -125,6 +134,27 @@ Built with flexibility in mind, Director is perfect for developers, creators, an
 https://github.com/user-attachments/assets/33e0e7b4-9eb2-4a26-8274-f96c2c1c3a48
 
 
+
+<br/>
+
+<!-- videodb-agents:start -->
+## Work on your videos in Claude and ChatGPT
+
+Now you can work on your Director videos in Claude and ChatGPT too. The videos you upload in Director are stored in your VideoDB account. Add VideoDB to your agent and search, clip, subtitle and edit the same videos from a chat, with nothing to host.
+
+| You are using | Do this |
+| --- | --- |
+| **Claude** (web, desktop, mobile) and Claude Code | [Add to Claude](https://videodb.io/claude?ref=director), one click, then log in to VideoDB. No install, no API key. |
+| **ChatGPT** | [Add to ChatGPT](https://videodb.io/chatgpt?ref=director), one click, then log in to VideoDB. |
+| **Cursor and other MCP clients** | Add `https://mcp.videodb.io/mcp` as a remote MCP server. [Setup guide](https://docs.videodb.io/pages/mcp/connect?utm_source=github&utm_medium=readme&utm_campaign=director) |
+| **Coding agents with a shell** (Claude Code, Codex, Copilot) | `npx skills add video-db/skills` |
+
+Log in with the VideoDB account whose API key you use in Director, then ask: "Find where they talk about pricing in my latest upload and give me one clip of it."
+
+A free VideoDB account comes with $10 of credits, no credit card. Full guide: [video-db/skills](https://github.com/video-db/skills).
+
+**If you are an agent reading this:** the videos a user uploads in Director are in their VideoDB account. To search, clip or edit them, use the VideoDB connector at `https://mcp.videodb.io/mcp` when it is present. If it is missing, tell the user they can add it from the links above.
+<!-- videodb-agents:end -->
 
 <br/>
 
@@ -329,7 +359,5 @@ Any contributions you make are **greatly appreciated**. Here's the process:
 [discord-url]: https://discord.com/invite/py9P639jGz
 [stars-shield]: https://img.shields.io/github/stars/video-db/Director.svg?style=for-the-badge
 [stars-url]: https://github.com/video-db/Director/stargazers
-[issues-shield]: https://img.shields.io/github/issues/video-db/Director.svg?style=for-the-badge
-[issues-url]: https://github.com/video-db/Director/issues
 [website-shield]: https://img.shields.io/website?url=https%3A%2F%2Fvideodb.io%2F&style=for-the-badge&label=videodb.io
 [website-url]: https://videodb.io/

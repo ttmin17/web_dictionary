@@ -16,10 +16,10 @@ tags:
   - anthropic
   - artificial-intelligence
 status: active
-quality_percentile: 70
+quality_percentile: 67
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: thedotmack/claude-mem
@@ -27,17 +27,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 120752
-  last_commit: 2026-11-30T00:44:01Z
-  stars_delta_7d: 1568
-  stars_growth_pct: 1.3
-  trending_score: 1588.63
+  stars: 122086
+  last_commit: 2026-12-07T10:12:29Z
+  stars_delta_7d: 1334
+  stars_growth_pct: 1.1
+  trending_score: 1348.74
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 115108
     - 117496
     - 119184
     - 120752
+    - 122086
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: thedotmack/claude-mem
   path: plugin/skills/ccs-align/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:00.673Z
+  fetched_at: 2026-12-07T11:13:50.589Z
   truncated: false
 type: agent_skill
 skill:
@@ -100,15 +100,40 @@ As of this sign-off, the repo (package, plugin, marketplace) is at **13.24.5** (
 
 ## Prerequisites
 
-The claude-mem worker must be running locally. This seat talks to the **local worker** (per-UID port ~`37700`), never the cloud CMEM MCP — cloud `observation:<base64>` ids are a different API and must not be mixed in.
+The claude-mem worker must be running locally. This seat talks to the **local worker** (default port in `37700–37799`), never the cloud CMEM MCP — cloud `observation:<base64>` ids are a different API and must not be mixed in.
 
-**Resolve the worker port** once and reuse `$WORKER_PORT` in every curl below. This snippet is copied from the `timeline-report` skill and honors `CLAUDE_MEM_WORKER_PORT` → `~/.claude-mem/settings.json` → the per-UID default `37700 + (uid % 100)`:
+**Resolve the worker port** once and reuse `$WORKER_PORT` in every curl below. This checks `CLAUDE_MEM_WORKER_PORT` in the environment, then `settings.json` in the data directory, then uses the worker default.
 
 ```bash
-WORKER_PORT="${CLAUDE_MEM_WORKER_PORT:-$(node -e "const fs=require('fs'),p=require('path'),os=require('os');const uid=(typeof process.getuid==='function'?process.getuid():77);const fallback=String(37700+(uid%100));try{const s=JSON.parse(fs.readFileSync(p.join(os.homedir(),'.claude-mem','settings.json'),'utf-8'));process.stdout.write(String(s.CLAUDE_MEM_WORKER_PORT||fallback));}catch{process.stdout.write(fallback);}" 2>/dev/null)}"
+WORKER_PORT="${CLAUDE_MEM_WORKER_PORT:-$(node -e '
+  const fs = require("node:fs"), path = require("node:path");
+  const home = require("node:os").homedir();
+  const windows = process.platform === "win32";
+  let dir = process.env.CLAUDE_MEM_DATA_DIR || path.join(home, ".claude-mem");
+  if (dir === "~") dir = home;
+  else if (dir.startsWith("~/") || (windows && dir.startsWith("~\\"))) {
+    dir = path.join(home, dir.slice(2));
+  }
+  let port;
+  try {
+    const doc = JSON.parse(fs.readFileSync(path.join(dir, "settings.json"), "utf8").replace(/^\uFEFF/, ""));
+    const env = doc?.env;
+    const settings = env && typeof env === "object" && !Array.isArray(env)
+      && Object.keys(env).some(key => key.startsWith("CLAUDE_MEM_")) ? env : doc;
+    port = settings?.CLAUDE_MEM_WORKER_PORT;
+  } catch {}
+  // Keep the default in step with src/shared/install-port.ts.
+  if (!port) {
+    const uid = process.getuid?.();
+    const folder = windows ? path.win32.resolve(dir).toLowerCase() : path.resolve(dir);
+    const offset = uid === undefined
+      ? require("node:crypto").createHash("sha256").update(folder, "utf8").digest().readUInt32BE(0) % 100
+      : ((uid % 100) + 100) % 100;
+    port = 37700 + offset;
+  }
+  process.stdout.write(String(port));
+' 2>/dev/null)}"
 ```
-
-Do **not** hardcode port `37777` — ports are per-UID.
 
 ## Settings
 

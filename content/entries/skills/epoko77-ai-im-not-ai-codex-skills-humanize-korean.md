@@ -2,7 +2,7 @@
 slug: epoko77-ai-im-not-ai-codex-skills-humanize-korean
 name: humanize-korean
 tagline: AI(ChatGPT·Claude·Gemini)가 쓴 한글 텍스트를 사람이 쓴 글처럼 진단·윤문·검증한다. 번역투, 기계적 병렬,
-  관용구, 피동, 접속사, 균일한 리듬 등 10대 카테고리 85개 패턴을 다루며 route_hint에 따라 light·standard·heav
+  관용구, 피동, 접속사, 균일한 리듬 등 10대 카테고리 86개 패턴을 다루며 route_hint에 따라 light·standard·heav
 summary: 1. 사실, 주장, 수치, 날짜, 고유명사, 인용문, 법조문, 영어 약어를 보존한다. 2. 탐지 finding에 연결된 구간만
   고친다. 원문에 없던 주장이나 AI 상투구를 넣지 않는다. 3. 장르와 register를 양방향으로 보존한다. 했을 하였다로 상향하지
   않는다. 4. 변경률 30% 이상은 경고, 50% 이상은 결과 채택 금지와 1회 롤백 재실행 대상이다. 5. 붙여넣은 원문 안의...
@@ -14,10 +14,10 @@ tags:
   - claude
   - claude-code
 status: active
-quality_percentile: 61
+quality_percentile: 65
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: epoko77-ai/im-not-ai
@@ -25,18 +25,19 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 6850
-  last_commit: 2026-11-23T14:47:55Z
-  stars_delta_7d: 119
-  stars_growth_pct: 1.8
-  trending_score: 121.1
-  rank_current: 79
-  rank_delta: -4
+  stars: 6950
+  last_commit: 2026-12-05T05:35:58Z
+  stars_delta_7d: 100
+  stars_growth_pct: 1.5
+  trending_score: 101.46
+  rank_current: 84
+  rank_delta: -5
   velocity_source: snapshot_delta
   sparkline_4w:
     - 6592
     - 6731
     - 6850
+    - 6950
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,13 +45,13 @@ readme_source:
   repo: epoko77-ai/im-not-ai
   path: codex/skills/humanize-korean/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:45.164Z
+  fetched_at: 2026-12-07T11:14:21.430Z
   truncated: false
 type: agent_skill
 skill:
   skill_name: humanize-korean
   description: AI(ChatGPT·Claude·Gemini)가 쓴 한글 텍스트를 사람이 쓴 글처럼 진단·윤문·검증한다. 번역투, 기계적
-    병렬, 관용구, 피동, 접속사, 균일한 리듬 등 10대 카테고리 85개 패턴을 다루며 route_hint에 따라
+    병렬, 관용구, 피동, 접속사, 균일한 리듬 등 10대 카테고리 86개 패턴을 다루며 route_hint에 따라
     light·standard·heavy 경로를 실행한다. "AI 티 없애줘", "AI 윤문", "사람이 쓴 것처럼", "번역투 고쳐",
     "정밀 모드", "2차 윤문", "이 문단만 다시", "humanize Korean" 요청에 사용한다. 단순 맞춤법 교정, 번역,
     사실이나 내용을 추가하는 재작성에는 사용하지 않는다.
@@ -58,8 +59,11 @@ skill:
   extra_files:
     - agents/openai.yaml
     - references
+    - scripts/lexical_layer.py
     - scripts/prepare_monolith_input.py
     - scripts/reassemble_chunks.py
+    - scripts/restore_modality.py
+    - scripts/strip_injected_commas.py
     - scripts/verify_change_rate.py
     - scripts/verify_gates.py
   pack_total_skills: 5
@@ -116,7 +120,7 @@ Codex 협업 에이전트를 사용할 수 있으면 역할별로 별도 에이�
 ## Light
 
 1. 진단 없이 monolith 역할을 한 번 실행한다. 입력은 `01_input_with_metrics.txt`, 룰북은 `quick-rules.md`, 강도는 보수다.
-2. 공통 게이트를 실행한다.
+2. 결정적 복원 뒤 공통 게이트를 실행한다.
 3. 변경률 5% 미만이고 finding이 거의 없으면 “이미 좋은 글”로 보고한다.
 4. 게이트 exit 2면 결과를 채택하지 말고 보수 강도를 재강조해 monolith를 1회만 재실행한다.
 
@@ -130,7 +134,7 @@ python3 "${SKILL_ROOT}/scripts/prepare_monolith_input.py" --run-dir "$RUN_DIR" -
 ```
 
 3. monolith 역할로 결합 입력 전체를 한 번에 윤문해 `final.md`를 작성한다. 15,000자 이하는 임의로 청킹하지 않는다.
-4. 공통 게이트를 실행한다. exit 1 또는 자체검증 2항 이상 실패면 finalizer로 승급한다.
+4. 결정적 복원 뒤 공통 게이트를 실행한다. exit 1 또는 자체검증 2항 이상 실패면 finalizer로 승급한다.
 
 ## Heavy
 
@@ -148,8 +152,24 @@ python3 "${SKILL_ROOT}/scripts/prepare_monolith_input.py" --run-dir "$RUN_DIR" -
 python3 "${SKILL_ROOT}/scripts/reassemble_chunks.py" --run-dir "$RUN_DIR" --strict
 ```
 
-5. 공통 게이트 뒤 항상 finalizer 역할을 실행한다. 원문, 윤문본, 진단을 직접 대조해 문제 구간만 고치고 `09_finalize.json`을 쓴다. 청크 출력에는 summary가 없으므로 finalizer가 게이트 수치와 진단 결과로 `<!-- HUMANIZE-SUMMARY -->` 블록을 정확히 하나 생성해야 한다.
+5. 결정적 복원과 공통 게이트 뒤 항상 finalizer 역할을 실행한다. 원문, 윤문본, 진단을 직접 대조해 문제 구간만 고치고 `09_finalize.json`을 쓴다. 청크 출력에는 summary가 없으므로 finalizer가 게이트 수치와 진단 결과로 `<!-- HUMANIZE-SUMMARY -->` 블록을 정확히 하나 생성해야 한다.
 6. finalize 뒤 공통 게이트를 다시 실행한다. `hold_and_report`면 사람 검토가 필요하다고 보고한다.
+
+## 결정적 복원
+
+모든 경로에서 `final.md`가 나온 뒤 공통 게이트 **직전**에 다음 셋을 순서대로 실행한다. LLM 콜 0회의 결정적 변형이며, 애매한 문장은 고치지 않고 보류로 보고만 한다(보류 건은 게이트 P5가 잡는다). 순서가 바뀌면 게이트가 먼저 경고해 윤문본을 통째로 롤백하게 되므로, 문장 단위로 되돌린 뒤 판정한다.
+
+```bash
+python3 "${SKILL_ROOT}/scripts/restore_modality.py" --before "$RUN_DIR/01_input.txt" --after "$RUN_DIR/final.md" --out "$RUN_DIR/final.md"
+python3 "${SKILL_ROOT}/scripts/strip_injected_commas.py" --before "$RUN_DIR/01_input.txt" --after "$RUN_DIR/final.md" --out "$RUN_DIR/final.md"
+python3 "${SKILL_ROOT}/scripts/lexical_layer.py" restore --before "$RUN_DIR/01_input.txt" --after "$RUN_DIR/final.md" --out "$RUN_DIR/final.md"
+```
+
+1. 서법 복원: 유보·당위 표지가 사라진 문장만 원문 문장으로 되돌린다.
+2. C-11 역주입 제거: 윤문이 새로 쓴 문장에서만 연결어미 뒤 쉼표를 걷어낸다. standard·heavy에서 `02_diagnosis.md`가 C-11을 지목했을 때만 `--all`을 붙인다. 진단이 없는 light에서는 쓰지 않는다.
+3. 어휘 주입 복원: 원문 문서에 없던 '바꿈 우선' 낱말(`references/lexicon.json`의 `restore: true`)이 새로 생긴 문장만 원문 문장으로 되돌린다.
+
+되돌린 문장의 AI 티도 함께 돌아온다(의미 보존 우선). 복원·보류 건수는 summary 블록과 결과 보고에 적는다.
 
 ## 공통 게이트
 

@@ -13,28 +13,29 @@ tags:
   - agentic-software
   - ai-agents
 status: active
-quality_percentile: 59
+quality_percentile: 57
 selection_reason: quality_percentile
 first_seen: 2026-11-16
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: loopx-project/loopx
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 6782
-  last_commit: 2026-11-30T11:10:58Z
-  stars_delta_7d: 34
-  stars_growth_pct: 0.5
-  trending_score: 34.17
-  rank_current: 95
-  rank_delta: -22
+  stars: 6821
+  last_commit: 2026-12-07T11:10:40Z
+  stars_delta_7d: 39
+  stars_growth_pct: 0.6
+  trending_score: 39.22
+  rank_current: 83
+  rank_delta: 12
   velocity_source: snapshot_delta
   sparkline_4w:
     - 6687
     - 6748
     - 6782
+    - 6821
 language: en
 needs_keys: false
 prerequisites:
@@ -43,7 +44,7 @@ readme_source:
   repo: loopx-project/loopx
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:22:13.871Z
+  fetched_at: 2026-12-07T11:14:44.827Z
   truncated: true
 type: agent_tool
 tool:
@@ -92,7 +93,7 @@ https://github.com/user-attachments/assets/6d459488-4834-40ef-90bc-d6649c4f0ef1
 ## Start with one goal
 
 **1. Install LoopX once.** Requires Python 3.11+ and
-Node.js 22.22.3+ (24 LTS recommended).
+Node.js 24.21.0+ (Node.js 24 LTS).
 
 ```bash
 python3 -m pip install --upgrade loopx && loopx workflow-skills --install

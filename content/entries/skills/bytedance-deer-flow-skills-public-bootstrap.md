@@ -15,10 +15,10 @@ tags:
   - agentic-workflow
   - ai-agents
 status: active
-quality_percentile: 78
+quality_percentile: 76
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: bytedance/deer-flow
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 85988
-  last_commit: 2026-11-30T10:20:04Z
-  stars_delta_7d: 345
-  stars_growth_pct: 0.4
-  trending_score: 346.39
+  stars: 86210
+  last_commit: 2026-12-07T10:20:42Z
+  stars_delta_7d: 222
+  stars_growth_pct: 0.3
+  trending_score: 222.57
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 85169
     - 85389
     - 85643
     - 85988
+    - 86210
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: bytedance/deer-flow
   path: skills/public/bootstrap/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:52.922Z
+  fetched_at: 2026-12-07T11:14:27.339Z
   truncated: false
 type: agent_skill
 skill:

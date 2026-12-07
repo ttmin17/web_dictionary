@@ -15,10 +15,10 @@ tags:
   - ai-governance
   - ai-infrastructure
 status: active
-quality_percentile: 72
+quality_percentile: 70
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: iflytek/skillhub
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 5505
-  last_commit: 2026-11-30T11:07:25Z
-  stars_delta_7d: 29
-  stars_growth_pct: 0.5
-  trending_score: 29.15
+  stars: 5542
+  last_commit: 2026-12-07T10:08:26Z
+  stars_delta_7d: 37
+  stars_growth_pct: 0.7
+  trending_score: 37.25
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 5376
     - 5431
     - 5476
     - 5505
+    - 5542
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: iflytek/skillhub
   path: builtin-skills/skills/exam-ready/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:22:27.083Z
+  fetched_at: 2026-12-07T11:14:53.913Z
   truncated: false
 type: agent_skill
 skill:

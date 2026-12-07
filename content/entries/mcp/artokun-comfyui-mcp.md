@@ -4,9 +4,9 @@ name: comfyui-mcp
 tagline: Local-first, agent-native control plane for ComfyUI — MCP server +
   sidebar agent that generates images, video & audio, authors and runs
   workflows, and
-summary: The Agent panel driving ComfyUI end to end. It reads what is installed
-  locally, wires the graph, frees VRAM, and runs the render. Watch the 76s demo
-  &rarr;
+summary: The Agent panel driving ComfyUI end to end, sped up. It reads what is
+  installed locally, wires the graph, frees VRAM, and runs the render. Watch the
+  full 76s demo &rarr;
 categories:
   - media-creative
 tags:
@@ -15,29 +15,29 @@ tags:
   - claude-code
   - claude-plugin
 status: active
-quality_percentile: 63
+quality_percentile: 61
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: artokun/comfyui-mcp
   official_vendor: false
   license: MIT
 signals:
-  stars: 968
-  last_commit: 2026-11-23T09:28:56Z
-  stars_delta_7d: 18
-  stars_growth_pct: 1.9
-  trending_score: 18.34
-  rank_current: 72
+  stars: 984
+  last_commit: 2026-12-07T09:25:56Z
+  stars_delta_7d: 16
+  stars_growth_pct: 1.7
+  trending_score: 16.26
+  rank_current: 80
   rank_delta: -8
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 903
     - 929
     - 950
     - 968
+    - 984
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: artokun/comfyui-mcp
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:51.432Z
+  fetched_at: 2026-12-07T11:13:44.006Z
   truncated: false
 type: mcp_server
 launch:
@@ -62,15 +62,15 @@ launch:
 # comfyui-mcp — drive ComfyUI with ANY LLM
 <p align="center">
   <a href="https://comfyui-mcp.artokun.io/docs">
-    <img src="https://raw.githubusercontent.com/artokun/comfyui-mcp/main/docs/images/demo-poster.jpg" width="760"
-         alt="The Agent panel driving ComfyUI end to end. Click to watch the demo">
+    <img src="https://raw.githubusercontent.com/artokun/comfyui-mcp/main/docs/images/demo-clip.gif" width="760"
+         alt="Ten-second clip of the Agent panel building a ComfyUI workflow from one prompt: it adds the nodes, wires the graph, sets the widgets, runs the render, and shows the finished image. Click to watch the full demo">
   </a>
 </p>
 
 <p align="center">
-  <em>The Agent panel driving ComfyUI end to end. It reads what is installed locally,
+  <em>The Agent panel driving ComfyUI end to end, sped up. It reads what is installed locally,
   wires the graph, frees VRAM, and runs the render.<br>
-  <a href="https://comfyui-mcp.artokun.io/docs">Watch the 76s demo &rarr;</a></em>
+  <a href="https://comfyui-mcp.artokun.io/docs">Watch the full 76s demo &rarr;</a></em>
 </p>
 
 **The local-first, agent-native control plane for [ComfyUI](https://github.com/comfyanonymous/ComfyUI).** An MCP server plus a live sidebar agent that generates images, video and audio, authors and runs workflows, manages models and custom nodes, and **edits your live ComfyUI graph in natural language**. Bring whatever model you have: **Claude or ChatGPT on your subscription, Gemini on your Google login, a free local model via Ollama (fully offline), or any hosted model over one API key** (DeepSeek, GLM, MiMo, Kimi, GPT, Claude via OpenRouter). The tools and the panel are the same on every tier, and the built-in [LLM Arena](https://comfyui-mcp.artokun.io/docs/arena) scores each model on real ComfyUI tasks so you know what yours can do. One config targets local installs, LAN, VPS, or Comfy Cloud.

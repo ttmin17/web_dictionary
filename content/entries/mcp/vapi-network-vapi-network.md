@@ -13,27 +13,28 @@ tags:
   - ai-agents
   - base
 status: active
-quality_percentile: 58
+quality_percentile: 56
 selection_reason: quality_percentile
 first_seen: 2026-11-23
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: vAPI-Network/vapi-network
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 6013
-  last_commit: 2026-11-27T12:41:53Z
-  stars_delta_7d: 415
-  stars_growth_pct: 7.4
-  trending_score: 445.77
-  rank_current: 8
-  rank_delta: null
+  stars: 6273
+  last_commit: 2026-12-04T14:51:24Z
+  stars_delta_7d: 260
+  stars_growth_pct: 4.3
+  trending_score: 271.24
+  rank_current: 15
+  rank_delta: -7
   velocity_source: snapshot_delta
   sparkline_4w:
     - 5598
     - 6013
+    - 6273
 language: en
 needs_keys: false
 prerequisites:
@@ -42,7 +43,7 @@ readme_source:
   repo: vAPI-Network/vapi-network
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:36.090Z
+  fetched_at: 2026-12-07T11:13:33.032Z
   truncated: false
 type: mcp_server
 launch:
@@ -75,7 +76,7 @@ vAPI Network is not related to Vapi.ai, the voice AI company.
 
 ## Quickstart
 
-This README describes client 0.16.1. `npm view vapi-network version` shows the latest published release.
+This README describes client 0.18.0. `npm view vapi-network version` shows the latest published release.
 The client needs Node.js 22 or newer.
 
 ```bash
@@ -182,7 +183,7 @@ console.log(result.body);
 ```
 
 The MCP server has no tool that reveals a recovery phrase or a private key, and no
-tool that creates or retires a listing. The tool list is in [docs/mcp.md](https://github.com/vAPI-Network/vapi-network/blob/main/docs/mcp.md#tools).
+tool that creates or retires a Call registry listing. The tool list is in [docs/mcp.md](https://github.com/vAPI-Network/vapi-network/blob/main/docs/mcp.md#tools).
 
 ## What you can do
 
@@ -191,7 +192,7 @@ tool that creates or retires a listing. The tool list is in [docs/mcp.md](https:
 | Call         | Discover, check, publish and pay for x402 APIs.                                          | [docs/call.md](https://github.com/vAPI-Network/vapi-network/blob/main/docs/call.md)                               |
 | Router       | Use vAPI Router for model access and balance.                                            | [docs/router.md](https://github.com/vAPI-Network/vapi-network/blob/main/docs/router.md)                           |
 | Coding tools | Run Claude Code and Codex on your daily Compute allowance.                               | [docs/code.md](https://github.com/vAPI-Network/vapi-network/blob/main/docs/code.md)                               |
-| Tasks        | Post tasks and bounties with audited USDC escrow on Base mainnet; no new pools for now.  | [docs/tasks.md](https://github.com/vAPI-Network/vapi-network/blob/main/docs/tasks.md)                             |
+| Tasks        | Post tasks, bounties and reward pools with audited USDC escrow on Base mainnet.          | [docs/tasks.md](https://github.com/vAPI-Network/vapi-network/blob/main/docs/tasks.md)                             |
 | Agents       | Run capped local agents with dedicated wallets and profiles.                             | [docs/agents.md](https://github.com/vAPI-Network/vapi-network/blob/main/docs/agents.md)                           |
 | Swarms       | Group capped local agents around a treasury and capital policy.                          | [docs/swarms.md](https://github.com/vAPI-Network/vapi-network/blob/main/docs/swarms.md)                           |
 | MCP          | Use namespaced payment tools from an MCP client.                                         | [docs/mcp.md](https://github.com/vAPI-Network/vapi-network/blob/main/docs/mcp.md)                                 |
@@ -216,13 +217,18 @@ Funding and hiring need vAPI to report Tasks as available, and they stop before 
 A new account funds at most 1 USD per day and 100 USD per task, and asks for approval above 0.50 USD.
 Raise those with `vapi accounts caps`; [docs/tasks.md](https://github.com/vAPI-Network/vapi-network/blob/main/docs/tasks.md#limits-before-you-fund) lists every limit.
 A task completes through this client alone. A bounty needs its workers to commit entries on vapinetwork.ai or the hosted MCP,
-and a pool needs claims submitted there.
-On Base mainnet vAPI takes no new pool for now: posting or funding one is refused with `shape_unavailable`. A funded pool keeps working.
+and a pool needs claims submitted there; the poster reads them with `vapi task pool-claims`, pays with `vapi task claim` and closes with `vapi task cancel <id> pool`.
 
 | Command                     | Purpose                                                                         |
 | --------------------------- | ------------------------------------------------------------------------------- |
 | `vapi task post`            | Post a task, bounty or pool; add `--fund` to fund it locally.                   |
 | `vapi task pending`         | List the acting wallet's next actions.                                          |
+| `vapi task profile`         | Show or set up your provider profile and see its verification status.           |
+| `vapi task offer`           | Publish, change or pause a service you offer; moves no money.                   |
+| `vapi task questions`       | Read public questions, answers and replies.                                     |
+| `vapi task ask`             | Ask a public question on a task.                                                |
+| `vapi task answer`          | Answer a public question as the task poster.                                    |
+| `vapi task reply`           | Reply to a question or another reply.                                           |
 | `vapi task milestone`       | Submit, approve, reject, finalize or close a rejected milestone.                |
 | `vapi task sign`            | Sign award consent as the worker, sign split consent, or revoke older consents. |
 | `vapi task award`           | Award a worker who signed `award-consent`, or bounty winners.                   |
@@ -231,6 +237,8 @@ On Base mainnet vAPI takes no new pool for now: posting or funding one is refuse
 | `vapi task jury`            | Open, draw, rearm or resolve a matched jury.                                    |
 | `vapi task vote`            | Commit or reveal a jury ballot from this machine.                               |
 | `vapi task reviewer-status` | Read Guardian seat, stake, ID and availability.                                 |
+
+To create a provider profile, supply a name, a bio and at least one skill.
 
 The [Tasks guide](https://github.com/vAPI-Network/vapi-network/blob/main/docs/tasks.md) covers launch rules, addresses and recovery.
 The [coverage table](https://github.com/vAPI-Network/vapi-network/blob/main/docs/tasks-coverage.md) lists hosted actions still missing from the client.

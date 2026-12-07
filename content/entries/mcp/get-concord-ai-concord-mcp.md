@@ -12,29 +12,29 @@ tags:
   - claude-code
   - code-review
 status: active
-quality_percentile: 33
+quality_percentile: 35
 selection_reason: quality_percentile
 first_seen: 2026-11-02
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: Get-Concord-AI/concord-mcp
   official_vendor: false
   license: MIT
 signals:
-  stars: 1698
-  last_commit: 2026-11-27T12:47:33Z
-  stars_delta_7d: 206
-  stars_growth_pct: 13.8
-  trending_score: 234.44
-  rank_current: 13
-  rank_delta: -5
+  stars: 1934
+  last_commit: 2026-12-06T13:23:19Z
+  stars_delta_7d: 236
+  stars_growth_pct: 13.9
+  trending_score: 268.8
+  rank_current: 16
+  rank_delta: -3
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1004
     - 1158
     - 1492
     - 1698
+    - 1934
 language: en
 needs_keys: false
 prerequisites:
@@ -43,7 +43,7 @@ readme_source:
   repo: Get-Concord-AI/concord-mcp
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:45.882Z
+  fetched_at: 2026-12-07T11:13:39.848Z
   truncated: false
 type: mcp_server
 launch:
@@ -260,10 +260,12 @@ path.
 | GitHub Copilot CLI                 | [Setup and delivery](https://github.com/Get-Concord-AI/concord-mcp/blob/main/docs/github-copilot-cli.md) |
 | Kiro                               | [Setup and delivery](https://github.com/Get-Concord-AI/concord-mcp/blob/main/docs/kiro.md)               |
 | OpenCode                           | [Setup and delivery](https://github.com/Get-Concord-AI/concord-mcp/blob/main/docs/opencode.md)           |
-| Devin CLI                          | Project-level setup via `concord setup`            |
+| OpenHands                          | [Setup and delivery](https://github.com/Get-Concord-AI/concord-mcp/blob/main/docs/openhands.md)          |
+| Devin CLI                          | [Setup and delivery](https://github.com/Get-Concord-AI/concord-mcp/blob/main/docs/devin-cli.md)          |
 | Conductor (Claude Code, Codex)     | [Setup and delivery](https://github.com/Get-Concord-AI/concord-mcp/blob/main/docs/conductor.md)          |
 | Aider (no MCP client)              | [Shell-only setup](https://github.com/Get-Concord-AI/concord-mcp/blob/main/docs/aider.md)                |
 | T3 Code                            | [Setup and delivery](https://github.com/Get-Concord-AI/concord-mcp/blob/main/docs/t3-code.md)            |
+| Qwen Code                          | [Setup and delivery](https://github.com/Get-Concord-AI/concord-mcp/blob/main/docs/qwen-code.md)          |
 | Any other MCP-capable coding agent | [Manual setup](https://github.com/Get-Concord-AI/concord-mcp/blob/main/docs/other-mcp-clients.md)        |
 
 > There is no universal `/concord` slash command — commands are client-specific.

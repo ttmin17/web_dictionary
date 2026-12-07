@@ -14,29 +14,29 @@ tags:
   - downloader
   - fastapi
 status: active
-quality_percentile: 65
+quality_percentile: 62
 selection_reason: quality_percentile
 first_seen: 2023-08-16T11:03:36
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: JoeanAmier/XHS-Downloader
   official_vendor: false
   license: GPL-3.0
 signals:
-  stars: 13466
-  last_commit: 2026-11-25T11:57:05Z
-  stars_delta_7d: 79
+  stars: 13548
+  last_commit: 2026-12-06T02:40:12Z
+  stars_delta_7d: 82
   stars_growth_pct: 0.6
-  trending_score: 79.47
-  rank_current: 35
-  rank_delta: -4
+  trending_score: 82.5
+  rank_current: 37
+  rank_delta: -2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 13246
     - 13307
     - 13387
     - 13466
+    - 13548
 language: zh
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: JoeanAmier/XHS-Downloader
   path: README.md
   branch: master
-  fetched_at: 2026-11-30T11:20:20.511Z
+  fetched_at: 2026-12-07T11:13:22.505Z
   truncated: false
 type: mcp_server
 launch:
@@ -296,7 +296,7 @@ async def example_api():
 <h2>MCP 模式</h2>
 <details>
 <summary>MCP 模式说明，适合需要启动 MCP 服务接入 AI 助手等工具的开发者（点击展开）</summary>
-<p>MCP 模式为可选功能，源码运行时需额外安装 <code>fastmcp</code> 库，参考命令：<code>pip install "fastmcp&gt;=4.1.0"</code> 或 <code>uv sync --no-dev --extra mcp</code></p>
+<p>MCP 模式为可选功能，源码运行时需额外安装 <code>fastmcp</code> 库，参考命令：<code>pip install "fastmcp&gt;=4.2.7"</code> 或 <code>uv sync --no-dev --extra mcp</code></p>
 <p><b>启动：</b>运行命令：<code>python .\main.py mcp</code></p>
 <p><b>关闭：</b>按下 <code>Ctrl</code> + <code>C</code> 关闭服务器</p>
 <p>调用 MCP 的 HTTP 接口时，客户端必须在请求头中携带 <code>Authorization: Bearer &lt;令牌&gt;</code>；未携带或令牌无效时请求会被拒绝。</p>

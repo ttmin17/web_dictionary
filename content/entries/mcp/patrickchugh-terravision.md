@@ -14,29 +14,29 @@ tags:
   - aws
   - azure
 status: active
-quality_percentile: 57
+quality_percentile: 54
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: patrickchugh/terravision
   official_vendor: false
   license: AGPL-3.0
 signals:
-  stars: 1702
-  last_commit: 2026-11-26T23:06:37Z
-  stars_delta_7d: 4
+  stars: 1705
+  last_commit: 2026-12-03T23:42:03Z
+  stars_delta_7d: 3
   stars_growth_pct: 0.2
-  trending_score: 4.01
-  rank_current: 99
-  rank_delta: -6
+  trending_score: 3.01
+  rank_current: 106
+  rank_delta: -7
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1678
     - 1691
     - 1698
     - 1702
+    - 1705
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: patrickchugh/terravision
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:21:30.967Z
+  fetched_at: 2026-12-07T11:14:10.581Z
   truncated: false
 type: mcp_server
 launch:

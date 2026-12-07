@@ -16,10 +16,10 @@ tags:
   - claude-code-skill
   - marketing-automation
 status: active
-quality_percentile: 75
+quality_percentile: 73
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: AgriciDaniel/claude-seo
@@ -27,17 +27,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 33431
-  last_commit: 2026-11-30T06:20:43Z
-  stars_delta_7d: 1681
-  stars_growth_pct: 5.3
-  trending_score: 1770
+  stars: 34997
+  last_commit: 2026-12-01T02:24:56Z
+  stars_delta_7d: 1566
+  stars_growth_pct: 4.7
+  trending_score: 1639.36
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 27547
     - 29837
     - 31750
     - 33431
+    - 34997
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: AgriciDaniel/claude-seo
   path: skills/seo-agentic/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:11.567Z
+  fetched_at: 2026-12-07T11:13:58.382Z
   truncated: false
 type: agent_skill
 skill:
@@ -244,7 +244,7 @@ version changes, and the `CHECKED_ON` constant in `agentic_check.py` together.
 
 | Scenario | Action |
 |---|---|
-| PSI quota exceeded or no key | Say so, suggest configuring a Google API key (`/seo google setup`), and continue with steps 2 and 3. Offer a local run: `npx lighthouse@latest <url> --only-categories=agentic-browsing --output=json`, then `--from-json`. |
+| PSI quota exceeded or no key | Say so, suggest configuring a Google API key (`/seo google setup`), and continue with steps 2 and 3. Offer a local run through the guarded bundled script (pins `lighthouse@13.5.0` and routes Chromium through `url_safety.py` and `browser_proxy.py`): `"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run lighthouse_agentic.py <url> --local`. |
 | Agent-UX `score_status: unavailable` (no Chromium) | Report the heuristic as unavailable and rely on Lighthouse `agent-accessibility-tree` for the tree. Use `html_findings` (when `html_only_fallback` is true) only if `server-rendered` passed; on a client-rendered page they describe the empty app shell. Suggest `/seo setup` for Chromium. |
 | Static WebMCP count differs from Lighthouse | `registerTool_call_sites` counts call sites, not tools. Report the Lighthouse `webmcp-registered-tools` list as the tool count. |
 | No agentic-browsing category in a saved report | The report predates Lighthouse 13.2; rerun with a current version. |

@@ -13,29 +13,29 @@ tags:
   - ai-video
   - ai-video-editor
 status: active
-quality_percentile: 87
+quality_percentile: 86
 selection_reason: quality_percentile
 first_seen: 2026-11-02
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: heygen-com/hyperframes
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 93011
-  last_commit: 2026-11-30T11:14:32Z
-  stars_delta_7d: 4437
-  stars_growth_pct: 5
-  trending_score: 4659.27
-  rank_current: 1
-  rank_delta: 0
+  stars: 96894
+  last_commit: 2026-12-07T11:09:40Z
+  stars_delta_7d: 3883
+  stars_growth_pct: 4.2
+  trending_score: 4045.11
+  rank_current: 2
+  rank_delta: -1
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 81316
     - 84915
     - 88574
     - 93011
+    - 96894
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: heygen-com/hyperframes
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:21:01.077Z
+  fetched_at: 2026-12-07T11:13:50.711Z
   truncated: false
 type: mcp_server
 launch:

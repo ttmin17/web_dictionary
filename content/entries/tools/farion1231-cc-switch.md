@@ -13,29 +13,29 @@ tags:
   - codex
   - deepseek-harness
 status: active
-quality_percentile: 83
+quality_percentile: 82
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: farion1231/cc-switch
   official_vendor: false
   license: MIT
 signals:
-  stars: 158157
-  last_commit: 2026-11-30T08:44:32Z
-  stars_delta_7d: 1600
-  stars_growth_pct: 1
-  trending_score: 1616.35
-  rank_current: 7
-  rank_delta: 0
+  stars: 159639
+  last_commit: 2026-12-07T05:31:05Z
+  stars_delta_7d: 1482
+  stars_growth_pct: 0.9
+  trending_score: 1495.89
+  rank_current: 6
+  rank_delta: 1
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 152951
     - 154813
     - 156557
     - 158157
+    - 159639
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: farion1231/cc-switch
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:51.749Z
+  fetched_at: 2026-12-07T11:13:47.320Z
   truncated: true
 type: agent_tool
 tool:
@@ -167,8 +167,8 @@ The platform also supports enterprise-grade concurrency, a dedicated admin conso
 </tr>
 
 <tr>
-<td width="180"><a href="https://sudocode.chat/sign-up?aff=CC-SWITCH&utm_source=cc-switch&utm_medium=sponsor&utm_campaign=ccswitch"><img src="https://raw.githubusercontent.com/farion1231/cc-switch/main/assets/partners/logos/sudocode-banner.png" alt="SudoCode" width="150"></a></td>
-<td>Thanks to SudoCode for sponsoring this project! SudoCode gives Claude Code and Codex one shared API endpoint, so a single key works with both tools. Its console breaks down the token usage and cost of every request by model, so you always know where your spend goes. SudoCode offers CC Switch users a special perk: register via <a href="https://sudocode.chat/sign-up?aff=CC-SWITCH&utm_source=cc-switch&utm_medium=sponsor&utm_campaign=ccswitch">this link</a>, then join QQ group 1030742788 to claim a day pass worth ¥10!</td>
+<td width="180"><a href="https://links.sudocode.chat/cc-switch-web"><img src="https://raw.githubusercontent.com/farion1231/cc-switch/main/assets/partners/logos/sudocode-banner.png" alt="SudoCode" width="150"></a></td>
+<td>Thanks to SudoCode for sponsoring this project! SudoCode gives Claude Code and Codex one shared API endpoint, so a single key works with both tools. Its console breaks down the token usage and cost of every request by model, so you always know where your spend goes. SudoCode offers CC Switch users a special perk: register via <a href="https://links.sudocode.chat/cc-switch-web">this link</a>, then join QQ group 1030742788 to claim a day pass worth ¥10!</td>
 </tr>
 
 <tr>
@@ -425,6 +425,7 @@ For detailed guides on every feature, check out the **[User Manual](https://gith
 | Kimi Code | Coexist | – | – | – | ✓ | ✓ | AGENTS.md | ✓ | ✓ |
 | Oh My Pi | Coexist | – | – | – | ✓ | ✓ | AGENTS.md | ✓ | – |
 | CodeBuddy | Coexist | – | – | – | ✓ | ✓ | CODEBUDDY.md | ✓ | ✓ |
+| Qoder CLI | Coexist | – | – | – | ✓ | ✓ | AGENTS.md | ✓ | ✓ |
 
 - **Switch**: only one provider is active at a time; **Coexist**: multiple providers are written into the tool's own config at the same time, and you pick one inside the tool.
 - **Local Routing**: CC Switch forwards requests on your machine and converts API formats; see [Local Routing & Failover](#local-routing--failover) below. Claude Desktop providers can use "Direct" or "Model Mapping"; with "Model Mapping", requests go through local routing.

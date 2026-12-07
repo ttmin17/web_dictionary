@@ -13,29 +13,29 @@ tags:
   - agy-cli
   - ai-agent
 status: active
-quality_percentile: 19
+quality_percentile: 15
 selection_reason: quality_percentile
 first_seen: 2026-11-02
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: imshaikot/browsentic
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 321
+  stars: 327
   last_commit: 2026-11-09T18:49:09Z
-  stars_delta_7d: 11
-  stars_growth_pct: 3.5
-  trending_score: 11.39
-  rank_current: 86
-  rank_delta: -15
+  stars_delta_7d: 6
+  stars_growth_pct: 1.9
+  trending_score: 6.11
+  rank_current: 94
+  rank_delta: -8
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 282
     - 294
     - 310
     - 321
+    - 327
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: imshaikot/browsentic
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:22:30.970Z
+  fetched_at: 2026-12-07T11:14:54.947Z
   truncated: false
 type: mcp_server
 launch:

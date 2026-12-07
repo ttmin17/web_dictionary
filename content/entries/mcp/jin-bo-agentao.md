@@ -17,26 +17,26 @@ status: active
 quality_percentile: 19
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: jin-bo/agentao
   official_vendor: false
   license: MIT
 signals:
-  stars: 316
-  last_commit: 2026-11-23T15:24:27Z
-  stars_delta_7d: 2
-  stars_growth_pct: 0.6
-  trending_score: 2.01
-  rank_current: 104
-  rank_delta: 8
+  stars: 317
+  last_commit: 2026-12-07T07:42:24Z
+  stars_delta_7d: 1
+  stars_growth_pct: 0.3
+  trending_score: 1
+  rank_current: 115
+  rank_delta: -11
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 310
     - 313
     - 314
     - 316
+    - 317
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: jin-bo/agentao
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:22:27.510Z
+  fetched_at: 2026-12-07T11:14:55.005Z
   truncated: false
 type: mcp_server
 launch:
@@ -185,7 +185,7 @@ How this compares with the Claude Agent SDK, the OpenAI Agents SDK and Strands �
 |---|---|---|
 | **Governance** | Tool confirmation, four permission modes, plan mode, macOS sandbox | [CLI ch. 3](https://github.com/jin-bo/agentao/blob/main/developer-guide/en/cli/3-permissions-modes.md) · [ch. 4](https://github.com/jin-bo/agentao/blob/main/developer-guide/en/cli/4-plan-mode.md) |
 | **Context** | Token tracking, LLM-summarized compaction, overflow recovery, file re-injection | [CLI ch. 7](https://github.com/jin-bo/agentao/blob/main/developer-guide/en/cli/7-context-status.md) |
-| **Memory** | SQLite-backed persistent memory with two scopes (user / project), automatic recall, jieba 中文 segmentation | [CLI ch. 6](https://github.com/jin-bo/agentao/blob/main/developer-guide/en/cli/6-memory.md) |
+| **Memory** | SQLite-backed persistent memory with two scopes (user / project), automatic recall, Chinese word segmentation (rjieba) | [CLI ch. 6](https://github.com/jin-bo/agentao/blob/main/developer-guide/en/cli/6-memory.md) |
 | **Skills** | Auto-discovered from `skills/`, GitHub-installable (`agentao skill install owner/repo[:path][@ref]`), plus `/crystallize` workflow | [CLI ch. 5](https://github.com/jin-bo/agentao/blob/main/developer-guide/en/cli/5-skills-crystallize.md) |
 | **Protocols** | MCP (stdio / Streamable HTTP / SSE) for tools · ACP (stdio JSON-RPC) for full agents · plugin lifecycle | [CLI ch. 8](https://github.com/jin-bo/agentao/blob/main/developer-guide/en/cli/8-mcp-acp-plugins.md) |
 | **Sessions** | Saved after every turn · `/sessions` resume, rename and clone · `agentao --resume` | [CLI ch. 11](https://github.com/jin-bo/agentao/blob/main/developer-guide/en/cli/11-sessions-agents.md) |

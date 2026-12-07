@@ -16,10 +16,10 @@ tags:
   - claude-code
   - codex
 status: active
-quality_percentile: 70
+quality_percentile: 67
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: addyosmani/agent-skills
@@ -27,17 +27,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 121489
-  last_commit: 2026-11-24T07:11:17Z
-  stars_delta_7d: 1602
-  stars_growth_pct: 1.3
-  trending_score: 1623.41
+  stars: 123183
+  last_commit: 2026-12-03T05:46:19Z
+  stars_delta_7d: 1694
+  stars_growth_pct: 1.4
+  trending_score: 1717.62
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 114287
     - 118091
     - 119887
     - 121489
+    - 123183
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: addyosmani/agent-skills
   path: skills/planning-and-task-breakdown/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:00.445Z
+  fetched_at: 2026-12-07T11:13:50.031Z
   truncated: false
 type: agent_skill
 skill:

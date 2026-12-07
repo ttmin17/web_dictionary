@@ -11,29 +11,29 @@ tags:
   - automation
   - claude
 status: active
-quality_percentile: 70
+quality_percentile: 67
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: Yeachan-Heo/oh-my-claudecode
   official_vendor: false
   license: MIT
 signals:
-  stars: 41128
-  last_commit: 2026-11-30T04:53:38Z
-  stars_delta_7d: 104
+  stars: 41241
+  last_commit: 2026-12-07T10:40:25Z
+  stars_delta_7d: 113
   stars_growth_pct: 0.3
-  trending_score: 104.26
-  rank_current: 51
-  rank_delta: -19
+  trending_score: 113.31
+  rank_current: 47
+  rank_delta: 4
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 40704
     - 40853
     - 41024
     - 41128
+    - 41241
 language: en
 needs_keys: false
 prerequisites:
@@ -42,7 +42,7 @@ readme_source:
   repo: Yeachan-Heo/oh-my-claudecode
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:21:02.374Z
+  fetched_at: 2026-12-07T11:13:51.865Z
   truncated: false
 type: agent_tool
 tool:
@@ -663,6 +663,7 @@ See `scripts/openclaw-gateway-demo.mjs` for a reference gateway that relays Open
 - **[Recommended Workflows](https://yeachan-heo.github.io/oh-my-claudecode-website/docs/#workflows)** - Battle-tested skill chains for common tasks
 - **[Release Notes](https://yeachan-heo.github.io/oh-my-claudecode-website/docs/#release-notes)** - What's new in each version
 - **[Website](https://yeachan-heo.github.io/oh-my-claudecode-website)** - Interactive guides and examples
+- **[Five-hour limit guard](https://github.com/Yeachan-Heo/oh-my-claudecode/blob/main/tools/five-hour-guard/README.md)** - Opt-in tool for many sessions on one Claude subscription: pauses tool calls near the five-hour limit and resumes at the reset (not installed by default)
 - **[Migration Guide](https://github.com/Yeachan-Heo/oh-my-claudecode/blob/main/docs/MIGRATION.md)** - Upgrade from v2.x
 - **[Architecture](https://github.com/Yeachan-Heo/oh-my-claudecode/blob/main/docs/ARCHITECTURE.md)** - How it works under the hood
 - **[Performance Monitoring](https://github.com/Yeachan-Heo/oh-my-claudecode/blob/main/docs/PERFORMANCE-MONITORING.md)** - Agent tracking, debugging, and optimization
@@ -704,7 +705,7 @@ OMC can optionally orchestrate external AI providers for cross-validation and de
 | [Codex CLI](https://github.com/openai/codex)                            | `npm install -g @openai/codex`                               | Architecture validation, code review cross-check                          |
 | [Grok Build](https://build.grok.com)                                    | Download from build.grok.com (`grok` at `~/.grok/bin/grok`) | Code review, analysis cross-check                                         |
 
-> **Migrating from Gemini CLI:** Per Google's announcement, the Gemini CLI is being superseded by the Antigravity CLI (`agy`); see the [official Antigravity docs](https://antigravity.google). Use `omc team N:antigravity` and `omc ask antigravity` wherever you previously used `gemini`. Windows headless support for `agy` is unknown/untested — report issues upstream.
+> **Migrating from Gemini CLI:** Per Google's announcement, the Gemini CLI is being superseded by the Antigravity CLI (`agy`); see the [official Antigravity docs](https://antigravity.google). Use `omc team N:antigravity` and `omc ask antigravity` wherever you previously used `gemini`. Headless `agy` is supported on macOS, Linux, and Windows.
 
 **Cost:** 3 Pro plans (Claude + Antigravity/Gemini + ChatGPT) cover everything for ~$60/month.
 

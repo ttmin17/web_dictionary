@@ -15,29 +15,29 @@ tags:
   - bitbucket
   - chatgpt
 status: active
-quality_percentile: 53
+quality_percentile: 55
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: atlassian/atlassian-mcp-server
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 1201
-  last_commit: 2026-11-19T19:03:44Z
-  stars_delta_7d: 15
-  stars_growth_pct: 1.3
-  trending_score: 15.19
-  rank_current: 76
-  rank_delta: -9
+  stars: 1207
+  last_commit: 2026-12-01T23:49:43Z
+  stars_delta_7d: 6
+  stars_growth_pct: 0.5
+  trending_score: 6.03
+  rank_current: 96
+  rank_delta: -20
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1151
     - 1166
     - 1186
     - 1201
+    - 1207
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: atlassian/atlassian-mcp-server
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:50.629Z
+  fetched_at: 2026-12-07T11:13:43.732Z
   truncated: false
 type: mcp_server
 launch:
@@ -242,6 +242,12 @@ The skills in [`skills/`](https://github.com/atlassian/atlassian-mcp-server/blob
 installs. The previous generation is archived in [`skills/v1/`](https://github.com/atlassian/atlassian-mcp-server/blob/main/skills/v1/) for anyone still on a v1
 endpoint; it is not installed by any plugin and is set up manually. See
 [`skills/README.md`](https://github.com/atlassian/atlassian-mcp-server/blob/main/skills/README.md) for the differences.
+
+The Gemini Agent manifest selects 13 shared skills. It omits `how-it-works` and
+`atlassian-mcp-code-search` while the Gemini onboarding connector lacks code access;
+those skills remain available to other clients. The same skill sources support
+direct tools and discovery/execution clients, with longer guidance in each skill's
+`references/` directory. No client-specific skill build is required.
 
 Both `mcp.json` and `.mcp.json` are intentional. Agent Plugins requires the root `mcp.json` filename and its portable transport vocabulary; existing clients continue to use `.mcp.json` and their native configuration vocabulary. Keep their endpoint settings aligned when changing either file.
 

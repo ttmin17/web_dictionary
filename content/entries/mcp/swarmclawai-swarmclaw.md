@@ -16,29 +16,29 @@ tags:
   - agent-runtime
   - agent-swarm
 status: slowing
-quality_percentile: 8
+quality_percentile: 7
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: swarmclawai/swarmclaw
   official_vendor: false
   license: MIT
 signals:
-  stars: 717
+  stars: 723
   last_commit: 2026-06-30T20:58:13Z
-  stars_delta_7d: 4
-  stars_growth_pct: 0.6
-  trending_score: 4.02
-  rank_current: 98
-  rank_delta: 13
+  stars_delta_7d: 6
+  stars_growth_pct: 0.8
+  trending_score: 6.05
+  rank_current: 95
+  rank_delta: 3
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 705
     - 712
     - 713
     - 717
+    - 723
 language: en
 needs_keys: false
 prerequisites:
@@ -47,7 +47,7 @@ readme_source:
   repo: swarmclawai/swarmclaw
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:22:18.338Z
+  fetched_at: 2026-12-07T11:14:47.477Z
   truncated: true
 type: mcp_server
 launch:

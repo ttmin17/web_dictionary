@@ -13,10 +13,10 @@ tags:
   - agents
   - ai-agents
 status: active
-quality_percentile: 73
+quality_percentile: 71
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: mem0ai/mem0
@@ -24,17 +24,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 69660
-  last_commit: 2026-11-27T15:43:44Z
-  stars_delta_7d: 293
-  stars_growth_pct: 0.4
-  trending_score: 294.24
+  stars: 70152
+  last_commit: 2026-12-04T15:29:48Z
+  stars_delta_7d: 492
+  stars_growth_pct: 0.7
+  trending_score: 495.47
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 68674
     - 69044
     - 69367
     - 69660
+    - 70152
 language: en
 needs_keys: false
 prerequisites: []
@@ -42,7 +42,7 @@ readme_source:
   repo: mem0ai/mem0
   path: integrations/antigravity-plugin/skills/resume/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:52.839Z
+  fetched_at: 2026-12-07T11:14:30.568Z
   truncated: false
 type: agent_skill
 skill:

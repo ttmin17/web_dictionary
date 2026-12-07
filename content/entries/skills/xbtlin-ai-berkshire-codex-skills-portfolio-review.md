@@ -12,10 +12,10 @@ tags:
   - berkshire-hathaway
   - charlie-munger
 status: active
-quality_percentile: 93
+quality_percentile: 95
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: xbtlin/ai-berkshire
@@ -23,17 +23,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 17294
-  last_commit: 2026-11-27T15:52:20Z
-  stars_delta_7d: 72
-  stars_growth_pct: 0.4
-  trending_score: 72.3
+  stars: 17379
+  last_commit: 2026-12-06T16:46:04Z
+  stars_delta_7d: 85
+  stars_growth_pct: 0.5
+  trending_score: 85.42
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 17066
     - 17150
     - 17222
     - 17294
+    - 17379
 language: zh
 needs_keys: false
 prerequisites: []
@@ -41,7 +41,7 @@ readme_source:
   repo: xbtlin/ai-berkshire
   path: codex-skills/portfolio-review/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:21.085Z
+  fetched_at: 2026-12-07T11:14:07.087Z
   truncated: false
 type: agent_skill
 skill:
@@ -50,7 +50,7 @@ skill:
     skills/portfolio-review.md.'
   folder_path: codex-skills/portfolio-review
   extra_files: []
-  pack_total_skills: 22
+  pack_total_skills: 23
   is_pack_primary: false
   clients:
     - codex

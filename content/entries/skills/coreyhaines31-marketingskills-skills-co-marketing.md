@@ -14,10 +14,10 @@ tags:
   - ai-seo
   - claude
 status: active
-quality_percentile: 80
+quality_percentile: 82
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: coreyhaines31/marketingskills
@@ -25,17 +25,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 63517
-  last_commit: 2026-11-26T17:57:51Z
-  stars_delta_7d: 1377
+  stars: 64883
+  last_commit: 2026-12-06T21:58:19Z
+  stars_delta_7d: 1366
   stars_growth_pct: 2.2
-  trending_score: 1407.51
+  trending_score: 1395.38
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 59301
     - 60667
     - 62140
     - 63517
+    - 64883
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: coreyhaines31/marketingskills
   path: skills/co-marketing/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:06.938Z
+  fetched_at: 2026-12-07T11:13:54.687Z
   truncated: false
 type: agent_skill
 skill:

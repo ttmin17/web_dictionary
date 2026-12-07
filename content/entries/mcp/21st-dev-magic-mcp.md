@@ -13,29 +13,29 @@ tags:
   - cursor
   - model-context-protocol
 status: active
-quality_percentile: 30
+quality_percentile: 25
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: 21st-dev/magic-mcp
   official_vendor: false
   license: ISC
 signals:
-  stars: 6699
+  stars: 6880
   last_commit: 2026-09-09T20:38:22Z
-  stars_delta_7d: 54
-  stars_growth_pct: 0.8
-  trending_score: 54.44
-  rank_current: 46
-  rank_delta: -14
+  stars_delta_7d: 181
+  stars_growth_pct: 2.7
+  trending_score: 185.89
+  rank_current: 21
+  rank_delta: 25
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 6431
     - 6566
     - 6645
     - 6699
+    - 6880
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: 21st-dev/magic-mcp
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:35.786Z
+  fetched_at: 2026-12-07T11:13:33.045Z
   truncated: false
 type: mcp_server
 launch:

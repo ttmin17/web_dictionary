@@ -15,29 +15,29 @@ tags:
   - autonomous-agents
   - deepseek-r1
 status: active
-quality_percentile: 59
+quality_percentile: 70
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: Fosowl/agenticSeek
   official_vendor: false
   license: GPL-3.0
 signals:
-  stars: 27722
-  last_commit: 2026-11-17T18:33:26Z
-  stars_delta_7d: 31
-  stars_growth_pct: 0.1
-  trending_score: 31.03
-  rank_current: 98
-  rank_delta: 2
+  stars: 27721
+  last_commit: 2026-12-04T16:33:00Z
+  stars_delta_7d: 0
+  stars_growth_pct: 0
+  trending_score: 0
+  rank_current: 136
+  rank_delta: -38
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 27644
     - 27667
     - 27691
     - 27722
+    - 27721
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: Fosowl/agenticSeek
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:22:13.521Z
+  fetched_at: 2026-12-07T11:14:42.571Z
   truncated: false
 type: agent_tool
 tool:

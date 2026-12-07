@@ -14,29 +14,29 @@ tags:
   - cloud-native
   - fluxcd
 status: active
-quality_percentile: 64
+quality_percentile: 61
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: skyhook-io/radar
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 4285
-  last_commit: 2026-11-30T10:50:31Z
-  stars_delta_7d: 75
-  stars_growth_pct: 1.8
-  trending_score: 76.34
-  rank_current: 36
-  rank_delta: -3
+  stars: 4374
+  last_commit: 2026-12-07T10:10:30Z
+  stars_delta_7d: 89
+  stars_growth_pct: 2.1
+  trending_score: 90.85
+  rank_current: 34
+  rank_delta: 2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 4071
     - 4133
     - 4210
     - 4285
+    - 4374
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: skyhook-io/radar
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:28.689Z
+  fetched_at: 2026-12-07T11:13:27.808Z
   truncated: false
 type: mcp_server
 launch:
@@ -106,9 +106,9 @@ claude mcp add --transport http radar http://localhost:9280/mcp-readonly
 
 ## Why Radar?
 
-- **Nothing to install in your cluster** — a single binary on your laptop that talks to the Kubernetes API with your kubeconfig. No agents, no CRDs, no dependencies
+- **Nothing to install in your cluster** — a single binary on your laptop that talks to the Kubernetes API with your kubeconfig
 - **Fast on big clusters** — tested on tens of thousands of pods; watches the cluster through informers and pushes live updates to the browser over SSE
-- **Private by design** — your cluster data stays on your machine. No account, no agents, no cloud sync. Usage reporting is off unless you opt in, and then sends only anonymous usage counts and coarse cluster facts: Kubernetes version, platform, node-count range, known integrations ([what Radar sends](https://github.com/skyhook-io/radar/blob/main/docs/configuration.md#what-radar-sends)). An AI agent you connect sends what it reads to its own model provider
+- **Private by design** — your cluster data stays on your machine. Radar runs locally without an account or cloud sync. Usage reporting is off unless you opt in, and then sends only anonymous usage counts and coarse cluster facts: Kubernetes version, platform, node-count range, known integrations ([what Radar sends](https://github.com/skyhook-io/radar/blob/main/docs/configuration.md#what-radar-sends)). An AI agent you connect sends what it reads to its own model provider
 - **Airgapped-friendly** — runs as a single binary against the Kubernetes API and works in locked-down environments with outbound egress blocked
 - **Works everywhere** — GKE, EKS, AKS, minikube, kind, k3s, or any conformant cluster
 - **One model of the cluster, for you and your agent** — the UI, the [MCP server](#ai-agents-mcp-server-and-ai-investigations), and AI investigations read the same live data: relationships, health, events, and changes
@@ -313,7 +313,7 @@ radar
 <details>
 <summary>The other 29 flags</summary>
 
-`--kubeconfig-dir`, `--namespaces`, `--namespace-scope`, `--base-path`, `--allowed-hosts`, `--trusted-origins`, `--browser`, `--timeline-db`, `--timeline-max-size`, `--history-limit`, `--disable-helm-write`, `--disable-local-terminal`, `--disable-auto-port-forward`, `--debug-image`, `--list-page-size`, `--context-switch-timeout`, `--first-paint-backstop`, `--namespace-list-timeout`, `--max-scope-candidates`, `--prometheus-url`, `--prometheus-single-cluster`, `--prometheus-cluster-label`, `--prometheus-header`, `--prometheus-header-from-env`, `--beyla-job-selector`, `--opencost-currency`, `--mcp-oauth`, `--mcp-catalog-stdio`, `--version`
+`--kubeconfig-dir`, `--namespaces`, `--namespace-scope`, `--base-path`, `--allowed-hosts`, `--trusted-origins`, `--browser`, `--timeline-db`, `--timeline-max-size`, `--history-limit`, `--disable-helm-write`, `--disable-self-upgrade`, `--secret-access`, `--disable-local-terminal`, `--disable-auto-port-forward`, `--debug-image`, `--list-page-size`, `--context-switch-timeout`, `--first-paint-backstop`, `--namespace-list-timeout`, `--max-scope-candidates`, `--prometheus-url`, `--prometheus-single-cluster`, `--prometheus-cluster-label`, `--prometheus-header`, `--prometheus-header-from-env`, `--beyla-job-selector`, `--opencost-currency`, `--mcp-oauth`, `--mcp-catalog-stdio`, `--version`
 
 </details>
 
@@ -430,14 +430,14 @@ See the [GitOps guide](https://github.com/skyhook-io/radar/blob/main/docs/gitops
 
 ### Traffic
 
-Visualize live network traffic between services using Hubble, Caretta, Istio, or Beyla.
+Visualize live network traffic between services using Hubble, Calico, Caretta, Istio, or Beyla.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/skyhook-io/radar/main/docs/screenshots/traffic-view.png" alt="Traffic View" width="800">
   <br><em>Traffic View — See how services communicate in real-time</em>
 </p>
 
-- Auto-detects Hubble (Cilium), Istio, Caretta, or Grafana Beyla as traffic data sources, with a setup wizard to install one if none is detected
+- Auto-detects Hubble (Cilium), Istio, Calico (Goldmane, Calico 3.30+), Caretta, or Grafana Beyla as traffic data sources. If none is found, the setup screen suggests Grafana Beyla, which works beside any network plugin. See [Live Traffic sources](https://github.com/skyhook-io/radar/blob/main/docs/traffic-sources.md) for what each one shows. On GKE's built-in Calico, one manifest adds the missing piece: see [Live Traffic from Calico](https://github.com/skyhook-io/radar/blob/main/docs/traffic-calico.md)
 - Beyla needs its `network` feature enabled, and per-port edges additionally need `dst.port` and `transport` named in `attributes.select` — both are off by default, and Radar says so in the Traffic view rather than showing partial edges silently
 - Animated flow graph showing requests per second between services, filterable by namespace, protocol, or status code
 - Focus on a workload to see only it and what it talks to; the focus is in the URL, so it can be shared
@@ -578,7 +578,8 @@ The Helm chart grants read access to common built-in Kubernetes kinds; Secrets, 
 | **Batch** | LeaderWorkerSet, JobSet, Volcano (Job/Queue/PodGroup/JobFlow/JobTemplate), Kubeflow (PyTorchJob/TFJob/MPIJob/TrainJob) — basic |
 | **KAI Scheduler** | Queue, PodGroup — basic |
 | **Model serving** | KAITO (Workspace, RAGEngine), NVIDIA NIM (NIMService/NIMCache/NIMPipeline), AMD GPU Operator (DeviceConfig) — basic |
-| **Agent runtimes** | [Agent Sandbox and Agent Substrate](https://github.com/skyhook-io/radar/blob/main/docs/integrations.md#agent-runtimes-agent-sandbox-and-agent-substrate): sandbox and WorkerPool status read the way their controllers mean it, Issues for stuck sandboxes and broken pools, and with Prometheus a WorkerPool capacity verdict and a Node snapshot-upload verdict with charts |
+| **Agent runtimes** | [Agent Sandbox, Agent Substrate and kagent](https://github.com/skyhook-io/radar/blob/main/docs/integrations.md#agent-runtimes-agent-sandbox-agent-substrate-and-kagent) — Sandbox and WorkerPool health, configuration and runtime findings, and Prometheus charts for pool capacity and Node snapshot uploads |
+| **kagent** | [Agent, SandboxTemplate, ModelConfig, ModelProviderConfig, RemoteMCPServer](https://github.com/skyhook-io/radar/blob/main/docs/integrations.md#kagent): configuration findings and affected Agents, the revision new sessions use, Sessions and Revisions tabs, and exact-kind permissions for credential-bearing resources |
 | **Cost (OpenCost / Kubecost)** | Namespace/workload/node cost via compatible Prometheus metrics or the Kubecost 3 Aggregator (no CRDs) |
 | **CRDs** | Any Custom Resource Definition in your cluster (auto-discovered) |
 
@@ -599,7 +600,7 @@ Radar is keyboard-first: `?` lists every shortcut, `⌘K` opens the command pale
 
 ## Security
 
-Radar reads your cluster through your own credentials and keeps cluster data local. It does not upload manifests, logs, events, metrics, or resource data to Skyhook, and it does not require an account, agent, or cloud backend. When you connect an AI agent or run an AI investigation, what Radar returns goes to that agent and its model provider. Found a vulnerability? Please report it privately to **security@skyhook.io** — see [SECURITY.md](https://github.com/skyhook-io/radar/blob/main/SECURITY.md) for the process and response timelines.
+Radar reads your cluster through your own credentials and keeps cluster data local. It does not upload manifests, logs, events, metrics, or resource data to Skyhook, and it does not require an account, in-cluster installation, or cloud backend. When you connect an AI agent or run an AI investigation, what Radar returns goes to that agent and its model provider. Found a vulnerability? Please report it privately to **security@skyhook.io** — see [SECURITY.md](https://github.com/skyhook-io/radar/blob/main/SECURITY.md) for the process and response timelines.
 
 ---
 

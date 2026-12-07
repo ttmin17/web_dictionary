@@ -13,27 +13,28 @@ tags:
   - cli
   - developer-tools
 status: active
-quality_percentile: 68
+quality_percentile: 59
 selection_reason: quality_percentile
 first_seen: 2026-11-23
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: pixel-agents-hq/pixel-agents
   official_vendor: false
   license: MIT
 signals:
-  stars: 10468
+  stars: 10597
   last_commit: 2026-11-29T00:01:16Z
   stars_delta_7d: 129
   stars_growth_pct: 1.2
-  trending_score: 130.61
-  rank_current: 44
-  rank_delta: null
+  trending_score: 130.59
+  rank_current: 42
+  rank_delta: 2
   velocity_source: snapshot_delta
   sparkline_4w:
     - 10339
     - 10468
+    - 10597
 language: en
 needs_keys: false
 prerequisites:
@@ -42,7 +43,7 @@ readme_source:
   repo: pixel-agents-hq/pixel-agents
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:21:26.223Z
+  fetched_at: 2026-12-07T11:14:10.580Z
   truncated: false
 type: agent_tool
 tool:

@@ -13,29 +13,29 @@ tags:
   - bm25
   - claude-code
 status: active
-quality_percentile: 85
+quality_percentile: 84
 selection_reason: quality_percentile
 first_seen: 2026-10-26
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: xerj-org/xerj
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 22856
-  last_commit: 2026-11-30T10:34:43Z
-  stars_delta_7d: 3147
-  stars_growth_pct: 16
-  trending_score: 3649.49
-  rank_current: 2
-  rank_delta: 4
+  stars: 25298
+  last_commit: 2026-12-07T10:30:16Z
+  stars_delta_7d: 2442
+  stars_growth_pct: 10.7
+  trending_score: 2702.91
+  rank_current: 3
+  rank_delta: -1
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 18629
     - 19139
     - 19709
     - 22856
+    - 25298
 language: en
 needs_keys: true
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: xerj-org/xerj
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:13.100Z
+  fetched_at: 2026-12-07T11:13:16.152Z
   truncated: false
 type: mcp_server
 launch:

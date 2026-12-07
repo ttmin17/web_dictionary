@@ -14,10 +14,10 @@ tags:
   - agent-skills
   - ai-coding
 status: active
-quality_percentile: 61
+quality_percentile: 58
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: mvschwarz/openrig
@@ -25,17 +25,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 9014
-  last_commit: 2026-11-30T11:15:11Z
-  stars_delta_7d: 61
-  stars_growth_pct: 0.7
-  trending_score: 61.42
+  stars: 9050
+  last_commit: 2026-12-07T11:07:27Z
+  stars_delta_7d: 36
+  stars_growth_pct: 0.4
+  trending_score: 36.14
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 8774
     - 8867
     - 8953
     - 9014
+    - 9050
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: mvschwarz/openrig
   path: packages/daemon/assets/plugins/openrig-core/skills/mission-slice-sop/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:43.790Z
+  fetched_at: 2026-12-07T11:14:20.547Z
   truncated: false
 type: agent_skill
 skill:
@@ -135,7 +135,7 @@ These three are a division of labour, not a chain of gates. One agent may hold a
 
 End every turn by passing the ball — a `rig queue handoff` to the next agent. The handoff verb is **transactional**: it closes the source as handed-off and mints the successor owned by `--to`, so the baton cannot be dropped. A handoff terminates only at the orchestrator seat, which holds the context to judge whether a park is legitimate.
 
-**A plain `rig queue create` row is informational** — a durable message. It is not a baton and does not carry this obligation. Use `handoff` when you are passing real work; use `create` when you are informing.
+**A `rig queue create` row is work its owner owes**, not a message. While it is pending, in progress or blocked, it counts among that seat's open work. Use `create` to give a seat new work, and `handoff` to pass on work you hold. Information alone travels as a message (`rig send`, which types into the seat's terminal and can interrupt it) or as a note on related work (`rig queue update <id> --note`, which goes into that row's history and doesn't wake its owner).
 
 Never go idle holding a baton.
 

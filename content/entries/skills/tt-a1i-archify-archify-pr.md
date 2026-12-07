@@ -4,8 +4,9 @@ name: pr
 tagline: Explain git branch changes, diffs, and GitHub pull requests or GitLab
   merge requests with visual architecture, workflow, sequence, ERD, or lifecycle
   w
-summary: The wrapper delegates unchanged to the installed core
-  archify/bin/archify.mjs. It never downloads or installs anything.
+summary: Turn a branch change or pull request into diagrams that show what
+  changed, where it propagates, and with what neighbours. Read the code as the
+  authority; report evidence, never a risk verdict.
 categories:
   - media-creative
 tags:
@@ -14,10 +15,10 @@ tags:
   - architecture-diagram
   - claude-code
 status: active
-quality_percentile: 63
+quality_percentile: 60
 selection_reason: quality_percentile
 first_seen: 2026-11-23
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: tt-a1i/archify
@@ -25,19 +26,19 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 101625
-  last_commit: 2026-11-30T05:22:03Z
-  stars_delta_7d: 2690
-  stars_growth_pct: 2.7
-  trending_score: 2763.14
-  rank_current: 13
-  rank_delta: 6
+  stars: 104822
+  last_commit: 2026-12-07T05:21:32Z
+  stars_delta_7d: 3197
+  stars_growth_pct: 3.1
+  trending_score: 3297.57
+  rank_current: 11
+  rank_delta: 2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 94886
     - 96974
     - 98935
     - 101625
+    - 104822
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +46,7 @@ readme_source:
   repo: tt-a1i/archify
   path: archify-pr/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:01.020Z
+  fetched_at: 2026-12-07T11:13:50.925Z
   truncated: false
 type: agent_skill
 skill:
@@ -72,6 +73,8 @@ skill:
 ---
 
 # Archify PR
+> **Prerequisite:** This Skill requires the core `archify` Skill (`archify/bin/archify.mjs`). Install both together with `npx -y skills add tt-a1i/archify`.
+
 Turn a branch change or pull request into diagrams that show what changed, where it propagates, and with what neighbours. Read the code as the authority; report evidence, never a risk verdict.
 
 Every command goes through this Skill's wrapper, `bin/archify-pr.mjs`:

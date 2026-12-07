@@ -11,29 +11,29 @@ tags:
   - ai-agents
   - local-first
 status: active
-quality_percentile: 78
+quality_percentile: 75
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: TencentCloud/Octop
   official_vendor: false
   license: MIT
 signals:
-  stars: 12674
-  last_commit: 2026-11-30T11:15:09Z
-  stars_delta_7d: 261
-  stars_growth_pct: 2.1
-  trending_score: 266.49
-  rank_current: 24
-  rank_delta: -3
+  stars: 13020
+  last_commit: 2026-12-07T08:06:24Z
+  stars_delta_7d: 346
+  stars_growth_pct: 2.7
+  trending_score: 355.45
+  rank_current: 21
+  rank_delta: 3
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 11801
     - 12105
     - 12413
     - 12674
+    - 13020
 language: en
 needs_keys: false
 prerequisites:
@@ -42,7 +42,7 @@ readme_source:
   repo: TencentCloud/Octop
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:21:58.901Z
+  fetched_at: 2026-12-07T11:14:34.004Z
   truncated: false
 type: agent_tool
 tool:
@@ -77,7 +77,7 @@ tool:
 <p align="center">
   <a href="https://www.python.org/downloads/"><img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-blue?logo=python&logoColor=white" /></a>
   <a href="https://github.com/TencentCloud/Octop/blob/main/LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green" /></a>
-  <a href="https://github.com/TencentCloud/Octop/releases"><img alt="Version" src="https://img.shields.io/badge/version-1.0.3b8-orange" /></a>
+  <a href="https://github.com/TencentCloud/Octop/releases"><img alt="Version" src="https://img.shields.io/badge/version-1.0.3b9-orange" /></a>
   <a href="https://pypi.org/project/octop/"><img src="https://img.shields.io/pypi/v/octop" alt="PyPI" /></a>
   <a href="https://github.com/astral-sh/ruff"><img alt="Code Style: Ruff" src="https://img.shields.io/badge/code%20style-ruff-000000?logo=ruff&logoColor=white" /></a>
   <a href="https://github.com/TencentCloud/Octop"><img alt="GitHub stars" src="https://img.shields.io/github/stars/TencentCloud/Octop?style=social" /></a>

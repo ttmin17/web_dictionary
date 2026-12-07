@@ -14,24 +14,27 @@ tags:
   - cli
   - codex
 status: active
-quality_percentile: 53
+quality_percentile: 50
 selection_reason: quality_percentile
 first_seen: 2026-11-30
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: emanuele-em/kanzo
   official_vendor: false
   license: AGPL-3.0
 signals:
-  stars: 1396
-  last_commit: 2026-11-30T10:32:26Z
-  stars_delta_7d: 271
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 1468
+  last_commit: 2026-12-07T08:28:51Z
+  stars_delta_7d: 72
+  stars_growth_pct: 5.2
+  trending_score: 75.71
+  rank_current: 39
+  rank_delta: null
+  velocity_source: snapshot_delta
   sparkline_4w:
     - 1396
+    - 1468
 language: en
 needs_keys: false
 prerequisites: []
@@ -39,7 +42,7 @@ readme_source:
   repo: emanuele-em/kanzo
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:50.631Z
+  fetched_at: 2026-12-07T11:13:43.129Z
   truncated: false
 type: mcp_server
 launch:
@@ -358,7 +361,7 @@ port = 4242
 listen = "127.0.0.1"   # sharing opens the board to your network; "0.0.0.0" keeps it open
 mcp_http = true        # MCP at /mcp
 editor = "/usr/local/bin/cursor"   # opens file:/// links; on macOS, your text editor without it
-hosts = ["board.example.ts.net"]   # names a reverse proxy here serves the board under; they can't open files or change sharing
+hosts = ["board.example.ts.net"]   # names a reverse proxy here serves the board under, at the root or a path like /kanzo/; they can't open files or change sharing
 ```
 
 These settings stay on each machine: `kanzo sync` leaves them out.

@@ -16,10 +16,10 @@ tags:
   - agent-skills
   - canvas
 status: active
-quality_percentile: 61
+quality_percentile: 58
 selection_reason: quality_percentile
 first_seen: 2026-10-26
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: melonjs/melonJS
@@ -27,17 +27,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 6536
-  last_commit: 2026-11-29T17:39:51Z
-  stars_delta_7d: 19
-  stars_growth_pct: 0.3
-  trending_score: 19.06
+  stars: 6545
+  last_commit: 2026-12-07T07:32:42Z
+  stars_delta_7d: 9
+  stars_growth_pct: 0.1
+  trending_score: 9.01
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 6442
     - 6506
     - 6517
     - 6536
+    - 6545
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: melonjs/melonJS
   path: packages/melonjs/skills/melonjs-physics/SKILL.md
   branch: master
-  fetched_at: 2026-11-30T11:21:48.451Z
+  fetched_at: 2026-12-07T11:14:23.884Z
   truncated: true
 type: agent_skill
 skill:
@@ -161,8 +161,9 @@ an import change and a gravity re-tune.
 | platformer with moving platforms that carry the player | planck or Rapier | true kinematic bodies, moved by their velocity; the built-in and matter build a dynamic body for `kinematic` |
 | top-down RPG or adventure, grid or tile puzzle | built-in | collision is "did these touch" plus a push-out; no dependency, smallest bundle |
 | shoot-'em-up, bullet hell | built-in | bullets need detection, not a physical response |
-| 2.5D with height: isometric, beat-'em-up lanes | built-in | `Box3d` and `Sphere` that never turn; the 2D engines refuse them |
-| 3D under `Camera3d`: props that tumble, towers that topple, a ball rolling over terrain | Rapier 3D | bodies turn in 3D and collide as turned; exact capsules, convex hulls and triangle-mesh terrain, continuous collision. The built-in keeps every 3D shape an upright box |
+| 2.5D with height: isometric, beat-'em-up lanes | built-in | `Box3d`, `Sphere` and `Capsule3d` that never turn; the 2D engines refuse them |
+| 3D platformer or adventure under `Camera3d`: a character that walks, jumps and collects on a level made of models | built-in | a `Capsule3d` or a `Sphere` is exact on a `TriangleMesh3d` since 20.19: it lands, climbs slopes up to 45°, stands still on them and stops at walls, with nothing to download. See `melonjs-3d`, "A character on a level" |
+| 3D under `Camera3d`: props that tumble, towers that topple, a ball rolling over terrain | Rapier 3D | bodies turn in 3D and collide as turned; exact capsules, convex hulls and triangle-mesh terrain, continuous collision. The built-in never turns a body, and has no convex hulls |
 | fighting game or brawler, hitboxes and hurtboxes on one body | built-in, planck or Rapier | matter ignores a shape's own `collisionType`, `collisionMask` and `isTrigger` |
 | stacking, towers, catapult and destruction puzzles | planck, or Rapier for many pieces | an iterative solver keeps a pile crisp; Rapier is built for many bodies at once |
 | pool, billiards, mini-golf: few bodies, a capped top speed | any rigid-body adapter, matter included | give matter enough `subSteps` that a ball moves less than its radius per sub-step: the `pool-matter` example's break, about 30 px a frame on 16 px balls, runs on 2 |
@@ -497,7 +498,9 @@ built-in-only spelling of this and are deprecated since 20.7.0.
 | `Ellipse` | exact | circle of the average radius | circle of the average radius | circle of the average radius |
 | `Line` | exact | thin quad along the segment | thin quad along the segment | exact segment on a static or kinematic body, thin quad on a dynamic one |
 | `Box3d`, `Sphere` | exact, and in 3D | **throws** | **throws** | **throws** |
-| `Capsule3d`, `ConvexHull3d`, `TriangleMesh3d` | **its bounding `Box3d`** | **throws** | **throws** | **throws** |
+| `Capsule3d` | exact, upright, against a capsule, a sphere, a box and a triangle mesh (20.19; its bounding `Box3d` before); its bounding rectangle against a 2D shape | **throws** | **throws** | **throws** |
+| `TriangleMesh3d` | exact against a `Sphere` and a `Capsule3d`, from its triangles' fronts (20.19); **its bounding `Box3d`** against anything else, and before | **throws** | **throws** | **throws** |
+| `ConvexHull3d` | **its bounding `Box3d`** | **throws** | **throws** | **throws** |
 | `Point` | supported | **throws** | **throws** | **throws** |
 
 `@melonjs/rapier3d-adapter` is the other way round: it builds every 3D shape
@@ -685,6 +688,39 @@ A velocity cap is in the adapter's velocity unit: pixels per step on the
 built-in and matter, pixels per second on planck and Rapier (see *Porting*
 below).
 
+### Jumping, and a second jump in the air
+
+`isGrounded()` is the whole test for "may jump", and a second jump is a count
+the game keeps. Nothing else is needed, on any adapter that has `isGrounded`
+(see *Porting*):
+
+```js
+// "jump" is bound with its lock, so that one press is one jump:
+// input.bindKey(input.KEY.SPACE, "jump", true);
+update(dt) {
+    if (app.world.adapter.isGrounded(this)) {
+        this.jumpsLeft = 2;                    // on the ground: both are back
+    }
+    if (input.isKeyPressed("jump") && this.jumpsLeft > 0) {
+        const v = this.body.getVelocity();
+        this.body.setVelocity(v.x, -JUMP);     // up is -Y
+        this.jumpsLeft--;
+    }
+    return super.update(dt);
+}
+```
+
+- **Do not set `body.jumping`.** It is a legacy flag of the built-in `Body`
+  that the engine never sets and only clears, from when the ground test was
+  `!body.jumping && !body.falling`. `isGrounded()` replaced that test; the
+  flag is deprecated since 20.19 and read-only in TypeScript.
+- **Walking off a ledge keeps both jumps**, so the first one is taken in the
+  air. To allow it for a moment only (coyote time), count the steps since
+  `isGrounded()` was last true and take a jump away past a few. The
+  [3D Platformer](https://github.com/melonjs/melonJS/tree/master/packages/examples/src/examples/platformer3d)'s
+  `Jumping` class does that, remembers a press made just before landing, and
+  cuts a jump short on a short press.
+
 ### Where body settings go
 
 The adapter setters act on the live body, and a renderable has no body until
@@ -804,10 +840,50 @@ app.world.addChild(crate, crate.depth);   // the depth, or autoDepth renumbers i
   hinge turns about `axis` (default Z, as in 2D), given in `a`'s own space.
   Bodies are joined as they stand, however each is turned. `maxVelocity`
   takes a `z` too; left out, the depth axis has no cap.
-- **On the built-in, a capsule, hull or triangle mesh is its bounding box**,
-  which never turns, and a flat triangle mesh is a box of no thickness that a
-  fast body steps straight through. Give it a thick slab, or use the Rapier 3D
-  adapter, which has continuous collision (`enableCcd`).
+- **On the built-in, a character walks on a level** (since 20.19): a `Sphere`
+  or a `Capsule3d` against a static `TriangleMesh3d` is exact, triangle by
+  triangle. It lands, climbs a slope up to 45° and stands still on it (gravity
+  does not slide it down), stays on the ground walking down, and stops against
+  walls and at the foot of a bank steeper than 45°, which it does not ride up. That is enough for a 3D platformer with no adapter:
+
+  ```js
+  level.bodyDef = { type: "static", shapes: [TriangleMesh3d.fromMesh(level)] };
+  hero.bodyDef = { type: "dynamic", shapes: [new Capsule3d(0, 0, 0, 15, 60)] };
+  // each frame: adapter.setVelocity(hero, ...), adapter.isGrounded(hero)
+  ```
+
+  What it does not do: step up onto a ledge (a rounded foot rides over a rise
+  of up to about three quarters of its radius at walking speed, a kerb or a
+  pebble (it is how a round foot meets an edge, not a setting); anything taller is a
+  wall, so give stairs a ramp), turn a body,
+  or resolve a mesh against anything but those two shapes: a `Box3d` or a hull
+  against a mesh meets its bounding box, and the console says so once. Use the
+  Rapier 3D adapter for those.
+- **A triangle stops a body from its front only** on the built-in: the side
+  the model is drawn from, which `fromMesh` reads. A level stops a character
+  from where it is seen, and one that got behind a wall walks back in. A mesh
+  written by hand faces the way its corners run round `(v1 - v0) × (v2 - v0)`;
+  set `mesh.backFaceCollision = true` when its triangles do not all face the
+  same way, or for a sheet reached from both sides. The Rapier 3D adapter
+  stops a body from both sides always.
+- **A fast body can still pass a thin mesh.** One that crosses a triangle
+  within a step is put back out, but one that crosses and leaves the
+  triangle's outline in the same step is not: keep fall speed
+  (`maxVelocity.y`) well under two radii a step, or use the Rapier 3D adapter,
+  which has continuous collision (`enableCcd`).
+- **On the built-in, a `Capsule3d` is exact against another capsule, a `Sphere`
+  and a `Box3d`** (since 20.19): a character rounds the corner of a wall and
+  two characters touch at their radius, where a box caught and touched early.
+  It stays upright. Before 20.19 it was its bounding box.
+- **On the built-in, a hull is its bounding box**, which never turns.
+- **Ground, between two bodies with depth, is a surface within 45° of level**
+  (since 20.19, and on the Rapier 3D adapter since 1.1.0): `isGrounded()` is
+  true on a ramp and false against a wall or a steep bank. Before, and still
+  for a 2D body, anything short of about 84° across the screen was ground. In a collision
+  handler on a mesh, `response.grounded` says whether the body stands on the
+  mesh, to the body's handler and to the mesh's alike:
+  `response.overlapN` is the direction of the whole push-out, which in
+  a corner points between the floor and the walls.
 
 ## Joints: hinges, ropes, welds and sliders
 
@@ -1078,96 +1154,5 @@ than errors:
   `world.update()`, so querying before the first update returns nothing.
   Rapier behaves the same: it indexes bodies for queries when its world
   steps, so a body added this frame is found from the next one on.
-
-## 3D collision: `Box3d`, `Sphere` and the Z pushback
-
-The narrowphase is not 2D-only. Two shapes carry a depth extent — `Box3d` and
-`Sphere` — and any pair of them is resolved in three dimensions, pushing back
-along **Z** as well as X and Y.
-
-```js
-import { Box3d, Sphere } from "melonjs";
-
-// a box: its centre, measured from the frame's top-left corner like any
-// shape, then its FULL width, height and depth (not half-extents)
-crate.body.addShape(new Box3d(crate.width / 2, crate.height / 2, 0, 40, 60, 40));
-// a sphere: its centre, then one radius
-rock.body.addShape(new Sphere(rock.width / 2, rock.height / 2, 0, 30));
-```
-
-Reach for these for anything moving in the XZ plane under a `Camera3d` — a
-runner dodging obstacles, a 2.5D platformer, pickups on a course. Hand-rolling
-a distance check there is the usual mistake, and it throws away the
-penetration vector the response already carries.
-
-**Which of the two.** A `Box3d` is world-axis-aligned and cannot be oriented:
-it is right for walls, floors, crates and anything else that stays square to
-the world, and wrong for anything that turns. A `Sphere` has no orientation to
-get wrong, which makes it the shape for things that tumble, and for anything
-laid out over a curved surface — on a globe every object's own "up" points a
-different way, so no single axis-aligned box fits any of them. It is also the
-cheaper test: one distance against a sum of radii.
-
-**Z arrives beside `overlapN`, not inside it.** `overlapN` stays the 2D unit
-vector it always was and `overlapNZ` carries the depth component, because
-`Vector3d` does not extend `Vector2d` and widening the field would have broken
-every existing 2D handler. The two together are a 3D unit vector, and
-`overlapZ = overlapNZ * overlap` exactly as `overlapV = overlapN * overlap`.
-
-**How much of the normal is in each half depends on the shapes.** A `Box3d`
-pair separates along ONE world axis, so a depth contact leaves the 2D fields
-at zero and a legacy 2D handler correctly applies no push. A `Sphere`
-separates along the line between the two centres, which is generally diagonal:
-all three components are non-zero at once. So subtract both halves rather than
-branching on one:
-
-```js
-onCollision(response, other) {
-    // works for either shape: the 2D half is zero when there is no 2D push
-    this.pos.x -= response.overlapV.x;
-    this.pos.y -= response.overlapV.y;
-    this.pos.z -= response.overlapZ;
-    return false;
-}
-```
-
-Branching on `if (response.overlapNZ !== 0)` and then moving only `pos.z` is
-the mistake to avoid: correct for a box pair, and for a sphere it throws away
-the planar half of the contact.
-
-**Mixed pairs degrade to 2D.** A `Box3d` or a `Sphere` against a `Polygon`,
-`Rect`, `RoundRect` or `Ellipse` tests the 3D shape's XY footprint and
-treats the planar shape as unbounded along Z, which is what keeps a sphere or
-box body colliding with an ordinary Tiled collision layer. `overlapZ` is zero
-for those, since only one side has a depth to resolve. Give BOTH sides a 3D
-shape when you want a depth result.
-
-This is the narrowphase and is independent of the 3D broadphase queries above
-— `querySphere` / `raycast3d` need `world.sortOn === "depth"`; a 3D body shape
-does not.
-
-`raycast3d` measures a `Box3d` body as its box and a body that is one `Sphere`
-as that sphere, both exactly. Anything else, including a body mixing the two,
-is measured as the AABB containing its 3D shapes, and a body with none falls
-back to a bounding sphere derived from the renderable's 2D bounds.
-
-**Bounds are what the broadphase sorts by, and they come from the SHAPE.**
-Every item is filed by its renderable's 2D `getBounds()`, so an object with no
-extent cannot be placed and silently collides with nothing. A `Mesh` takes its
-extent from its geometry and a `GLTFModel` from its part meshes, so both report
-where they are without being told. A body's shapes do **not** contribute, so a
-custom collidable built on a bare `Container` has no extent until you give it
-one:
-
-```js
-// a container reports an EMPTY bounds until it has a size of its own
-group.resize(width, height);
-```
-
-`enableChildBoundsUpdate` also gives it one, but it re-measures the whole child
-list on every update (after the children have moved, and before each culling
-check while it is off screen) — reach for it only when the extent genuinely IS
-the members' union and moves with them (a flock, a squad), not to give a fixed
-group a size.
 
 *(README truncated for display. [Read the full README on GitHub](https://github.com/melonjs/melonJS)).*

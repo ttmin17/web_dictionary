@@ -14,10 +14,10 @@ tags:
   - claude-code-commands
   - claude-skills
 status: active
-quality_percentile: 96
+quality_percentile: 95
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: davepoon/buildwithclaude
@@ -25,17 +25,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 3813
-  last_commit: 2026-11-30T10:23:01Z
-  stars_delta_7d: 23
-  stars_growth_pct: 0.6
-  trending_score: 23.14
+  stars: 3841
+  last_commit: 2026-12-05T13:52:07Z
+  stars_delta_7d: 28
+  stars_growth_pct: 0.7
+  trending_score: 28.21
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3733
     - 3752
     - 3790
     - 3813
+    - 3841
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: davepoon/buildwithclaude
   path: plugins/all-skills/skills/artifacts-builder/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:20:35.195Z
+  fetched_at: 2026-12-07T11:13:32.396Z
   truncated: false
 type: agent_skill
 skill:

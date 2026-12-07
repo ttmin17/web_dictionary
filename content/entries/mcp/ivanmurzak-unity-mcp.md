@@ -14,29 +14,29 @@ tags:
   - claude
   - claude-code
 status: active
-quality_percentile: 76
+quality_percentile: 74
 selection_reason: quality_percentile
 first_seen: 2026-11-05
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: IvanMurzak/Unity-MCP
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 4731
-  last_commit: 2026-11-30T07:34:31Z
-  stars_delta_7d: 46
-  stars_growth_pct: 1
-  trending_score: 46.45
-  rank_current: 50
-  rank_delta: 0
+  stars: 4800
+  last_commit: 2026-12-03T00:59:53Z
+  stars_delta_7d: 69
+  stars_growth_pct: 1.5
+  trending_score: 70.01
+  rank_current: 44
+  rank_delta: 6
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 4608
     - 4643
     - 4685
     - 4731
+    - 4800
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: IvanMurzak/Unity-MCP
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:27.725Z
+  fetched_at: 2026-12-07T11:13:27.594Z
   truncated: false
 type: mcp_server
 launch:

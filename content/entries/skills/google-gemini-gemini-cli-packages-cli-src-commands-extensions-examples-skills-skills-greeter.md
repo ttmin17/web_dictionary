@@ -13,10 +13,10 @@ tags:
   - gemini
   - gemini-api
 status: active
-quality_percentile: 81
+quality_percentile: 80
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: google-gemini/gemini-cli
@@ -24,19 +24,19 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 109411
-  last_commit: 2026-11-30T01:14:00Z
-  stars_delta_7d: 394
-  stars_growth_pct: 0.4
-  trending_score: 395.42
-  rank_current: 49
-  rank_delta: 22
+  stars: 109723
+  last_commit: 2026-12-07T09:44:56Z
+  stars_delta_7d: 312
+  stars_growth_pct: 0.3
+  trending_score: 312.89
+  rank_current: 51
+  rank_delta: -2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 108799
     - 108865
     - 109017
     - 109411
+    - 109723
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: google-gemini/gemini-cli
   path: packages/cli/src/commands/extensions/examples/skills/skills/greeter/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:20:12.933Z
+  fetched_at: 2026-12-07T11:13:16.017Z
   truncated: false
 type: agent_skill
 skill:

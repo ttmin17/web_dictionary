@@ -15,10 +15,10 @@ tags:
   - agentic-workflow
   - ai-agents
 status: active
-quality_percentile: 78
+quality_percentile: 76
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: bytedance/deer-flow
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 85988
-  last_commit: 2026-11-30T10:20:04Z
-  stars_delta_7d: 345
-  stars_growth_pct: 0.4
-  trending_score: 346.39
+  stars: 86210
+  last_commit: 2026-12-07T10:20:42Z
+  stars_delta_7d: 222
+  stars_growth_pct: 0.3
+  trending_score: 222.57
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 85169
     - 85389
     - 85643
     - 85988
+    - 86210
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: bytedance/deer-flow
   path: skills/public/data-analysis/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:52.923Z
+  fetched_at: 2026-12-07T11:14:27.341Z
   truncated: false
 type: agent_skill
 skill:
@@ -176,9 +176,12 @@ Supported output formats (auto-detected from extension):
 - `.md` — Markdown table
 
 Relative output paths are resolved from the current working directory. A bare
-filename such as `report.csv` writes there directly; missing parent directories
-in paths such as `reports/report.csv` are created automatically.
-An existing file at the target path is overwritten without warning.
+filename such as `report.csv` writes there directly. The exporter creates
+missing parent directories after the query succeeds.
+An existing result file at the target path is overwritten without warning.
+The CLI checks whether the output refers to any input file, including through
+symbolic and hard links, before loading data and again after preparing the
+export directory. Choose a separate path to preserve sources.
 
 JSON result column names must be unique. Use explicit SQL aliases for repeated
 names, for example `SELECT a.id AS left_id, b.id AS right_id FROM ...`.

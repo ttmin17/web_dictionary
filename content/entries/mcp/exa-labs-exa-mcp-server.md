@@ -12,29 +12,29 @@ tags:
   - crawling
   - model-context-protocol
 status: active
-quality_percentile: 54
+quality_percentile: 51
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: exa-labs/exa-mcp-server
   official_vendor: false
   license: MIT
 signals:
-  stars: 5283
-  last_commit: 2026-11-21T00:16:23Z
-  stars_delta_7d: 19
-  stars_growth_pct: 0.4
-  trending_score: 19.07
-  rank_current: 71
-  rank_delta: -9
+  stars: 5307
+  last_commit: 2026-12-02T01:44:22Z
+  stars_delta_7d: 24
+  stars_growth_pct: 0.5
+  trending_score: 24.11
+  rank_current: 67
+  rank_delta: 4
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 5217
     - 5237
     - 5264
     - 5283
+    - 5307
 language: en
 needs_keys: false
 prerequisites:
@@ -43,7 +43,7 @@ readme_source:
   repo: exa-labs/exa-mcp-server
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:27.662Z
+  fetched_at: 2026-12-07T11:13:27.574Z
   truncated: false
 type: mcp_server
 launch:

@@ -15,29 +15,29 @@ tags:
   - gpu
   - llama
 status: active
-quality_percentile: 81
+quality_percentile: 79
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: lemonade-sdk/lemonade
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 6302
-  last_commit: 2026-11-30T10:55:21Z
-  stars_delta_7d: 35
-  stars_growth_pct: 0.6
-  trending_score: 35.2
-  rank_current: 93
-  rank_delta: -7
+  stars: 6368
+  last_commit: 2026-12-07T09:02:24Z
+  stars_delta_7d: 66
+  stars_growth_pct: 1
+  trending_score: 66.69
+  rank_current: 71
+  rank_delta: 22
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 6157
     - 6222
     - 6267
     - 6302
+    - 6368
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: lemonade-sdk/lemonade
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:25.596Z
+  fetched_at: 2026-12-07T11:13:25.861Z
   truncated: false
 type: agent_tool
 tool:
@@ -274,7 +274,7 @@ Lemonade supports multiple inference engines for LLM, speech, TTS, and image gen
     <tr>
       <td rowspan="1"><code>vllm</code></td>
       <td><code>rocm</code>†</td>
-      <td>Strix Halo iGPU (gfx1151)</td>
+      <td>AMD ROCm iGPU/dGPU and Instinct (gfx1150, gfx1151, gfx110X, gfx120X, gfx942, gfx950)</td>
       <td>Linux</td>
     </tr>
     <tr>

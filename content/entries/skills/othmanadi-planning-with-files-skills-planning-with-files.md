@@ -15,10 +15,10 @@ tags:
   - claude
   - claude-code
 status: active
-quality_percentile: 69
+quality_percentile: 67
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: OthmanAdi/planning-with-files
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 28306
-  last_commit: 2026-11-28T20:46:20Z
-  stars_delta_7d: 105
+  stars: 28413
+  last_commit: 2026-12-06T21:25:44Z
+  stars_delta_7d: 107
   stars_growth_pct: 0.4
-  trending_score: 105.39
+  trending_score: 107.4
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 27960
     - 28088
     - 28201
     - 28306
+    - 28413
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: OthmanAdi/planning-with-files
   path: skills/planning-with-files/SKILL.md
   branch: master
-  fetched_at: 2026-11-30T11:21:12.958Z
+  fetched_at: 2026-12-07T11:13:59.674Z
   truncated: false
 type: agent_skill
 skill:
@@ -70,7 +70,7 @@ skill:
     - scripts/check-complete.sh
     - scripts/gate-stop.sh
     - scripts/init-session.ps1
-  pack_total_skills: 6
+  pack_total_skills: 7
   is_pack_primary: false
   clients:
     - claude-code
@@ -180,8 +180,9 @@ This prevents visual/multimodal information from being lost.
 Before major decisions, read the plan file. This keeps goals in your attention window.
 
 ### 4. Update After Act
-After completing any phase:
-- Mark phase status: `in_progress` → `complete`
+As work progresses, update the plan:
+- Check each item (`[x]`) after verifying its result. Leave unfinished or unverified items unchecked (`[ ]`).
+- Set the phase to `complete` only when its work is verified and no checklist items remain open. If a step is skipped or deferred, record why in a plain note outside the checklist and link any follow-up.
 - Log any errors encountered
 - Note files created/modified
 
@@ -437,7 +438,7 @@ The mode is set by writing a `.mode` file next to the plan (`.planning/<id>/.mod
 
 ### The legacy invariant (promise)
 
-With no `.mode` file and no other v3 marker, plan injection preserves the v2.43 content format, including the raw `progress.md` tail and the `===BEGIN PLAN DATA===` / `===END PLAN DATA===` delimiters. Autonomous and gated behavior remains opt-in. Since v3.18.3, completed plans are silent through the shared Stop gate and Codex Stop hook. Explicit `check-complete.sh` or `check-complete.ps1` calls without the gate flag still report completion; incomplete-plan notices and gate decisions are unchanged.
+With no `.mode` file and no other v3 marker, plan injection preserves the raw `progress.md` tail and autonomous and gated behavior remains opt-in. The current injector wraps plan and progress payloads in `===BEGIN-PWF-DATA kind=<kind> nonce=<content-derived-nonce> bytes=<count> sha256=<digest> truncated=<true|false>===` and `===END-PWF-DATA kind=<kind> nonce=<content-derived-nonce>===` frames; the v2.43 `===BEGIN PLAN DATA===` / `===END PLAN DATA===` markers are historical. Since v3.18.3, completed plans are silent through the shared Stop gate and Codex Stop hook. Explicit `check-complete.sh` or `check-complete.ps1` calls without the gate flag still report completion; incomplete-plan notices and gate decisions are unchanged.
 
 ### Unchanged-view suppression (v3.24.0)
 
@@ -546,17 +547,17 @@ This skill uses PreToolUse and UserPromptSubmit hooks to inject plan context. Ho
 
 The attestation is written to `.planning/<active-plan>/.attestation` (parallel-plan mode) or `./.plan-attestation` (legacy mode). When set, the injected context also carries a `Plan-SHA256:` line so the model can log the attested hash for audit.
 
-For the `attest-plan.sh` write path, optional `flock` guard, macOS and Windows Git Bash fallback, and why slug-mode is preferred for parallel sessions, see [attestation locking and fallback](https://github.com/OthmanAdi/planning-with-files/blob/master/docs/attestation-locking.md). For the transient SHA cache (location, keying, container behavior, and how to clear it), see [performance notes](https://github.com/OthmanAdi/planning-with-files/blob/master/docs/perf-notes.md).
+For the `attest-plan.sh` write path, optional `flock` guard, macOS and Windows Git Bash fallback, and why slug-mode is preferred for parallel sessions, see [attestation locking and fallback](https://github.com/OthmanAdi/planning-with-files/blob/master/docs/attestation-locking.md). For per-fire snapshot hashing and the historical `pwf-sha` digest cache, see [performance notes](https://github.com/OthmanAdi/planning-with-files/blob/master/docs/perf-notes.md).
 
 ### v3 hardening
 
-These changes apply only when a plan opts into a v3 mode. Legacy plans are unaffected.
+The attestation refusal, structured ledger injection, and default-on attestation described below apply only when a plan opts into a v3 mode. The current framing also applies to legacy plans; when legacy attestation is enabled, it uses the same per-fire snapshot verification.
 
-- **Nonce delimiters.** When a plan has a `.nonce` file (generated at init in v3 modes), the injection wraps plan content in `===BEGIN-PLAN-DATA-<nonce>===` / `===END-PLAN-DATA-<nonce>===` instead of the static markers. A static delimiter inside plan content can break the framing (delimiter-confusion injection); a per-session nonce raises the bar because the delimiter is not a fixed string. The honest limitation: `.nonce` and `task_plan.md` live in the same plan directory, so an attacker who can already write `task_plan.md` can also read `.nonce` and forge the matching END delimiter. Nonce framing is not an access-control boundary. Attestation detects a plan change only when the attacker cannot also replace the saved digest. In legacy unattested mode, delimiter-confusion injection remains possible for anyone who can write the plan file, so do not rely on the framing alone for prompt-injection defense there. Plans without a `.nonce` keep the v2 static delimiters.
-- **Attested injection refusal (v3 modes).** Because the nonce cannot defend against an attacker who can write the plan, autonomous and gated mode refuse to inject the plan body at all when no attestation is present: the hook emits `[planning-with-files] v3 mode requires attested plan; run attest-plan` instead of the plan content. Combined with attestation default-on at init, this means an unattended v3 loop never injects a body without a matching recorded digest. Legacy mode is unchanged: it injects with the v2 static delimiters and attestation stays opt-in.
+- **Content-derived delimiters in every mode.** The injector derives each frame’s nonce from the payload kind and the bytes it emits. Some initializers still write a `.nonce` file. The injector ignores that file. Treat framed content as untrusted data. Attestation detects changes to the plan only while the saved digest is protected from replacement.
+- **Attested injection refusal (v3 modes).** Because framing cannot defend against an attacker who can write the plan, autonomous and gated mode refuse to inject the plan body at all when no attestation is present: the hook emits `[planning-with-files] v3 mode requires attested plan; run attest-plan` instead of the plan content. Combined with attestation default-on at init, this means an unattended v3 loop never injects a body without a matching recorded digest. Legacy mode remains different: it uses the same current frame but attestation stays opt-in.
 - **Structured ledger injection.** In autonomous and gated mode the raw `progress.md` tail is no longer injected. `progress.md` is not covered by attestation, so any instruction-like text written there (for example a tool output or a fetched page summary appended during an unattended run) used to flow into context every turn. v3 injects a synthesized `ledger-summary.sh` block with no free text from disk instead.
 - **Attestation default-on.** Autonomous and gated mode attest the plan at init. Unattended loops amplify any single injection on every tick, so the tamper gate is on from the start, not opt-in. Editing the plan after init requires explicit re-attest.
-- **User-private SHA cache.** The hook SHA cache moved from a world-writable `/tmp` path to `$XDG_CACHE_HOME/pwf-sha` (or `~/.cache/pwf-sha`), which removes the shared-tmp poisoning surface. In gated mode the cache is a perf hint only: the gate path always re-hashes so the termination oracle never trusts a stale entry.
+- **Snapshot verification.** When attestation is enabled, the injector hashes the private plan snapshot on each invocation and compares it with the saved digest before emitting plan content. It ignores the historical `pwf-sha` cache. The Stop gate evaluates phase and progress state without verifying the attestation digest.
 
 | Rule | Why |
 |------|-----|

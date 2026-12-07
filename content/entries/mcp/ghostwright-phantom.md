@@ -13,29 +13,29 @@ tags:
   - anthropic
   - autonomous-agents
 status: slowing
-quality_percentile: 6
+quality_percentile: 4
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: ghostwright/phantom
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 1501
+  stars: 1500
   last_commit: 2026-06-16T21:26:09Z
-  stars_delta_7d: 3
-  stars_growth_pct: 0.2
-  trending_score: 3.01
-  rank_current: 100
-  rank_delta: 1
+  stars_delta_7d: 0
+  stars_growth_pct: 0
+  trending_score: 0
+  rank_current: 119
+  rank_delta: -19
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1492
     - 1494
     - 1498
     - 1501
+    - 1500
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: ghostwright/phantom
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:22:13.913Z
+  fetched_at: 2026-12-07T11:14:44.767Z
   truncated: false
 type: mcp_server
 launch:

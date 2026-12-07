@@ -9,34 +9,34 @@ summary: An Obsidian plugin that embeds AI coding agents (Claude Code, Codex,
 categories:
   - productivity-ops
 tags:
+  - antigravity
   - claude-code
   - codex
   - deepseek-harness
-  - grok
 status: active
-quality_percentile: 62
+quality_percentile: 59
 selection_reason: quality_percentile
 first_seen: 2025-12-05T17:58:26
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: YishenTu/claudian
   official_vendor: false
   license: MIT
 signals:
-  stars: 16132
-  last_commit: 2026-11-30T09:56:20Z
-  stars_delta_7d: 75
-  stars_growth_pct: 0.5
-  trending_score: 75.35
-  rank_current: 63
-  rank_delta: 14
+  stars: 16199
+  last_commit: 2026-12-07T08:26:31Z
+  stars_delta_7d: 67
+  stars_growth_pct: 0.4
+  trending_score: 67.28
+  rank_current: 69
+  rank_delta: -6
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 15950
     - 16004
     - 16057
     - 16132
+    - 16199
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: YishenTu/claudian
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:21:21.409Z
+  fetched_at: 2026-12-07T11:14:01.966Z
   truncated: false
 type: agent_tool
 tool:
@@ -115,12 +115,14 @@ Open Claudian interface from the ribbon icon or command palette. Everything work
   - [Claude Code](https://code.claude.com/docs/en/overview)
   - [Codex](https://github.com/openai/codex)
   - [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)
-  - [Grok Build](https://github.com/xai-org/grok-build)
+  - [Grok Build (unified)](https://github.com/xai-org/grok-build) 
   - [OpenCode V2](https://github.com/anomalyco/opencode)
   - [Pi](https://github.com/earendil-works/pi)
 - A compatible subscription or API provider
 - Obsidian v1.13.0+
 - Desktop only (macOS, Linux, Windows)
+
+Claudian now supports Grok Build unified, Grok Build 1.x support will end on March 6, 2027. See [What's new in Grok Build](https://docs.grok.com/build/whats-new).
 
 ## Installation
 

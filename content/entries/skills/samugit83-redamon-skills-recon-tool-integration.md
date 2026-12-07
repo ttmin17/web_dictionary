@@ -13,10 +13,10 @@ tags:
   - ai-pentesting
   - autonomous-agents
 status: active
-quality_percentile: 95
+quality_percentile: 94
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: samugit83/redamon
@@ -24,17 +24,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 3545
-  last_commit: 2026-11-29T19:34:20Z
-  stars_delta_7d: 72
-  stars_growth_pct: 2.1
-  trending_score: 73.49
+  stars: 3650
+  last_commit: 2026-12-03T11:21:54Z
+  stars_delta_7d: 105
+  stars_growth_pct: 3
+  trending_score: 108.11
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3340
     - 3411
     - 3473
     - 3545
+    - 3650
 language: en
 needs_keys: false
 prerequisites: []
@@ -42,7 +42,7 @@ readme_source:
   repo: samugit83/redamon
   path: skills/recon-tool-integration/SKILL.md
   branch: master
-  fetched_at: 2026-11-30T11:22:17.861Z
+  fetched_at: 2026-12-07T11:14:47.347Z
   truncated: false
 type: agent_skill
 skill:

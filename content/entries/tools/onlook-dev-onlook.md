@@ -15,29 +15,29 @@ tags:
   - codex
   - cursor
 status: active
-quality_percentile: 62
+quality_percentile: 66
 selection_reason: quality_percentile
 first_seen: 2026-10-26
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: onlook-dev/onlook
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 28084
-  last_commit: 2026-11-29T01:45:50Z
-  stars_delta_7d: 274
-  stars_growth_pct: 1
-  trending_score: 276.7
-  rank_current: 21
-  rank_delta: -6
+  stars: 28209
+  last_commit: 2026-12-07T10:39:36Z
+  stars_delta_7d: 125
+  stars_growth_pct: 0.4
+  trending_score: 125.56
+  rank_current: 43
+  rank_delta: -22
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 27147
     - 27225
     - 27810
     - 28084
+    - 28209
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: onlook-dev/onlook
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:21:12.212Z
+  fetched_at: 2026-12-07T11:13:58.838Z
   truncated: false
 type: agent_tool
 tool:

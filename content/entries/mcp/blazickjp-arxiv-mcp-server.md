@@ -15,29 +15,29 @@ tags:
   - gpt
   - llm
 status: active
-quality_percentile: 37
+quality_percentile: 32
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: blazickjp/arxiv-mcp-server
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 3314
+  stars: 3327
   last_commit: 2026-11-14T17:47:28Z
-  stars_delta_7d: 20
-  stars_growth_pct: 0.6
-  trending_score: 20.12
-  rank_current: 69
-  rank_delta: 9
+  stars_delta_7d: 13
+  stars_growth_pct: 0.4
+  trending_score: 13.05
+  rank_current: 83
+  rank_delta: -14
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3263
     - 3282
     - 3294
     - 3314
+    - 3327
 language: en
 needs_keys: false
 prerequisites:
@@ -47,7 +47,7 @@ readme_source:
   repo: blazickjp/arxiv-mcp-server
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:30.788Z
+  fetched_at: 2026-12-07T11:13:32.717Z
   truncated: false
 type: mcp_server
 launch:

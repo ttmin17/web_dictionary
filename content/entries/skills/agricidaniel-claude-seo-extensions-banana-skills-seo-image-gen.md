@@ -14,10 +14,10 @@ tags:
   - claude-code-skill
   - marketing-automation
 status: active
-quality_percentile: 75
+quality_percentile: 73
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: AgriciDaniel/claude-seo
@@ -25,17 +25,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 33431
-  last_commit: 2026-11-30T06:20:43Z
-  stars_delta_7d: 1681
-  stars_growth_pct: 5.3
-  trending_score: 1770
+  stars: 34997
+  last_commit: 2026-12-01T02:24:56Z
+  stars_delta_7d: 1566
+  stars_growth_pct: 4.7
+  trending_score: 1639.36
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 27547
     - 29837
     - 31750
     - 33431
+    - 34997
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: AgriciDaniel/claude-seo
   path: extensions/banana/skills/seo-image-gen/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:11.566Z
+  fetched_at: 2026-12-07T11:13:58.381Z
   truncated: false
 type: agent_skill
 skill:
@@ -79,7 +79,7 @@ the standalone AI image generation skill for Claude Code.
 
 This skill has two components with distinct roles:
 - **SKILL.md** (this file): Handles interactive `/seo image-gen` commands for generating images
-- **Agent** (`agents/seo-image-gen.md`): Audit-only analyst spawned during `/seo audit` to assess existing OG/social images and produce a generation plan (never auto-generates)
+- **Agent** (`agents/seo-image-gen.md`): Audit-only analyst that assesses existing OG/social images and produces a generation plan (never auto-generates). `/seo audit` does not spawn it; delegate to it explicitly
 
 ## Prerequisites
 
@@ -196,7 +196,7 @@ https://ai.google.dev/gemini-api/docs/pricing, store dated values in
 
 | Error | Resolution |
 |-------|-----------|
-| MCP not configured | Run `./extensions/banana/install.sh` or `"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run --extension banana setup_mcp.py --key YOUR_KEY` |
+| MCP not configured | Run `./extensions/banana/install.sh` or pipe `GOOGLE_AI_API_KEY` to `"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run --extension banana setup_mcp.py --key-stdin` |
 | API key invalid | New key at https://aistudio.google.com/apikey |
 | Rate limited (429) | Wait 60s, retry. Check current free-tier limits before batch operations |
 | `IMAGE_SAFETY` | Rephrase prompt - see `references/prompt-adaptation-safety.md` |
@@ -207,7 +207,7 @@ https://ai.google.dev/gemini-api/docs/pricing, store dated values in
 ## Cross-Skill Integration
 
 - **seo-images** (analysis) feeds into **seo-image-gen** (generation): audit results from `/seo images` identify missing or low-quality images; use those findings to drive `/seo image-gen` commands
-- **seo-audit** spawns the seo-image-gen **agent** (not this skill) to analyze OG/social images across the site and produce a prioritized generation plan
+- **seo-audit** does not spawn the seo-image-gen **agent**. Delegate to that agent (not this skill) explicitly to analyze OG/social images across the site and produce a prioritized generation plan
 - **seo-schema** can consume generated images: after generation, suggest `ImageObject` schema markup pointing to the new assets
 
 ## Reference Documentation

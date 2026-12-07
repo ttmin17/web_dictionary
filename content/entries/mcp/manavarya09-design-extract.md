@@ -13,29 +13,29 @@ tags:
   - claude-code-plugin
   - cli
 status: active
-quality_percentile: 48
+quality_percentile: 51
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: Manavarya09/design-extract
   official_vendor: false
   license: MIT
 signals:
-  stars: 5241
-  last_commit: 2026-11-25T07:52:15Z
-  stars_delta_7d: 48
-  stars_growth_pct: 0.9
-  trending_score: 48.44
-  rank_current: 49
-  rank_delta: -22
+  stars: 5282
+  last_commit: 2026-12-02T07:23:35Z
+  stars_delta_7d: 41
+  stars_growth_pct: 0.8
+  trending_score: 41.32
+  rank_current: 58
+  rank_delta: -9
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 4967
     - 5109
     - 5193
     - 5241
+    - 5282
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: Manavarya09/design-extract
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:27.731Z
+  fetched_at: 2026-12-07T11:13:27.555Z
   truncated: false
 type: mcp_server
 launch:
@@ -87,12 +87,8 @@ launch:
 ## Sponsors
 
 <p align="center">
-  <a href="https://www.atlascloud.ai/?utm_source=github&utm_medium=referral&utm_campaign=design-extract">
-    <img src="https://raw.githubusercontent.com/Manavarya09/design-extract/main/assets/atlas-cloud-logo-on-white.svg" alt="Atlas Cloud" width="300">
-  </a>
-  &nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://bloome.im/agent/join/XP8NQwFj?ref=9ZZRRy82">
-    <img src="https://raw.githubusercontent.com/Manavarya09/design-extract/main/assets/bloome.png" alt="Bloome" width="360">
+  <a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=design_extract_github_sponsorship">
+    <img src="https://raw.githubusercontent.com/Manavarya09/design-extract/main/assets/byteful-banner.png" alt="Byteful, proud sponsor of design-extract: fast, ethically sourced proxies built in the UK. Use code DESIGNEXTRACT10 for 10% off" width="720">
   </a>
 </p>
 
@@ -103,13 +99,27 @@ launch:
 </p>
 
 <p align="center">
-  <strong><a href="https://www.atlascloud.ai/?utm_source=github&utm_medium=referral&utm_campaign=design-extract">Atlas Cloud</a></strong> — powers OpenAI-compatible <code>--smart</code> classification. For AI coding workflows, try the <a href="https://www.atlascloud.ai/console/coding-plan?utm_source=github&utm_medium=referral&utm_campaign=design-extract">Atlas Cloud coding plan</a>.
+  <a href="https://bloome.im/agent/join/XP8NQwFj?ref=9ZZRRy82">
+    <img src="https://raw.githubusercontent.com/Manavarya09/design-extract/main/assets/bloome.png" alt="Bloome" width="360">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://www.atlascloud.ai/?utm_source=github&utm_medium=referral&utm_campaign=design-extract">
+    <img src="https://raw.githubusercontent.com/Manavarya09/design-extract/main/assets/atlas-cloud-logo-on-white.svg" alt="Atlas Cloud" width="300">
+  </a>
+</p>
+
+<p align="center">
+  <strong><a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=design_extract_github_sponsorship">Byteful</a></strong> — supplies ethical residential, mobile, ISP, and datacenter proxies, plus scraping and AI automation tools. Use code <code>DESIGNEXTRACT10</code>: 10% off residential proxies.
+  <br>
+  <strong><a href="https://www.infistar.cc/register?aff=K75QCZ2F&ref_source=link">Infistar.cc</a></strong> — Claude, GPT, Gemini, Grok, DeepSeek and more with one key, from 0.1× official pricing (up to 99% off). Official upstreams and genuine, verifiable models; 1,000+ redundant routes with automatic failover; 200+ text, image and video models from 16 brands. Use one key for <code>--smart</code> classification and AI coding workflows. design-extract users get CNY 5 free when they <a href="https://www.infistar.cc/register?aff=K75QCZ2F&ref_source=link">sign up through this link</a>.
   <br>
   <strong><a href="https://bloome.im/agent/join/XP8NQwFj?ref=9ZZRRy82">Bloome</a></strong> — deploys your AI clone to handle every audience conversation, running in the cloud, 24/7.
   <br>
   Try designlang on <a href="https://bloome.im/agent/join/XP8NQwFj?ref=9ZZRRy82">Bloome</a>.
   <br>
-  <strong><a href="https://www.infistar.cc/register?aff=K75QCZ2F&ref_source=link">Infistar.cc</a></strong> — Claude, GPT, Gemini, Grok, DeepSeek and more with one key, from 0.1× official pricing (up to 99% off). Official upstreams and genuine, verifiable models; 1,000+ redundant routes with automatic failover; 200+ text, image and video models from 16 brands. Use one key for <code>--smart</code> classification and AI coding workflows. design-extract users get CNY 5 free when they <a href="https://www.infistar.cc/register?aff=K75QCZ2F&ref_source=link">sign up through this link</a>.
+  <strong><a href="https://www.atlascloud.ai/?utm_source=github&utm_medium=referral&utm_campaign=design-extract">Atlas Cloud</a></strong> — powers OpenAI-compatible <code>--smart</code> classification. For AI coding workflows, try the <a href="https://www.atlascloud.ai/console/coding-plan?utm_source=github&utm_medium=referral&utm_campaign=design-extract">Atlas Cloud coding plan</a>.
 </p>
 
 ---
@@ -377,6 +387,22 @@ npx designlang https://stripe.com --smart
 - Atlas Cloud envs: `ATLASCLOUD_API_KEY`, `ATLASCLOUD_MODEL`, optional `ATLASCLOUD_API_BASE`
 - Alias envs also work: `ATLAS_CLOUD_API_KEY`, `ATLAS_CLOUD_MODEL`, `ATLAS_CLOUD_API_BASE`
 - Existing `OPENAI_API_KEY` and `ANTHROPIC_API_KEY` flows keep working unchanged
+
+## Infistar for `--smart`
+
+[Infistar.cc](https://www.infistar.cc/register?aff=K75QCZ2F&ref_source=link) (a designlang sponsor) gives you one OpenAI-compatible key for Claude, GPT, Gemini, DeepSeek and 200+ other models. designlang reads it through the standard OpenAI variables:
+
+```bash
+export OPENAI_API_KEY="<infistar-api-key>"
+export OPENAI_BASE_URL="https://infistar.cc/v1"
+export DESIGNLANG_MODEL="<model-id>"   # any model from the Infistar model list
+
+npx designlang https://stripe.com --smart
+```
+
+- Create a key in the Infistar console after you [sign up](https://www.infistar.cc/register?aff=K75QCZ2F&ref_source=link). New users who sign up through that link get CNY 5 free.
+- Copy the model ID exactly as the Infistar model list shows it, for example a Claude, GPT or Gemini model.
+- designlang uses `ANTHROPIC_API_KEY` or `ATLASCLOUD_API_KEY` first when either is set, so unset them to route `--smart` through Infistar.
 
 ## What you get
 

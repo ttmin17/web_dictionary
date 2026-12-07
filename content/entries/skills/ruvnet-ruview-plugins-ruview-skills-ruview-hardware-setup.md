@@ -13,10 +13,10 @@ tags:
   - esp32
   - firmware
 status: active
-quality_percentile: 94
+quality_percentile: 92
 selection_reason: quality_percentile
 first_seen: 2026-11-09
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: ruvnet/RuView
@@ -24,17 +24,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 105579
-  last_commit: 2026-11-30T06:23:39Z
-  stars_delta_7d: 683
-  stars_growth_pct: 0.7
-  trending_score: 687.45
+  stars: 106379
+  last_commit: 2026-12-07T06:22:57Z
+  stars_delta_7d: 800
+  stars_growth_pct: 0.8
+  trending_score: 806.06
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 103119
     - 104414
     - 104896
     - 105579
+    - 106379
 language: en
 needs_keys: false
 prerequisites: []
@@ -42,7 +42,7 @@ readme_source:
   repo: ruvnet/RuView
   path: plugins/ruview/skills/ruview-hardware-setup/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:20:57.817Z
+  fetched_at: 2026-12-07T11:13:51.754Z
   truncated: false
 type: agent_skill
 skill:

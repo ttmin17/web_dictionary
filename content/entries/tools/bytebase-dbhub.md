@@ -14,29 +14,29 @@ tags:
   - claude-ai
   - claude-code
 status: active
-quality_percentile: 71
+quality_percentile: 74
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: bytebase/dbhub
   official_vendor: false
   license: MIT
 signals:
-  stars: 4024
-  last_commit: 2026-11-25T09:41:22Z
-  stars_delta_7d: 75
-  stars_growth_pct: 1.9
-  trending_score: 76.42
-  rank_current: 62
-  rank_delta: -3
+  stars: 4081
+  last_commit: 2026-12-07T08:19:35Z
+  stars_delta_7d: 57
+  stars_growth_pct: 1.4
+  trending_score: 57.81
+  rank_current: 76
+  rank_delta: -14
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3814
     - 3858
     - 3949
     - 4024
+    - 4081
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: bytebase/dbhub
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:28.672Z
+  fetched_at: 2026-12-07T11:13:29.101Z
   truncated: false
 type: agent_tool
 tool:

@@ -4,10 +4,9 @@ name: archify
 tagline: Create validated architecture, workflow, sequence, data-flow,
   lifecycle/state, ERD, class, tree, timeline, and waterfall diagrams as
   explorable standa
-summary: "Run commands from your working directory. Unless the user names
-  another location, give each new artifact request its own folder .archify/--/
-  there (local time, chosen once): keep the candidate and .html in it and
-  reus..."
+summary: For a native diagram of a real codebase, read Repository authoring
+  while tracing the requested behavior. A system description uses the native
+  steps below; a frozen candidate uses the handoff path.
 categories:
   - media-creative
 tags:
@@ -16,10 +15,10 @@ tags:
   - architecture-diagram
   - claude-code
 status: active
-quality_percentile: 63
+quality_percentile: 60
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: tt-a1i/archify
@@ -27,17 +26,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 101625
-  last_commit: 2026-11-30T05:22:03Z
-  stars_delta_7d: 2690
-  stars_growth_pct: 2.7
-  trending_score: 2763.14
+  stars: 104822
+  last_commit: 2026-12-07T05:21:32Z
+  stars_delta_7d: 3197
+  stars_growth_pct: 3.1
+  trending_score: 3297.57
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 94886
     - 96974
     - 98935
     - 101625
+    - 104822
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +44,7 @@ readme_source:
   repo: tt-a1i/archify
   path: archify/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:01.020Z
+  fetched_at: 2026-12-07T11:13:50.925Z
   truncated: false
 type: agent_skill
 skill:
@@ -53,17 +52,17 @@ skill:
   description: "Create validated architecture, workflow, sequence, data-flow,
     lifecycle/state, ERD, class, tree, timeline, and waterfall diagrams as
     explorable standalone HTML with dark/light themes, motion and image/SVG/WebM
-    export. Accept requirements or Mermaid; inspect repository evidence for
-    code-backed diagrams. Also investigate local repository architecture health,
-    coupling and refactoring scope with source-backed Code Analysis. Use when
-    visualizing systems, API calls, pipelines, schemas, histories, timings, or
-    everyday steps, parts, relationships and states. Also turn an answer into a
-    one-page explainer, with the conclusion first, structured panels, native
-    diagrams and charts, when the user asks for a page, an explainer or an
-    answer to share (做成一页, 用页面讲), and by default unasked for a complex flow,
-    diagnosis, comparison or test report; an [archify explainer: on-demand]
-    rules line limits pages to requests. Optionally add a guided story and video
-    export to an existing native diagram. Not for dashboards."
+    export. Accept requirements or Mermaid and trace repository evidence for
+    code-backed diagrams. Use when visualizing systems, API calls, pipelines,
+    schemas, histories, timings, or everyday steps and relationships.
+    Investigate repository architecture, coupling and refactoring scope with
+    Code Analysis. Add guided stories and video to native diagrams. For page or
+    explainer requests (做成一页, 用页面讲), turn the answer into a one-page Explainer
+    with the conclusion first, structured panels, native diagrams and charts. By
+    default, briefly offer a page for a complex flow, diagnosis, comparison or
+    test/review report and generate only on request. Set [archify explainer:
+    on-demand] to silence offers or [archify explainer: proactive] to generate
+    for eligible answers unasked. Not for dashboards."
   folder_path: archify
   extra_files:
     - LICENSE
@@ -73,9 +72,9 @@ skill:
     - assets/JetBrainsMono-OFL.txt
     - assets/template.html
     - bin/archify.mjs
-    - bin/delivery-update.mjs
-    - bin/export-svg.mjs
-    - bin/finalize.mjs
+    - bin/cli/artifact-commands.mjs
+    - bin/cli/browser-evidence.mjs
+    - bin/cli/compare-command.mjs
   pack_total_skills: 2
   is_pack_primary: false
   clients:
@@ -86,8 +85,6 @@ skill:
 ---
 
 # Archify
-Create checked HTML as a native diagram, explainer, story, or standalone Code Analysis workbench.
-
 Run commands from your working directory. Unless the user names another location, give each new artifact request its own folder `.archify/<type>-<slug>-<YYYYMMDD-HHMMSS>/` there (local time, chosen once): keep the candidate and `<slug>.html` in it and reuse it for repairs. Native diagrams use `candidate.json` with `meta.output` relative to the working directory; explainers may use `candidate.archify.md` and a portable output filename. A later request gets a new folder. Replace `bin/archify.mjs` in every command with the installed package's absolute path, or its path relative to your working directory; CLI input and output paths resolve from that directory.
 
 For a native diagram of a real codebase, read [Repository authoring](https://github.com/tt-a1i/archify/blob/main/archify/references/repository-authoring.md) while tracing the requested behavior. A system description uses the native steps below; a frozen candidate uses the handoff path.
@@ -98,14 +95,14 @@ For a native diagram of a real codebase, read [Repository authoring](https://git
 - For local repository architecture health, module coupling, cycles, layer violations, large files, complexity hotspots or refactoring orientation, use Code Analysis below; the agent handles commands and no architecture JSON is required.
 - For a guided walkthrough, animated/static dual-theme SVG, interactive stage player, or 1080p MP4/WebM video over one or more native diagrams, read [Story authoring](https://github.com/tt-a1i/archify/blob/main/archify/references/story-authoring.md). Use `story draft`/`attach` to add playback to a native Viewer, or `story validate`/`svg`/`stage`/`video` for declarative component choreography.
 - Only when the user explicitly asks to explain or visualize a pull request, a branch change or a `git diff`, or to attach change diagrams to a PR, or names the companion skill `archify-pr` when installed, read [PR review authoring](https://github.com/tt-a1i/archify/blob/main/archify/references/pr-review.md) first: it covers the three-dot diff, change-marked merged-superset views and the `pr validate` / `pr build` / `pr attach` loop.
-- Use `explainer` when the user asks for the answer as a page: a page, one page, an explainer, something to share (“做成一页”, “用页面讲”, “answer with a page”).
-- Explainer mode is `proactive` by default. A rules line `[archify explainer: <mode>]` in context selects another; an instruction in the conversation overrides it for that conversation.
-  - `proactive` (default, no line needed): also make a page, unasked, when the answer is a complex flow or process, a diagnosis or troubleshooting result, an option comparison, trade-off or decision, a test or review report, or a plan, and needs a table, steps or several sections to be read well.
-  - `on-demand`: make a page only when asked; otherwise answer in text or draw the requested diagram.
-  - `always-on` (opt-in only): every reply that reaches a conclusion also gets a compact page of at most four panels.
-- In every mode a page needs a conclusion with some structure behind it. Chat, short or one-line answers, routine status updates (“done, tests pass”), raw command output, a requested native diagram and any reply where the user asks for text only or no page (“只要文字”, “不用做页面”) get none. Make at most one page per reply, and none when the user names another page tool or another skill already made a page for that reply.
-- To change the mode, only when the user asks (“只在我要求时做页面”, “always make a page”), write or replace one `[archify explainer: <mode>]` line in the current agent's global rules file (such as `~/.codex/AGENTS.md`, `~/.claude/CLAUDE.md` or `~/.config/devin/AGENTS.md`) and name the file, for example `[archify explainer: on-demand] Make Archify explainer pages only when I ask for one.`; deleting the line restores `proactive`. Never switch to `always-on` unasked.
-- For `explainer`, read [Explainer authoring](https://github.com/tt-a1i/archify/blob/main/archify/references/explainer-authoring.md) for its conclusion, reasons, scope, board layout and optional native diagrams. Write the complete draft, then run `finalize explainer` for validation, atomic delivery and artifact checks. Use panel patch for local content revisions.
+- Use `explainer` directly when the user asks for a page or explainer (“做成一页”, “用页面讲”, “answer with a page”). Skip the offer. For any Explainer you make, read [Explainer authoring](https://github.com/tt-a1i/archify/blob/main/archify/references/explainer-authoring.md), write the complete draft, and run `finalize explainer` for validation, atomic delivery and artifact checks. Use panel patch for local revisions.
+- Explainer mode is `offer` by default. A rules line `[archify explainer: <mode>]` in context selects another mode. An instruction in the conversation overrides it for that conversation.
+  - `offer` (default, no line needed). Never generate a page unasked. If a complex flow or process, diagnosis or troubleshooting result, option comparison, trade-off or decision, test or review report, or structured plan needs tables, steps or several sections to read well, answer in text first. End with at most one brief offer per conversation for an offline, shareable one-page Explainer that leads with the conclusion and uses interactive diagrams and structured panels. Say that asking for an explainer makes it directly and give the rules to enable automatic pages or silence offers. Once you have offered, skip the offer on later turns in that conversation.
+  - `on-demand`. Make a page only when asked and never offer one.
+  - `proactive` (opt-in). Also make a page unasked for the complex structured answers eligible for `offer`.
+  - `always-on` (opt-in only). Every eligible reply that reaches a conclusion also gets a compact page of at most four panels.
+- In every mode, neither generate nor offer a page for small talk, short or one-line answers, ordinary code edits or fixes, routine status updates (“done, tests pass”), raw command output, a requested native diagram, or text-only or no-page requests (“只要文字”, “不用做页面”). The same exclusions apply when the user names another page tool or another skill already made a page for that reply. Make at most one page per reply.
+- Only when the user asks to switch modes, write or replace one `[archify explainer: <mode>]` line in the current agent's global rules file (such as `~/.codex/AGENTS.md`, `~/.claude/CLAUDE.md` or `~/.config/devin/AGENTS.md`) and name the file. Use `[archify explainer: on-demand]` for “关闭 explainer 提示” or “only make pages when I ask”, `[archify explainer: proactive]` for “以后复杂问答默认自动生成” or “auto-make explainer pages for complex answers”, and `[archify explainer: always-on]` for “always make a page”. Deleting the line restores `offer`. Never switch to `proactive` or `always-on` unasked.
 
 ## Existing candidate handoff
 
@@ -119,7 +116,7 @@ Use this path for ordinary generation. Read branch references only when their st
 
 1. Choose `architecture`, `workflow`, `sequence`, `dataflow`, `lifecycle`, `erd`, `class`, `tree`, `timeline`, or `waterfall` from the question.
 2. Use the exact schema and example paths in the Type router without listing their directories. Read [Authoring defaults](https://github.com/tt-a1i/archify/blob/main/archify/references/authoring-defaults.md) and the mode's example in a bounded batch separate from project documents and complete schemas so neither is truncated; recover any missing section before writing. For a new Architecture, use `"layout": {"mode": "auto"}` and leave component positions to the renderer. Take component and relationship fields from the matching showcase example. Preserve any layout the user supplied. For every mode except Architecture, also read the mode and common schemas. Read the relevant schema definition before choosing any new field, enum, or constrained text, especially boundary kinds. Examples teach shape, not facts. Use fresh IDs, wording, and layout. Go directly to the candidate without preliminary help, doctor, starter validation, temporary diagrams, or output-path listing. Query brands only for an explicitly requested mark; read [Brand marks](https://github.com/tt-a1i/archify/blob/main/archify/references/brand-marks.md) for an unknown mark with a user-provided URL.
-3. Once the requested scope and, for a real codebase, [source evidence](https://github.com/tt-a1i/archify/blob/main/archify/references/repository-authoring.md) are covered, write the complete candidate directly without planning coordinates in prose. Choose Architecture abstraction and connected placement using Authoring defaults before coordinates: show the main user journey and necessary branches, preserve control roles and behavior-changing conditions, and leave enough room for actual relationship labels. No node, relationship, source, view, card, or boundary count is a target or ceiling. Use automatic routes first; add explicit routing only for necessary branch, return, supplied geometry, or measured repair. Set `meta.quality_profile` to `"showcase"` unless the user requests dense `standard`. For a grid ERD with automatic canvas, placement and routing, omit `layout.entityW` and entity `width` to fit fields. With a fixed view box, pinned table or manual route, size wide tables explicitly. For ERD, use a table-first layout: show every physical column in `entities[].attributes`, keep its SQL type and source comment, state every key role a column carries (`key` takes a role or a list, so a junction column is `["pk", "fk"]`, and every `fk` column also needs `references` like `"orders.id"`), and never move columns into cards as a substitute for the table. Classify tables into functional domains before placement, give each domain a concise `tag`, and place its members in one solid rectangle of grid cells — a single row, a single column, or a filled rectangular block, not an L or diagonal. A tagged table always needs `row`/`col`, because absolute coordinates have no grid cells and a domain whose tables do not fill one rectangle cannot be drawn as a band: the renderer reports `erd/domain-not-drawn` instead of publishing a diagram that cannot name the domain. A multi-domain schema reads best as one domain per column — each `tag` a vertical run — because the reader scales a wide canvas up to the reader width and shrinks a tall one until the page fits, so the wide arrangement is the one that stays complete and legible inside a laptop viewport. A schema-first ERD over roughly 8 tables or 50 fields is itself a dense map: author its first complete-field pass at `standard` and upgrade only once the layout still reads.
+3. Once the requested scope and, for a real codebase, [source evidence](https://github.com/tt-a1i/archify/blob/main/archify/references/repository-authoring.md) are covered, write the complete candidate directly without planning coordinates in prose. Choose Architecture abstraction and connected placement using Authoring defaults before coordinates: show the main user journey and necessary branches, preserve control roles and behavior-changing conditions, and leave enough room for actual relationship labels. No node, relationship, source, view, card, or boundary count is a target or ceiling. Use automatic routes first; add explicit routing only for necessary branch, return, supplied geometry, or measured repair. Set `meta.quality_profile` to `"showcase"` unless the user requests dense `standard`. For a grid ERD with automatic canvas, placement and routing, omit `layout.entityW` and entity `width` to fit fields. With a fixed view box, pinned table or manual route, size wide tables explicitly. For ERD, use a table-first layout: show every physical column in `entities[].attributes`, keep its SQL type and source comment, state every key role a column carries (`key` takes a role or a list, so a junction column is `["pk", "fk"]`, and every `fk` column also needs `references` like `"orders.id"`), and never move columns into cards as a substitute for the table. Classify tables into functional domains before placement, give each domain a concise `tag`, and place its members in one solid rectangle of grid cells — a single row, a single column, or a filled rectangular block, not an L or diagonal. A tagged table always needs `row`/`col`, because absolute coordinates have no grid cells and a domain whose tables do not fill one rectangle cannot be drawn as a band: the renderer reports `erd/domain-not-drawn` instead of publishing a diagram that cannot name the domain. For a multi-domain schema, try one domain per column. A tall ERD with an automatic canvas can scroll vertically to keep fields legible. A schema-first ERD over roughly 8 tables or 50 fields is itself a dense map: author its first complete-field pass at `standard` and upgrade only once the layout still reads.
 4. Once the complete first candidate is written, run `finalize` directly. Its first gate is showcase validation; successful first drafts need no separate pre-validation. Keep the candidate unchanged while the command runs:
 
    ```bash
@@ -191,13 +188,13 @@ When reporting verification details, distinguish artifact checks, browser eviden
 
 ## Code Analysis (local repository architecture)
 
-For a repository investigation, run `node bin/archify.mjs code-analysis prepare <repo-root> --out <analysis-dir> [--locale zh-CN|en] [--language ts|py|java|go|rust]`. Use `--locale zh-CN` for Chinese conversations. It creates `analysis/repo.analysis.html` with a source-backed workbench, interactive Atlas and captured AI tasks, then exits. No architecture JSON or diagram authoring is needed. Normal diagram requests end with their `finalize` delivery; analysis runs when the user requests investigation. Add `--ir <architecture.json>` only when a relevant diagram already exists or the user also wants authored architecture boundaries aligned with code evidence. This keeps the existing architecture/Atlas views and checked source mapping. Read [Code Analysis entry and investigation](https://github.com/tt-a1i/archify/blob/main/archify/modules/code-analysis/docs/USAGE.md#agent-entry-and-investigation) for adapter prerequisites, headless checks, interactive re-analysis and coverage limits. Deliver the analysis HTML with one or two scoped observations and its task-copy controls, or continue investigating in this conversation. Users need no maintenance objective or CLI knowledge. Analysis describes the working tree, including uncommitted source; keep authored commit evidence separate. Verify source before editing, make a scoped improvement or explain why to retain the structure, then rerun analysis and project tests. Report measured preparation time and tool gaps, preserve any separately delivered diagram on failure, and avoid claims that static or missing findings prove runtime failure or a fix.
+For a repository investigation, run `node bin/archify.mjs code-analysis prepare <repo-root> --out <analysis-dir> [--locale zh-CN|en] [--language ts|py|java|go|rust|c|cpp]`. Use `--locale zh-CN` for Chinese conversations. It creates `analysis/repo.analysis.html` with a source-backed workbench, interactive Atlas and captured AI tasks, then exits. No architecture JSON or diagram authoring is needed. Normal diagram requests end with their `finalize` delivery; analysis runs when the user requests investigation. Add `--ir <architecture.json>` only when a relevant diagram already exists or the user also wants authored architecture boundaries aligned with code evidence. This keeps the existing architecture/Atlas views and checked source mapping. Read [Code Analysis entry and investigation](https://github.com/tt-a1i/archify/blob/main/archify/modules/code-analysis/docs/USAGE.md#agent-entry-and-investigation) for adapter prerequisites, headless checks, interactive re-analysis and coverage limits. Deliver the analysis HTML with one or two scoped observations and its task-copy controls, or continue investigating in this conversation. Users need no maintenance objective or CLI knowledge. Analysis describes the working tree, including uncommitted source; keep authored commit evidence separate. Verify source before editing, make a scoped improvement or explain why to retain the structure, then rerun analysis and project tests. Report measured preparation time and tool gaps, preserve any separately delivered diagram on failure, and avoid claims that static or missing findings prove runtime failure or a fix.
 
 ## Optional viewer capabilities
 
 Architecture, Workflow, Sequence, Dataflow and Lifecycle nodes may carry optional plain-text `explanation` (1–1200 characters). The focused Semantic Passport offers Explain; prose stays outside canonical SVG and visual exports. Omit the field when the existing label, sublabel and sources are sufficient.
 
-Live motion is enabled by default for every rendered diagram; omit `meta.animation`. The Viewer’s Live/Still button controls playback.
+Omit `meta.animation`. The Viewer’s Live/Still button controls playback, and the Viewer starts in Still when the reader has no saved preference.
 
 ### Cross-diagram navigation (overview → module → detail across HTML artifacts)
 
@@ -235,3 +232,5 @@ Do not recap commands, repair rounds, hashes, quality profiles, or check lists; 
 Example: `Created [Checkout request timing](https://github.com/tt-a1i/archify/blob/main/archify/abs/path/checkout-timing.html). Durations are illustrative, not measured.`
 
 For an explainer, the reply must read well without opening the page: the conclusion in one to three lines with the key cause, numbers or recommendation, then, as the very last line, a Markdown link with a descriptive title in the user's language, such as `[查看测试报告](https://github.com/tt-a1i/archify/blob/main/archify/abs/path/test-report.html)` or `[Open the test report](https://github.com/tt-a1i/archify/blob/main/archify/...)`. Use the absolute path, wrapped in `<...>` when it contains spaces, not `file://`; put any update notice before it. Never offer a directory, terminal log or auto-open (`--open`) instead of the link. When `finalize explainer` fails or the renderer is unavailable, answer in text, say in one line that the page was not produced, and give no page link. Mention gates only when one failed or writing warnings remain; do not paste the draft.
+
+For an `offer` reply, end with a single sentence in the user's language, for example “Ask for an Explainer to get an offline, shareable page with the conclusion first, interactive diagrams and panels, or set `[archify explainer: proactive]` for automatic pages on complex answers or `[archify explainer: on-demand]` to silence offers.”

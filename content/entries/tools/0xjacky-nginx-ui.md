@@ -11,29 +11,29 @@ tags:
   - cron
   - docker
 status: active
-quality_percentile: 77
+quality_percentile: 74
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: 0xJacky/nginx-ui
   official_vendor: false
   license: AGPL-3.0
 signals:
-  stars: 11928
-  last_commit: 2026-11-30T05:56:37Z
-  stars_delta_7d: 104
-  stars_growth_pct: 0.9
-  trending_score: 104.91
-  rank_current: 50
-  rank_delta: 42
+  stars: 11950
+  last_commit: 2026-12-07T11:08:52Z
+  stars_delta_7d: 22
+  stars_growth_pct: 0.2
+  trending_score: 22.04
+  rank_current: 97
+  rank_delta: -47
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 11752
     - 11790
     - 11824
     - 11928
+    - 11950
 language: en
 needs_keys: false
 prerequisites:
@@ -42,7 +42,7 @@ readme_source:
   repo: 0xJacky/nginx-ui
   path: README.md
   branch: dev
-  fetched_at: 2026-11-30T11:20:20.453Z
+  fetched_at: 2026-12-07T11:13:22.519Z
   truncated: false
 type: agent_tool
 tool:
@@ -87,6 +87,7 @@ Yet another Nginx Web UI, developed by [0xJacky](https://jackyu.cn/), [Hintay](h
 
 [![Deploy on RainYun](https://rainyun-apps.cn-nb1.rains3.com/materials/deploy-on-rainyun-en.svg)](https://app.rainyun.com/apps/rca/store/8035/nginxui_)
 [![Deploy to ZopDay](https://zop.dev/deploytozopday-inkhard.svg)](https://zop.dev/zopday/app/deploy?image=uozi/nginx-ui:latest&port=9000&name=nginx-ui&utm_source=github&utm_medium=one_click&utm_content=nginx-ui)
+[![Self-host on Simafri](https://www.simafri.com/assets/img/self-host-on-simafri.svg)](https://www.simafri.com/en/guides/self-host-nginx-ui/)
 
 </div>
 
@@ -99,14 +100,6 @@ If you find this project helpful, please consider sponsoring us to support ongoi
 
 [![GitHub Sponsors](https://img.shields.io/badge/GitHub-Sponsors-ea4aaa?style=for-the-badge&logo=github-sponsors&logoColor=white)](https://github.com/sponsors/nginxui)
 [![Afdian](https://img.shields.io/badge/爱发电-Support-946ce6?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTEyIDJMMTMuMDkgOC4yNkwyMCA5TDEzLjA5IDE1Ljc0TDEyIDIyTDEwLjkxIDE1Ljc0TDQgOUwxMC45MSA4LjI2TDEyIDJaIiBmaWxsPSJ3aGl0ZSIvPgo8L3N2Zz4K)](https://afdian.com/a/nginxui)
-
-### Sponsors
-
-<a href="https://www.axisnow.io/" target="_blank">
-  <img src="https://raw.githubusercontent.com/0xJacky/nginx-ui/dev/resources/axisnow-logo.png" alt="AxisNow" width="220px">
-</a>
-
-Protect and accelerate websites and APIs with consistent access performance across mainland China and worldwide, and extend acceleration and security to native and mobile apps through client SDKs — **Self-hosted private CDN｜Subscription-based anti-DDoS CDN｜A self-controlled, flexibly composable CDN network.**
 
 ### Official Community Group
 

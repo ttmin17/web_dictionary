@@ -15,10 +15,10 @@ tags:
   - claude
   - claude-code
 status: active
-quality_percentile: 69
+quality_percentile: 67
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: OthmanAdi/planning-with-files
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 28306
-  last_commit: 2026-11-28T20:46:20Z
-  stars_delta_7d: 105
+  stars: 28413
+  last_commit: 2026-12-06T21:25:44Z
+  stars_delta_7d: 107
   stars_growth_pct: 0.4
-  trending_score: 105.39
+  trending_score: 107.4
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 27960
     - 28088
     - 28201
     - 28306
+    - 28413
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: OthmanAdi/planning-with-files
   path: skills/i18n/planning-with-files-es/SKILL.md
   branch: master
-  fetched_at: 2026-11-30T11:21:12.957Z
+  fetched_at: 2026-12-07T11:13:59.673Z
   truncated: false
 type: agent_skill
 skill:
@@ -72,7 +72,7 @@ skill:
     - scripts/init-session.sh
     - scripts/inject-plan.py
     - scripts/inject-plan.sh
-  pack_total_skills: 6
+  pack_total_skills: 7
   is_pack_primary: false
   clients:
     - claude-code
@@ -184,8 +184,9 @@ Esto previene la pérdida de información visual/multimodal.
 Antes de tomar decisiones importantes, lee los archivos de planificación. Esto pone los objetivos en tu ventana de atención.
 
 ### 4. Actualizar tras actuar
-Tras completar cualquier fase:
-- Marca el estado de la fase: `in_progress` → `complete`
+Actualiza el plan a medida que avances:
+- Marca cada tarea con `[x]` después de comprobar el resultado. Deja con `[ ]` las tareas pendientes o sin verificar.
+- Pon la fase en `complete` solo cuando hayas comprobado el trabajo y no queden casillas abiertas. Si omites o aplazas una tarea, explica el motivo en una nota fuera de la lista y enlaza la tarea de seguimiento si la hay.
 - Registra cualquier error encontrado
 - Anota los archivos creados/modificados
 

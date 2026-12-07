@@ -12,14 +12,14 @@ categories:
   - media-creative
 tags:
   - agent-skills
+  - antigravity
   - claude-code
   - codex
-  - grok-build
 status: active
-quality_percentile: 57
+quality_percentile: 58
 selection_reason: quality_percentile
 first_seen: 2026-04-23T20:52:52
-last_updated: 2026-11-09T09:28:46.976Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: 0x0funky/agent-sprite-forge
@@ -27,14 +27,14 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 5408
-  last_commit: 2026-11-06T18:20:34Z
-  stars_delta_7d: 184
+  stars: 6585
+  last_commit: 2026-12-05T05:00:59Z
+  stars_delta_7d: 197
   stars_growth_pct: 0
   trending_score: 0
   velocity_source: age_velocity
   sparkline_4w:
-    - 5408
+    - 6585
 language: en
 needs_keys: false
 prerequisites: []
@@ -42,7 +42,7 @@ readme_source:
   repo: 0x0funky/agent-sprite-forge
   path: skills/codeart2d/SKILL.md
   branch: main
-  fetched_at: 2026-11-09T09:28:03.484Z
+  fetched_at: 2026-12-07T11:14:21.182Z
   truncated: false
 type: agent_skill
 skill:
@@ -112,7 +112,7 @@ This skill is the explicit-only last resort of the route order: the API when a k
 
 ## Commands
 
-Run each tool as one line from the user's project root: `python "<skill-dir>/scripts/<tool>.py" ...`. `<skill-dir>` is this skill's folder; sibling skills sit beside it (`--build-clips` calls `<skill-dir>/../generate2dsprite/scripts/build_animation_clips.py`). Keep specs and outputs inside the project. Every tool writes a new `--output-dir`: it refuses an existing one and publishes only a complete result; with `--strict-qc` a failed check publishes nothing. Success prints one JSON line; errors print `error: ...` and exit 1; usage errors exit 2. Examples to copy: `examples/`.
+Run each tool as one line from the user's project root: `python "<skill-dir>/scripts/<tool>.py" ...`. `<skill-dir>` is this skill's folder; sibling skills sit beside it (`--build-clips` calls `<skill-dir>/../generate2dsprite/scripts/build_animation_clips.py`). Keep specs and outputs inside the project. Every tool writes a new `--output-dir`: it refuses an existing one and publishes only a complete result; with `--strict-qc` a failed check publishes nothing (exit 1). Success prints one JSON line; errors print `error: ...` and exit 1 (nothing usable is published); usage errors exit 2; a result published for inspection with QA status `fail` exits 4. Examples to copy: `examples/`.
 
 Dependencies: numpy and Pillow for everything; PixelSpec rendering and `pixel_qa.py` need nothing else. SVG art also needs one rasterizer: resvg-py (`python -m pip install "resvg-py>=0.5,<0.6"`, preferred), the resvg-js CLI on PATH, or Chrome/Edge (set `CHROME_PATH`) ([rasterizers.md](https://github.com/0x0funky/agent-sprite-forge/blob/main/skills/codeart2d/references/rasterizers.md)). Never PyMuPDF, skia-python or cairosvg: they silently ignore crispEdges, `<style>`, clipPath or gradients. `fx_verify.mjs` needs node.
 

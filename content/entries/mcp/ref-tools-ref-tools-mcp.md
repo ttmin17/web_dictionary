@@ -10,29 +10,29 @@ tags:
   - coding-agent
   - documentation-tool
 status: active
-quality_percentile: 29
+quality_percentile: 36
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: ref-tools/ref-tools-mcp
   official_vendor: false
   license: MIT
 signals:
-  stars: 1187
-  last_commit: 2026-11-06T03:08:53Z
-  stars_delta_7d: 1
-  stars_growth_pct: 0.1
-  trending_score: 1
+  stars: 1189
+  last_commit: 2026-12-03T04:17:55Z
+  stars_delta_7d: 2
+  stars_growth_pct: 0.2
+  trending_score: 2
   rank_current: 109
   rank_delta: 0
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1186
     - 1185
     - 1186
     - 1187
+    - 1189
 language: en
 needs_keys: false
 prerequisites:
@@ -41,7 +41,7 @@ readme_source:
   repo: ref-tools/ref-tools-mcp
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:22:09.870Z
+  fetched_at: 2026-12-07T11:14:42.444Z
   truncated: false
 type: mcp_server
 launch:
@@ -69,7 +69,7 @@ SEARCH 'Figma API post comment endpoint documentation' (54 tokens)
 READ https://www.figma.com/developers/api#post-comments-endpoint (385 tokens)
 ```
 
-For more complex situations, the LLM will try to refine it's prompt as it reads results. For example:
+For more complex situations, the LLM will try to refine its prompt as it reads results. For example:
 ```
 SEARCH 'n8n merge node vs Code node multiple inputs best practices' (126)
 READ https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.merge/#merge (4961)

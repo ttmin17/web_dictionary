@@ -16,29 +16,29 @@ tags:
   - codex
   - dashboard
 status: active
-quality_percentile: 84
+quality_percentile: 80
 selection_reason: quality_percentile
 first_seen: 2026-10-26
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: homarr-labs/dashboard-icons
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 9190
-  last_commit: 2026-11-28T18:59:34Z
-  stars_delta_7d: 48
-  stars_growth_pct: 0.5
-  trending_score: 48.25
-  rank_current: 82
-  rank_delta: 9
+  stars: 9225
+  last_commit: 2026-12-02T18:24:48Z
+  stars_delta_7d: 35
+  stars_growth_pct: 0.4
+  trending_score: 35.13
+  rank_current: 85
+  rank_delta: -3
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 9041
     - 9107
     - 9142
     - 9190
+    - 9225
 language: en
 needs_keys: false
 prerequisites:
@@ -47,7 +47,7 @@ readme_source:
   repo: homarr-labs/dashboard-icons
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:25.243Z
+  fetched_at: 2026-12-07T11:13:25.488Z
   truncated: false
 type: agent_tool
 tool:
@@ -194,7 +194,7 @@ Need an icon that's not in our collection?
 > If you would like to help review, approve, or reject icon submissions, contact us:
 >
 > - **Discord:** https://discord.com/invite/aCsmEV5RgA
-> - **Email:** homarr-labs@proton.me
+> - **Email:** [dashboardicons.com/contact](https://dashboardicons.com/contact)
 >
 > If you want to be an admin for dashboardicons.com, tell us (via Discord or email) why you'd like to help and what you bring to the project!
 
@@ -214,7 +214,7 @@ Want to help with the repository itself?
 
 - **Icon submissions**: [dashboardicons.com/submit](https://dashboardicons.com/submit)
 - **GitHub Issues**: Report bugs
-- **Email**: [homarr-labs@proton.me](mailto:homarr-labs@proton.me)
+- **Email**: [dashboardicons.com/contact](https://dashboardicons.com/contact)
 
 ## Legal
 

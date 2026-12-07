@@ -3,7 +3,7 @@ slug: rootsunc-cnequity
 name: CNEquity
 tagline: 开源中国股市（A股）本地数据湖：沪深股票行情、A股股票数据与金融数据，面向量化研究、量化交易与回测，含财务数据、期货数据、资金流向、公告、指数行业与宏观。86个日更数据集，复权与历史成分内置，行级溯源、PIT，MCP原生。免注册、免
   Token，自托管。Open-source China stock
-summary: CNEquity 是开源的中国 A 股本地数据湖：整理沪深京股票行情、公司事件、财务与期货期权数据，面向量化研究、量化交易与回测。86
+summary: CNEquity 是开源的中国 A 股本地数据湖：整理沪深京股票行情、公司事件、财务与期货期权数据，面向量化研究、量化交易与回测。85
   个数据集经 DuckLake 湖目录原子发布到本地 Parquet，支持按覆盖台账增量续跑，也能通过 MCP 让 AI 直接查 A 股。
 categories:
   - domain-research
@@ -13,28 +13,29 @@ tags:
   - a-stock
   - ai-agents
 status: active
-quality_percentile: 52
+quality_percentile: 55
 selection_reason: quality_percentile
 first_seen: 2026-11-16
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: rootSunc/CNEquity
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 1109
-  last_commit: 2026-11-30T07:42:57Z
-  stars_delta_7d: 33
-  stars_growth_pct: 3.1
-  trending_score: 34.01
-  rank_current: 59
-  rank_delta: -3
+  stars: 1152
+  last_commit: 2026-12-07T06:14:46Z
+  stars_delta_7d: 43
+  stars_growth_pct: 3.9
+  trending_score: 44.67
+  rank_current: 55
+  rank_delta: 4
   velocity_source: snapshot_delta
   sparkline_4w:
     - 1041
     - 1076
     - 1109
+    - 1152
 language: zh
 needs_keys: false
 prerequisites:
@@ -44,7 +45,7 @@ readme_source:
   repo: rootSunc/CNEquity
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:51.375Z
+  fetched_at: 2026-12-07T11:13:43.788Z
   truncated: false
 type: mcp_server
 launch:
@@ -61,7 +62,7 @@ launch:
   <h1>CNEquity · 中国市场金融数据湖</h1>
   <p>免注册、免 Token · 复权与 PIT 内置 · 保留退市股 · 行级溯源 · MCP 原生</p>
 
-CNEquity 是开源的中国 A 股本地数据湖：整理沪深京股票行情、公司事件、财务与期货期权数据，面向量化研究、量化交易与回测。86 个数据集经 DuckLake 湖目录原子发布到本地 Parquet，支持按覆盖台账增量续跑，也能通过 MCP 让 AI 直接查 A 股。
+CNEquity 是开源的中国 A 股本地数据湖：整理沪深京股票行情、公司事件、财务与期货期权数据，面向量化研究、量化交易与回测。85 个数据集经 DuckLake 湖目录原子发布到本地 Parquet，支持按覆盖台账增量续跑，也能通过 MCP 让 AI 直接查 A 股。
 
 [![CI](https://github.com/rootSunc/CNEquity/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/rootSunc/CNEquity/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/cnequity?logo=pypi&logoColor=white)](https://pypi.org/project/cnequity/)
@@ -141,7 +142,7 @@ print(bars.tail())
 
 ## 数据范围
 
-支持 **86 个数据集**（78 个采集数据集、8 个派生数据集），按用途分为 L0–L9。支持档位、主键、历史起点和来源见[数据集目录](https://github.com/rootSunc/CNEquity/blob/main/docs/zh/datasets/catalog.md)与[字段与单位](https://github.com/rootSunc/CNEquity/blob/main/docs/zh/datasets/schema.md)。
+支持 **85 个数据集**（77 个采集数据集、8 个派生数据集），按用途分为 L0–L9。支持档位、主键、历史起点和来源见[数据集目录](https://github.com/rootSunc/CNEquity/blob/main/docs/zh/datasets/catalog.md)与[字段与单位](https://github.com/rootSunc/CNEquity/blob/main/docs/zh/datasets/schema.md)。
 
 | 层次 | 研究用途 | 代表数据集 |
 |---|---|---|
@@ -149,7 +150,7 @@ print(bars.tail())
 | L1 | 行情 | 日线、指数、可转债行情、涨跌停价、复权因子、可选分钟线与分笔、退市事件 |
 | L2 | 公司事件 | 公司行为、公告索引、业绩预告与披露预约、股东增减持、股份回购、可转债转股与强赎 |
 | L3 | 基本面 | 财报、主营构成、估值、股本、股东人数与十大股东、高管薪酬、一致预期与券商预测 |
-| L4 | 资金面 | 北向资金与十大成交、融资融券、龙虎榜、游资名录与明细、涨停与连板天梯、筹码分布、大宗交易、资金流 |
+| L4 | 资金面 | 北向持股与十大成交（北向每日净额历史至 2024-08-16）、融资融券、龙虎榜、游资名录与明细、涨停与连板天梯、筹码分布、大宗交易、资金流 |
 | L5 | 结构行业 | 指数成分、行业与板块成分、行业指数 |
 | L6 | 宏观 | 宏观指标、市场宽度 |
 | L7 | 舆情与轮动 | 新闻、快讯、互动易问答、情绪、人气与最强板块、板块行情与资金流、财经日历 |

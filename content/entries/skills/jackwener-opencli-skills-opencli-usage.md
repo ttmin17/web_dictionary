@@ -4,10 +4,9 @@ name: usage
 tagline: Discover and invoke OpenCLI capabilities for websites and Chrome. Find
   commands, inspect schemas, interpret results and choose browser or adapter
   tool
-summary: "list [query] searches command names and descriptions across built-ins
-  and adapters. Results are compact and paginated:
-  {ok:true,data:{commands,total,nextOffset?}}. Pass --offset to continue.
-  Inspect exact inputs using..."
+summary: list takes at most one positional query — it has no search subcommand,
+  and a second positional fails with commander.excessArguments. The query
+  matches command names and descriptions (whitespace inside one quoted query...
 categories:
   - browser-web
 tags:
@@ -16,10 +15,10 @@ tags:
   - ai-tools
   - browser-automation
 status: active
-quality_percentile: 61
+quality_percentile: 71
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: jackwener/OpenCLI
@@ -27,17 +26,15 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 31108
-  last_commit: 2026-11-07T17:39:55Z
-  stars_delta_7d: 131
-  stars_growth_pct: 0.4
-  trending_score: 131.55
-  velocity_source: snapshot_delta
+  stars: 31944
+  last_commit: 2026-12-07T08:15:51Z
+  stars_delta_7d: 835
+  stars_growth_pct: 0
+  trending_score: 0
+  velocity_source: age_velocity
   sparkline_4w:
-    - 30650
-    - 30892
-    - 30977
     - 31108
+    - 31944
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +42,7 @@ readme_source:
   repo: jackwener/OpenCLI
   path: skills/opencli-usage/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:16:43.382Z
+  fetched_at: 2026-12-07T11:14:31.252Z
   truncated: false
 type: agent_skill
 skill:
@@ -68,15 +65,19 @@ skill:
 OpenCLI exposes reusable website adapters and direct Chrome tools to agents.
 
 ```sh
-opencli list search
-opencli list --site github --limit 20
-opencli github search --help -f json
+opencli list                           # every registered command, paginated
+opencli list <query>                   # one positional: filters command names/descriptions
+opencli list --site github --limit 20  # one site's adapters
+opencli github search --help -f json   # exact args for one command
 ```
 
-`list [query]` searches command names and descriptions across built-ins and adapters.
-Results are compact and paginated: `{ok:true,data:{commands,total,nextOffset?}}`.
-Pass `--offset <nextOffset>` to continue. Inspect exact inputs using command help.
-Do not hard-code the adapter catalog or dump all commands into context.
+`list` takes at most one positional query — it has no `search` subcommand, and a
+second positional fails with `commander.excessArguments`. The query matches command
+names and descriptions (whitespace inside one quoted query is AND-ed); `--site <site>`
+restricts results to one adapter site. Results are compact and paginated:
+`{ok:true,data:{commands,total,nextOffset?}}`. Pass `--offset <nextOffset>` to continue.
+Inspect exact inputs using command help. Do not hard-code the adapter catalog or dump
+all commands into context.
 
 ## Results
 

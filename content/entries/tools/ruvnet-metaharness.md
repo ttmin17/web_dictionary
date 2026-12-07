@@ -12,29 +12,29 @@ tags:
   - agent-harness-generator
   - agent-scaffolding
 status: active
-quality_percentile: 49
+quality_percentile: 47
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: ruvnet/metaharness
   official_vendor: false
   license: MIT
 signals:
-  stars: 767
-  last_commit: 2026-11-30T09:28:28Z
-  stars_delta_7d: 8
-  stars_growth_pct: 1.1
-  trending_score: 8.08
-  rank_current: 120
-  rank_delta: -7
+  stars: 772
+  last_commit: 2026-12-07T09:30:43Z
+  stars_delta_7d: 5
+  stars_growth_pct: 0.7
+  trending_score: 5.03
+  rank_current: 118
+  rank_delta: 2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 742
     - 748
     - 759
     - 767
+    - 772
 language: en
 needs_keys: false
 prerequisites:
@@ -43,7 +43,7 @@ readme_source:
   repo: ruvnet/metaharness
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:22:18.284Z
+  fetched_at: 2026-12-07T11:14:47.541Z
   truncated: false
 type: agent_tool
 tool:

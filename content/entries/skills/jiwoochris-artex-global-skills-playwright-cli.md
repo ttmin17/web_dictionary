@@ -13,10 +13,10 @@ tags:
   - blue-team
   - cybersecurity
 status: active
-quality_percentile: 97
+quality_percentile: 94
 selection_reason: quality_percentile
 first_seen: 2026-11-05
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: jiwoochris/artex-global
@@ -24,17 +24,17 @@ source:
   official_vendor: false
   license: AGPL-3.0
 signals:
-  stars: 5425
+  stars: 6068
   last_commit: 2026-11-19T15:55:08Z
-  stars_delta_7d: 834
-  stars_growth_pct: 18.2
-  trending_score: 985.5
+  stars_delta_7d: 643
+  stars_growth_pct: 11.9
+  trending_score: 719.21
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 2934
     - 3546
     - 4591
     - 5425
+    - 6068
 language: en
 needs_keys: false
 prerequisites: []
@@ -42,7 +42,7 @@ readme_source:
   repo: jiwoochris/artex-global
   path: skills/playwright-cli/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:22:14.208Z
+  fetched_at: 2026-12-07T11:14:45.042Z
   truncated: false
 type: agent_skill
 skill:

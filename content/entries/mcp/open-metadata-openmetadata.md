@@ -14,29 +14,29 @@ tags:
   - data-catalog
   - data-collaboration
 status: active
-quality_percentile: 96
+quality_percentile: 95
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: open-metadata/OpenMetadata
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 15916
-  last_commit: 2026-11-30T11:12:47Z
-  stars_delta_7d: 72
-  stars_growth_pct: 0.5
-  trending_score: 72.33
-  rank_current: 38
-  rank_delta: 1
+  stars: 15971
+  last_commit: 2026-12-07T11:09:11Z
+  stars_delta_7d: 55
+  stars_growth_pct: 0.3
+  trending_score: 55.19
+  rank_current: 51
+  rank_delta: -13
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 15720
     - 15785
     - 15844
     - 15916
+    - 15971
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: open-metadata/OpenMetadata
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:18.360Z
+  fetched_at: 2026-12-07T11:13:19.426Z
   truncated: false
 type: mcp_server
 launch:
@@ -62,7 +62,7 @@ launch:
 
 OpenMetadata is the open platform for trusted data context, organizational memory, and business semantics for every data user, AI assistant, and agent.
 
-OpenMetadata connects technical metadata, data quality signals, lineage, column-level lineage, ownership, usage, policies, conversations, memories, glossaries, classifications, metrics, domains, data contracts, and data products into a unified metadata knowledge graph. With **130+ connectors**, open metadata standards, semantic search, APIs, SDKs, and an MCP server, OpenMetadata gives every user and AI system the governed context it needs to discover, understand, trust, remember, and use data.
+OpenMetadata connects technical metadata, data quality signals, lineage, column-level lineage, ownership, usage, policies, conversations, memories, glossaries, classifications, metrics, domains, data contracts, and data products into a unified metadata knowledge graph. With **150+ connectors**, open metadata standards, semantic search, APIs, SDKs, and an MCP server, OpenMetadata gives every user and AI system the governed context it needs to discover, understand, trust, remember, and use data.
 
 **AI does not need another raw database connector. AI needs context + memory.**
 
@@ -135,7 +135,7 @@ OpenMetadata collects and connects the context AI needs to reason safely over en
 
 OpenMetadata is built around an open, schema-first metadata graph.
 
-1. **Collect** metadata from warehouses, lakes, BI tools, pipelines, ML platforms, messaging systems, storage systems, APIs, search systems, SaaS applications, metadata systems, documents, conversations, and agent workflows through **130+ connectors**, ingestion APIs, events, and SDKs.
+1. **Collect** metadata from warehouses, lakes, BI tools, pipelines, ML platforms, messaging systems, storage systems, APIs, search systems, SaaS applications, metadata systems, documents, conversations, and agent workflows through **150+ connectors**, ingestion APIs, events, and SDKs.
 2. **Normalize** metadata with open schemas and standards so every asset, relationship, policy, contract, lineage event, and memory can be represented consistently.
 3. **Connect** technical metadata, quality signals, lineage, ownership, usage, policies, conversations, memories, semantics, domains, contracts, and data products into one graph.
 4. **Preserve Memory** by turning conversations, AI threads, decisions, assumptions, runbooks, and remediation notes into reusable governed memory nuggets tied to data assets and business context.
@@ -371,7 +371,7 @@ These standards make OpenMetadata a foundation for interoperable semantic metada
 | **Data Quality and Observability** | tests, profiling, freshness, volume, null, uniqueness, distribution checks, alerts, incidents, root-cause workflows |
 | **Lineage and Impact Analysis** | table lineage, column-level lineage, dashboard lineage, pipeline lineage, metric lineage, ML model lineage, OpenLineage support, impact analysis |
 | **Security and Access Control** | authentication, authorization, roles, policies, SSO, bot tokens, user tokens, MCP authentication, governed metadata actions |
-| **Extensibility and Automation** | 130+ connectors, APIs, SDKs, webhooks, events, applications, ingestion framework, custom connectors, custom properties, MCP tools, AI SDK workflows |
+| **Extensibility and Automation** | 150+ connectors, APIs, SDKs, webhooks, events, applications, ingestion framework, custom connectors, custom properties, MCP tools, AI SDK workflows |
 
 ---
 

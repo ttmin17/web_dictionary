@@ -15,10 +15,10 @@ tags:
   - claude-code
   - claude-marketplace
 status: active
-quality_percentile: 68
+quality_percentile: 72
 selection_reason: quality_percentile
 first_seen: 2026-11-30
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: Jeffallan/claude-skills
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 12560
-  last_commit: 2026-11-30T01:16:54Z
-  stars_delta_7d: 65
+  stars: 12623
+  last_commit: 2026-12-07T08:12:38Z
+  stars_delta_7d: 63
   stars_growth_pct: 0.5
-  trending_score: 65.34
+  trending_score: 63.32
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 12283
     - 12383
     - 12495
     - 12560
+    - 12623
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: Jeffallan/claude-skills
   path: plugin/skills/architecture-designer/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:25.607Z
+  fetched_at: 2026-12-07T11:14:10.251Z
   truncated: false
 type: agent_skill
 skill:
@@ -173,6 +173,10 @@ Use PostgreSQL as the primary datastore for the Order Service.
 ## Trade-offs
 Consistency and query flexibility are prioritised over unlimited horizontal write scalability.
 ```
+
+## Knowledge Reference
+
+System design, architecture patterns, Architecture Decision Records (ADRs), microservices, scalability, non-functional requirements, database selection, trade-off analysis
 
 Maintained by [@jeffallan](https://github.com/jeffallan), Principal Consultant at [Synergetic Solutions](https://synergetic.solutions)
 

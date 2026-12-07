@@ -13,29 +13,29 @@ tags:
   - claude
   - claude-desktop
 status: active
-quality_percentile: 94
+quality_percentile: 93
 selection_reason: quality_percentile
 first_seen: 2025-12-19T11:03:22
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: chrisryugj/korean-law-mcp
   official_vendor: false
   license: MIT
 signals:
-  stars: 2948
-  last_commit: 2026-11-30T04:39:25Z
-  stars_delta_7d: 26
+  stars: 2975
+  last_commit: 2026-12-06T09:32:53Z
+  stars_delta_7d: 27
   stars_growth_pct: 0.9
-  trending_score: 26.23
+  trending_score: 27.25
   rank_current: 64
-  rank_delta: -17
+  rank_delta: 0
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 2850
     - 2879
     - 2922
     - 2948
+    - 2975
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: chrisryugj/korean-law-mcp
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:35.549Z
+  fetched_at: 2026-12-07T11:13:32.858Z
   truncated: false
 type: mcp_server
 launch:
@@ -421,16 +421,16 @@ korean-law help search_law                 # 도구별 도움말
 
 ## 최근 업데이트
 
-현재 버전 **v4.15.37**. 수치는 모두 [CHANGELOG](https://github.com/chrisryugj/korean-law-mcp/blob/main/CHANGELOG.md)의 실측 기록에서 옮겼습니다.
+현재 버전 **v4.15.43**. 수치는 모두 [CHANGELOG](https://github.com/chrisryugj/korean-law-mcp/blob/main/CHANGELOG.md)의 실측 기록에서 옮겼습니다.
 
 | 버전 | 바뀐 점 | 변화 |
 |------|---------|------|
-| 4.15.37 | 별표가 아주 큰 행정규칙 하나를 읽느라 서버가 1분 넘게 멈추던 것을 고쳤습니다. 행정규칙 본문은 필요한 항목만 한 번 훑어 읽습니다 | 같은 행정규칙 21.7초 → 0.03초 |
-| 4.15.36 | 키 없이 쓰는 공용 키에 접속 IP별 하루 몫을 두었습니다. 한 IP가 하루 내내 보내 공용 키 하루 상한을 혼자 다 쓰던 것을 막고, claude.ai 커넥터처럼 여러 사용자가 같은 IP로 오는 곳은 뺍니다 | 운영 서버 공용 키 하루 상한 43,200건이 17시간 만에 참 → IP별 몫 |
-| 4.15.35 | 판례 검색에 검색어와 참조 법령을 함께 주면 법제처가 둘을 섞어 엉뚱한 판례를 내던 것을 고쳤습니다. 참조 법령만 법제처에 넘기고 검색어는 받아 온 사건명에서 거릅니다 | 「해고」+근로기준법 1970년 판례 1건 → 해고 사건 **3건** · 근로기준법만 3,141건(법제처 law-mcp 와 같은 건수·같은 앞 3건) |
-| 4.15.34 | 판례 검색의 참조 법령(`refLaw`)과 판례 본문의 법원(`court`), 개정 추적의 `date`(그날 시행된 개정 전후 비교), 법령 검색 `page`, 긴 법령 목차의 `offset`·`limit`, 조례 전 조문(`full`)을 더했습니다 | 법제처 law-mcp 대조에서 남은 인자 차이 6건 반영 |
-| 4.15.33 | 조례 정비 레이더의 조별 대조를 옛 판 본문 비교에서 오늘 시행본의 개정·삭제 표시 비교로 바꿨습니다. 법령당 전문 한 번이면 되고 「못 봄」이 없어졌습니다 | 광진구 주차장 조례 인용 36건 중 바뀜 **5건**(주차장법 제12조제6항 2026. 2. 27. 삭제 포함) · 못 봄 16 → **0** |
-| 4.15.32 | 조례 본문의 맨 「시행규칙 제N조」를 근거법 시행규칙으로 읽고, 기준일을 항마다 그 항의 개정 표시로 잡습니다 | 광진구 주차장 조례 제15조 「시행규칙 제6조제5항」 대조 |
+| 4.15.43 | 인용 검증이 "3분의 2" 같은 분수를 비율로 읽어 인용 수량과 견줍니다. 원문 "3분의 2 이상"을 "2분의 1 이상"으로 옮겨도 통과하던 것을 경고하고, "100분의 50"을 "50퍼센트"로 옮긴 것은 같은 값으로 봅니다 | 분수 인용 오기 3건(재현 표): 통과·오탐 → **바르게 판정** |
+| 4.15.42 | 별표 파서 kordoc 을 4.25.41 로 올렸습니다. 큰 PDF 를 읽는 동안에도 쪽 사이에서 다른 일을 처리합니다. 배포 검사가 별표 파싱 자식 프로세스 파일이 패키지에 있는지 확인합니다 | 210쪽 PDF 가장 긴 멈춤 3,419ms → **101ms** |
+| 4.15.41 | 별표 파서 kordoc 을 4.25.40 으로 올렸습니다. 실제 별표 231건을 두 판으로 견주어 본문 글자가 같은 것을 확인했습니다 | 별표 231건 파싱 5.8초 → **3.9초** · 본문 51만 7천 자 중 차이 4자 |
+| 4.15.40 | 별표 파일 파싱을 따로 띄운 프로세스에서 하고 끝나면 내립니다. 큰 별표 한 건에 서버 메모리가 수백MB씩 늘어 운영 서버가 메모리 한도로 재시작하던 원인입니다. 인용 검증은 "1억 5천만원"과 "150,000,000원"을 같은 금액으로 봅니다 | 같은 PDF 두 번 파싱 뒤 서버 메모리 539MB → **45MB** |
+| 4.15.39 | 요청 하나가 서버 메모리를 크게 올리면 어느 도구였는지 한 줄 기록을 남깁니다(인자 값은 남기지 않음). 운영 서버가 메모리 한도로 재시작하는 원인을 찾기 위한 기록입니다 | 기록 문턱 64MB(`MCP_HEAVY_RSS_MB`) |
+| 4.15.38 | 별표와 별지(서식)가 같은 번호를 쓰고 둘 다 서식 종류로 오는 조례에서, 별표 번호(`bylSeq`)를 정확히 줘도 별지가 나오던 것을 고쳤습니다. 번호가 정확히 맞는 항목을 먼저 고르고, 그래도 둘이면 제목의 별표·별지 표기로 가릅니다 | 안성시 주차장 조례 별표4 요청: 별지4 → **별표4** |
 
 이전 버전 전체 내역은 [CHANGELOG.md](https://github.com/chrisryugj/korean-law-mcp/blob/main/CHANGELOG.md)에 있습니다. 대표 이정표:
 

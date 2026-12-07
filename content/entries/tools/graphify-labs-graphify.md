@@ -13,29 +13,29 @@ tags:
   - ast
   - claude-code
 status: active
-quality_percentile: 87
+quality_percentile: 86
 selection_reason: quality_percentile
 first_seen: 2026-04-03T15:49:07
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: Graphify-Labs/graphify
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 155206
-  last_commit: 2026-11-28T20:36:44Z
-  stars_delta_7d: 2967
-  stars_growth_pct: 1.9
-  trending_score: 3024.82
+  stars: 157995
+  last_commit: 2026-12-06T12:16:56Z
+  stars_delta_7d: 2789
+  stars_growth_pct: 1.8
+  trending_score: 2839.12
   rank_current: 2
   rank_delta: 0
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 144679
     - 148640
     - 152239
     - 155206
+    - 157995
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: Graphify-Labs/graphify
   path: README.md
   branch: v8
-  fetched_at: 2026-11-30T11:20:56.414Z
+  fetched_at: 2026-12-07T11:13:47.287Z
   truncated: false
 type: agent_tool
 tool:
@@ -336,6 +336,7 @@ for example `graphify claude install --project` or `graphify codex install --pro
 | Gemini CLI | `graphify install --platform gemini` |
 | Hermes | `graphify install --platform hermes` |
 | Kimi Code | `graphify install --platform kimi` |
+| MiniMax Code | `graphify install --platform minimax` |
 | Amp | `graphify amp install` |
 | Agent Skills (cross-framework) | `graphify install --platform agents` (alias `--platform skills`) |
 | Kiro IDE/CLI | `graphify kiro install` |
@@ -524,10 +525,21 @@ directories such as `node_modules` are excluded from this summary. If source is 
 ignore rules. `--no-gitignore` bypasses VCS ignore rules only; `.graphifyignore` and `--exclude`
 remain effective.
 
+In an npm monorepo, each scanned `package.json` can contribute dependency nodes
+to the graph, including in code-only mode. To leave those manifests out of the
+graph while keeping workspace source files, run
+`graphify extract . --code-only --exclude 'package.json'`. For a shared project
+rule, add `package.json` on its own line in the root `.graphifyignore`.
+The basename matches both the root manifest and manifests in nested packages.
+Graphify already skips `package-lock.json`, `pnpm-lock.yaml`, and `yarn.lock` as graph inputs.
+
 
 ## Project configuration
 
 Create a `.graphifyrc` in the scan root for settings that belong to the project rather than to one run. One `key=value` per line; lines beginning with `#` are comments.
+
+Smarty templates (`.tpl`) enter the document pipeline by default. If your project
+uses that suffix for source code, set its language as shown below.
 
 **Ambiguous extensions.** Some extensions mean different languages in different projects: `.inc` is PHP on pfSense, Pascal in a Delphi tree, SQL or assembly elsewhere; `.h` is C or C++; `.m` is Objective-C or MATLAB. graphify has to pick one global default, and when it picks wrong the file does not fail: it parses as the wrong language and yields a handful of incidental nodes, so the graph looks populated while the real symbols are missing. Declare what the extension means in your repo:
 

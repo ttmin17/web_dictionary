@@ -13,29 +13,29 @@ tags:
   - anthropic
   - claude-code
 status: active
-quality_percentile: 63
+quality_percentile: 60
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: rtk-ai/rtk
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 88264
-  last_commit: 2026-11-30T10:44:30Z
-  stars_delta_7d: 720
+  stars: 89001
+  last_commit: 2026-12-06T19:28:54Z
+  stars_delta_7d: 737
   stars_growth_pct: 0.8
-  trending_score: 725.92
+  trending_score: 743.15
   rank_current: 14
-  rank_delta: -3
+  rank_delta: 0
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 85969
     - 86706
     - 87544
     - 88264
+    - 89001
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: rtk-ai/rtk
   path: README.md
   branch: develop
-  fetched_at: 2026-11-30T11:21:00.902Z
+  fetched_at: 2026-12-07T11:13:50.743Z
   truncated: false
 type: agent_tool
 tool:

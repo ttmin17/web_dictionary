@@ -14,29 +14,29 @@ tags:
   - devops
   - devops-tools
 status: active
-quality_percentile: 40
+quality_percentile: 38
 selection_reason: quality_percentile
 first_seen: 2018-08-05T22:05:58
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: txn2/kubefwd
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 4190
-  last_commit: 2026-11-24T22:36:25Z
-  stars_delta_7d: 2
+  stars: 4188
+  last_commit: 2026-12-01T22:52:32Z
+  stars_delta_7d: 0
   stars_growth_pct: 0
-  trending_score: 2
-  rank_current: 105
-  rank_delta: 1
+  trending_score: 0
+  rank_current: 118
+  rank_delta: -13
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 4181
     - 4186
     - 4188
     - 4190
+    - 4188
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: txn2/kubefwd
   path: README.md
   branch: master
-  fetched_at: 2026-11-30T11:20:28.677Z
+  fetched_at: 2026-12-07T11:13:29.117Z
   truncated: false
 type: mcp_server
 launch:

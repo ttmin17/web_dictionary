@@ -18,26 +18,26 @@ status: active
 quality_percentile: 98
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: OpenByteInc/QuantDinger
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 14100
-  last_commit: 2026-11-30T10:22:01Z
-  stars_delta_7d: 172
-  stars_growth_pct: 1.2
-  trending_score: 174.12
-  rank_current: 36
-  rank_delta: 8
+  stars: 14257
+  last_commit: 2026-12-04T15:36:09Z
+  stars_delta_7d: 157
+  stars_growth_pct: 1.1
+  trending_score: 158.75
+  rank_current: 35
+  rank_delta: 1
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 13645
     - 13799
     - 13928
     - 14100
+    - 14257
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: OpenByteInc/QuantDinger
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:18.435Z
+  fetched_at: 2026-12-07T11:13:22.559Z
   truncated: false
 type: agent_tool
 tool:

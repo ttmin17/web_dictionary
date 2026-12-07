@@ -15,10 +15,10 @@ tags:
   - ai-agents
   - automation
 status: active
-quality_percentile: 67
+quality_percentile: 64
 selection_reason: quality_percentile
 first_seen: 2026-11-05
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: vercel-labs/agent-desktop
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 27479
-  last_commit: 2026-11-29T20:00:47Z
-  stars_delta_7d: 1236
-  stars_growth_pct: 4.7
-  trending_score: 1294.21
+  stars: 28364
+  last_commit: 2026-12-07T10:54:04Z
+  stars_delta_7d: 885
+  stars_growth_pct: 3.2
+  trending_score: 913.5
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 19921
     - 24396
     - 26243
     - 27479
+    - 28364
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: vercel-labs/agent-desktop
   path: skills/agent-desktop-linux/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:55.486Z
+  fetched_at: 2026-12-07T11:14:32.936Z
   truncated: false
 type: agent_skill
 skill:
@@ -107,19 +107,28 @@ use a private session and runtime directory for isolated work.
 - Popup and dialog openers can take the foreground and refuse headless.
   Qt combo selection may need pointer input to commit rather than highlight a row.
   Stop on a headed-only refusal instead of changing mode. Headless `restore` of a minimized window and headless `minimize` of the focused window refuse with `POLICY_DENIED`; the system raises or moves focus.
+- Headless `focus-window` always returns `POLICY_DENIED` and sends nothing. A headless `focus` on a ref that takes key focus also returns `POLICY_DENIED`. Use `--headed focus-window` only when the user asks for a visible focus change.
 - A headless graceful `close-app` of a native Wayland client returns `ACTION_NOT_SUPPORTED` (`details.cause: wayland_session`). `--force` discards unsaved work.
   When it cannot read the focused window it fails with `POLICY_DENIED` (`details.kind: focus_unreadable`) before any close request is sent.
 - `press --app` works headless only when the target's window is active. Otherwise it sends nothing and returns `ACTION_FAILED`
   (`details.check: window_active`), or `STALE_REF` when the window has no process identity.
+- A Qt toggle button that offers only the `Toggle` action (no `Press`) flips its checked state on a headless `check` or `toggle`, but the app may not react as it does to a click (for example, a panel does not open). Verify the app's own result; when only a click opens it, the user must ask for `--headed`.
+- `permissions` and the other read-only probes connect to the accessibility bus without announcing a listener, so they never look like an assistive client to Chromium or Electron. A command that reads a tree announces one.
+- On X11 a command that sent keys ends up to 200 ms after its last key, before the accessibility connection closes. The last client leaving mid-key can crash GTK 3, Chromium and Electron apps.
+- A node whose `GetActions` does not answer within 300 ms is read by index from `NActions` and `GetName`, so WebKitGTK and Chromium content stays in the tree. When that also fails, the node keeps its place and its actions field is failed.
+- On X11 a toolkit that draws at a device scale (GTK with `GDK_SCALE`, a scaled GNOME session) reports window coordinates in logical pixels while the window sits at physical pixels. Bounds, headed clicks and the cursor overlay use physical pixels: the factor is the whole number from 2 to 4 that the window's X client size shows over the size the frame reports, and any other ratio leaves coordinates as read. Fractional scales and popups are not scaled. A per-display renderer process draws the cursor overlay and the typing caret and outlives the command that started it: `cursor-overlay disable` removes it, and it also exits 30 s after the last cursor or when the session ends.
 - A GTK4 list or grid view has no row nodes, so `select` and `click` cannot pick a row.
-- A window can precede its content. Wait for the application's observable result; an accepted AT-SPI call or a changed
-  selected value does not prove that handlers ran. Wait for each effect before another click.
+- A headless `select` on a GTK4 list box is refused with `selection_index_unproven`: the toolkit gives no promise that its selection indices name the rows it presents, so only `--headed` on X11 clicks the row.
+- A window can precede its content. Wait for the application's observable result; an accepted AT-SPI call or a changed selected value does not prove that handlers ran. Wait for each effect before another click.
+- `mouse-click --window-id <id> --window-xy X,Y` is headless: the live window frame places the point, the element under it takes the same click as `click <ref>`, and it never moves the pointer or raises the window. A click that would show a menu or open a dialog is refused with `POLICY_DENIED` without `--headed`. Side-specific modifiers such as `lsuper`, `rsuper`, `lalt`, `ralt`, `lctrl` and `rshift` name one physical key.
+- With `WAYLAND_DISPLAY` unset and `DISPLAY` naming an Xwayland, the window listing classifies frames as on a Wayland session: the display answers the `XWAYLAND` extension, so native Wayland windows are listed and the compositor frames are not read as X11 windows. An Xwayland that does not answer is read as plain X11.
 - Wayland refuses headed pointer input; window operations can use a mapped
   Xwayland client, but native Wayland windows lack that route.
 - Authorized physical `type` sends a newline as `Return` on X11 too and refuses a tab and other control characters.
   On Wayland it sends a newline as `Return` and a tab as `Tab`, which can submit a form or move focus instead of inserting literal text.
-- Wayland per-window screenshots are unsupported; display capture uses a portal that can ask for consent.
+- Wayland per-window screenshots are unsupported; display capture uses a portal that can ask for consent. `list-displays` reads Mutter's DisplayConfig, then the compositor's `wl_output` and `xdg_output`; a compositor that answers neither is `PLATFORM_NOT_SUPPORTED`.
   Ask the user before a visible consent flow, and do not retry a pending request in a loop.
+  GNOME draws monitors of different scales at the largest scale, so a `--screen` capture of a lower-scale monitor reports that larger scale in `scale_factor`. An image whose size fits no layout is `PLATFORM_NOT_SUPPORTED` with `details.reason: "display_mapping"`. A monitor turned by 90° or 270° reports the turned size, and a transform beyond the eight Wayland defines is `PLATFORM_NOT_SUPPORTED` with `details.reason: "monitor_transform"`.
 - X11 capture depends on compositing: a covered noncomposited window may have no readable pixels, and a
   composited desktop may not support whole-screen capture. Neither failure authorizes focusing the target.
 - Shell notifications need the supported GNOME service; tray reads need a StatusNotifierWatcher. A missing service is an error.

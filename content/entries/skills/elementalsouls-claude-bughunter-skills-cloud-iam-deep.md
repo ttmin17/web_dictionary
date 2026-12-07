@@ -15,10 +15,10 @@ tags:
   - application-security
   - bug-bounty
 status: active
-quality_percentile: 75
+quality_percentile: 67
 selection_reason: quality_percentile
 first_seen: 2026-11-23
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: elementalsouls/Claude-BugHunter
@@ -26,15 +26,16 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 29309
-  last_commit: 2026-11-30T04:30:51Z
-  stars_delta_7d: 10621
-  stars_growth_pct: 56.8
-  trending_score: 16657.26
+  stars: 36103
+  last_commit: 2026-12-07T04:31:43Z
+  stars_delta_7d: 6794
+  stars_growth_pct: 23.2
+  trending_score: 8368.89
   velocity_source: snapshot_delta
   sparkline_4w:
     - 18688
     - 29309
+    - 36103
 language: en
 needs_keys: false
 prerequisites: []
@@ -42,7 +43,7 @@ readme_source:
   repo: elementalsouls/Claude-BugHunter
   path: skills/cloud-iam-deep/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:16.134Z
+  fetched_at: 2026-12-07T11:13:58.720Z
   truncated: false
 type: agent_skill
 skill:

@@ -12,27 +12,28 @@ tags:
   - ai-security-tool
   - autonomous-agents
 status: active
-quality_percentile: 49
+quality_percentile: 52
 selection_reason: quality_percentile
 first_seen: 2026-11-23
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: SanMuzZzZz/LuaN1aoAgent
   official_vendor: false
   license: AGPL-3.0
 signals:
-  stars: 1510
-  last_commit: 2026-11-18T05:45:17Z
-  stars_delta_7d: 15
-  stars_growth_pct: 1
-  trending_score: 15.15
-  rank_current: 110
-  rank_delta: null
+  stars: 1513
+  last_commit: 2026-12-04T08:30:43Z
+  stars_delta_7d: 3
+  stars_growth_pct: 0.2
+  trending_score: 3.01
+  rank_current: 126
+  rank_delta: -16
   velocity_source: snapshot_delta
   sparkline_4w:
     - 1495
     - 1510
+    - 1513
 language: en
 needs_keys: false
 prerequisites:
@@ -41,7 +42,7 @@ readme_source:
   repo: SanMuzZzZz/LuaN1aoAgent
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:22:13.857Z
+  fetched_at: 2026-12-07T11:14:44.778Z
   truncated: false
 type: agent_tool
 tool:

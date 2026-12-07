@@ -12,29 +12,29 @@ tags:
   - agentic-ai
   - agents
 status: active
-quality_percentile: 95
+quality_percentile: 96
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: strands-agents/harness-sdk
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 9320
-  last_commit: 2026-11-30T08:00:40Z
-  stars_delta_7d: 45
-  stars_growth_pct: 0.5
-  trending_score: 45.22
-  rank_current: 84
-  rank_delta: -6
+  stars: 9415
+  last_commit: 2026-12-07T08:03:41Z
+  stars_delta_7d: 95
+  stars_growth_pct: 1
+  trending_score: 95.97
+  rank_current: 53
+  rank_delta: 31
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 9084
     - 9223
     - 9275
     - 9320
+    - 9415
 language: en
 needs_keys: false
 prerequisites:
@@ -43,7 +43,7 @@ readme_source:
   repo: strands-agents/harness-sdk
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:22:13.442Z
+  fetched_at: 2026-12-07T11:14:42.555Z
   truncated: false
 type: agent_tool
 tool:
@@ -86,8 +86,8 @@ tool:
     ◆ <a href="https://github.com/strands-agents/harness-sdk/tree/main/strands-mcp">MCP Server</a>
     ◆ <a href="https://discord.gg/strands">Discord</a>
     <br>
-    Harness (<a href="https://github.com/strands-agents/harness-sdk/tree/main/harness-py">Python</a>, <a href="https://github.com/strands-agents/harness-sdk/tree/main/harness-ts">TypeScript</a>)
-    ◆ SDK (<a href="https://github.com/strands-agents/harness-sdk/tree/main/strands-py">Python</a>, <a href="https://github.com/strands-agents/harness-sdk/tree/main/strands-ts">TypeScript</a>)
+    Harness (<a href="https://github.com/strands-agents/harness-sdk/tree/main/harness-py">Python</a>, <a href="https://github.com/strands-agents/harness-sdk/tree/main/harness-ts">TypeScript</a>, <a href="https://github.com/strands-agents/harness-sdk/tree/main/harness-rs">Rust</a>)
+    ◆ SDK (<a href="https://github.com/strands-agents/harness-sdk/tree/main/strands-py">Python</a>, <a href="https://github.com/strands-agents/harness-sdk/tree/main/strands-ts">TypeScript</a>, <a href="https://github.com/strands-agents/harness-sdk/tree/main/strands-rs">Rust</a>)
     ◆ <a href="https://github.com/strands-agents/box">Box</a>
     ◆ <a href="https://github.com/strands-agents/shell">Shell</a>
     ◆ <a href="https://github.com/strands-agents/evals">Evals</a>
@@ -95,7 +95,7 @@ tool:
   </p>
 </div>
 
-Strands Agents is an open-source SDK for building and running AI agents in Python and TypeScript. Choose Strands when you would otherwise write your own agent loop: it runs in your process with no hosted control plane, and it covers the jobs a hand-rolled loop grows into. In one SDK you get [lifecycle controls](https://strandsagents.com/docs/user-guide/concepts/agents/agent-loop/) (turn limits, token budgets, cancellation, stop reasons), [tools](https://strandsagents.com/docs/user-guide/concepts/tools/) and [structured output](https://strandsagents.com/docs/user-guide/concepts/agents/structured-output/), [MCP](https://strandsagents.com/docs/user-guide/concepts/tools/mcp-tools/), [multi-agent patterns](https://strandsagents.com/docs/user-guide/concepts/multi-agent/multi-agent-patterns/), [memory](https://strandsagents.com/docs/user-guide/concepts/memory/overview/) and [sessions](https://strandsagents.com/docs/user-guide/concepts/agents/session-management/), [model portability](https://strandsagents.com/docs/user-guide/concepts/model-providers/), [streaming](https://strandsagents.com/docs/user-guide/concepts/streaming/), [guardrails](https://strandsagents.com/docs/user-guide/safety-security/guardrails/), [tracing](https://strandsagents.com/docs/user-guide/observability-evaluation/observability/), and [evals](https://strandsagents.com/docs/user-guide/evals-sdk/quickstart/).
+Strands Agents is an open-source SDK for building and running AI agents in Python, TypeScript and Rust (developer preview). Choose Strands when you would otherwise write your own agent loop: it runs in your process with no hosted control plane, and it covers the jobs a hand-rolled loop grows into. In one SDK you get [lifecycle controls](https://strandsagents.com/docs/user-guide/concepts/agents/agent-loop/) (turn limits, token budgets, cancellation, stop reasons), [tools](https://strandsagents.com/docs/user-guide/concepts/tools/) and [structured output](https://strandsagents.com/docs/user-guide/concepts/agents/structured-output/), [MCP](https://strandsagents.com/docs/user-guide/concepts/tools/mcp-tools/), [multi-agent patterns](https://strandsagents.com/docs/user-guide/concepts/multi-agent/multi-agent-patterns/), [memory](https://strandsagents.com/docs/user-guide/concepts/memory/overview/) and [sessions](https://strandsagents.com/docs/user-guide/concepts/agents/session-management/), [model portability](https://strandsagents.com/docs/user-guide/concepts/model-providers/), [streaming](https://strandsagents.com/docs/user-guide/concepts/streaming/), [guardrails](https://strandsagents.com/docs/user-guide/safety-security/guardrails/), [tracing](https://strandsagents.com/docs/user-guide/observability-evaluation/observability/), and [evals](https://strandsagents.com/docs/user-guide/evals-sdk/quickstart/).
 
 Using a coding agent? Install the Strands plugin for Claude Code, Codex, or Cursor.
 It adds framework selection, scaffolding, tool authoring, MCP server connections, web
@@ -103,14 +103,16 @@ framework guides, and LangGraph migration guidance. See
 [Use Strands with AI coding agents](https://strandsagents.com/docs/user-guide/build-with-ai/)
 for install and verification steps.
 
-This monorepo contains Strands harness, the Python and TypeScript SDKs, the documentation site, and supporting packages:
+This monorepo contains Strands harness, the Python, TypeScript and Rust SDKs, the documentation site, and supporting packages:
 
 | Directory | Description |
 |-----------|-------------|
 | [`harness-py/`](https://github.com/strands-agents/harness-sdk/blob/main/harness-py/) | Python Strands harness: fully assembled agent via `create_harness()` ([PyPI](https://pypi.org/project/strands-harness/) · [docs](https://strandsagents.com/docs/user-guide/harness/)) |
+| [`harness-rs/`](https://github.com/strands-agents/harness-sdk/blob/main/harness-rs/) | Rust Strands harness (developer preview): fully assembled agent via `create_harness()` ([crates.io](https://crates.io/crates/strands-harness), [docs](https://docs.rs/strands-harness)) |
 | [`harness-ts/`](https://github.com/strands-agents/harness-sdk/blob/main/harness-ts/) | TypeScript Strands harness: fully assembled agent via `createHarness()` ([npm](https://www.npmjs.com/package/@strands-agents/harness) · [docs](https://strandsagents.com/docs/user-guide/harness/)) |
 | [`strands-cli/`](https://github.com/strands-agents/harness-sdk/blob/main/strands-cli/) | `strands` CLI: prototype and chat with a harness agent from the terminal ([npm](https://www.npmjs.com/package/@strands-agents/cli)) |
 | [`strands-py/`](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/) | Python SDK: agent loop, model providers, tools ([PyPI](https://pypi.org/project/strands-agents/) · [releases](https://github.com/strands-agents/harness-sdk/releases?q=python%2F&expanded=false)) |
+| [`strands-rs/`](https://github.com/strands-agents/harness-sdk/blob/main/strands-rs/) | Rust SDK (developer preview): agent loop, model providers, tools ([crates.io](https://crates.io/crates/strands), [docs](https://docs.rs/strands)) |
 | [`strands-ts/`](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/) | TypeScript SDK: agent loop, model providers, tools ([npm](https://www.npmjs.com/package/@strands-agents/sdk) · [releases](https://github.com/strands-agents/harness-sdk/releases?q=typescript%2F&expanded=false)) |
 | [`strands-mcp/`](https://github.com/strands-agents/harness-sdk/blob/main/strands-mcp/) | MCP server that gives coding agents knowledge about building with Strands Agents ([PyPI](https://pypi.org/project/strands-agents-mcp-server/)) |
 | [`site/`](https://github.com/strands-agents/harness-sdk/blob/main/site/) | Source for the [strandsagents.com](https://strandsagents.com) documentation site (Astro/Starlight) |
@@ -156,6 +158,24 @@ import { createHarness } from '@strands-agents/harness'
 
 const agent = await createHarness()
 await agent.invoke("Find the slowest test in this repo and explain why it's slow")
+```
+
+### Rust
+
+```bash
+cargo add strands-harness strands
+cargo add tokio --features macros,rt-multi-thread
+```
+
+```rust
+use strands_harness::{HarnessAgentOptions, create_harness};
+
+#[tokio::main]
+async fn main() -> strands::Result<()> {
+    let mut agent = create_harness(HarnessAgentOptions::default()).await?;
+    agent.invoke("Find the slowest test in this repo and explain why it's slow").await?;
+    agent.shutdown().await
+}
 ```
 
 Start here to get a batteries-included agent, then drop down to the SDKs below when you want to own the agent loop and wire up tools, model providers, and memory yourself. The [harness configuration reference](https://strandsagents.com/docs/user-guide/harness/reference/configuration/) documents every default you can override.
@@ -206,6 +226,33 @@ to configure a model provider, run your first agent, and add tools. Use the
 [TypeScript API reference](https://strandsagents.com/docs/api/typescript/) for the full
 SDK surface, or explore more examples in the [TypeScript SDK README](https://github.com/strands-agents/harness-sdk/blob/main/strands-ts/).
 
+### Rust
+
+The Rust SDK is a developer preview and needs Rust 1.96+. Add it with an async runtime:
+
+```bash
+cargo add strands
+cargo add tokio --features macros,rt-multi-thread
+```
+
+```rust
+use strands::Agent;
+use strands::vended_tools::http_request::http_request;
+
+#[tokio::main]
+async fn main() -> strands::Result<()> {
+    let mut agent = Agent::builder().tools([http_request()]).build()?;
+    agent
+        .invoke("Tell me about the Strands harness features: https://strandsagents.com/docs/user-guide/harness/index.md")
+        .await?;
+    agent.shutdown().await
+}
+```
+
+As in the other SDKs, the agent uses Amazon Bedrock by default. The [Rust SDK README](https://github.com/strands-agents/harness-sdk/blob/main/strands-rs/strands/) covers
+model providers, tools and the `#[tool]` macro, MCP, sessions and telemetry, and the
+[crate documentation](https://docs.rs/strands) has the full API.
+
 ## Documentation
 
 For detailed guidance & examples, explore our documentation:
@@ -216,7 +263,7 @@ For detailed guidance & examples, explore our documentation:
 - [Agent Loop](https://strandsagents.com/docs/user-guide/concepts/agents/agent-loop/)
 - [Bidirectional Streaming](https://strandsagents.com/docs/user-guide/sdk/bidi/) (Python)
 - [Examples](https://strandsagents.com/docs/examples/)
-- API Reference: [Python](https://strandsagents.com/docs/api/python/strands.agent.agent/) · [TypeScript](https://strandsagents.com/docs/api/typescript/)
+- API Reference: [Python](https://strandsagents.com/docs/api/python/strands.agent.agent/) · [TypeScript](https://strandsagents.com/docs/api/typescript/) · [Rust](https://docs.rs/strands)
 - [Production & Deployment Guide](https://strandsagents.com/docs/user-guide/deploy/operating-agents-in-production/)
 
 The docs themselves live in this monorepo under [`site/`](https://github.com/strands-agents/harness-sdk/blob/main/site/), and doc PRs are welcome alongside code changes.
@@ -238,6 +285,13 @@ hatch fmt         # format & lint
 npm ci            # install from repo root
 npm run build     # build
 npm test          # run unit tests
+```
+
+**Rust SDK and harness** (`strands-rs/`, `harness-rs/`):
+```bash
+cargo test --workspace --all-features    # run unit tests from the repo root
+cargo fmt --all                          # format
+cargo clippy --workspace --all-targets --all-features -- -D warnings   # lint
 ```
 
 **Documentation site** (`site/`):

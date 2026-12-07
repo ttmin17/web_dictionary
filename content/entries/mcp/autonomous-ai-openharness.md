@@ -14,29 +14,29 @@ tags:
   - agent-harness
   - ai-agents
 status: active
-quality_percentile: 37
+quality_percentile: 35
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: autonomous-ai/openharness
   official_vendor: false
   license: MIT
 signals:
-  stars: 1550
-  last_commit: 2026-11-30T10:50:20Z
-  stars_delta_7d: 22
-  stars_growth_pct: 1.4
-  trending_score: 22.32
+  stars: 1575
+  last_commit: 2026-12-07T10:54:03Z
+  stars_delta_7d: 25
+  stars_growth_pct: 1.6
+  trending_score: 25.4
   rank_current: 65
-  rank_delta: -6
+  rank_delta: 0
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1447
     - 1496
     - 1528
     - 1550
+    - 1575
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: autonomous-ai/openharness
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:22:27.410Z
+  fetched_at: 2026-12-07T11:14:54.085Z
   truncated: false
 type: mcp_server
 launch:
@@ -100,6 +100,9 @@ No SSH keys. No Tailscale. No port forwarding.
 ### End-to-end encrypted
 
 Code, keys and keystrokes are sealed on your machine. The relay forwards bytes it can't read.
+
+Voice is not end-to-end encrypted: our server receives the audio and Deepgram transcribes it. A task with
+no agent named can also go, with your agents' names and recent prompts, to a routing model.
 
 <p align="center"><img src="https://raw.githubusercontent.com/autonomous-ai/openharness/main/.github/assets/readme/e2ee.gif" width="960" alt="On the left, an agent rotates a secret and redeploys. On the right, the same harness as the relay sees it: numbered frames of ciphertext."></p>
 

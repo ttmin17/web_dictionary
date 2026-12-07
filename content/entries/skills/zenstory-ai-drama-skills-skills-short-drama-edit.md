@@ -14,10 +14,10 @@ tags:
   - ai-video
   - aigc
 status: active
-quality_percentile: 74
+quality_percentile: 72
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: zenstory-ai/drama-skills
@@ -25,17 +25,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 5237
-  last_commit: 2026-11-27T17:43:05Z
-  stars_delta_7d: 421
-  stars_growth_pct: 8.7
-  trending_score: 457.8
+  stars: 5470
+  last_commit: 2026-12-01T10:17:22Z
+  stars_delta_7d: 233
+  stars_growth_pct: 4.4
+  trending_score: 243.37
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3980
     - 4327
     - 4816
     - 5237
+    - 5470
 language: zh
 needs_keys: false
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: zenstory-ai/drama-skills
   path: skills/short-drama-edit/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:46.115Z
+  fetched_at: 2026-12-07T11:14:25.663Z
   truncated: false
 type: agent_skill
 skill:
@@ -98,7 +98,7 @@ skill:
 每份 `剧集/<EP>/剪辑单.md` 由**开头交付规格**（目标时长、画幅帧率、交付响度、字幕，可选 `接镜匹配`/`颗粒`/`未采用镜头`）与按序排列的**剪辑段**（`## CUT-<EP>-<序号> · <名称>`）组成：
 
 - **视频与静帧段**：每段绑定一个上游来源（视频段 `MOTION-...`/`GROUP-...`，静帧段 `SHOT-...`/`IMG-...`）与真实媒体路径，写清两位小数秒数的 `入点`/`出点`/`时长` 与具体画面 `取舍` 理由（同源视频重叠仅在写明 `- 重放：` 时放行）。
-- **声音与字幕**：支持挂载 `音效`、`配音`、`环境声` 与逐字照抄《剧本.md》的 `字幕`（支持整段单句 `- 字幕：<台词>`、单句定时 `- 字幕：<起>-<止> <台词>` 或搭配 `- 字幕时间：<起>-<止>`、以及多句编号 `- 字幕 1：<起>-<止> <台词>`，均支持 `重点` 词高亮）；静帧段支持 `运镜` 参数。
+- **声音与字幕**：支持挂载 `音效`、`配音`、`环境声` 与逐字照抄《剧本.md》的 `字幕`（支持整段单句 `- 字幕：<台词>`、单句定时 `- 字幕：<起>-<止> <台词>` 或搭配 `- 字幕时间：<起>-<止>`、以及多句编号 `- 字幕 1：<起>-<止> <台词>`，字幕一律白色，`重点` 词只在图文叠加层里放大）；静帧段支持 `运镜` 参数。
 - **可选画面文字叠加层**：`字卡`、`卡片`、`角标` 为通用叠字样式，`系统面板`/`任务面板`（含品阶标签与倒计时）为面向系统流题材预置的**可选模板**，非此类题材无需使用。
 
 完整字段语法、取值范围与标点约定见 [剪辑单格式规范](https://github.com/zenstory-ai/drama-skills/blob/main/skills/short-drama-edit/references/format-spec.md)，成稿示范见 [剪辑单样例](https://github.com/zenstory-ai/drama-skills/blob/main/skills/short-drama-edit/assets/剪辑单.md)。

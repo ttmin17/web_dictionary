@@ -12,29 +12,29 @@ tags:
   - claude-code
   - claude-desktop
 status: active
-quality_percentile: 69
+quality_percentile: 66
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: slopus/happy
   official_vendor: false
   license: MIT
 signals:
-  stars: 24912
-  last_commit: 2026-11-30T08:34:29Z
-  stars_delta_7d: 140
-  stars_growth_pct: 0.6
-  trending_score: 140.79
-  rank_current: 40
-  rank_delta: 12
+  stars: 24995
+  last_commit: 2026-12-07T10:22:45Z
+  stars_delta_7d: 83
+  stars_growth_pct: 0.3
+  trending_score: 83.28
+  rank_current: 60
+  rank_delta: -20
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 24550
     - 24660
     - 24772
     - 24912
+    - 24995
 language: en
 needs_keys: false
 prerequisites:
@@ -43,7 +43,7 @@ readme_source:
   repo: slopus/happy
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:21:12.131Z
+  fetched_at: 2026-12-07T11:13:58.839Z
   truncated: false
 type: agent_tool
 tool:

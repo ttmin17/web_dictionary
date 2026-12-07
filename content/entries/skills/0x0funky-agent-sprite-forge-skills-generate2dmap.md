@@ -12,14 +12,14 @@ categories:
   - media-creative
 tags:
   - agent-skills
+  - antigravity
   - claude-code
   - codex
-  - grok-build
 status: active
-quality_percentile: 57
+quality_percentile: 58
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-09T09:28:46.976Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: 0x0funky/agent-sprite-forge
@@ -27,14 +27,14 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 5408
-  last_commit: 2026-11-06T18:20:34Z
-  stars_delta_7d: 184
+  stars: 6585
+  last_commit: 2026-12-05T05:00:59Z
+  stars_delta_7d: 197
   stars_growth_pct: 0
   trending_score: 0
   velocity_source: age_velocity
   sparkline_4w:
-    - 5408
+    - 6585
 language: en
 needs_keys: false
 prerequisites: []
@@ -42,7 +42,7 @@ readme_source:
   repo: 0x0funky/agent-sprite-forge
   path: skills/generate2dmap/SKILL.md
   branch: main
-  fetched_at: 2026-11-09T09:28:03.484Z
+  fetched_at: 2026-12-07T11:14:21.182Z
   truncated: false
 type: agent_skill
 skill:
@@ -53,10 +53,10 @@ skill:
     environment motion, a playable HTML preview and export to Tiled, Godot 4 or
     LDtk. Map art (terrain, tiles, props, plates, parallax layers) is image
     generation by default, through generate2dmedia route_media.py (the API when
-    a key is configured, else the local Codex or Grok CLI); map data (layout,
-    collision, exits, spawns) is written as data. Use for any map, level, room,
-    scene, background, terrain or prop-kit request. Not for characters,
-    creatures, items or FX (generate2dsprite), character animation
+    a key is configured, else the local Codex, Antigravity or Grok CLI); map
+    data (layout, collision, exits, spawns) is written as data. Use for any map,
+    level, room, scene, background, terrain or prop-kit request. Not for
+    characters, creatures, items or FX (generate2dsprite), character animation
     (video2dsprite), code-drawn tiles or maps (codeart2d, only on request) or
     calling an image or video API by itself (generate2dmedia).
   folder_path: skills/generate2dmap
@@ -104,7 +104,7 @@ Run `python "<skill-dir>/../generate2dmedia/scripts/forge_doctor.py" --host-tool
 Image generation is the default for map art: terrain and tile sheets, prop kits, HD-2D plates, painted backgrounds and parallax layers. Map data (layout, collision, exits, spawns) is data you write and validate, not art. Record each asset's `art_source` (`api`, `host_image`, `existing`, or `code` only on request) and name the route in your reply. A route the user names explicitly wins.
 
 1. **API**, when a key is configured: OpenAI (`OPENAI_API_KEY`), Google Gemini (`GEMINI_API_KEY`), xAI (`XAI_API_KEY`), BytePlus Seedream (`ARK_API_KEY`) or fal.ai (`FAL_KEY`), in the environment or the user config file ([route-media.md](https://github.com/0x0funky/agent-sprite-forge/blob/main/skills/generate2dmap/../generate2dmedia/references/route-media.md)). The configured key is the owner's consent, so there is no per-call question.
-2. **Local**: your own image tool (Codex `image_gen`, Grok's native tool) when you have one, otherwise the user's signed-in Codex CLI, then Grok CLI.
+2. **Local**: your own image tool (Codex `image_gen`, Grok's native tool) when you have one, otherwise the user's signed-in Codex CLI, then Antigravity CLI, then Grok CLI.
 3. **codeart2d** (autotiles, layouts, stylized parallax, ambient loops) only when the user explicitly asks for code-drawn art, or when `route_media.py` prints `no-route` (exit 3). Then say "code-drawn, no image model".
 
 Every image goes through one command: `python "<skill-dir>/../generate2dmedia/scripts/route_media.py" image --prompt-file <txt> --reference <png> --size 1536x1024 --out-dir <new>`; masked plate motion uses `route_media.py video`. Each prints one JSON line with `route`, `artifact`, `sha256` and `estimateUsd`. Existing art the user supplies is always welcome. Never claim a generation that did not happen; keep the prompt and contract and report a missing capability.
@@ -117,7 +117,7 @@ Every image goes through one command: `python "<skill-dir>/../generate2dmedia/sc
 
 ## Commands
 
-Run each tool as one line from the user's project root: `python "<skill-dir>/scripts/<tool>.py" ...`. `<skill-dir>` is this skill's folder; sibling skills sit beside it (`<skill-dir>/../codeart2d`). Keep inputs and outputs inside the project. Every tool writes a new `--output-dir` (or a new `--output` file): it refuses an existing one, stages beside it and publishes only after its checks (`--strict-qc` / `--strict` publish nothing on failure). Success prints one JSON line; errors print `error: ...` and exit 1; usage errors exit 2. Needs Python 3.10+, numpy and Pillow (scipy recommended); ffmpeg 5.1+ for scene motion; node for the browser runtime. `--help` lists every flag.
+Run each tool as one line from the user's project root: `python "<skill-dir>/scripts/<tool>.py" ...`. `<skill-dir>` is this skill's folder; sibling skills sit beside it (`<skill-dir>/../codeart2d`). Keep inputs and outputs inside the project. Every tool writes a new `--output-dir` (or a new `--output` file): it refuses an existing one, stages beside it and publishes only after its checks (`--strict-qc` / `--strict` publish nothing on failure). Success prints one JSON line; errors print `error: ...` and exit 1 (nothing usable is published); usage errors exit 2; a result published for inspection with QA status `fail` exits 4. Needs Python 3.10+, numpy and Pillow (scipy recommended); ffmpeg 5.1+ for scene motion; node for the browser runtime. `--help` lists every flag. A host lists everything the skills made under a folder with `python "<skill-dir>/scripts/forge_index.py" scan <dir>` (one `forge.asset_index.v1` JSON line: masters, sprite sets (each action's chosen and accepted take, and the package and review status of the chosen take only), FX, plates, maps; `references/schemas/host.schema.json`).
 
 ## Plan before art
 

@@ -12,28 +12,29 @@ tags:
   - ai-proxy
   - anthropic
 status: active
-quality_percentile: 70
+quality_percentile: 68
 selection_reason: quality_percentile
 first_seen: 2026-11-16
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: respanai/respan-gateway
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 1151
-  last_commit: 2026-11-30T09:01:33Z
-  stars_delta_7d: 144
-  stars_growth_pct: 14.3
-  trending_score: 164.59
+  stars: 1290
+  last_commit: 2026-12-07T04:42:40Z
+  stars_delta_7d: 139
+  stars_growth_pct: 12.1
+  trending_score: 155.79
   rank_current: 37
-  rank_delta: -4
+  rank_delta: 0
   velocity_source: snapshot_delta
   sparkline_4w:
     - 864
     - 1007
     - 1151
+    - 1290
 language: en
 needs_keys: false
 prerequisites:
@@ -42,7 +43,7 @@ readme_source:
   repo: respanai/respan-gateway
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:50.639Z
+  fetched_at: 2026-12-07T11:13:43.153Z
   truncated: false
 type: agent_tool
 tool:
@@ -330,7 +331,11 @@ each one is in one place, so you don't have to dig through each tool's docs.
 <tr><td><img src="https://raw.githubusercontent.com/respanai/respan-gateway/main/docs/assets/vendors/minimax.svg" width="20" height="20" align="absmiddle" alt="">&nbsp;MiniMax</td><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/vendors/zai-dark.svg"><img src="https://raw.githubusercontent.com/respanai/respan-gateway/main/docs/assets/vendors/zai.svg" width="20" height="20" align="absmiddle" alt=""></picture>&nbsp;Z.ai</td><td><img src="https://raw.githubusercontent.com/respanai/respan-gateway/main/docs/assets/vendors/cloudflare.svg" width="20" height="20" align="absmiddle" alt="">&nbsp;Cloudflare</td><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/vendors/ollama-dark.svg"><img src="https://raw.githubusercontent.com/respanai/respan-gateway/main/docs/assets/vendors/ollama.svg" width="20" height="20" align="absmiddle" alt=""></picture>&nbsp;Ollama</td></tr>
 <tr><td><img src="https://raw.githubusercontent.com/respanai/respan-gateway/main/docs/assets/vendors/vllm.svg" width="20" height="20" align="absmiddle" alt="">&nbsp;vLLM</td><td><img src="https://raw.githubusercontent.com/respanai/respan-gateway/main/docs/assets/vendors/empiriolabs.png" width="20" height="20" align="absmiddle" alt="">&nbsp;EmpirioLabs&nbsp;AI</td><td><img src="https://raw.githubusercontent.com/respanai/respan-gateway/main/docs/assets/vendors/stepfun.svg" width="20" height="20" align="absmiddle" alt="">&nbsp;StepFun</td><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/vendors/primeintellect-dark.png"><img src="https://raw.githubusercontent.com/respanai/respan-gateway/main/docs/assets/vendors/primeintellect.png" width="20" height="20" align="absmiddle" alt=""></picture>&nbsp;Prime&nbsp;Intellect</td></tr>
 <tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/vendors/morph-dark.svg"><img src="https://raw.githubusercontent.com/respanai/respan-gateway/main/docs/assets/vendors/morph.svg" width="20" height="20" align="absmiddle" alt=""></picture>&nbsp;Morph</td><td><img src="https://raw.githubusercontent.com/respanai/respan-gateway/main/docs/assets/vendors/deeprelay.svg" width="20" height="20" align="absmiddle" alt="">&nbsp;DeepRelay</td><td><img src="https://raw.githubusercontent.com/respanai/respan-gateway/main/docs/assets/vendors/typesafe.png" width="20" height="20" align="absmiddle" alt="">&nbsp;TypeSafe</td><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/vendors/phonic-dark.svg"><img src="https://raw.githubusercontent.com/respanai/respan-gateway/main/docs/assets/vendors/phonic.svg" width="20" height="20" align="absmiddle" alt=""></picture>&nbsp;Phonic</td></tr>
-<tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/vendors/groq-dark.svg"><img src="https://raw.githubusercontent.com/respanai/respan-gateway/main/docs/assets/vendors/groq.svg" width="20" height="20" align="absmiddle" alt=""></picture>&nbsp;Groq</td><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/vendors/cerebras-dark.svg"><img src="https://raw.githubusercontent.com/respanai/respan-gateway/main/docs/assets/vendors/cerebras.svg" width="20" height="20" align="absmiddle" alt=""></picture>&nbsp;Cerebras</td><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/vendors/concentrate-dark.svg"><img src="https://raw.githubusercontent.com/respanai/respan-gateway/main/docs/assets/vendors/concentrate.svg" width="20" height="20" align="absmiddle" alt=""></picture>&nbsp;Concentrate</td></tr>
+<tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/vendors/groq-dark.svg"><img src="https://raw.githubusercontent.com/respanai/respan-gateway/main/docs/assets/vendors/groq.svg" width="20" height="20" align="absmiddle" alt=""></picture>&nbsp;Groq</td><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/vendors/cerebras-dark.svg"><img src="https://raw.githubusercontent.com/respanai/respan-gateway/main/docs/assets/vendors/cerebras.svg" width="20" height="20" align="absmiddle" alt=""></picture>&nbsp;Cerebras</td><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/vendors/concentrate-dark.svg"><img src="https://raw.githubusercontent.com/respanai/respan-gateway/main/docs/assets/vendors/concentrate.svg" width="20" height="20" align="absmiddle" alt=""></picture>&nbsp;Concentrate</td><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/vendors/bfl-dark.svg"><img src="https://raw.githubusercontent.com/respanai/respan-gateway/main/docs/assets/vendors/bfl.svg" width="20" height="20" align="absmiddle" alt=""></picture>&nbsp;Black&nbsp;Forest&nbsp;Labs</td></tr>
+<tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/vendors/elevenlabs-dark.svg"><img src="https://raw.githubusercontent.com/respanai/respan-gateway/main/docs/assets/vendors/elevenlabs.svg" width="20" height="20" align="absmiddle" alt=""></picture>&nbsp;ElevenLabs</td></tr>
+<tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/vendors/vidu-dark.svg"><img src="https://raw.githubusercontent.com/respanai/respan-gateway/main/docs/assets/vendors/vidu.svg" width="20" height="20" align="absmiddle" alt=""></picture>&nbsp;Vidu</td></tr>
+<tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/vendors/runway-dark.svg"><img src="https://raw.githubusercontent.com/respanai/respan-gateway/main/docs/assets/vendors/runway.svg" width="20" height="20" align="absmiddle" alt=""></picture>&nbsp;Runway</td></tr>
+<tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/vendors/ideogram-dark.svg"><img src="https://raw.githubusercontent.com/respanai/respan-gateway/main/docs/assets/vendors/ideogram.svg" width="20" height="20" align="absmiddle" alt=""></picture>&nbsp;Ideogram</td><td>Subquadratic</td></tr>
 </table>
 
 **Tools**: any MCP server, plus 14 built-in tool vendors any model can use. [All tools →](https://github.com/respanai/respan-gateway/blob/main/docs/tool-vendors.md)

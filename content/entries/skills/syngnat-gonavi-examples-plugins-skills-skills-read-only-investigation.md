@@ -13,10 +13,10 @@ tags:
   - database-gui
   - desktop-app
 status: active
-quality_percentile: 70
+quality_percentile: 68
 selection_reason: quality_percentile
 first_seen: 2026-10-26
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: Syngnat/GoNavi
@@ -24,19 +24,19 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 2112
-  last_commit: 2026-11-30T10:59:29Z
-  stars_delta_7d: 6
-  stars_growth_pct: 0.3
-  trending_score: 6.02
-  rank_current: 131
-  rank_delta: -4
+  stars: 2116
+  last_commit: 2026-12-07T10:16:59Z
+  stars_delta_7d: 4
+  stars_growth_pct: 0.2
+  trending_score: 4.01
+  rank_current: 127
+  rank_delta: 4
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 2087
     - 2098
     - 2106
     - 2112
+    - 2116
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: Syngnat/GoNavi
   path: examples/plugins/skills/skills/read-only-investigation/SKILL.md
   branch: dev
-  fetched_at: 2026-11-30T11:20:40.908Z
+  fetched_at: 2026-12-07T11:13:36.561Z
   truncated: false
 type: agent_skill
 skill:

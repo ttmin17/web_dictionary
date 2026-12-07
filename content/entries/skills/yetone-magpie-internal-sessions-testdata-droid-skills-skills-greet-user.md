@@ -11,10 +11,10 @@ tags:
   - claude
   - claude-code
 status: active
-quality_percentile: 70
+quality_percentile: 67
 selection_reason: quality_percentile
 first_seen: 2026-11-02
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: yetone/magpie
@@ -22,17 +22,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 43531
-  last_commit: 2026-11-30T11:15:09Z
-  stars_delta_7d: 3219
-  stars_growth_pct: 8
-  trending_score: 3476.04
+  stars: 46474
+  last_commit: 2026-12-07T11:01:52Z
+  stars_delta_7d: 2943
+  stars_growth_pct: 6.8
+  trending_score: 3141.97
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 32788
     - 37346
     - 40312
     - 43531
+    - 46474
 language: en
 needs_keys: false
 prerequisites: []
@@ -40,7 +40,7 @@ readme_source:
   repo: yetone/magpie
   path: internal/sessions/testdata/droid-skills/skills/greet-user/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:02.934Z
+  fetched_at: 2026-12-07T11:13:53.087Z
   truncated: false
 type: agent_skill
 skill:
@@ -48,7 +48,7 @@ skill:
   description: Greets the user warmly. Use when the user asks to be greeted.
   folder_path: internal/sessions/testdata/droid-skills/skills/greet-user
   extra_files: []
-  pack_total_skills: 3
+  pack_total_skills: 11
   is_pack_primary: false
   clients:
     - claude-code

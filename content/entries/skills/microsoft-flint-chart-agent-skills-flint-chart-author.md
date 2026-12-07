@@ -15,10 +15,10 @@ tags:
   - charting-library
   - data-visualization
 status: active
-quality_percentile: 88
+quality_percentile: 91
 selection_reason: official_vendor
 first_seen: 2026-10-14
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: microsoft/flint-chart
@@ -26,17 +26,17 @@ source:
   official_vendor: true
   license: MIT
 signals:
-  stars: 4626
-  last_commit: 2026-11-25T05:55:38Z
-  stars_delta_7d: 25
-  stars_growth_pct: 0.5
-  trending_score: 25.14
+  stars: 4636
+  last_commit: 2026-12-07T04:17:20Z
+  stars_delta_7d: 10
+  stars_growth_pct: 0.2
+  trending_score: 10.02
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 4558
     - 4579
     - 4601
     - 4626
+    - 4636
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: microsoft/flint-chart
   path: agent-skills/flint-chart-author/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:20:28.476Z
+  fetched_at: 2026-12-07T11:13:28.246Z
   truncated: false
 type: agent_skill
 skill:
@@ -267,13 +267,15 @@ string shorthand, expanded to `{ field: "<string>" }`):
 | `aggregate` | `count`, `sum`, `average`, `mean` | Force an aggregation on a measure channel. A heatmap that gets several rows per cell aggregates its colour on its own (sum for additive types such as `Quantity` or `Profit`, average otherwise) and warns; set `aggregate` to choose |
 | `sortOrder` | `ascending`, `descending` | Sort direction; in Vega-Lite, direction alone preserves/reverses the semantic sequence |
 | `sortBy` | mapped `"x"`, `"y"`, `"color"`; Vega-Lite also accepts a data field or JSON-array string | Explicit category ordering; see the Vega-Lite contract below |
-| `scheme` | Vega scheme name (e.g. `viridis`, `redblue`), or a list of stops low end first (`["#c0392b", "#f2f2f2", "#2e75b6"]`) | Color scheme for the `color` channel; wins over the theme's ramp |
+| `scheme` | Vega scheme name (e.g. `viridis`, `redblue`), cyclic scheme (`horizon`, `wheel`, `twilight`, `twilightshifted`, `romao` — pair with `domain: [0, 360]` or `bins` for wrap-around angles/phases), or a list of stops low end first (`["#c0392b", "#f2f2f2", "#2e75b6"]`) | Color scheme for the `color` channel; wins over the theme's ramp |
 | `reverse` | `true` / `false` | `color` only: run the color scale the other way round |
 | `mid` | number | `color` only: where a diverging scale pivots, for this chart (the field's `divergingMidpoint`) |
 | `domain` | `[low, high]` | `color` only: the measure extent the ramp spans, in place of the data's |
-| `bins` | integer ≥ 2, or `0` | `color` only: quantize a continuous measure into that many steps; `0` keeps the ramp continuous |
+| `bins` | `'auto'` (default), integer ≥ 2, or `0` | `color` only: step a continuous measure into about that many classes; `0` keeps the ramp continuous. `'auto'` keeps it continuous unless a diverging field has a few values far out, then classes it at quantiles of the distance from the midpoint (an info warning `color-classed-skewed` says so; set `0` to undo) |
 | `colors` | `{ value: color }` | `color` only: colors bound to category values, for this chart (the field's `colors`) |
 | `title` | a string, or `null` | The name the channel's axis or key prints in place of the field's; `null` prints none |
+| `axis` | `false` | `x`/`y` only: hide the axis (labels, ticks, line and title); its unit moves to the value labels or after your subtitle, or a warning says it is drawn nowhere |
+| `labels` | `false` | `x`/`y` only: hide the axis's tick labels and keep its ticks, line and title |
 
 You usually don't need `type`, `aggregate`, or `sortOrder` — they're
 inferred from the semantic type. Set them only with specific intent.
@@ -293,6 +295,16 @@ uses the field's native value order.
   or a Vega-Lite sort object. Members must be strings, numbers, or booleans.
 - For explicit lexical ordering of month labels, sort by the category field
   itself: `{ "field": "month", "sortBy": "month", "sortOrder": "ascending" }`.
+
+**Stack order.** Stacked bars and areas put the first series of the color
+order on the baseline (the left of a horizontal stack) and stack the rest
+outward; value labels ride the same order. The color order is its `sortBy` /
+`sortOrder` where given, else the order the series first appear in the data.
+A key beside a vertical stack lists
+series top-down, as the segments stand; a key in a row lists them from the base
+outward. To put a series on the baseline, put it first in the color order:
+`encodings.color = { field: "source", sortBy: "[\"Nuclear\",\"Renewables\",\"Fossil\"]" }`.
+A theme may change the rule (`marks.stackOrder`: `firstOnTop`, `largestAtBase`).
 
 Unknown fields, unmapped channels, invalid directions, and malformed sort
 arrays are errors, not fallback orders. Raw field-name sorting is currently
@@ -328,7 +340,7 @@ more. Pick the most specific type for each field. Full registered set:
 | Temporal (granule) | `Year`, `Quarter`, `Month`, `Week`, `Day`, `Hour`, `YearMonth`, `YearQuarter`, `YearWeek`, `Decade` |
 | Temporal (span) | `Duration` |
 | Measure (amount) | `Amount`, `Price`, `Quantity`, `Count` |
-| Measure (generic) | `Number` — a measure whose values should not be added up (or whose additivity is unknown); use `Count`, `Amount`, `Quantity` or `Profit` for totals |
+| Measure (generic) | `Number` — a measure whose values should not be added up (or whose additivity is unknown); use `Count`, `Amount`, `Quantity` or `Profit` for totals; `IndexNumber` — a value against a base (a series rebased to 100 at its start, a CPI with 2015 = 100), read against the base, so its axis need not reach zero. Not a row index or position: that is `ID` |
 | Measure (proportion) | `Percentage` |
 | Measure (signed/diverging) | `Profit`, `PercentageChange`, `Sentiment`, `Correlation` |
 | Measure (physical) | `Temperature` |
@@ -344,6 +356,7 @@ What choosing well gets you (automatically):
 
 - `Price` / `Amount` → currency formatting, zero baseline, sequential color
 - `Temperature` → diverging color scheme, no forced zero baseline
+- `IndexNumber` → no forced zero baseline on lines (series that all start at exactly 100 are read so too)
 - `Correlation` → fixed `[-1, 1]` diverging domain
 - `Rank` → reversed axis (1 on top), discrete color
 - `Date` / `DateTime` → temporal axis with auto-granularity formatting
@@ -371,10 +384,22 @@ understates what you know:
   such as `Duration`, a field name such as `life_expectancy`, or values that
   merely look plausible are not enough evidence by themselves.
   - Prefer canonical codes: `"USD"`, `"°C"`, `"kg"`, `"km/h"`, `"min"`.
-  - Conventional compact units are normalized and may appear beside values
-    (`USD` → `$`, `hours` → `hr`).
-  - Lexical units such as `"years"` are stated once beside the field name as
-    `field (years)`, not repeated after every value.
+  - Conventional compact units are normalized (`USD` → `$`, `hours` → `hr`).
+    `"m"`, `"mn"`, `"bn"` on a count or amount mean millions and billions:
+    themed, the numbers print at their real size (`1.4B`, `340M`) and no
+    title says millions; where the axis title already says it
+    (`Population (m)`), the numbers stay as stored.
+  - Flint writes the unit once, in the axis title (`Age (years)`,
+    `Population (millions)`), yours or the field's; where no title is drawn
+    (hidden, or blanked with `" "`), the ticks carry it. A title that already
+    says the unit (`Days`, `Visits (in millions)`) is trusted and gets
+    nothing appended, so write the title either with the unit or without it,
+    not half of it. A unit the number format already prints (`$` on a
+    currency) is not repeated, and a sign the axis title shows (`Revenue ($)`,
+    `Share (%)`) leaves the ticks bare.
+  - To put the unit on the tick labels instead, or nowhere, set
+    `"unitPlacement": "ticks"` or `"none"` on the field (or
+    `annotation.unitPlacement` in the theme).
   - Do not put explanatory phrases in `unit`. Put qualifications such as
     `"per working-age resident"` or `"constant 2024 prices"` in the subtitle.
   - Omit `unit` when its meaning, scale, or denominator is uncertain. Flint
@@ -524,6 +549,7 @@ default:
 
 - **Force an aggregation:** `encodings.y = { field: "sales", aggregate: "sum" }`.
 - **Sort a category axis by its measure:** `encodings.x = { field: "name", sortBy: "y", sortOrder: "descending" }`.
+- **Choose which series sits on a stack's baseline:** list it first in the color order, `encodings.color = { field: "source", sortBy: "[\"Coal\",\"Gas\",\"Wind\"]" }` (Coal on the baseline).
 - **Pick a color scheme:** `encodings.color = { field: "region", scheme: "tableau10" }`.
 - **Control a color ramp when the user asks for it:** `encodings.color = { field: "net", scheme: ["#c0392b", "#f2f2f2", "#2e75b6"], mid: 0, bins: 5 }`; add `reverse: true` to flip it or `domain: [-50000, 50000]` to fix its extent. These win over the theme.
 - **Override an inferred type:** `encodings.x = { field: "year", type: "ordinal" }` (e.g. treat a year as discrete bands).
@@ -539,8 +565,10 @@ default:
   - Want a comfortable size that may grow for dense data → set `chart_spec.baseSize = { width, height }`.
   - Want a fixed slot it must fit inside → set `chart_spec.canvasSize = { width, height }` alone; the chart fills it and shrinks to fit (a host narrower than the slot lays the chart out again for the room it has).
   - Both → aims for `baseSize`, grows toward `canvasSize`, never beyond.
+- **Keep the plot's shape:** `options.plotAspect = { min?, max? }` (width ÷ height, each panel's in small multiples) holds the plot within that range; `min` equal to `max` fixes it. Unset, Flint keeps the shape it gives the plot. Use it only when the shape matters (a square scatter, a wide strip).
 - **Force log / zero baseline:** the `logScale_*` / `includeZero_*` chart
   properties (`list_chart_types` with a `chartType` lists them).
+- **Zero line:** `chartProperties.zeroLine_x` / `zeroLine_y` (`true` / `false`) draw or remove the reference line at an axis's zero. Unset, a zero that means something (amounts, change) is ruled as the house rules it, and an arbitrary one (°C, a year) is not; set `true` when the chart is about crossing it (freezing). It is drawn at the field's pivot: 32 for a °F field, or a stated `divergingMidpoint`. For a labelled line at another value, use the `annotate-reference` update op.
 
 Global layout tuning lives in the top-level `options` object (e.g.
 `addTooltips`, band padding, facet sizing). It is rarely needed for

@@ -11,14 +11,14 @@ categories:
   - media-creative
 tags:
   - agent-skills
+  - antigravity
   - claude-code
   - codex
-  - grok-build
 status: active
-quality_percentile: 57
+quality_percentile: 58
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-09T09:28:46.976Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: 0x0funky/agent-sprite-forge
@@ -26,14 +26,14 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 5408
-  last_commit: 2026-11-06T18:20:34Z
-  stars_delta_7d: 184
+  stars: 6585
+  last_commit: 2026-12-05T05:00:59Z
+  stars_delta_7d: 197
   stars_growth_pct: 0
   trending_score: 0
   velocity_source: age_velocity
   sparkline_4w:
-    - 5408
+    - 6585
 language: en
 needs_keys: false
 prerequisites: []
@@ -41,7 +41,7 @@ readme_source:
   repo: 0x0funky/agent-sprite-forge
   path: skills/generate2dmedia/SKILL.md
   branch: main
-  fetched_at: 2026-11-09T09:28:03.485Z
+  fetched_at: 2026-12-07T11:14:21.182Z
   truncated: false
 type: agent_skill
 skill:
@@ -50,13 +50,13 @@ skill:
     command that generates an image or an image-to-video clip - through the paid
     API of any provider whose key is configured (OpenAI, Google Gemini, xAI,
     BytePlus ModelArk, fal.ai; the configured key is the owner's consent), else
-    through the user's own signed-in Codex or Grok CLI - and prints one JSON
-    line with the route, artifact, sha256 and cost estimate; with no route it
-    answers no-route (codeart2d is then the last resort). Also the capability
-    check (forge_doctor), API key configuration, the spend ledger, resume and
-    Codex image adoption. Use when a Forge skill sends a generation here, for
-    the capability check, or when the user asks about keys, routes or spend. Not
-    for planning, processing or QA of sprites, video frames or maps
+    through the user's own signed-in Codex, Antigravity or Grok CLI - and prints
+    one JSON line with the route, artifact, sha256 and cost estimate; with no
+    route it answers no-route (codeart2d is then the last resort). Also the
+    capability check (forge_doctor), API key configuration, the spend ledger,
+    resume and Codex image adoption. Use when a Forge skill sends a generation
+    here, for the capability check, or when the user asks about keys, routes or
+    spend. Not for planning, processing or QA of sprites, video frames or maps
     (generate2dsprite, video2dsprite, generate2dmap) or for code-drawn art
     (codeart2d).
   folder_path: skills/generate2dmedia
@@ -97,10 +97,10 @@ The route layer. It makes raw media; the owning skill plans the asset before and
 ## Route order (owner decision 2026-10-06)
 
 1. **API**, every provider whose key is configured, in this order (the user's `providers.order` goes first). Images: OpenAI (`gpt-image-2.5-sunburst`), Google Gemini (`gemini-3.1-flash-image`; `--tier hero` takes `gemini-3-pro-image` for hero masters), xAI (`grok-imagine-image-2.0`), BytePlus ModelArk (Seedream 5.0), fal.ai (reference edits). Video: xAI (`grok-imagine-video-1.5`; `--tier draft` takes 1.5 Lite), BytePlus ModelArk (Seedance 2.0), fal.ai (Kling v3, Veo 3.1, Luma, MiniMax, Wan, Vidu, LTX). A configured key is the owner's consent: no per-call question.
-2. **Local**: your own image tool if you have one (Codex `image_gen`, Grok's native tools), otherwise the user's signed-in CLI: Codex (local CLI) `image_gen` with references attached, then Grok (local CLI) one-shot image or edit; video Grok (local CLI) in ACP mode. An installed CLI is used as is; its first successful run records the VERIFIED proof.
+2. **Local**: your own image tool if you have one (Codex `image_gen`, Grok's native tools), otherwise the user's signed-in CLI: Codex (local CLI) `image_gen` with references attached, then Antigravity (local CLI, `agy` and its image generator, references named by path; open `agy` once to sign in), then Grok (local CLI) one-shot image or edit; video Grok (local CLI) in ACP mode. An installed CLI is used as is; its first successful run records the VERIFIED proof.
 3. **codeart2d**, only when the user explicitly asks for code-drawn art or `route_media.py` prints `no-route` (exit 3).
 
-Always name the route that ran ("OpenAI API", "Google Gemini API", "xAI API", "BytePlus ModelArk API", "fal.ai API", "Codex (local CLI)", "Grok (local CLI)"). Details: [route-media.md](https://github.com/0x0funky/agent-sprite-forge/blob/main/skills/generate2dmedia/references/route-media.md).
+Always name the route that ran ("OpenAI API", "Google Gemini API", "xAI API", "BytePlus ModelArk API", "fal.ai API", "Codex (local CLI)", "Antigravity (local CLI)", "Grok (local CLI)"). Details: [route-media.md](https://github.com/0x0funky/agent-sprite-forge/blob/main/skills/generate2dmedia/references/route-media.md).
 
 ## Capability check (once per session)
 
@@ -113,14 +113,14 @@ Run `python "<skill-dir>/scripts/forge_doctor.py" --host-tools <tools> --save <o
 | Which route would run | `python "<skill-dir>/scripts/route_media.py" resolve --kind image` (or `video`; `--references N`) |
 | One image, still or edit | `python "<skill-dir>/scripts/route_media.py" image --prompt-file <txt> --reference <png> --size 1024x1024 --out-dir <new>` (`--reference` repeatable, in the order the prompt names them) |
 | Animate an approved still | `python "<skill-dir>/scripts/route_media.py" video --prompt-file <txt> --reference <still.png> --last-frame <still.png> --duration 6 --resolution 720p --out-dir <new>` |
-| A route or model of the user's choice | add `--route api`, `local`, `openai`, `gemini`, `xai`, `byteplus`, `fal`, `fal:<endpoint-id>`, `codex-cli`, `grok-cli` or `grok-acp`; `--model <id>`, `--tier draft` or `hero`, `--provider-option [PROVIDER:]KEY=VALUE` |
+| A route or model of the user's choice | add `--route api`, `local`, `openai`, `gemini`, `xai`, `byteplus`, `fal`, `fal:<endpoint-id>`, `codex-cli`, `antigravity-cli`, `grok-cli` or `grok-acp`; `--model <id>`, `--tier draft` or `hero`, `--provider-option [PROVIDER:]KEY=VALUE` |
 | The plan and estimate first | add `--dry-run` (no key is used, nothing is sent or written) |
 
 Success prints one ASCII JSON line and exits 0: `{"status":"ok","route":"api:openai","artifact":"<out-dir>/generated.png","sha256":...,"estimateUsd":...}` plus `model`, `job` and, for video, `lastFrameUsed`, `durationRequested` and `durationUsed` (a length is snapped to the nearest one the model renders; Grok (local CLI) renders 6 or 10 s and never pins a last frame) and `crop` when the frames were padded to 16:9 for a model without 1:1. Every clip is published without audio. No route prints `{"status":"no-route","fallback":"codeart2d"}` and exits 3. A failure prints one `error: <route>: <code>: <message>` line and exits 1. A route whose account cannot serve the request (no credit, no access, not signed in) passes it to the next route; a refusal such as moderation stops. Write prompts yourself into UTF-8 files; local routes take the size and every instruction from the prompt.
 
 ## Keys
 
-Each provider reads only its own key: `OPENAI_API_KEY`, `GOOGLE_API_KEY` or `GEMINI_API_KEY` (`GOOGLE_API_KEY` wins), `XAI_API_KEY`, `ARK_API_KEY` (BytePlus ModelArk) and `FAL_KEY` (fal.ai), from the environment or from the user config file, never from a project: `%APPDATA%\agent-sprite-forge\config.json` on Windows, `~/.config/agent-sprite-forge/config.json` elsewhere (`$XDG_CONFIG_HOME` when set), as `{"OPENAI_API_KEY": "...", "FAL_KEY": "..."}` with optional `"models"` and `"providers": {"order": [...]}`. Never print, log, commit or paste a key, and never put one in a prompt. A Codex or Grok sign-in is never an API key.
+Each provider reads only its own key: `OPENAI_API_KEY`, `GOOGLE_API_KEY` or `GEMINI_API_KEY` (`GOOGLE_API_KEY` wins), `XAI_API_KEY`, `ARK_API_KEY` (BytePlus ModelArk) and `FAL_KEY` (fal.ai), from the environment or from the user config file, never from a project: `%APPDATA%\agent-sprite-forge\config.json` on Windows, `~/.config/agent-sprite-forge/config.json` elsewhere (`$XDG_CONFIG_HOME` when set), as `{"OPENAI_API_KEY": "...", "FAL_KEY": "..."}` with optional `"models"` and `"providers": {"order": [...]}`. Never print, log, commit or paste a key, and never put one in a prompt. A Codex, Antigravity or Grok sign-in is never an API key. The Antigravity agent's model is `FORGE_AGY_MODEL` or `"models": {"antigravity-cli": "<id>"}` (unset: agy's own default).
 
 ## Spend and the ledger
 
@@ -137,12 +137,13 @@ Every call, paid or local, is a line in `<project>/.forge/ledger.jsonl` with its
 | Codex made an image that is not in the project | `cli_media.py adopt --codex-thread <thread-id> --output-dir <new>` |
 | Many jobs | `generate_media.py batch` or `cli_media.py batch` |
 | Verify a local route ahead of time (optional) | `forge_doctor.py --verify-route <route> --execute` (one quota call) |
+| List everything the Forge made under a folder (for a host) | `forge_index.py scan <dir>`: one `forge.asset_index.v1` JSON line (`references/schemas/host.schema.json`); an action's package is the chosen take's, an earlier one is `previousPackage` |
 
 ## Host notes
 
 - **Codex:** `image_gen` is your own tool: with no configured key use it and adopt the result (`cli_media.py adopt`); scripts reach Codex (local CLI) through `route_media.py`. This skill is explicit-only in Codex.
 - **Claude Code:** no media tools; `route_media.py` takes the API or the local CLIs. `<skill-dir>` is `${CLAUDE_SKILL_DIR}`; look at results with Read.
-- **Grok:** its native media tools are your own tools; the same `grok` executable is the "Grok (local CLI)" route for other hosts. Agent setups: [agent-profiles/README.md](https://github.com/0x0funky/agent-sprite-forge/blob/main/skills/generate2dmedia/references/agent-profiles/README.md).
+- **Grok:** its native media tools are your own tools; the same `grok` executable is the "Grok (local CLI)" route for other hosts. Every `grok` child runs with `HOME` and `USERPROFILE` on an empty folder the Forge owns (`%LOCALAPPDATA%\agent-sprite-forge\grok-home`; `FORGE_GROK_ISOLATED_HOME` overrides it), `GROK_HOME` on the real `~/.grok` and `GIT_CONFIG_GLOBAL` on the real `~/.gitconfig`, so it never loads the user's Claude Code plugins, MCP servers or skills. Agent setups: [agent-profiles/README.md](https://github.com/0x0funky/agent-sprite-forge/blob/main/skills/generate2dmedia/references/agent-profiles/README.md).
 
 ## Commands and outputs
 

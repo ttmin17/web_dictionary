@@ -10,29 +10,29 @@ tags:
   - llm
   - vibe-coding
 status: active
-quality_percentile: 65
+quality_percentile: 62
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: upstash/context7
   official_vendor: false
   license: MIT
 signals:
-  stars: 65676
-  last_commit: 2026-11-28T20:11:19Z
-  stars_delta_7d: 364
-  stars_growth_pct: 0.6
-  trending_score: 366.03
-  rank_current: 11
-  rank_delta: -2
+  stars: 66015
+  last_commit: 2026-12-07T09:59:53Z
+  stars_delta_7d: 339
+  stars_growth_pct: 0.5
+  trending_score: 340.75
+  rank_current: 12
+  rank_delta: -1
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 64402
     - 64896
     - 65312
     - 65676
+    - 66015
 language: en
 needs_keys: false
 prerequisites:
@@ -41,7 +41,7 @@ readme_source:
   repo: upstash/context7
   path: README.md
   branch: master
-  fetched_at: 2026-11-30T11:20:12.332Z
+  fetched_at: 2026-12-07T11:13:15.593Z
   truncated: false
 type: mcp_server
 launch:

@@ -15,10 +15,10 @@ tags:
   - charting-library
   - data-visualization
 status: active
-quality_percentile: 88
+quality_percentile: 91
 selection_reason: official_vendor
 first_seen: 2026-10-26
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: microsoft/flint-chart
@@ -26,17 +26,17 @@ source:
   official_vendor: true
   license: MIT
 signals:
-  stars: 4626
-  last_commit: 2026-11-25T05:55:38Z
-  stars_delta_7d: 25
-  stars_growth_pct: 0.5
-  trending_score: 25.14
+  stars: 4636
+  last_commit: 2026-12-07T04:17:20Z
+  stars_delta_7d: 10
+  stars_growth_pct: 0.2
+  trending_score: 10.02
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 4558
     - 4579
     - 4601
     - 4626
+    - 4636
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: microsoft/flint-chart
   path: agent-skills/flint-interaction-author/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:20:28.477Z
+  fetched_at: 2026-12-07T11:13:28.247Z
   truncated: false
 type: agent_skill
 skill:
@@ -250,6 +250,18 @@ relationship") gets none.
 - **The title says it; the annotation points.** The answer is in the title
   (and the reply). On the chart, only what directly answers the question: one
   mark, two for a difference or a crossing, one span, or one small set.
+- **Check what the chart already prints before you annotate.** Values are on
+  the marks when the spec sets `showValueLabels: true`, or when the
+  `validate_chart` / `show` report notes "The … theme prints each value on its
+  mark" (such a house drops the value axis for them). Then a caption must not
+  repeat a number: point with the highlight alone (`text: ""`), or say what
+  the number cannot (a rank, a change, a reason). If the notes are the story
+  and every printed value competes with them, set `showValueLabels: false`:
+  the value axis comes back and the notes carry the numbers that matter.
+  Where you cannot tell — a theme you did not choose, a host that applies its
+  own, a note written before the chart is drawn — assume a bar, a dot or a
+  slice may print its value: never make the bare value the note (`"208"`,
+  `"— 4,175"`). A note that does is reported as `note_repeats_chart`.
 - **A label names what it points at.** A few words that still mean something
   on their own: the value and what identifies it ("$5.01 · Jun 13, 2022",
   "China 26, Russia 23"). Not a bare tag ("Peak", "Max"), not a sentence, not
@@ -266,7 +278,8 @@ relationship") gets none.
   title does not give the range and the plot has room above it. A small set:
   `set-style` with `state: 'emphasized'`, `emphasis: 'light'`, or an outline
   per member. A clear cluster: one `annotate-enclosure`, no caption when the
-  legend names it. A value the question names: a plain `set-overlay` rule.
+  legend names it. A value the question names: an `annotate-reference` line
+  (its label reads in a gutter past the plot), or a plain `set-overlay` rule.
 - **The answer is in view.** A pointer on a mark the reader cannot see is
   nothing. On a chart that scrolls or opens zoomed (a long heatmap, a wide
   calendar), narrow the data to the stretch that holds the answer, or open
@@ -295,6 +308,7 @@ the source of every value; nothing is computed that the chart cannot verify.
 | `set-style` | The marks the chart already draws: emphasize some, fade some, hide some, recolour some. A highlight is this op with `state: 'emphasized'`. | Emphasize the targets and recede the rest; recolour; fade; hide. `emphasis` sets how far the rest recede: `'light'` (default; they stay readable), `'strong'`, `'exclusive'` (only the targets read). | `{ op, targets: UpdateTarget[], value: StyleSpec }` | marks |
 | `annotate-text` | One mark, a stretch of a line or area, a leg of a map route (`visual: { kind: 'path' }` on the row it leaves from), a slice or a region that should carry a note. | Set a caption beside it: plain words haloed in the page, a leader only where needed, never a card; `null` clears it. `highlight` marks what it names: `'none'`, `'light'` (default), `'strong'`, `'exclusive'` (the rest recede, so no separate `set-style` emphasis is needed). The caption takes the theme's annotation type (else the axis labels' face a size up); `style` sets one note's `fontSize`, `fontWeight` or `color`; `highlightStyle: { color, width }` its ring or outline, over the theme's `interaction.highlight`. `text: ""` draws the highlight alone (an outline or ring, no caption); with `text` omitted the chart words the note itself. For a boxed callout use `set-overlay` or `set-freeform-overlay`. `set-annotation` is its deprecated name; do not write it. | `{ op, target: UpdateTarget, value: { text, anchor?: 'segment' \| 'point', highlight?, style?: { fontSize?, fontWeight?, color? }, highlightStyle?: { color?, width? } } \| null }` | one resolved element |
 | `annotate-region` | A stretch of the plot: a period, a band of values, a box, a run of categories. | Shade it, with an optional caption set on it; `null` clears it. | `{ op, name, value: { x?: [lo, hi] \| categories, y?: [lo, hi] \| categories, text?, color?, opacity?, layer?: 'under' \| 'over', placement?: 'top' \| 'bottom' \| 'left' \| 'right' \| 'center' \| 'above' \| 'below' } \| null }`; on a map `longitude: [west, east], latitude: [south, north]` in place of x and y | x or y scales, or a map (not a pie or radar) |
+| `annotate-reference` | One value the reader measures against: an average, a target, a threshold, a date. | A dashed line across the plot at the value (`y`) or up it (`x`), its `text` in a gutter the chart sets past the plot (right for `y`, above for `x`) so it never covers a mark; `null` clears it. | `{ op, name, value: { y?: value, x?: value, text?, style?: 'dashed' \| 'solid', color? } \| null }`, exactly one of `x` and `y` | x or y scales |
 | `annotate-enclosure` | A group of marks that belong together: a cluster, a run of bars, a block of cells. | Outline each target group; one optional caption shared by them, with leaders to two or three outlines; `null` clears it. | `{ op, name, value: { targets: UpdateTarget[], text?, shape?: 'hull' \| 'rect' \| 'ellipse' \| 'circle', connect?: 'auto' \| 'all' \| 'none', color?, width? } \| null }` | marks |
 | `set-viewport` | The range or region the chart should frame. | Frame a continuous domain. | `{ op, axes: 'x' \| 'y' \| 'xy', value: { x?: [lo, hi], y?: [lo, hi] } }`; on a multi-level map `value: { region: { key } }` | `navigate` or `brush-zoom` mounted on that axis |
 | `set-order` | The order of the categories on a discrete axis. | Reorder the axis; list every category in the order wanted. | `{ op, scope: 'category', field, values: unknown[] }` | `drag-reorder` mounted on that axis |

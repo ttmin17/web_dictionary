@@ -16,7 +16,7 @@ status: active
 quality_percentile: 100
 selection_reason: quality_percentile
 first_seen: 2026-11-23
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: BaaRai/ARTEX
@@ -24,15 +24,16 @@ source:
   official_vendor: false
   license: AGPL-3.0
 signals:
-  stars: 26311
-  last_commit: 2026-11-30T02:56:55Z
-  stars_delta_7d: 9477
-  stars_growth_pct: 56.3
-  trending_score: 14812.25
+  stars: 33767
+  last_commit: 2026-12-07T10:59:14Z
+  stars_delta_7d: 7456
+  stars_growth_pct: 28.3
+  trending_score: 9568.88
   velocity_source: snapshot_delta
   sparkline_4w:
     - 16834
     - 26311
+    - 33767
 language: en
 needs_keys: false
 prerequisites: []
@@ -40,7 +41,7 @@ readme_source:
   repo: BaaRai/ARTEX
   path: skills/playwright-cli/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:56.782Z
+  fetched_at: 2026-12-07T11:14:32.270Z
   truncated: false
 type: agent_skill
 skill:
@@ -57,7 +58,7 @@ skill:
     - references/test-generation.md
     - references/tracing.md
     - references/video-recording.md
-  pack_total_skills: 12
+  pack_total_skills: 13
   is_pack_primary: false
   clients:
     - claude-code
@@ -409,10 +410,10 @@ If global `playwright-cli` command is not available, try a local version via `np
 npx --no-install playwright --version
 ```
 
-When local version is available, use `npx playwright cli` in all commands. Otherwise, install `playwright-cli` as a global command:
+When local version is available, use `npx playwright cli` in all commands. Otherwise, install `playwright-cli` as a global command at the version ARTEX ships (upgrade deliberately, after reviewing the release):
 
 ```bash
-npm install -g @playwright/cli@latest
+npm install -g @playwright/cli@0.1.25
 ```
 
 ## Example: Form submission

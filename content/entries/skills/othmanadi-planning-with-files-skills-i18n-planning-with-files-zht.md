@@ -16,10 +16,10 @@ tags:
   - claude
   - claude-code
 status: active
-quality_percentile: 69
+quality_percentile: 67
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: OthmanAdi/planning-with-files
@@ -27,17 +27,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 28306
-  last_commit: 2026-11-28T20:46:20Z
-  stars_delta_7d: 105
+  stars: 28413
+  last_commit: 2026-12-06T21:25:44Z
+  stars_delta_7d: 107
   stars_growth_pct: 0.4
-  trending_score: 105.39
+  trending_score: 107.4
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 27960
     - 28088
     - 28201
     - 28306
+    - 28413
 language: zh
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: OthmanAdi/planning-with-files
   path: skills/i18n/planning-with-files-zht/SKILL.md
   branch: master
-  fetched_at: 2026-11-30T11:21:12.957Z
+  fetched_at: 2026-12-07T11:13:59.674Z
   truncated: false
 type: agent_skill
 skill:
@@ -67,7 +67,7 @@ skill:
     - scripts/init-session.sh
     - scripts/inject-plan.py
     - scripts/inject-plan.sh
-  pack_total_skills: 6
+  pack_total_skills: 7
   is_pack_primary: false
   clients:
     - claude-code
@@ -173,8 +173,9 @@ PowerShell 使用 `check-complete.ps1 -Validate -PlanFile path/to/task_plan.md`�
 在做重大決策之前，讀取計畫檔案。這會讓目標出現在你的注意力視窗中。
 
 ### 4. 行動後更新
-完成任何階段後：
-- 標記階段狀態：`in_progress` → `complete`
+隨工作進度更新計畫：
+- 確認每項工作的結果後再勾選 `[x]`。尚未完成或未經確認的工作保留 `[ ]`。
+- 工作都經過確認、清單上沒有待辦項目後，才能將階段標為 `complete`。若略過或延後某項工作，請在清單外註明原因。如有後續任務，請附上連結。
 - 記錄遇到的任何錯誤
 - 記下建立/修改的檔案
 

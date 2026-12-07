@@ -13,10 +13,10 @@ tags:
   - agent-skills
   - canvas
 status: active
-quality_percentile: 61
+quality_percentile: 58
 selection_reason: quality_percentile
 first_seen: 2026-10-26
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: melonjs/melonJS
@@ -24,17 +24,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 6536
-  last_commit: 2026-11-29T17:39:51Z
-  stars_delta_7d: 19
-  stars_growth_pct: 0.3
-  trending_score: 19.06
+  stars: 6545
+  last_commit: 2026-12-07T07:32:42Z
+  stars_delta_7d: 9
+  stars_growth_pct: 0.1
+  trending_score: 9.01
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 6442
     - 6506
     - 6517
     - 6536
+    - 6545
 language: en
 needs_keys: false
 prerequisites: []
@@ -42,7 +42,7 @@ readme_source:
   repo: melonjs/melonJS
   path: packages/melonjs/skills/melonjs-3d/SKILL.md
   branch: master
-  fetched_at: 2026-11-30T11:21:48.441Z
+  fetched_at: 2026-12-07T11:14:23.876Z
   truncated: true
 type: agent_skill
 skill:
@@ -337,14 +337,10 @@ const camera = app.viewport;              // cameraClass: Camera3d
 camera.projection = "orthographic";
 camera.orthoHeight = 900;                 // world units tall, at zoom 1
 // true isometric: a quarter turn of 45°, looking down atan(1/√2) ≈ 35.26°
+// (a negative pitch looks down), 1800 units from the point it looks at
 const yaw = Math.PI / 4;
-const pitch = Math.atan(1 / Math.SQRT2);
-camera.setPosition(
-    -Math.sin(yaw) * Math.cos(pitch) * 1800,
-    -Math.sin(pitch) * 1800,              // up is -Y
-    -Math.cos(yaw) * Math.cos(pitch) * 1800,
-);
-camera.lookAt(0, 0, 0);
+const pitch = -Math.atan(1 / Math.SQRT2);
+camera.orbit({ x: 0, y: 0, z: 0 }, yaw, pitch, 1800);
 camera.setClipPlanes(50, 6000);
 ```
 

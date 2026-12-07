@@ -3,7 +3,7 @@ slug: agricidaniel-claude-obsidian-skills-think
 name: think
 tagline: Apply the Fable-derived 10-stage OBSERVE, OBSERVE, LISTEN, THINK,
   CONNECT, CONNECT, FEEL, ACCEPT, CREATE, GROW loop to consequential or
-  ambiguous reas
+  ambiguous vaul
 summary: This skill is read-only. It may inspect available evidence, but it does
   not edit files, execute a vault mutation, commit Git, or publish anything. If
   the CREATE stage recommends a change, compose with the appropriate...
@@ -15,10 +15,10 @@ tags:
   - ai-second-brain
   - claude-code
 status: active
-quality_percentile: 58
+quality_percentile: 66
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-09T09:28:46.976Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: AgriciDaniel/claude-obsidian
@@ -26,17 +26,14 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 16274
-  last_commit: 2026-10-25T22:24:31Z
-  stars_delta_7d: 89
-  stars_growth_pct: 0.5
-  trending_score: 89.49
-  velocity_source: snapshot_delta
+  stars: 17012
+  last_commit: 2026-12-06T22:22:13Z
+  stars_delta_7d: 485
+  stars_growth_pct: 0
+  trending_score: 0
+  velocity_source: age_velocity
   sparkline_4w:
-    - 15634
-    - 15827
-    - 16185
-    - 16274
+    - 17012
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,17 +41,18 @@ readme_source:
   repo: AgriciDaniel/claude-obsidian
   path: skills/think/SKILL.md
   branch: main
-  fetched_at: 2026-11-09T09:27:40.506Z
+  fetched_at: 2026-12-07T11:14:03.957Z
   truncated: false
 type: agent_skill
 skill:
   skill_name: think
   description: Apply the Fable-derived 10-stage OBSERVE, OBSERVE, LISTEN, THINK,
     CONNECT, CONNECT, FEEL, ACCEPT, CREATE, GROW loop to consequential or
-    ambiguous reasoning and decisions. Use for think this through, deep think,
-    architecture review, postmortem, tradeoff analysis, or challenges to
-    assumptions. This is a reasoning review, not a deterministic vault health
-    check or repair workflow.
+    ambiguous vault and knowledge-base decisions. Use only on explicit /think
+    requests or vault decision reviews (think this through for the wiki, vault
+    tradeoff analysis, knowledge-base assumptions), not for generic coding or
+    repository architecture reviews. This is a reasoning review, not a
+    deterministic vault health check or repair workflow.
   folder_path: skills/think
   extra_files: []
   pack_total_skills: 16

@@ -1,9 +1,9 @@
 ---
 slug: agricidaniel-claude-obsidian-skills-wiki-cli
 name: wiki-cli
-tagline: Detect and use the official Obsidian command-line interface for
-  read-only vault access; use for wiki-cli, Obsidian CLI, Obsidian read,
-  Obsidian search
+tagline: Detect and use the official Obsidian command-line interface as a
+  read-only vault transport; use for wiki-cli, Obsidian CLI, Obsidian read,
+  Obsidian se
 summary: "Resolve the installed product root from this skill's own location, not
   from the vault or current working directory:"
 categories:
@@ -14,10 +14,10 @@ tags:
   - ai-second-brain
   - claude-code
 status: active
-quality_percentile: 58
+quality_percentile: 66
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-09T09:28:46.976Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: AgriciDaniel/claude-obsidian
@@ -25,17 +25,14 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 16274
-  last_commit: 2026-10-25T22:24:31Z
-  stars_delta_7d: 89
-  stars_growth_pct: 0.5
-  trending_score: 89.49
-  velocity_source: snapshot_delta
+  stars: 17012
+  last_commit: 2026-12-06T22:22:13Z
+  stars_delta_7d: 485
+  stars_growth_pct: 0
+  trending_score: 0
+  velocity_source: age_velocity
   sparkline_4w:
-    - 15634
-    - 15827
-    - 16185
-    - 16274
+    - 17012
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,16 +40,17 @@ readme_source:
   repo: AgriciDaniel/claude-obsidian
   path: skills/wiki-cli/SKILL.md
   branch: main
-  fetched_at: 2026-11-09T09:27:40.506Z
+  fetched_at: 2026-12-07T11:14:03.957Z
   truncated: false
 type: agent_skill
 skill:
   skill_name: wiki-cli
-  description: Detect and use the official Obsidian command-line interface for
-    read-only vault access; use for wiki-cli, Obsidian CLI, Obsidian read,
+  description: Detect and use the official Obsidian command-line interface as a
+    read-only vault transport; use for wiki-cli, Obsidian CLI, Obsidian read,
     Obsidian search, vault transport, which transport, transport detection,
-    backlinks, tags, or Obsidian command line. Mutations always go through the
-    claude-obsidian transaction core.
+    backlinks, tags, or Obsidian command line. Route general vault Q&A to
+    wiki-query and BM25 indexing or reranking to wiki-retrieve. Mutations always
+    go through the claude-obsidian transaction core.
   folder_path: skills/wiki-cli
   extra_files: []
   pack_total_skills: 16
@@ -115,6 +113,10 @@ relying on optional commands. Typical read-only forms are:
 (cd "$VAULT" && obsidian read path="$NOTE")
 (cd "$VAULT" && obsidian search query="$QUERY")
 ```
+
+Always double-quote `"$NOTE"` and `"$QUERY"`, pass key-value form (`path=` /
+`query=`) or `--` where supported, and reject untrusted vault titles or queries
+starting with `-` that could be interpreted as CLI options.
 
 Use read-only commands for backlinks, tags, or Bases results only when the
 detector reports the CLI ready. Otherwise read files under `$VAULT` directly

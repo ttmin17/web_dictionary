@@ -16,10 +16,10 @@ tags:
   - claude-code
   - codex
 status: active
-quality_percentile: 70
+quality_percentile: 67
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: addyosmani/agent-skills
@@ -27,17 +27,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 121489
-  last_commit: 2026-11-24T07:11:17Z
-  stars_delta_7d: 1602
-  stars_growth_pct: 1.3
-  trending_score: 1623.41
+  stars: 123183
+  last_commit: 2026-12-03T05:46:19Z
+  stars_delta_7d: 1694
+  stars_growth_pct: 1.4
+  trending_score: 1717.62
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 114287
     - 118091
     - 119887
     - 121489
+    - 123183
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: addyosmani/agent-skills
   path: skills/context-engineering/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:00.442Z
+  fetched_at: 2026-12-07T11:13:50.029Z
   truncated: false
 type: agent_skill
 skill:
@@ -54,7 +54,8 @@ skill:
     when agent output quality degrades, when switching between tasks, or when
     you need to configure rules files and context for a project.
   folder_path: skills/context-engineering
-  extra_files: []
+  extra_files:
+    - references/shared/agent-first-clis.md
   pack_total_skills: 25
   is_pack_primary: false
   clients:
@@ -148,6 +149,8 @@ Load the relevant spec section when starting a feature. Don't load the entire sp
 ### Level 3: Relevant Source Files
 
 Before editing a file, read it. Before implementing a pattern, find an existing example in the codebase.
+
+For search commands used to collect context, follow `references/shared/agent-first-clis.md`: bound the search, preserve empty-result exit semantics, and choose structured output only when another command will parse it.
 
 **Pre-task context loading:**
 1. Read the file(s) you'll modify

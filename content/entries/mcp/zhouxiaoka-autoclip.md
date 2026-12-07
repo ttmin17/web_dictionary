@@ -18,21 +18,24 @@ status: active
 quality_percentile: 94
 selection_reason: quality_percentile
 first_seen: 2026-11-30
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: zhouxiaoka/autoclip
   official_vendor: false
   license: MIT
 signals:
-  stars: 19102
-  last_commit: 2026-11-30T10:42:52Z
-  stars_delta_7d: 262
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 22861
+  last_commit: 2026-12-07T10:26:27Z
+  stars_delta_7d: 3759
+  stars_growth_pct: 19.7
+  trending_score: 4498.72
+  rank_current: 1
+  rank_delta: null
+  velocity_source: snapshot_delta
   sparkline_4w:
     - 19102
+    - 22861
 language: en
 needs_keys: false
 prerequisites:
@@ -42,7 +45,7 @@ readme_source:
   repo: zhouxiaoka/autoclip
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:18.368Z
+  fetched_at: 2026-12-07T11:13:16.128Z
   truncated: false
 type: mcp_server
 launch:
@@ -80,7 +83,7 @@ launch:
 
 <!-- hero-cta:start -->
 <p>
-  <a href="https://zhouxiaoka.github.io/autoclip_intro/"><img src="https://raw.githubusercontent.com/zhouxiaoka/autoclip/main/docs/images/download-button.svg" alt="Download AutoClip" width="248" height="55"></a>&nbsp;&nbsp;
+  <a href="https://autoclip.tv/en/"><img src="https://raw.githubusercontent.com/zhouxiaoka/autoclip/main/docs/images/download-button.svg" alt="Download AutoClip" width="248" height="55"></a>&nbsp;&nbsp;
   <a href="https://trendshift.io/repositories/25801"><img src="https://trendshift.io/api/badge/repositories/25801" alt="AutoClip — GitHub Trending" width="250" height="55"></a>
 </p>
 <!-- hero-cta:end -->
@@ -88,19 +91,19 @@ launch:
 <br>
 
 <p>
-  <a href="https://zhouxiaoka.github.io/autoclip_intro/"><strong>Website</strong></a>
+  <a href="https://autoclip.tv/en/"><strong>Website</strong></a>
   &nbsp;&middot;&nbsp;
   <a href="https://docs.autoclip.tv"><strong>Docs</strong></a>
   &nbsp;&middot;&nbsp;
-  <a href="https://zhouxiaoka.github.io/autoclip_intro/features/style-cloner/"><strong>AI Style Cloner (New)</strong></a>
+  <a href="https://autoclip.tv/en/features/style-cloner/"><strong>AI Style Cloner (New)</strong></a>
   &nbsp;&middot;&nbsp;
-  <a href="https://zhouxiaoka.github.io/autoclip_intro/templates/"><strong>Template Gallery (36)</strong></a>
+  <a href="https://autoclip.tv/en/templates/"><strong>Template Gallery (36)</strong></a>
   &nbsp;&middot;&nbsp;
   <a href="https://github.com/zhouxiaoka/autoclip/releases/latest"><strong>Download</strong></a>
   &nbsp;&middot;&nbsp;
-  <a href="https://zhouxiaoka.github.io/autoclip_intro/features/game-streams/"><strong>Live Replays (v1.6)</strong></a>
+  <a href="https://autoclip.tv/en/features/game-streams/"><strong>Live Replays (v1.6)</strong></a>
   &nbsp;&middot;&nbsp;
-  <a href="https://zhouxiaoka.github.io/autoclip_intro/cases/?lang=en"><strong>Showcase</strong></a>
+  <a href="https://autoclip.tv/en/cases/"><strong>Showcase</strong></a>
   &nbsp;&middot;&nbsp;
   <a href="#quick-start"><strong>Quick Start</strong></a>
   &nbsp;&middot;&nbsp;
@@ -122,14 +125,9 @@ launch:
 <!-- top-sponsors:start -->
 <table width="100%">
   <tr>
-    <td align="center" width="50%">
-      <a href="https://go.apimart.ai/tw-autoclip"><img src="https://raw.githubusercontent.com/zhouxiaoka/autoclip/main/docs/sponsors/apimart.png" alt="APIMart" width="64"></a><br>
-      <a href="https://go.apimart.ai/tw-autoclip"><strong>APIMart</strong></a><br>
-      <sub>Low-cost AI image &amp; video API · GPT-Image-2 from $0.006/img</sub>
-    </td>
-    <td align="center" width="50%">
-      <a href="mailto:christine_zhouye@163.com?subject=AutoClip%20Sponsor%20%2F%20Provider%20Partnership"><strong>Sponsor / Partner with AutoClip</strong></a><br>
-      <sub>Put your AI API or creator tool in front of AutoClip users worldwide (cloud dynamic provider listing supported, zero client release needed).<br><a href="mailto:christine_zhouye@163.com">christine_zhouye@163.com</a></sub>
+    <td align="center">
+      <a href="mailto:christine_zhouye@163.com?subject=AutoClip%20Sponsor%20%2F%20Provider%20Partnership"><strong>🤝 Sponsor / Partner with AutoClip</strong></a><br>
+      <sub>Put your AI API or creator tool in front of AutoClip users worldwide (cloud dynamic provider listing supported, zero client release needed) · <a href="mailto:christine_zhouye@163.com?subject=AutoClip%20Sponsor%20%2F%20Provider%20Partnership">christine_zhouye@163.com</a></sub>
     </td>
   </tr>
 </table>
@@ -155,8 +153,8 @@ Drop in a link, local video, or **live stream replay** — AutoClip finds the be
 
 | Feature | Details |
 | :--- | :--- |
-| **✦ AI Style Cloner (`v1.6`)** | **Clone once, Clip forever** — drop any viral Short/Reel reference clip into the app to extract its typography, palette, motion, and 3D depth into a reusable `.zip` template pack in ~60s. Preview on your own footage, tweak brand colors/scale live, save your **Brand Kit**, and share `.zip` packs in one click. **[Explore AI Style Cloner →](https://zhouxiaoka.github.io/autoclip_intro/features/style-cloner/)** |
-| **36-Template Studio & GSAP Motion** | 5 built-in + **31 hot-updatable viral templates** (including **14 Brand-Variable flagships**, **5 local ONNX 3-layer 3D depth templates** where giant typography passes behind the speaker at 119 FPS on CPU, and **2 GSAP motion flagships** `kinetic_slam_pro` & `cinema_card_motion`). Browse the live **[Template Gallery](https://zhouxiaoka.github.io/autoclip_intro/templates/)**. |
+| **✦ AI Style Cloner (`v1.6`)** | **Clone once, Clip forever** — drop any viral Short/Reel reference clip into the app to extract its typography, palette, motion, and 3D depth into a reusable `.zip` template pack in ~60s. Preview on your own footage, tweak brand colors/scale live, save your **Brand Kit**, and share `.zip` packs in one click. **[Explore AI Style Cloner →](https://autoclip.tv/en/features/style-cloner/)** |
+| **36-Template Studio & GSAP Motion** | 5 built-in + **31 hot-updatable viral templates** (including **14 Brand-Variable flagships**, **5 local ONNX 3-layer 3D depth templates** where giant typography passes behind the speaker at 119 FPS on CPU, and **2 GSAP motion flagships** `kinetic_slam_pro` & `cinema_card_motion`). Browse the live **[Template Gallery](https://autoclip.tv/en/templates/)**. |
 | **6 Live Replay Sources** | Dedicated **Live Replay** tab supporting **OBS Studio, Twitch, YouTube, Kick, Discord, and local recordings**. |
 | **OBS Auto-Capture** | Connect OBS WebSocket (`4455`), trim losslessly (`-c copy`), and auto-queue clips right after you end stream. |
 | **Game Highlights** | Generalized highlight detection supporting **8s+** standalone plays with tighter vision/OCR budgets. |
@@ -165,7 +163,7 @@ Drop in a link, local video, or **live stream replay** — AutoClip finds the be
 
 ### ✦ AI Style Cloner & Brand-Variable Studio
 
-> **Clone once, Clip forever.** Turn any viral Short or Reel you love into your own reusable local template — then apply your brand color and typography across every future clip automatically. **[See live showcase & Golden Cases →](https://zhouxiaoka.github.io/autoclip_intro/features/style-cloner/)**
+> **Clone once, Clip forever.** Turn any viral Short or Reel you love into your own reusable local template — then apply your brand color and typography across every future clip automatically. **[See live showcase & Golden Cases →](https://autoclip.tv/en/features/style-cloner/)**
 
 <table width="100%">
 <tr>
@@ -344,7 +342,7 @@ Podcast · TikTok · EN<br>
 
 </details>
 
-Browse 16+ clips, covers, and post copy in the **[Showcase →](https://zhouxiaoka.github.io/autoclip_intro/cases/?lang=en)**, or [share your own clips](https://github.com/zhouxiaoka/autoclip/discussions/new?category=show-and-tell). Source copyrights remain with their original creators.
+Browse 16+ clips, covers, and post copy in the **[Showcase →](https://autoclip.tv/en/cases/)**, or [share your own clips](https://github.com/zhouxiaoka/autoclip/discussions/new?category=show-and-tell). Source copyrights remain with their original creators.
 
 ---
 
@@ -431,6 +429,14 @@ Measured on an Apple Silicon Mac (LLM cost estimated with `qwen-plus`; excludes 
 
 ## Sponsor ❤️
 
+<p>
+  <a href="https://modelgo.ai/?utm_source=autoclip&amp;utm_medium=sponsorship&amp;utm_content=readme&amp;campaign_id=autoclip&amp;ad_group_id=readme"><img src="https://raw.githubusercontent.com/zhouxiaoka/autoclip/main/docs/sponsors/modelgo-banner-en.jpg" alt="ModelGo" width="100%"></a>
+</p>
+
+<p>Thanks to <a href="https://modelgo.ai/?utm_source=autoclip&amp;utm_medium=sponsorship&amp;utm_content=readme&amp;campaign_id=autoclip&amp;ad_group_id=readme"><strong>ModelGo</strong></a> for flagship sponsoring AutoClip! <strong>ModelGo</strong> is an all-in-one AI model gateway for developers, teams, and enterprises — offering Claude, GPT, Gemini, DeepSeek, and the latest image, audio, and video multimodal models. Compatible with both OpenAI and Anthropic protocols with <strong>99.99% uptime</strong>, 24/7 engineering support, per-call billing visibility, and budget spend caps.</p>
+
+<p>🎁 Sign up via this <a href="https://modelgo.ai/?utm_source=autoclip&amp;utm_medium=sponsorship&amp;utm_content=readme&amp;campaign_id=autoclip&amp;ad_group_id=readme"><strong>exclusive AutoClip link</strong></a> for <strong>40% off DeepSeek V4.1 Flash</strong> and up to <strong>$25 bonus credit</strong> on your first top-up · <a href="https://github.com/zhouxiaoka/autoclip/blob/main/docs/MODELGO_SETUP.en.md">Setup Guide</a></p>
+
 <table>
   <tr>
     <td align="center" width="140">
@@ -439,6 +445,15 @@ Measured on an Apple Silicon Mac (LLM cost estimated with `qwen-plus`; excludes 
     </td>
     <td>
       Thanks to <strong>APIMart</strong> for sponsoring AutoClip! <strong>APIMart</strong> is a low-cost API platform for AI image &amp; video generation — GPT-Image-2 from <strong>$0.006/image</strong> (<strong>160+</strong> images per dollar). One async API covers both image and video: submit a task, get an ID, fetch results via polling or callback. Batch tens of thousands of images without timeouts and switch models without changing code. Pay-as-you-go with no monthly fee — <a href="https://go.apimart.ai/tw-autoclip">sign up here</a>.
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="140">
+      <a href="https://www.shengsuanyun.com/?from=AutoClip"><img src="https://raw.githubusercontent.com/zhouxiaoka/autoclip/main/docs/sponsors/shengsuanyun.png" alt="SSY Cloud" width="88"></a><br>
+      <a href="https://www.shengsuanyun.com/?from=AutoClip"><strong>SSY Cloud</strong></a>
+    </td>
+    <td>
+      Thanks to <strong>SSY Cloud (胜算云)</strong> for sponsoring AutoClip! <strong>SSY Cloud</strong> is an all-in-one OpenAI-compatible AI model router gateway — one API key unlocks leading language, vision, image, and video models, with the endpoint pre-configured in AutoClip. Sign up via this <a href="https://www.shengsuanyun.com/?from=AutoClip">AutoClip referral link</a> to receive <strong>¥5 free credit</strong>.
     </td>
   </tr>
 </table>

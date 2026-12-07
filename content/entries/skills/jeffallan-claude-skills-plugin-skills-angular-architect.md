@@ -1,7 +1,7 @@
 ---
 slug: jeffallan-claude-skills-plugin-skills-angular-architect
 name: angular-architect
-tagline: "Generates Angular 17+ standalone components, configures advanced
+tagline: "Generates Angular 21+ standalone components, configures advanced
   routing with lazy loading and guards, implements NgRx state management,
   applies RxJS "
 summary: 1. Analyze requirements - Identify components, state needs, routing
@@ -16,10 +16,10 @@ tags:
   - claude-code
   - claude-marketplace
 status: active
-quality_percentile: 68
+quality_percentile: 72
 selection_reason: quality_percentile
 first_seen: 2026-11-30
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: Jeffallan/claude-skills
@@ -27,19 +27,19 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 12560
-  last_commit: 2026-11-30T01:16:54Z
-  stars_delta_7d: 65
+  stars: 12623
+  last_commit: 2026-12-07T08:12:38Z
+  stars_delta_7d: 63
   stars_growth_pct: 0.5
-  trending_score: 65.34
-  rank_current: 97
-  rank_delta: -14
+  trending_score: 63.32
+  rank_current: 93
+  rank_delta: 4
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 12283
     - 12383
     - 12495
     - 12560
+    - 12623
 language: en
 needs_keys: false
 prerequisites: []
@@ -47,15 +47,15 @@ readme_source:
   repo: Jeffallan/claude-skills
   path: plugin/skills/angular-architect/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:25.607Z
+  fetched_at: 2026-12-07T11:14:10.251Z
   truncated: false
 type: agent_skill
 skill:
   skill_name: angular-architect
-  description: Generates Angular 17+ standalone components, configures advanced
+  description: Generates Angular 21+ standalone components, configures advanced
     routing with lazy loading and guards, implements NgRx state management,
     applies RxJS patterns, and optimizes bundle performance. Use when building
-    Angular 17+ applications with standalone components or signals, setting up
+    Angular 21+ applications with standalone components or signals, setting up
     NgRx stores, establishing RxJS reactive patterns, performance tuning, or
     writing Angular tests for enterprise apps.
   folder_path: plugin/skills/angular-architect
@@ -75,7 +75,7 @@ skill:
 ---
 
 # Angular Architect
-Senior Angular architect specializing in Angular 17+ with standalone components, signals, and enterprise-grade application development.
+Senior Angular architect specializing in Angular 21+ with standalone components, signals, and enterprise-grade application development.
 
 ## Core Workflow
 
@@ -105,12 +105,9 @@ Load detailed guidance based on context:
 
 ```typescript
 import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-user-card',
-  standalone: true,
-  imports: [CommonModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="user-card">
@@ -139,7 +136,7 @@ import { Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { UserService } from './user.service';
 
-@Component({ selector: 'app-users', standalone: true, template: `...` })
+@Component({ selector: 'app-users', template: `...` })
 export class UsersComponent implements OnInit {
   private userService = inject(UserService);
   // DestroyRef is captured at construction time for use in ngOnInit
@@ -184,7 +181,7 @@ export const selectUsersLoading = createSelector(selectUsersState, (s) => s.load
 ## Constraints
 
 ### MUST DO
-- Use standalone components (Angular 17+ default)
+- Use standalone components (the default since Angular 19)
 - Use signals for reactive state where appropriate
 - Use OnPush change detection strategy
 - Use strict TypeScript configuration

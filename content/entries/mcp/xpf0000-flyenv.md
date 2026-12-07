@@ -13,29 +13,29 @@ tags:
   - development-environment
   - docker-alternative
 status: active
-quality_percentile: 76
+quality_percentile: 79
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: xpf0000/FlyEnv
   official_vendor: false
   license: BSD-3-Clause
 signals:
-  stars: 3396
-  last_commit: 2026-11-23T06:27:38Z
-  stars_delta_7d: 11
+  stars: 3406
+  last_commit: 2026-12-06T16:10:39Z
+  stars_delta_7d: 10
   stars_growth_pct: 0.3
-  trending_score: 11.04
-  rank_current: 88
-  rank_delta: -18
+  trending_score: 10.03
+  rank_current: 86
+  rank_delta: 2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3352
     - 3368
     - 3385
     - 3396
+    - 3406
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: xpf0000/FlyEnv
   path: README.md
   branch: master
-  fetched_at: 2026-11-30T11:20:30.762Z
+  fetched_at: 2026-12-07T11:13:32.518Z
   truncated: false
 type: mcp_server
 launch:
@@ -231,6 +231,12 @@ See the [Development Guide](https://github.com/xpf0000/FlyEnv/blob/master/DEV.md
 ## Community and support
 
 [Documentation](https://flyenv.com/guide/) · [Demos](https://flyenv.com/demos) · [GitHub Discussions](https://github.com/xpf0000/FlyEnv/discussions) · [Discord](https://discord.gg/u5SuMGxjPE) · [Facebook Group](https://www.facebook.com/groups/908637655411162)
+
+## Other projects by the author
+
+FlyADE is an open-source companion app for AI coding CLIs such as Codex and Claude Code. It brings local projects, agent sessions, terminals, project files, and shared project context into one desktop workspace.
+
+**[Explore FlyADE](https://github.com/xpf0000/FlyADE)** · **[Download FlyADE](https://github.com/xpf0000/FlyADE/releases/latest)**
 
 ---
 

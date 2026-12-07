@@ -11,10 +11,10 @@ tags:
   - ai-novel-writing
   - ai-writing
 status: active
-quality_percentile: 79
+quality_percentile: 76
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: zenstory-ai/oh-story-claudecode
@@ -22,17 +22,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 9021
-  last_commit: 2026-11-29T03:25:37Z
-  stars_delta_7d: 176
-  stars_growth_pct: 2
-  trending_score: 179.5
+  stars: 9217
+  last_commit: 2026-12-06T05:53:29Z
+  stars_delta_7d: 196
+  stars_growth_pct: 2.2
+  trending_score: 200.26
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 8448
     - 8649
     - 8845
     - 9021
+    - 9217
 language: zh
 needs_keys: false
 prerequisites: []
@@ -40,7 +40,7 @@ readme_source:
   repo: zenstory-ai/oh-story-claudecode
   path: skills/story-long-write/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:41.541Z
+  fetched_at: 2026-12-07T11:14:19.287Z
   truncated: false
 type: agent_skill
 skill:

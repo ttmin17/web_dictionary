@@ -15,10 +15,10 @@ tags:
   - agentic-workflow
   - ai-agents
 status: active
-quality_percentile: 78
+quality_percentile: 76
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: bytedance/deer-flow
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 85988
-  last_commit: 2026-11-30T10:20:04Z
-  stars_delta_7d: 345
-  stars_growth_pct: 0.4
-  trending_score: 346.39
+  stars: 86210
+  last_commit: 2026-12-07T10:20:42Z
+  stars_delta_7d: 222
+  stars_growth_pct: 0.3
+  trending_score: 222.57
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 85169
     - 85389
     - 85643
     - 85988
+    - 86210
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: bytedance/deer-flow
   path: skills/public/deep-research/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:52.924Z
+  fetched_at: 2026-12-07T11:14:27.341Z
   truncated: false
 type: agent_skill
 skill:
@@ -217,6 +217,20 @@ Use `web_fetch` to read full content when:
 - You need detailed information beyond the snippet
 - The source contains data, case studies, or expert analysis
 - You want to understand the full context of a finding
+
+### Escalation to Interactive Browser or Computer Use
+
+Keep broad multi-source discovery on fast parallel `web_search` and `web_fetch` calls (Tier 1) — static articles, documentation, papers, and news do not need browser automation.
+
+Escalate selectively to an available interactive browser tool (for example `browser_navigate` and `browser_snapshot`) or computer-use tool **only when**:
+- `web_fetch` reports dynamic-page escalation signals (`js_required_shell`, `spa_empty_root`, `low_text_heavy_script`, `interactive_chart_or_canvas`, or `embedded_iframes`), **and** the current research question actually depends on those JS-rendered tables, charts, embedded frames, or interactive filters;
+- A source requires clicking tabs, filtering/sorting controls, scrolling virtualized lists, or visually verifying a plotted chart or dashboard;
+- A `web_fetch` result is truncated before the target data and no alternative static source or direct data file is available.
+
+When escalating:
+- Limit escalations to the high-value URLs that genuinely need interaction rather than routing every page through a browser.
+- Prefer narrow text/semantic queries first and request screenshots only at visual verification checkpoints (charts, dashboards, or ambiguous table layouts).
+- If a target is behind authentication or a bot/CAPTCHA check, pause and ask the user to take over or supply the source rather than attempting to bypass access controls.
 
 ### Iterative Refinement
 

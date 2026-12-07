@@ -13,29 +13,29 @@ tags:
   - confluence
   - document
 status: active
-quality_percentile: 60
+quality_percentile: 58
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: docmost/docmost
   official_vendor: false
   license: AGPL-3.0
 signals:
-  stars: 22465
-  last_commit: 2026-11-29T18:58:24Z
-  stars_delta_7d: 63
-  stars_growth_pct: 0.3
-  trending_score: 63.18
-  rank_current: 70
-  rank_delta: 4
+  stars: 22581
+  last_commit: 2026-12-04T23:41:47Z
+  stars_delta_7d: 116
+  stars_growth_pct: 0.5
+  trending_score: 116.6
+  rank_current: 45
+  rank_delta: 25
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 22267
     - 22345
     - 22402
     - 22465
+    - 22581
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: docmost/docmost
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:21:56.981Z
+  fetched_at: 2026-12-07T11:14:33.670Z
   truncated: false
 type: agent_tool
 tool:
@@ -67,6 +67,10 @@ tool:
 </div>
 <br />
 
+<p align="center">
+<img alt="editor" src="https://docmost.com/screenshots/editor.png" width="70%">
+</p>
+
 ## Getting started
 
 To get started with Docmost, please refer to our [documentation](https://docmost.com/docs) or try our [cloud version](https://docmost.com/pricing) .
@@ -74,22 +78,65 @@ To get started with Docmost, please refer to our [documentation](https://docmost
 ## Features
 
 - Real-time collaboration
-- Diagrams (Draw.io, Excalidraw and Mermaid)
+- Bases with table, kanban, calendar and timeline views (paid)
+- Integrations with GitHub, GitLab, Jira, Azure DevOps, Linear, Figma and Microsoft 365 (paid)
 - Spaces
 - Permissions management
 - Groups
-- Comments
+- Nested pages with drag-and-drop
+- Tables (resizable columns, merged cells, header rows and cell colors)
+- Diagrams (Draw.io, Excalidraw and Mermaid)
+- Math equations (KaTeX)
+- Callouts and toggle blocks
+- Synced blocks
+- Page labels
+- Comments with resolvable threads
 - Page history
+- Public sharing
 - Search
 - File attachments
 - Embeds (Airtable, Loom, Miro and more)
-- Translations (10+ languages)
+- Import and export (Markdown, HTML, ZIP and Notion import)
+- Print to PDF
+- @mentions for people and pages
+- Markdown and keyboard shortcuts
+- Dark mode
+- Default viewing or editing mode for pages
+- Translations (12+ languages)
+
+### Paid editions
+
+- Bases (table, kanban, calendar and timeline views)
+- Integrations (GitHub, GitLab, Jira, Azure DevOps, Linear, Figma and Microsoft 365)
+- SSO (SAML 2.0 and OIDC)
+- LDAP
+- SCIM provisioning
+- MFA (TOTP)
+- AI (chat, writing assistant, AI answers and MCP), with cloud or local models
+- REST API
+- Full-text search in PDF and DOCX attachments
+- Confluence, DOCX and PDF import
+- Templates
+- Page-level permissions
+- Page verification and approval
+- Public sharing and export controls per workspace or space
 
 ### Screenshots
 
 <p align="center">
 <img alt="home" src="https://docmost.com/screenshots/home.png" width="70%">
-<img alt="editor" src="https://docmost.com/screenshots/editor.png" width="70%">
+    
+#### Bases
+<img alt="base" src="https://docmost.com/screenshots/base_table.png" width="70%">
+    
+#### Timeline
+<img alt="timeline" src="https://docmost.com/screenshots/features/timeline.png" width="70%">
+    
+#### Kanban
+<img alt="kanban" src="https://docmost.com/screenshots/base_kanban.png" width="70%">
+    
+#### Calendar
+<img alt="calendar" src="https://github.com/user-attachments/assets/a08d23e0-fea6-418d-ba21-69648f3ee95b" width="70%">
 </p>
 
 ### License

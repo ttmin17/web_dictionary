@@ -15,10 +15,10 @@ tags:
   - codex-skills
   - douyin
 status: active
-quality_percentile: 89
+quality_percentile: 88
 selection_reason: quality_percentile
 first_seen: 2026-11-05
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: yikart/AiToEarn
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 28897
-  last_commit: 2026-11-27T13:58:30Z
-  stars_delta_7d: 278
-  stars_growth_pct: 1
-  trending_score: 280.7
+  stars: 29121
+  last_commit: 2026-12-04T08:54:19Z
+  stars_delta_7d: 224
+  stars_growth_pct: 0.8
+  trending_score: 225.74
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 27517
     - 28050
     - 28619
     - 28897
+    - 29121
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: yikart/AiToEarn
   path: skills/claude-plugin-aitoearn/skills/byted-mediakit-audiogen/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:20:18.005Z
+  fetched_at: 2026-12-07T11:13:19.244Z
   truncated: false
 type: agent_skill
 skill:
@@ -89,7 +89,7 @@ Use this skill for pure narration, explanatory voiceover, character dialogue, so
 Use `call_maas_proxy` with `api=doubao.audio_generation` and a typed `maas_params` object. Do not install or run `mediakit-cli`.
 
 - Submit one task per requested clip or variant.
-- The host resolves the submitted task and returns its completed result.
+- Poll `get_call_maas_proxy_result` using the returned `taskId` on the same AiToEarn connection.
 - If the proxy capability is unavailable, report the gap.
 
 ## Defaults and boundaries

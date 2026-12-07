@@ -14,29 +14,29 @@ tags:
   - hacktoberfest
   - javascript
 status: active
-quality_percentile: 77
+quality_percentile: 69
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: reactive-resume/reactive-resume
   official_vendor: false
   license: MIT
 signals:
-  stars: 46231
-  last_commit: 2026-11-27T21:35:19Z
-  stars_delta_7d: 223
-  stars_growth_pct: 0.5
-  trending_score: 224.08
-  rank_current: 28
-  rank_delta: 0
+  stars: 46430
+  last_commit: 2026-12-03T22:11:48Z
+  stars_delta_7d: 199
+  stars_growth_pct: 0.4
+  trending_score: 199.86
+  rank_current: 30
+  rank_delta: -2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 45519
     - 45802
     - 46008
     - 46231
+    - 46430
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: reactive-resume/reactive-resume
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:12.460Z
+  fetched_at: 2026-12-07T11:13:15.650Z
   truncated: false
 type: agent_tool
 tool:
@@ -326,7 +326,7 @@ This builds the checked-out source. For a deployment using published images, fol
 | Web app          | React 19 SPA, TanStack Router, and Vite  |
 | Server           | Hono on Node.js 26 or Cloudflare Workers |
 | Language         | TypeScript                               |
-| Monorepo         | pnpm and Turborepo                       |
+| Monorepo         | pnpm and Vite+                           |
 | Database         | PostgreSQL with Drizzle ORM              |
 | API              | oRPC, OpenAPI REST, and MCP              |
 | Auth             | Better Auth                              |

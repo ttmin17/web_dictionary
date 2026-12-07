@@ -14,10 +14,10 @@ tags:
   - aris
   - autonomous-agent
 status: active
-quality_percentile: 89
+quality_percentile: 84
 selection_reason: quality_percentile
 first_seen: 2026-03-10T07:31:45
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: wanshuiyin/Auto-claude-code-research-in-sleep
@@ -25,19 +25,19 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 20156
-  last_commit: 2026-11-29T18:04:35Z
-  stars_delta_7d: 515
-  stars_growth_pct: 2.6
-  trending_score: 528.5
-  rank_current: 44
-  rank_delta: 6
+  stars: 20529
+  last_commit: 2026-12-02T05:04:44Z
+  stars_delta_7d: 373
+  stars_growth_pct: 1.9
+  trending_score: 379.9
+  rank_current: 47
+  rank_delta: -3
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 18911
     - 19278
     - 19641
     - 20156
+    - 20529
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: wanshuiyin/Auto-claude-code-research-in-sleep
   path: skills/ablation-planner/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:20:17.684Z
+  fetched_at: 2026-12-07T11:13:22.325Z
   truncated: false
 type: agent_skill
 skill:

@@ -14,10 +14,10 @@ tags:
   - agent-skills
   - canvas
 status: active
-quality_percentile: 61
+quality_percentile: 58
 selection_reason: quality_percentile
 first_seen: 2026-10-26
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: melonjs/melonJS
@@ -25,17 +25,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 6536
-  last_commit: 2026-11-29T17:39:51Z
-  stars_delta_7d: 19
-  stars_growth_pct: 0.3
-  trending_score: 19.06
+  stars: 6545
+  last_commit: 2026-12-07T07:32:42Z
+  stars_delta_7d: 9
+  stars_growth_pct: 0.1
+  trending_score: 9.01
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 6442
     - 6506
     - 6517
     - 6536
+    - 6545
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: melonjs/melonJS
   path: packages/melonjs/skills/melonjs-input/SKILL.md
   branch: master
-  fetched_at: 2026-11-30T11:21:48.444Z
+  fetched_at: 2026-12-07T11:14:23.879Z
   truncated: false
 type: agent_skill
 skill:

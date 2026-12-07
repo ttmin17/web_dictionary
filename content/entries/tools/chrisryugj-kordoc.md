@@ -16,29 +16,29 @@ tags:
   - document-parser
   - docx
 status: active
-quality_percentile: 91
+quality_percentile: 90
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: chrisryugj/kordoc
   official_vendor: false
   license: MIT
 signals:
-  stars: 3177
-  last_commit: 2026-11-30T09:40:23Z
-  stars_delta_7d: 66
-  stars_growth_pct: 2.1
-  trending_score: 67.4
-  rank_current: 67
-  rank_delta: -17
+  stars: 3264
+  last_commit: 2026-12-07T04:16:18Z
+  stars_delta_7d: 87
+  stars_growth_pct: 2.7
+  trending_score: 89.38
+  rank_current: 58
+  rank_delta: 9
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 2943
     - 3000
     - 3111
     - 3177
+    - 3264
 language: en
 needs_keys: false
 prerequisites:
@@ -47,7 +47,7 @@ readme_source:
   repo: chrisryugj/kordoc
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:35.550Z
+  fetched_at: 2026-12-07T11:13:32.501Z
   truncated: false
 type: agent_tool
 tool:
@@ -79,7 +79,7 @@ tool:
 
 한국 공문서를 AI가 읽고 쓸 수 있게 합니다. HWP 3.x·5.x, HWPX, HWPML, PDF, XLS·XLSX, DOCX, PPTX, 이미지(PNG·JPG·WebP·TIFF·GIF·BMP·AVIF·HEIC·PCX)를 Markdown과 구조화 데이터로 바꾸고, Markdown에서 HWPX·HWP 공문서를 만듭니다. 라이브러리·CLI·HTTP API·MCP 서버로 씁니다.
 
-[English](https://raw.githubusercontent.com/chrisryugj/kordoc/main/README-EN.md) · [상세 사용법](https://github.com/chrisryugj/kordoc/blob/main/docs/usage.md) · [벤치마크](https://github.com/chrisryugj/kordoc/blob/main/docs/benchmarks.md) · [변경 이력](https://github.com/chrisryugj/kordoc/blob/main/CHANGELOG.md)
+[English](https://raw.githubusercontent.com/chrisryugj/kordoc/main/README-EN.md) · [Türkçe](https://github.com/chrisryugj/kordoc/blob/main/README-TR.md) · [상세 사용법](https://github.com/chrisryugj/kordoc/blob/main/docs/usage.md) · [벤치마크](https://github.com/chrisryugj/kordoc/blob/main/docs/benchmarks.md) · [변경 이력](https://github.com/chrisryugj/kordoc/blob/main/CHANGELOG.md)
 
 ![같은 법령 별표를 HWP·HWPX·PDF·스캔 이미지로 넣은 kordoc 실제 출력](https://raw.githubusercontent.com/chrisryugj/kordoc/main/docs/readme-hero.gif)
 
@@ -111,13 +111,27 @@ CLI는 설치 없이 `npx kordoc`으로 실행합니다. PDF 글은 패키지에
 | --- | --- |
 | Claude Desktop·Claude Code·Cursor·Codex 등 | `npx -y kordoc setup`: 설치된 클라이언트를 찾아 MCP를 등록합니다 |
 | VS Code·Cursor | 아래 단추로 등록합니다 |
-| Claude Code 플러그인 | `/plugin marketplace add chrisryugj/kordoc` 뒤 `/plugin install kordoc@kordoc` |
+| Agent skills 마켓플레이스 | [아래](#agent-skills) — `.agents/plugins` 지원 에이전트, Codex, Claude Code |
 | Claude 앱 | 플러그인 디렉터리에서 kordoc을 찾아 설치합니다 |
 | 그 밖의 MCP 클라이언트 | 공식 MCP 레지스트리 [`io.github.chrisryugj/kordoc`](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.chrisryugj/kordoc) 또는 [수동 등록](https://github.com/chrisryugj/kordoc/blob/main/docs/usage.md) |
 
 [![VS Code에 설치](https://img.shields.io/badge/VS_Code-kordoc_설치-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=kordoc&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22kordoc%22%2C%22mcp%22%5D%7D) [![Cursor에 설치](https://img.shields.io/badge/Cursor-kordoc_설치-000000?style=flat-square&logo=cursor&logoColor=white)](https://cursor.com/en/install-mcp?name=kordoc&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsImtvcmRvYyIsIm1jcCJdfQ%3D%3D)
 
-클라이언트를 다시 시작하면 파싱·비교·생성·검수·렌더 등 **22개 도구**를 씁니다. 등록이 안 되면 [수동 MCP 등록과 설치 문제 해결](https://raw.githubusercontent.com/chrisryugj/kordoc/main/docs/usage.md)을 보세요.
+클라이언트를 다시 시작하면 파싱·비교·생성·검수·렌더 등 **23개 도구**를 씁니다. 등록이 안 되면 [수동 MCP 등록과 설치 문제 해결](https://raw.githubusercontent.com/chrisryugj/kordoc/main/docs/usage.md)을 보세요.
+
+### Agent skills
+
+`kordoc` 스킬과 MCP 서버를 설치합니다. Codex 목록은 [`.agents/plugins/marketplace.json`](https://github.com/chrisryugj/kordoc/blob/main/.agents/plugins/marketplace.json)에서 확인할 수 있습니다.
+
+Codex·Claude Code 도 같은 플러그인 디렉터리(`plugins/kordoc`)를 씁니다.
+
+```sh
+codex plugin marketplace add chrisryugj/kordoc
+codex plugin add kordoc@kordoc
+
+claude plugin marketplace add chrisryugj/kordoc
+claude plugin install kordoc@kordoc
+```
 
 ## 빠른 시작
 
@@ -197,15 +211,15 @@ await writeFile("보고서.hwpx", Buffer.from(hwpx))
 
 ## 최근 업데이트
 
-최신 배포: **[4.25.34](https://github.com/chrisryugj/kordoc/releases/tag/v4.25.34)** · 2026-11-30
+최신 배포: **[4.25.52](https://github.com/chrisryugj/kordoc/releases/tag/v4.25.52)** · 2026-12-07
 
 | 버전 | 바뀐 점 | 실측 변화 |
 | --- | --- | --- |
-| 4.25.34 | 이미지 OCR 이 크게 기울거나 돌려 찍은 사진(영수증 등)을 −90°~90° 범위에서 바로 세우고, 배경 위 사진은 글자 영역만 잘라 읽고, 거꾸로 찍은 사진도 바로 읽습니다. `KORDOC_ORT_PROVIDERS=auto` 로 OCR·수식·PII 모델을 GPU 에서 돌립니다(#256) | 영수증 사진 값 적중 49.1% → **100%**(처음 15조건 평균, CER .5022 → .0660) · 20조건 모두 60/60 · 30°·45°·180° 0% → **100%** · OCR 강건성 11조건·KoOCR 869장 변화 0 · CUDA 쪽당 12.4초 → 4.3초 |
-| 4.25.33 | HWPX·HWP 5.x 가 칸 영역(cellzone) 테두리를 읽어 한/글 화면의 바깥 틀 안 행을 표로 남깁니다(보이는 표 정답도 같은 정의). PDF 선 격자 병합 칸이 겹쳐 같은 글을 두 칸이 나눠 갖던 것, 칸 꺾인 줄 잇기가 글머리·글꼴 바뀌는 줄을 잇던 것을 고쳤습니다. HWP patch 가 끝 빈 열 잘린 표 뒤 표들의 칸도 고칩니다. `kordoc serve` HTTP 서버(#254), `imagePlacement: "flow"` 칸 안 그림, `pageImages` 색 순서(#251), `watch` 재저장(#252) | HWPX 보이는 표 10,344 → **10,344**(일치 100%) · PDF 표 exact 2문서 +1 · PDF 커버리지 .99803 → **.99806**(9문서 상승) · HWP patch 칸 고침 반영 872 → **912**(1,058곳)·표 매핑 실패 12 → **0** · ODL 055 .98339 → .98383 · 받은 하락 2: 156775701 일러두기 상자(PDF 쪽 테두리), kats UML 영역 재현율 −0.00002 |
-| 4.25.32 | HWP 5.x patch 가 표 행(병합 표 포함)과 새 제목·강조 든 새 문단을 넣습니다. PDF 틀·표 칸에서 칸 폭에 밀려 꺾인 줄을 한 문단으로 잇고, 별표 분수 가로줄 ━ 을 되살립니다. HWP 3.x 큰 표 칸 합쳐짐과 사적 기호 7개, HWPX 밀린 행 주소를 고쳤습니다 | HWP 표 행 더하기 138·빼기 138(150문서, rhwp 로 모두 열림) · 병합 표 행 더하기 99 · PDF 문장 중간 끊김 612 → **104**(원문 대조 1,102문서) · 칸 안 원문에 없는 줄바꿈 4,866 → **1,627** · 별표 글 재현율 0.914 → **1**(가축분뇨법 [별표 1]) · score·formats·roundtrip·annex·gen·PDF 글·표·ODL 하락 0 |
-| 4.25.31 | HWP 5.x patch 가 본문 문단과 강제 줄바꿈 든 칸 줄도 더하고 뺍니다. 대형 문서 patch 정렬이 정확해졌습니다(Myers). DOCX 메모·미주, XLSX·XLS 칸 메모, XLSX·PPTX 링크, XLS·XLSX 글상자 글을 읽습니다. `parse()` 결과를 그대로 넣어도 그림 칸이 건너뛰지 않습니다 | HWP 본문 문단 더하기 158·빼기 145(200문서) · 칸 줄 편집 92 → **98** · 메모 0 → **89**(XLSX 20·XLS 69, XLS 는 변환 정답과 69/69) · 링크 0 → **185** · 그대로 넣은 보고서 건너뜀 68 → **0** · score·formats·roundtrip·annex·gen 하락 0 |
-| 4.25.30 | HWP 5.x patch 가 표 칸 줄(문단)을 더하고 뺍니다(#249). 새 줄은 앞 문단 모양으로 새 문단이 되고, 칸 문단 수·마지막 문단 표시를 맞춥니다 | HWP 칸 줄 추가: 건너뜀 → **제자리 반영** · 코퍼스 HWP 5.x 92건 재파싱 일치 92·rhwp 로 열림 92 · 시험 5,418개 실패 0 |
+| 4.25.52 | XLSX·XLS 는 경과 시간 서식(`[h]:mm:ss`) 칸을 날짜가 아닌 길이로 냅니다(#288). DOCX 는 위치 탭을 공백으로 내고(#289), 숨긴 글을 빼고 경고하며(#290), 각주·미주를 본문과 같은 방식으로 읽어 문단·탭·하이픈·윗주를 지킵니다(#291) | 근무 시간 합계 1.5 → **36:00:00**(종전 1900-01-01T12:00:00) · 코퍼스 4,353건 중 바뀐 문서 DOCX 1건(각주 이중 공백, 나빠진 문서 0) |
+| 4.25.51 | patch(HWPX): 변경 추적으로 삭제 표시된 표가 남은 문서에서 표 편집이 건너뛰던 것을 고치고, 중첩표 칸 편집이 skipped 없이 빠지던 것을 막았습니다(#287). HWP 는 변경 추적으로 지운 표·그림을 내지 않고(#281), DOCX 는 문단 개요 수준·변경 추적 이동·사용자 XML·줄 나눔 없는 하이픈·윗주 본 글을 읽고(#282~#285), PPTX 는 관계 XML 표기가 달라도 하이퍼링크를 지킵니다(#280) | 제보 재현 편집 반영 1/4 → **4/4** · 코퍼스 HWP·HWPX·DOCX·PPTX 4,280건 중 바뀐 문서 DOCX 2건(제목 3개·하이픈 1개 복원, 나빠진 문서 0) |
+| 4.25.50 | 렌더·다시 짜기: 여러 쪽에 걸친 칸 안 표가 든 큰 칸(다시 짜면 글이 겹쳐 그려지던 것), 글상자 크기, 떠 있는 표 뒤 빈 단 나누기 문단, 앞 쪽 끝에서 시작해 두 쪽 넘게 이어지는 떠 있는 표, 같은 문단에 쌓인 표의 쪽 나눔을 한컴 PDF 에 맞췄습니다 | 한컴 PDF 짝 2,591문서 저장 줄 그대로 쪽 수 일치 2,585 → **2,587**, 다시 짠 조판 2,573 → **2,576**(나빠진 문서 0) · 행정업무운영 편람 다시 짠 조판도 **384쪽** 일치 · 시험 5,638개 실패 0 |
+| 4.25.49 | 다시 짜기: 쪽보다 큰 표·위아래 배치 표·어울림 표의 쪽 나눔, 2단 본문 다음 단의 시작 자리, 칸 안 나눔 표의 첫 쪽 칸 줄을 한컴 저장본에 맞췄습니다. 표기법 검수 낱말표에 국립국어원 자료로 확인한 낱말 61개를 더했습니다(#279) | 한컴 PDF 짝 2,591문서 다시 짠 조판 쪽 수 일치 2,565 → **2,573**, 저장 줄 그대로 **2,585** 그대로(나빠진 문서 0) · 다시 짠 줄의 세로 위치 일치 362,703 → **362,933**줄 · 시험 5,629개 실패 0 |
+| 4.25.48 | 다시 짜기: 빈칸 폭이 없는 한글 글꼴(신명 계열)의 빈칸을 영문 글꼴로 재고, 소프트 하이픈 글머리표 폭을 고쳤습니다. 문서 끝 쪽 나누기 빈 문단의 쪽을 한컴처럼 찍고, HWP 를 HWPX 로 바꾼 사본에 원본을 저장한 한글 판을 적습니다 | 한컴 PDF 짝 2,591문서 저장 줄 그대로 쪽 수 일치 2,583 → **2,585**, 다시 짠 조판 2,562 → **2,565**(나빠진 문서 0) · 영어 시험지 14 → **9쪽**(한컴 8) · 시험 5,613개 실패 0 |
 
 이전 버전과 상세 내용은 [변경 이력](https://github.com/chrisryugj/kordoc/blob/main/CHANGELOG.md)에 있습니다.
 

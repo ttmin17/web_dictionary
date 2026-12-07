@@ -15,10 +15,10 @@ tags:
   - claude
   - claude-code
 status: active
-quality_percentile: 69
+quality_percentile: 67
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: OthmanAdi/planning-with-files
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 28306
-  last_commit: 2026-11-28T20:46:20Z
-  stars_delta_7d: 105
+  stars: 28413
+  last_commit: 2026-12-06T21:25:44Z
+  stars_delta_7d: 107
   stars_growth_pct: 0.4
-  trending_score: 105.39
+  trending_score: 107.4
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 27960
     - 28088
     - 28201
     - 28306
+    - 28413
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: OthmanAdi/planning-with-files
   path: skills/i18n/planning-with-files-de/SKILL.md
   branch: master
-  fetched_at: 2026-11-30T11:21:12.956Z
+  fetched_at: 2026-12-07T11:13:59.673Z
   truncated: false
 type: agent_skill
 skill:
@@ -72,7 +72,7 @@ skill:
     - scripts/init-session.sh
     - scripts/inject-plan.py
     - scripts/inject-plan.sh
-  pack_total_skills: 6
+  pack_total_skills: 7
   is_pack_primary: false
   clients:
     - claude-code
@@ -177,8 +177,9 @@ Dies verhindert den Verlust visueller/multimodaler Informationen.
 Lies die Planungsdateien vor wichtigen Entscheidungen. Prüfe dabei besonders Ziel und nächsten Schritt.
 
 ### 4. Nach Aktionen aktualisieren
-Nach Abschluss jeder Phase:
-- Markiere Phasenstatus: `in_progress` → `complete`
+Halte den Plan während der Arbeit aktuell:
+- Hake einen Schritt erst ab (`[x]`), wenn du sein Ergebnis geprüft hast. Offene oder ungeprüfte Schritte bleiben bei `[ ]`.
+- Setze die Phase erst auf `complete`, wenn die Arbeit geprüft ist und alle Punkte abgehakt sind. Wenn du einen Schritt auslässt oder verschiebst, halte den Grund außerhalb der Checkliste fest und verweise gegebenenfalls auf die Folgeaufgabe.
 - Protokolliere alle aufgetretenen Fehler
 - Notiere erstellte/geänderte Dateien
 

@@ -11,29 +11,29 @@ tags:
   - checklist
   - css
 status: active
-quality_percentile: 46
+quality_percentile: 65
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: thedaviddias/Front-End-Checklist
   official_vendor: false
   license: MIT
 signals:
-  stars: 74887
-  last_commit: 2026-10-31T05:44:22Z
-  stars_delta_7d: 86
+  stars: 74947
+  last_commit: 2026-12-06T02:09:53Z
+  stars_delta_7d: 60
   stars_growth_pct: 0.1
-  trending_score: 86.1
-  rank_current: 32
-  rank_delta: 9
+  trending_score: 60.05
+  rank_current: 48
+  rank_delta: -16
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 74680
     - 74748
     - 74801
     - 74887
+    - 74947
 language: en
 needs_keys: false
 prerequisites:
@@ -42,7 +42,7 @@ readme_source:
   repo: thedaviddias/Front-End-Checklist
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:21:48.753Z
+  fetched_at: 2026-12-07T11:14:27.499Z
   truncated: true
 type: mcp_server
 launch:

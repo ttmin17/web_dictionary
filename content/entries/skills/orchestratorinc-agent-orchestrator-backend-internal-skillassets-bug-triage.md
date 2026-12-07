@@ -15,10 +15,10 @@ tags:
   - agent-orchestration
   - agent-swarm
 status: active
-quality_percentile: 79
+quality_percentile: 77
 selection_reason: quality_percentile
 first_seen: 2026-11-16
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: OrchestratorInc/agent-orchestrator
@@ -26,19 +26,19 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 15313
-  last_commit: 2026-11-30T11:07:06Z
-  stars_delta_7d: 273
-  stars_growth_pct: 1.8
-  trending_score: 277.96
-  rank_current: 60
-  rank_delta: -3
+  stars: 15548
+  last_commit: 2026-12-07T11:10:17Z
+  stars_delta_7d: 235
+  stars_growth_pct: 1.5
+  trending_score: 238.61
+  rank_current: 58
+  rank_delta: 2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 14314
     - 14784
     - 15040
     - 15313
+    - 15548
 language: en
 needs_keys: false
 prerequisites: []
@@ -46,7 +46,7 @@ readme_source:
   repo: OrchestratorInc/agent-orchestrator
   path: backend/internal/skillassets/bug-triage/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:22.718Z
+  fetched_at: 2026-12-07T11:14:10.361Z
   truncated: false
 type: agent_skill
 skill:
@@ -56,7 +56,7 @@ skill:
     diagnostics, separately from a concise issue draft.
   folder_path: backend/internal/skillassets/bug-triage
   extra_files: []
-  pack_total_skills: 9
+  pack_total_skills: 18
   is_pack_primary: true
   clients:
     - claude-code
@@ -143,7 +143,7 @@ source. Label source findings approximate when the affected build cannot be matc
 
 Do not run `doctor` or `agent ls` as routine evidence collectors: doctor writes files
 and checks remote authentication; agent listing triggers readiness checks.
-`remote-host status --show-password` prints the pairing password; run `status`
+`remote --show-password` prints the pairing password; run `remote`
 without that flag. Desktop status refresh may start
 a replacement daemon; prefer the CLI status check or already available evidence.
 

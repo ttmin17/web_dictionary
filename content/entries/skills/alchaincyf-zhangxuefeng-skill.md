@@ -19,10 +19,10 @@ tags:
   - claude-code
   - claude-code-skills
 status: active
-quality_percentile: 74
+quality_percentile: 66
 selection_reason: quality_percentile
 first_seen: 2026-11-09
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: alchaincyf/zhangxuefeng-skill
@@ -30,19 +30,19 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 10845
+  stars: 10878
   last_commit: 2026-10-13T06:56:37Z
-  stars_delta_7d: 31
+  stars_delta_7d: 33
   stars_growth_pct: 0.3
-  trending_score: 31.09
-  rank_current: 109
-  rank_delta: 0
+  trending_score: 33.1
+  rank_current: 108
+  rank_delta: 1
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 10725
     - 10784
     - 10814
     - 10845
+    - 10878
 language: zh
 needs_keys: false
 prerequisites: []
@@ -50,7 +50,7 @@ readme_source:
   repo: alchaincyf/zhangxuefeng-skill
   path: SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:26.045Z
+  fetched_at: 2026-12-07T11:14:07.214Z
   truncated: false
 type: agent_skill
 skill:

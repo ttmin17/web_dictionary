@@ -16,29 +16,29 @@ tags:
   - cli
   - coding-agent
 status: active
-quality_percentile: 55
+quality_percentile: 52
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: ConardLi/easy-agent
   official_vendor: false
   license: MIT
 signals:
-  stars: 1032
-  last_commit: 2026-11-29T14:26:41Z
-  stars_delta_7d: 2
-  stars_growth_pct: 0.2
-  trending_score: 2
-  rank_current: 135
-  rank_delta: 4
+  stars: 1031
+  last_commit: 2026-12-05T03:29:00Z
+  stars_delta_7d: 0
+  stars_growth_pct: 0
+  trending_score: 0
+  rank_current: 140
+  rank_delta: -5
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1024
     - 1030
     - 1030
     - 1032
+    - 1031
 language: en
 needs_keys: false
 prerequisites:
@@ -47,7 +47,7 @@ readme_source:
   repo: ConardLi/easy-agent
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:22:09.971Z
+  fetched_at: 2026-12-07T11:14:42.282Z
   truncated: false
 type: agent_tool
 tool:

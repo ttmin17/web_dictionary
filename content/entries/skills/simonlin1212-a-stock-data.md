@@ -13,10 +13,10 @@ tags:
   - ai-skill
   - china-stocks
 status: active
-quality_percentile: 86
+quality_percentile: 82
 selection_reason: quality_percentile
 first_seen: 2026-05-11T01:08:15
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: simonlin1212/a-stock-data
@@ -24,19 +24,19 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 12128
+  stars: 12305
   last_commit: 2026-11-28T15:13:45Z
-  stars_delta_7d: 141
-  stars_growth_pct: 1.2
-  trending_score: 142.66
-  rank_current: 77
-  rank_delta: -1
+  stars_delta_7d: 177
+  stars_growth_pct: 1.5
+  trending_score: 179.58
+  rank_current: 70
+  rank_delta: 7
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 11618
     - 11852
     - 11987
     - 12128
+    - 12305
 language: zh
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: simonlin1212/a-stock-data
   path: SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:21.693Z
+  fetched_at: 2026-12-07T11:14:07.317Z
   truncated: true
 type: agent_skill
 skill:

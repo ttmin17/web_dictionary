@@ -15,10 +15,10 @@ tags:
   - agent-skills
   - canvas
 status: active
-quality_percentile: 61
+quality_percentile: 58
 selection_reason: quality_percentile
 first_seen: 2026-10-26
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: melonjs/melonJS
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 6536
-  last_commit: 2026-11-29T17:39:51Z
-  stars_delta_7d: 19
-  stars_growth_pct: 0.3
-  trending_score: 19.06
+  stars: 6545
+  last_commit: 2026-12-07T07:32:42Z
+  stars_delta_7d: 9
+  stars_growth_pct: 0.1
+  trending_score: 9.01
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 6442
     - 6506
     - 6517
     - 6536
+    - 6545
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: melonjs/melonJS
   path: packages/melonjs/skills/melonjs-sprites-and-animation/SKILL.md
   branch: master
-  fetched_at: 2026-11-30T11:21:48.453Z
+  fetched_at: 2026-12-07T11:14:23.886Z
   truncated: false
 type: agent_skill
 skill:
@@ -159,6 +159,13 @@ play-once animation would wrap to. Keep the callback in a field when you call
 With both `next` and `onComplete`, the callback runs first and the chained
 animation starts with none of its own, so a one-off action (a pickup, an
 attack) needs no manual switch back to idle.
+
+`sprite.onended = fn` is the one callback that is not tied to an animation: it
+is called at every cycle end, whichever animation is playing, and when a video
+sprite reaches the end of its video. `Sprite3d` and `GLTFModel` have the same
+one. It is a property, `undefined` until set. A subclass written in TypeScript
+sets it as one (`override => { … };`); a JavaScript subclass may
+also define an `onended()` method.
 
 Re-selecting the animation that is already current is a no-op, so calling
 `setCurrentAnimation` every frame is safe, and an `isCurrentAnimation` check
@@ -300,6 +307,8 @@ Two consequences:
 | a console warning `addAnimation("walk"): no frame … in the texture`, or a `TypeError` reading `delay` / `offset` on an older melonJS | a frame number or name the sheet or atlas does not have (often an atlas re-exported without one of its images): fix the frame list or re-export the atlas |
 | `this` is wrong in a `flicker(ms, callback)` callback, or a flicker started from it stops at once | before 20.13.0 the callback ran on an internal object and the flicker was stopped after it; now `this` is the sprite and the flicker has already ended |
 | sprites do not batch | more distinct textures in one frame than `renderer.maxTextures` |
+| TypeScript: `Class 'Sprite' defines instance member property 'onended', but extended class … defines it as instance member function` | from 20.19 `onended` is declared, as a property: write `override => { … };` in the subclass, or assign it |
+| TypeScript: `Property 'onended' does not exist on type 'Sprite'` (or `'GLTFModel'`) | before 20.19 the callback was not declared; update, or assign through a cast |
 | nine-slice corners stretch anyway | `insetX`/`insetY` instead of `insetx`/`insety` |
 | an atlas animation blinks: the sprite vanishes on some of its frames (before 20.17) | the frames the packer stored rotated were drawn off the screen unless the sprite was at (0, 0); a nine-slice sprite from a rotated frame was stretched along the wrong axis. Update; on an older version, turn rotation off in the packer |
 | `Unknown texture atlas format: <name or URL>` from `new TextureAtlas` | before 20.18, an atlas whose `meta.app` named a tool the engine did not know, even in the TexturePacker or Aseprite layout (and `ShoeBox`, matched in lowercase only); since 20.18, a file that is in neither layout: no `meta.size`, a frame with no `frame` rectangle, or a list of frames with no `filename` |

@@ -13,29 +13,29 @@ tags:
   - ai-agent
   - ai-assistant
 status: active
-quality_percentile: 66
+quality_percentile: 70
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: ShenSeanChen/waku-agent
   official_vendor: false
   license: MIT
 signals:
-  stars: 2306
-  last_commit: 2026-11-30T02:35:04Z
-  stars_delta_7d: 56
-  stars_growth_pct: 2.5
-  trending_score: 57.39
-  rank_current: 76
-  rank_delta: -12
+  stars: 2410
+  last_commit: 2026-12-06T18:28:08Z
+  stars_delta_7d: 104
+  stars_growth_pct: 4.5
+  trending_score: 108.69
+  rank_current: 48
+  rank_delta: 28
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 2152
     - 2178
     - 2250
     - 2306
+    - 2410
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: ShenSeanChen/waku-agent
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:22:27.530Z
+  fetched_at: 2026-12-07T11:14:54.104Z
   truncated: false
 type: agent_tool
 tool:
@@ -146,7 +146,7 @@ file: `~/.waku/state.db`, the same from every folder.
 **Use the model you already pay for.** Anthropic (default), OpenAI, Gemini, DeepSeek, MiniMax,
 Kimi, GLM, OpenRouter (one key, hundreds of hosted models), OpenCode Zen, or OpenCode Go —
 set `WAKU_PROVIDER=`, paste the key, done. One dialect in the loop;
-a [~60-line adapter](https://github.com/ShenSeanChen/waku-agent/blob/main/waku/loop/models.py) handles the rest.
+an [adapter](https://github.com/ShenSeanChen/waku-agent/blob/main/waku/loop/models.py) handles the rest.
 
 New to it? **[Getting started](https://github.com/ShenSeanChen/waku-agent/blob/main/docs/getting-started.md)** walks the whole setup, with a check
 at the end of every step.

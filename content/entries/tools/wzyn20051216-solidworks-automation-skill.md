@@ -11,29 +11,29 @@ tags:
   - autocad
   - cad
 status: active
-quality_percentile: 58
+quality_percentile: 61
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: wzyn20051216/solidworks-automation-skill
   official_vendor: false
   license: MIT
 signals:
-  stars: 2855
-  last_commit: 2026-11-22T01:13:11Z
-  stars_delta_7d: 561
-  stars_growth_pct: 24.5
-  trending_score: 698.19
-  rank_current: 15
-  rank_delta: 16
+  stars: 3058
+  last_commit: 2026-12-04T13:20:03Z
+  stars_delta_7d: 203
+  stars_growth_pct: 7.1
+  trending_score: 217.43
+  rank_current: 27
+  rank_delta: -12
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1896
     - 2120
     - 2294
     - 2855
+    - 3058
 language: zh
 needs_keys: false
 prerequisites:
@@ -42,7 +42,7 @@ readme_source:
   repo: wzyn20051216/solidworks-automation-skill
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:36.104Z
+  fetched_at: 2026-12-07T11:13:33.015Z
   truncated: false
 type: agent_tool
 tool:
@@ -296,7 +296,7 @@ Artifacts + Evidence
 
 近期原生 SolidWorks 回归以 **2026 SP1.1** 为基线，部分能力另有 **2024** 真机记录。以 [能力清单](https://github.com/wzyn20051216/solidworks-automation-skill/blob/main/capabilities.yaml) 中对应能力的 `verified_versions`、等级和限制为准；未列出的版本需单独验证。环境诊断只检查安装和运行条件，工程功能按实际任务验收。
 
-**完整模式暴露 69 个命名工具；默认发现模式只暴露 3 个检索入口**（`sw_search_tools` /
+**完整模式暴露 72 个命名工具；默认发现模式只暴露 3 个检索入口**（`sw_search_tools` /
 `sw_describe_tool` / `sw_call_tool`）。原有命名工具保持兼容；发现模式
 按需检索；写操作经过策略检查，审批行为与信任边界取决于配置。模式切换、审批与回滚见
 [`mcp-server/README.md`](https://github.com/wzyn20051216/solidworks-automation-skill/blob/main/mcp-server/README.md)。

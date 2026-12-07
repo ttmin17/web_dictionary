@@ -15,26 +15,26 @@ status: active
 quality_percentile: 92
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: DayuanJiang/next-ai-draw-io
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 37256
-  last_commit: 2026-11-30T02:04:30Z
-  stars_delta_7d: 116
-  stars_growth_pct: 0.3
-  trending_score: 116.36
-  rank_current: 23
-  rank_delta: -2
+  stars: 37407
+  last_commit: 2026-12-06T17:58:59Z
+  stars_delta_7d: 151
+  stars_growth_pct: 0.4
+  trending_score: 151.61
+  rank_current: 26
+  rank_delta: -3
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 36813
     - 36990
     - 37140
     - 37256
+    - 37407
 language: en
 needs_keys: false
 prerequisites:
@@ -43,7 +43,7 @@ readme_source:
   repo: DayuanJiang/next-ai-draw-io
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:12.472Z
+  fetched_at: 2026-12-07T11:13:15.619Z
   truncated: false
 type: mcp_server
 launch:

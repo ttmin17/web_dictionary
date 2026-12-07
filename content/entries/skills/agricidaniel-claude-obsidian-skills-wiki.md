@@ -14,10 +14,10 @@ tags:
   - ai-second-brain
   - claude-code
 status: active
-quality_percentile: 58
+quality_percentile: 66
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-09T09:28:46.976Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: AgriciDaniel/claude-obsidian
@@ -25,17 +25,14 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 16274
-  last_commit: 2026-10-25T22:24:31Z
-  stars_delta_7d: 89
-  stars_growth_pct: 0.5
-  trending_score: 89.49
-  velocity_source: snapshot_delta
+  stars: 17012
+  last_commit: 2026-12-06T22:22:13Z
+  stars_delta_7d: 485
+  stars_growth_pct: 0
+  trending_score: 0
+  velocity_source: age_velocity
   sparkline_4w:
-    - 15634
-    - 15827
-    - 16185
-    - 16274
+    - 17012
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +40,7 @@ readme_source:
   repo: AgriciDaniel/claude-obsidian
   path: skills/wiki/SKILL.md
   branch: main
-  fetched_at: 2026-11-09T09:27:40.507Z
+  fetched_at: 2026-12-07T11:14:03.957Z
   truncated: false
 type: agent_skill
 skill:
@@ -84,7 +81,8 @@ Resolve the portable core from this skill's installation and invoke it by absolu
 path:
 
 ```bash
-CORE=/absolute/product/root/scripts/claude-obsidian.py
+PRODUCT_ROOT=/absolute/path/to/installed/claude-obsidian
+CORE="$PRODUCT_ROOT/scripts/claude-obsidian.py"
 python3 "$CORE" --help
 ```
 
@@ -140,11 +138,18 @@ Route the user's intent without silently broadening it:
 | Ingest supplied sources | `wiki-ingest` |
 | Answer from existing vault knowledge | `wiki-query` |
 | Save a specific conversation result | `save` |
-| Research the public web under a budget | `autoresearch` |
 | Check vault health | `wiki-lint` |
+| Research the public web under a budget | `autoresearch` |
 | Draft a cited glossary or consolidate overlapping notes | `wiki-ingest`, with an explicitly reviewed scope |
 | Roll up log entries | `wiki-fold` |
-| Work with a canvas | `canvas` |
+| Configure filing methodology (Generic, LYT, PARA, Zettelkasten) | `wiki-mode` |
+| Build, benchmark, or diagnose local BM25 and rerank retrieval | `wiki-retrieve` |
+| Detect or use the read-only Obsidian CLI transport | `wiki-cli` |
+| Plan a clean web-page capture | `defuddle` |
+| Work with a canvas board | `canvas` |
+| Draft or check Obsidian Flavored Markdown syntax | `obsidian-markdown` |
+| Draft or validate Obsidian Bases `.base` views | `obsidian-bases` |
+| Run a structured vault decision review | `think` |
 
 Query is read-only. Persistence from a query must be an explicit, separately
 scoped Save operation. Never capture a transcript or update the hot cache merely
@@ -201,12 +206,12 @@ Read only the reference needed for the current request:
   consolidation work;
 - [coordination.md](https://github.com/AgriciDaniel/claude-obsidian/blob/main/skills/wiki/references/coordination.md) for external editors or multiple
   machines;
-- [native-conformance.md](https://github.com/AgriciDaniel/claude-obsidian/blob/main/skills/wiki/../../docs/native-conformance.md) for versioned native
-  acceptance evidence;
-- [capacity-and-recovery.md](https://github.com/AgriciDaniel/claude-obsidian/blob/main/skills/wiki/../../docs/capacity-and-recovery.md) for size limits
-  or recoverable legacy compaction;
-- [upstream-references.md](https://github.com/AgriciDaniel/claude-obsidian/blob/main/skills/wiki/../../docs/upstream-references.md) when reconciling
-  pinned external syntax or design references.
+- `$PRODUCT_ROOT/docs/native-conformance.md` for versioned native acceptance
+  evidence;
+- `$PRODUCT_ROOT/docs/capacity-and-recovery.md` for size limits or recoverable
+  legacy compaction;
+- `$PRODUCT_ROOT/docs/upstream-references.md` when reconciling pinned external
+  syntax or design references;
 - [model-guidance.md](https://github.com/AgriciDaniel/claude-obsidian/blob/main/skills/wiki/references/model-guidance.md) when evaluating a model,
   changing a generation adapter, or validating host-specific prompting.
 

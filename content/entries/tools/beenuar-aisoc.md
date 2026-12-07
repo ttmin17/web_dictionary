@@ -15,29 +15,29 @@ tags:
   - alert-triage
   - blue-team
 status: active
-quality_percentile: 87
+quality_percentile: 90
 selection_reason: quality_percentile
 first_seen: 2026-05-02T03:30:19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: beenuar/AiSOC
   official_vendor: false
   license: AGPL-3.0
 signals:
-  stars: 8587
-  last_commit: 2026-11-30T08:49:35Z
-  stars_delta_7d: 1106
-  stars_growth_pct: 14.8
-  trending_score: 1269.51
+  stars: 9635
+  last_commit: 2026-12-07T10:17:53Z
+  stars_delta_7d: 1048
+  stars_growth_pct: 12.2
+  trending_score: 1175.9
   rank_current: 10
-  rank_delta: 128
+  rank_delta: 0
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 6844
     - 7901
     - 7481
     - 8587
+    - 9635
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: beenuar/AiSOC
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:35.796Z
+  fetched_at: 2026-12-07T11:13:32.886Z
   truncated: false
 type: agent_tool
 tool:
@@ -65,7 +65,7 @@ tool:
 
 **An open-source, self-hostable AI Security Operations Center.** It ingests your security telemetry, detects and correlates threats, investigates them with AI agents whose reasoning is fully auditable, and proposes responses a human approves.
 
-[![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-22c55e.svg?style=flat-square)](https://raw.githubusercontent.com/beenuar/AiSOC/main/LICENSE) [![Version](https://img.shields.io/badge/version-24.0.0-f59e0b?style=flat-square)](https://raw.githubusercontent.com/beenuar/AiSOC/main/CHANGELOG.md) [![CI](https://img.shields.io/github/actions/workflow/status/beenuar/AiSOC/ci.yml?branch=main&label=CI&style=flat-square)](https://github.com/beenuar/AiSOC/actions/workflows/ci.yml)
+[![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-22c55e.svg?style=flat-square)](https://raw.githubusercontent.com/beenuar/AiSOC/main/LICENSE) [![Version](https://img.shields.io/badge/version-24.2.0-f59e0b?style=flat-square)](https://raw.githubusercontent.com/beenuar/AiSOC/main/CHANGELOG.md) [![CI](https://img.shields.io/github/actions/workflow/status/beenuar/AiSOC/ci.yml?branch=main&label=CI&style=flat-square)](https://github.com/beenuar/AiSOC/actions/workflows/ci.yml)
 [![CodeQL](https://img.shields.io/github/actions/workflow/status/beenuar/AiSOC/codeql.yml?branch=main&label=CodeQL&style=flat-square)](https://github.com/beenuar/AiSOC/actions/workflows/codeql.yml) [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/beenuar/AiSOC/badge)](https://securityscorecards.dev/viewer/?uri=github.com/beenuar/AiSOC) [![Technical Guide](https://img.shields.io/badge/Technical%20Guide-28%20page%20PDF-dc2626?style=flat-square)](https://raw.githubusercontent.com/beenuar/AiSOC/main/apps/web/public/papers/aisoc-technical-guide.pdf)
 
 **[Technical Guide (PDF)](https://raw.githubusercontent.com/beenuar/AiSOC/main/apps/web/public/papers/aisoc-technical-guide.pdf)** · [Docs](https://beenuar.github.io/AiSOC/) · [Architecture](https://raw.githubusercontent.com/beenuar/AiSOC/main/docs/architecture/README.md) · [What actually works](https://github.com/beenuar/AiSOC/blob/main/docs/audit/REPOSITORY_REALITY.md) · [Discussions](https://github.com/beenuar/AiSOC/discussions)
@@ -90,9 +90,9 @@ vendor.
 
 ## What it looks like running
 
-<a href="https://github.com/beenuar/AiSOC/blob/main/apps/web/public/demo/demo.mp4"><img src="https://raw.githubusercontent.com/beenuar/AiSOC/main/apps/web/public/demo/hero.gif" alt="AiSOC on one host: the alert queue filled by the pipeline, a local-model triage verdict in the investigation rail, and the risk-based entity queue naming the hosts each entity was seen on" /></a>
+<a href="https://github.com/beenuar/AiSOC/blob/main/apps/web/public/demo/demo.mp4"><img src="https://raw.githubusercontent.com/beenuar/AiSOC/main/apps/web/public/demo/hero.gif" alt="The AiSOC alert workbench on a live stack: the queue the pipeline filled, with the Investigation Rail open on a critical alert" /></a>
 
-**[Watch the full walkthrough](https://github.com/beenuar/AiSOC/blob/main/apps/web/public/demo/demo.mp4)** — install to AI verdict on one server against the published images, terminal waits shortened and the recording saying so on screen. The recording and the stills below are both from a v23.5.0 run. ([step by step](https://github.com/beenuar/AiSOC/blob/main/apps/docs/docs/deployment/walkthrough.mdx) · [what is real](https://github.com/beenuar/AiSOC/blob/main/apps/web/public/screenshots/README.md))
+**[Watch the 90-second product tour](https://github.com/beenuar/AiSOC/blob/main/apps/web/public/demo/demo.mp4)** — sign-in to AI verdict against a live full-pipeline deployment of the published images, recorded at real speed with nothing seeded. The tour and five of the six stills below are from a 2026-12-04 run (console v24.1.0); the attack-graph still is the v23.5.0 full-profile capture its caption describes. ([shot list](https://github.com/beenuar/AiSOC/blob/main/docs/demo/SCREENCAST_SHOTLIST.md) · [deployment walkthrough](https://github.com/beenuar/AiSOC/blob/main/apps/docs/docs/deployment/walkthrough.mdx) · [what is real](https://github.com/beenuar/AiSOC/blob/main/apps/web/public/screenshots/README.md))
 
 | | |
 |---|---|

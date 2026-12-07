@@ -5,9 +5,8 @@ tagline: Install and register the model-free AutoRAG Lite MCP server, configure
   approved roots and datasources, build indexes, and verify MCP discovery and
   sea
 summary: "- Inspect only non-secret config metadata: searchPaths, workspacePath,
-  memoryPath, minSync, jikji, datasources. - Never print, copy, migrate,
-  compare, or persist credential values. Store only environment-variable
-  name..."
+  memoryPath, minSync, datasources. - Never print, copy, migrate, compare, or
+  persist credential values. Store only environment-variable names such..."
 categories:
   - databases-memory
 tags:
@@ -16,10 +15,10 @@ tags:
   - document-parser
   - embeddings
 status: active
-quality_percentile: 81
+quality_percentile: 79
 selection_reason: quality_percentile
 first_seen: 2026-11-16
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: Marker-Inc-Korea/AutoRAG
@@ -27,16 +26,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 6177
-  last_commit: 2026-11-30T09:28:24Z
-  stars_delta_7d: 0
-  stars_growth_pct: 0
-  trending_score: 0
+  stars: 6723
+  last_commit: 2026-12-07T10:33:29Z
+  stars_delta_7d: 546
+  stars_growth_pct: 8.8
+  trending_score: 594.26
   velocity_source: snapshot_delta
   sparkline_4w:
     - 5874
     - 6239
     - 6177
+    - 6723
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: Marker-Inc-Korea/AutoRAG
   path: skills/autorag-lite-setup/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:20:27.504Z
+  fetched_at: 2026-12-07T11:13:27.413Z
   truncated: false
 type: agent_skill
 skill:
@@ -74,12 +74,11 @@ Use `autorag-setup` instead when the model-backed librarian must be configured.
 ## Safety
 
 - Inspect only non-secret config metadata: `searchPaths`, `workspacePath`,
-  `memoryPath`, `minSync`, `jikji`, `datasources`.
+  `memoryPath`, `minSync`, `datasources`.
 - Never print, copy, migrate, compare, or persist credential values. Store only
   environment-variable names such as `tokenEnv` or `apiKeyEnv`.
 - Setup and Lite commands never move, rename, edit, or delete source documents.
-  They write indexes only under the configured workspace `.autorag/` directory
-  and Jikji's central store (`<OS data dir>/jikji/`).
+  They write indexes only under the configured workspace `.autorag/` directory.
 - Do not index system trees, app bundles, caches, credential stores,
   `node_modules`, `.git`, `dist`, `build`, `target`, `.cache`, `.autorag`, or
   `.jikji`.
@@ -172,8 +171,8 @@ A datasource setup UI is not shipped in this build — do not recommend it for d
 setup. Configure datasources directly in trusted config, wizard-style:
 
 1. Probe every datasource for setup feasibility before asking the user
-   anything: the backing CLI exists (`lazykatok`, `discrawl`, `slacrawl`,
-   `wacrawl`, `telecrawl`, `notcrawl`, `mailcrawl`, `wombat`) and its
+   anything: the backing CLI exists (`lazykatok`, `imsgcrawl`, `discrawl`, `slacrawl`,
+   `wacrawl`, `telecrawl`, `teamscrawl`, `notcrawl`, `mailcrawl`, `wombat`) and its
    local store or archive is present. CLI-backed datasources own their own
    archive, index, and authentication, so environment credentials (such as bot
    tokens) are never required or checked for them. Non-CLI connectors
@@ -195,7 +194,7 @@ setup. Configure datasources directly in trusted config, wizard-style:
 
 Datasource skills belong in trusted config.
 
-Config keys may be builtin template names (`kakao`, `whatsapp`, `telegram`,
+Config keys may be builtin template names (`kakao`, `imessage`, `whatsapp`, `telegram`, `teams`,
 `slack`, `discord`, `clawgallery`, `notion`, `github`,
 `mailcrawl`, `obsidian`, `rss`, `lark`, `nogon`, `wombat`) or connection
 aliases with `"type": "<template>"`. Unknown names are skipped with an
@@ -237,23 +236,22 @@ CLI refresh remains available for bootstrap, read-only deployments, and repair:
 AUTORAG_CONFIG=/absolute/path/to/.autorag/config.json autorag lite refresh --json
 ```
 
-- Refresh syncs parsed mirrors, MinSync, Jikji, and configured datasources.
+- Refresh syncs parsed mirrors, MinSync, and configured datasources.
 - CLI `--full` and `--force` request a full resync; MCP uses `force: true`.
-- CLI `--method <csv>` accepts `parsed`, `minsync`, `datasources`, `jikji`,
+- CLI `--method <csv>` accepts `parsed`, `minsync`, `datasources`,
   `everything` (Windows), `fsearch` (macOS/Linux), and `all`. MCP `methods`
   accepts the same individual methods, not `all`. Unknown values are rejected.
 - Indexing never runs while answering: retrieval only reads what refresh built.
-  MinSync and Jikji auto-install during refresh (never during a query). If they
-  are missing or broken, run a full refresh or return to setup rather than
+  MinSync auto-installs during refresh (never during a query). If it
+  is missing or broken, run a full refresh or return to setup rather than
   silently degrading to lexical-only search.
 - AutoRAG owns no embedding model; im-not-llm provisions
   `Qwen/Qwen3-Embedding-0.6B` (1024 dimensions) in `~/.cache/im-not-llm/models`. A
-  configured remote `minSync.embedder` is used first; otherwise a running
-  `inl serve` daemon (started by `refresh`/`watch`, never by a search), and
-  failing that MinSync's in-process engine via the optional
-  `@nomadamas/minsync-native` addon. The local default needs no embedder flags
-  and no API key. Override the embedder only when intentionally using a remote
-  provider.
+  configured remote `minSync.embedder` is used first; otherwise the
+  `inl serve` daemon, which AutoRAG starts on demand (falling back to
+  `minsync serve`) unless `minSync.autoInstall` is `false`. The local default
+  needs no embedder flags and no API key. Override the embedder only when
+  intentionally using a remote provider.
 - Exact duplicate exclusion during refresh is enabled by default via the
   external `dupey` CLI. Install dupey during setup when it is missing
   (`command -v dupey || cargo install dupey --locked`) and tell the user the feature is
@@ -267,7 +265,6 @@ Always refresh first, and refresh again when roots change. Stale indexes can
 still return results with `stale: true` and diagnostics; use `strict: true`
 to reject stale answers, or call `autorag.refresh` before searching. Sources
 deliberately skipped during refresh do not count as stale.
-Jikji is a discovery/indexing preparer, not a lite retrieval method.
 
 ## Watch and scheduled freshness
 

@@ -15,10 +15,10 @@ tags:
   - claude
   - claude-code
 status: active
-quality_percentile: 69
+quality_percentile: 67
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: OthmanAdi/planning-with-files
@@ -26,19 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 28306
-  last_commit: 2026-11-28T20:46:20Z
-  stars_delta_7d: 105
+  stars: 28413
+  last_commit: 2026-12-06T21:25:44Z
+  stars_delta_7d: 107
   stars_growth_pct: 0.4
-  trending_score: 105.39
-  rank_current: 82
-  rank_delta: 0
+  trending_score: 107.4
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 27960
     - 28088
     - 28201
     - 28306
+    - 28413
 language: en
 needs_keys: false
 prerequisites: []
@@ -46,7 +44,7 @@ readme_source:
   repo: OthmanAdi/planning-with-files
   path: skills/i18n/planning-with-files-ar/SKILL.md
   branch: master
-  fetched_at: 2026-11-30T11:21:12.956Z
+  fetched_at: 2026-12-07T11:13:59.673Z
   truncated: false
 type: agent_skill
 skill:
@@ -72,8 +70,8 @@ skill:
     - scripts/init-session.sh
     - scripts/inject-plan.py
     - scripts/inject-plan.sh
-  pack_total_skills: 6
-  is_pack_primary: true
+  pack_total_skills: 7
+  is_pack_primary: false
   clients:
     - claude-code
     - codex
@@ -178,8 +176,9 @@ sh "$PWF_SKILL_DIR/scripts/check-complete.sh" --validate path/to/task_plan.md
 قبل اتخاذ قرار مهم، اقرأ ملفات التخطيط. هذا يجعل الأهداف تظهر في نافذة انتباهك.
 
 ### 4. حدّث بعد العمل
-بعد اكتمال أي مرحلة:
-- علّم حالة المرحلة: `in_progress` → `complete`
+حدّث الخطة أثناء العمل:
+- ضع علامة `[x]` أمام كل خطوة بعد التحقق من نتيجتها. اترك `[ ]` أمام الخطوات التي لم تنجزها أو لم تتحقق منها.
+- غيّر حالة المرحلة إلى `complete` بعد التحقق من العمل وإنجاز جميع الخطوات المدرجة فيها. إذا تجاوزت خطوة أو أجّلتها، فاذكر السبب في ملاحظة خارج القائمة وأضف رابط مهمة المتابعة إن وُجدت.
 - سجّل أي أخطاء واجهتك
 - دوّن الملفات التي تم إنشاؤها/تعديلها
 

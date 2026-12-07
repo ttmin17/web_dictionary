@@ -13,24 +13,27 @@ tags:
   - code-mode
   - mcp-gateway
 status: active
-quality_percentile: 65
+quality_percentile: 62
 selection_reason: quality_percentile
 first_seen: 2026-11-30
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: withcoral/coral
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 5032
-  last_commit: 2026-11-30T11:12:51Z
-  stars_delta_7d: 146
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 5043
+  last_commit: 2026-12-07T07:12:50Z
+  stars_delta_7d: 11
+  stars_growth_pct: 0.2
+  trending_score: 11.02
+  rank_current: 108
+  rank_delta: null
+  velocity_source: snapshot_delta
   sparkline_4w:
     - 5032
+    - 5043
 language: en
 needs_keys: false
 prerequisites:
@@ -39,7 +42,7 @@ readme_source:
   repo: withcoral/coral
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:27.751Z
+  fetched_at: 2026-12-07T11:13:27.546Z
   truncated: false
 type: agent_tool
 tool:

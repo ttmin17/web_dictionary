@@ -14,24 +14,27 @@ tags:
   - ai-clipping
   - ai-video-editor
 status: active
-quality_percentile: 92
+quality_percentile: 93
 selection_reason: quality_percentile
 first_seen: 2026-11-30
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: mutonby/openshorts
   official_vendor: false
   license: MIT
 signals:
-  stars: 10097
-  last_commit: 2026-11-27T08:30:45Z
-  stars_delta_7d: 197
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 10326
+  last_commit: 2026-12-06T14:45:25Z
+  stars_delta_7d: 229
+  stars_growth_pct: 2.3
+  trending_score: 234.19
+  rank_current: 18
+  rank_delta: null
+  velocity_source: snapshot_delta
   sparkline_4w:
     - 10097
+    - 10326
 language: en
 needs_keys: false
 prerequisites:
@@ -40,7 +43,7 @@ readme_source:
   repo: mutonby/openshorts
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:20.406Z
+  fetched_at: 2026-12-07T11:13:25.540Z
   truncated: false
 type: mcp_server
 launch:
@@ -199,7 +202,7 @@ Videos generated with OpenShorts AI Shorts — no camera, no studio, no actors:
 
 | | | |
 |:---:|:---:|:---:|
-| [![Biohacking for Investors](https://test-videos-upload-post.s3.eu-west-3.amazonaws.com/videos/cdceec1b/actor.png)](https://openshorts.app/video/cdceec1b) | [![Secret Weapon for Devs](https://test-videos-upload-post.s3.eu-west-3.amazonaws.com/videos/d3a80b6b/actor.png)](https://openshorts.app/video/d3a80b6b) | [![El Secreto de los Agentes de IA](https://test-videos-upload-post.s3.eu-west-3.amazonaws.com/videos/8ab7de92/actor.png)](https://openshorts.app/video/8ab7de92) |
+| [![Biohacking for Investors](https://cdn.openshorts.app/gallery/videos/cdceec1b/actor.png)](https://openshorts.app/video/cdceec1b) | [![Secret Weapon for Devs](https://cdn.openshorts.app/gallery/videos/d3a80b6b/actor.png)](https://openshorts.app/video/d3a80b6b) | [![El Secreto de los Agentes de IA](https://cdn.openshorts.app/gallery/videos/8ab7de92/actor.png)](https://openshorts.app/video/8ab7de92) |
 | **Biohacking for Investors** · LOW COST | **Secret Weapon for Devs** · LOW COST | **El Secreto de los Agentes de IA** · PREMIUM |
 
 > Browse all videos at [openshorts.app/gallery](https://openshorts.app/gallery)
@@ -498,12 +501,13 @@ lives in [`examples/n8n/`](https://raw.githubusercontent.com/mutonby/openshorts/
 | `AWS_SECRET_ACCESS_KEY` | AWS secret key |
 | `AWS_REGION` | AWS region (default: us-east-1) |
 | `AWS_S3_BUCKET` | Private bucket for clip backup |
-| `AWS_S3_PUBLIC_BUCKET` | Public bucket for gallery/avatars |
+| `AWS_S3_PUBLIC_BUCKET` | Public bucket for gallery/avatars. With the R2 media bucket configured (`R2_ENDPOINT`, `R2_BUCKET`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_PUBLIC_BASE`) the galleries live there under `gallery/` instead |
 | `MAX_CONCURRENT_JOBS` | Concurrent processing limit (default: 5) |
 | `LLM_BASE_URL` | OpenAI-compatible server for the moment picker (Ollama, vLLM, LM Studio...). Set it and the Gemini key becomes optional |
 | `LLM_MODEL` | Model name on that server (default `llama3.1:8b`) |
 | `LLM_API_KEY` | Bearer token for that server, if it checks one |
 | `LLM_SCORE_BATCH` | Transcript windows per scoring call (default 3 local, 8 Gemini) |
+| `LLM_ROUTE_CLIPS` / `LLM_ROUTE_TITLES` / `LLM_ROUTE_TEXT` | `xai` tries xAI (`XAI_API_KEY`, `XAI_MODEL`) first for that stage's text calls, with Gemini answering anything it does not; default `gemini`. Spending guard: `XAI_BALANCE_FLOOR_USD` (+ `XAI_MANAGEMENT_KEY`, `XAI_TEAM_ID`), `XAI_MONTHLY_BUDGET_USD`, `XAI_DAILY_BUDGET_USD` |
 
 **Client-side (encrypted in localStorage):**
 | Key | Description |

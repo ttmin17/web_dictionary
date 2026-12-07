@@ -15,27 +15,28 @@ tags:
   - ai-coding-assistant
   - ai-ide
 status: active
-quality_percentile: 95
+quality_percentile: 94
 selection_reason: quality_percentile
 first_seen: 2026-11-23
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: eclipse-theia/theia-ide
   official_vendor: false
   license: MIT
 signals:
-  stars: 620
-  last_commit: 2026-11-30T02:19:28Z
-  stars_delta_7d: 0
-  stars_growth_pct: 0
-  trending_score: 0
-  rank_current: 138
-  rank_delta: null
+  stars: 621
+  last_commit: 2026-12-07T02:19:37Z
+  stars_delta_7d: 1
+  stars_growth_pct: 0.2
+  trending_score: 1
+  rank_current: 135
+  rank_delta: 3
   velocity_source: snapshot_delta
   sparkline_4w:
     - 620
     - 620
+    - 621
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +45,7 @@ readme_source:
   repo: eclipse-theia/theia-ide
   path: README.md
   branch: master
-  fetched_at: 2026-11-30T11:22:13.461Z
+  fetched_at: 2026-12-07T11:14:42.636Z
   truncated: false
 type: agent_tool
 tool:

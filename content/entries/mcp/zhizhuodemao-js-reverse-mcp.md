@@ -12,30 +12,30 @@ tags:
   - browser-automation
   - cdp
   - chrome-devtools
-status: active
-quality_percentile: 27
+status: slowing
+quality_percentile: 22
 selection_reason: quality_percentile
 first_seen: 2025-11-29T15:42:31
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: zhizhuodemao/js-reverse-mcp
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 3108
+  stars: 3119
   last_commit: 2026-09-03T11:45:13Z
-  stars_delta_7d: 22
-  stars_growth_pct: 0.7
-  trending_score: 22.16
-  rank_current: 66
-  rank_delta: 31
+  stars_delta_7d: 11
+  stars_growth_pct: 0.4
+  trending_score: 11.04
+  rank_current: 84
+  rank_delta: -18
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3057
     - 3081
     - 3086
     - 3108
+    - 3119
 language: zh
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: zhizhuodemao/js-reverse-mcp
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:35.539Z
+  fetched_at: 2026-12-07T11:13:32.552Z
   truncated: false
 type: mcp_server
 launch:

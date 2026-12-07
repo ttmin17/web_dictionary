@@ -16,29 +16,29 @@ tags:
   - claude-code
   - code-review
 status: active
-quality_percentile: 80
+quality_percentile: 73
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: tirth8205/code-review-graph
   official_vendor: false
   license: MIT
 signals:
-  stars: 32988
+  stars: 33066
   last_commit: 2026-11-16T21:54:55Z
-  stars_delta_7d: 77
+  stars_delta_7d: 78
   stars_growth_pct: 0.2
-  trending_score: 77.18
-  rank_current: 61
-  rank_delta: -15
+  trending_score: 78.18
+  rank_current: 62
+  rank_delta: -1
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 32656
     - 32789
     - 32911
     - 32988
+    - 33066
 language: en
 needs_keys: false
 prerequisites:
@@ -47,7 +47,7 @@ readme_source:
   repo: tirth8205/code-review-graph
   path: README.md
   branch: staging
-  fetched_at: 2026-11-30T11:21:07.564Z
+  fetched_at: 2026-12-07T11:13:55.639Z
   truncated: true
 type: agent_tool
 tool:

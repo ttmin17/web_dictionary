@@ -14,29 +14,29 @@ tags:
   - claude
   - cursor
 status: active
-quality_percentile: 81
+quality_percentile: 79
 selection_reason: quality_percentile
 first_seen: 2025-02-12T06:39:48
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: haris-musa/excel-mcp-server
   official_vendor: false
   license: MIT
 signals:
-  stars: 4390
-  last_commit: 2026-11-26T09:26:07Z
-  stars_delta_7d: 68
-  stars_growth_pct: 1.6
-  trending_score: 69.07
-  rank_current: 41
-  rank_delta: 35
+  stars: 4412
+  last_commit: 2026-12-03T18:12:02Z
+  stars_delta_7d: 22
+  stars_growth_pct: 0.5
+  trending_score: 22.11
+  rank_current: 72
+  rank_delta: -31
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 4284
     - 4309
     - 4322
     - 4390
+    - 4412
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: haris-musa/excel-mcp-server
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:28.689Z
+  fetched_at: 2026-12-07T11:13:27.734Z
   truncated: false
 type: mcp_server
 launch:

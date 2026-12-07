@@ -16,7 +16,7 @@ status: active
 quality_percentile: 99
 selection_reason: official_vendor
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: anthropics/claude-plugins-official
@@ -24,17 +24,17 @@ source:
   official_vendor: true
   license: Apache-2.0
 signals:
-  stars: 48729
-  last_commit: 2026-11-29T07:38:02Z
-  stars_delta_7d: 712
-  stars_growth_pct: 1.5
-  trending_score: 722.56
+  stars: 49344
+  last_commit: 2026-12-07T07:33:26Z
+  stars_delta_7d: 615
+  stars_growth_pct: 1.3
+  trending_score: 622.76
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 46522
     - 47414
     - 48017
     - 48729
+    - 49344
 language: en
 needs_keys: false
 prerequisites: []
@@ -42,7 +42,7 @@ readme_source:
   repo: anthropics/claude-plugins-official
   path: plugins/claude-code-setup/skills/claude-automation-recommender/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:06.844Z
+  fetched_at: 2026-12-07T11:13:55.503Z
   truncated: false
 type: agent_skill
 skill:
@@ -120,7 +120,7 @@ ls -la src/ app/ lib/ tests/ components/ pages/ api/ 2>/dev/null
 | External APIs | Stripe, OpenAI, AWS SDKs | context7 MCP for docs |
 | Testing | Jest, pytest, Playwright configs | Testing hooks, subagents |
 | CI/CD | GitHub Actions, CircleCI | GitHub MCP server |
-| Issue tracking | Linear, Jira references | Issue tracker MCP |
+| Issue tracking | Linear, Jira references | Linear MCP or Atlassian MCP, whichever the repo links to |
 | Docs patterns | OpenAPI, JSDoc, docstrings | Documentation skills |
 
 ### Phase 2: Generate Recommendations
@@ -140,6 +140,7 @@ See [references/mcp-servers.md](https://github.com/anthropics/claude-plugins-off
 | PostgreSQL/MySQL database | **Database MCP** - Query and schema tools |
 | GitHub repository | **GitHub MCP** - Issues, PRs, actions |
 | Uses Linear for issues | **Linear MCP** - Issue management |
+| Uses Jira, Confluence or Bitbucket Cloud | **Atlassian MCP** - Issues, docs and pull requests (install the `atlassian` plugin) |
 | AWS infrastructure | **AWS MCP** - Cloud resource management |
 | Slack workspace | **Slack MCP** - Team notifications |
 | Memory/context persistence | **Memory MCP** - Cross-session memory |
@@ -279,7 +280,7 @@ disable-model-invocation: true  # for user-only
 - External service integration needed (databases, APIs)
 - Documentation lookup for libraries/SDKs
 - Browser automation or testing
-- Team tool integration (GitHub, Linear, Slack)
+- Team tool integration (GitHub, Linear, Jira, Slack)
 - Cloud infrastructure management
 
 ### When to Recommend Skills

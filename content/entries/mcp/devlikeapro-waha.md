@@ -1,9 +1,8 @@
 ---
 slug: devlikeapro-waha
 name: waha
-tagline: "WAHA - WhatsApp HTTP API (REST API) that you can configure in a click!
-  Multiple engines: WEBJS (browser based), NOWEB (websocket nodejs), GOWS
-  (websoc"
+tagline: WAHA - WhatsApp HTTP API (REST API) you can configure in a click with
+  multiple engines available!
 summary: WAHA - WhatsApp HTTP API (REST API) that you can install on your own
   server and run in less than 5 minutes!
 categories:
@@ -17,26 +16,26 @@ status: active
 quality_percentile: 98
 selection_reason: quality_percentile
 first_seen: 2020-10-20T08:49:48
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: devlikeapro/waha
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 7959
-  last_commit: 2026-11-26T03:05:02Z
-  stars_delta_7d: 55
-  stars_growth_pct: 0.7
-  trending_score: 55.38
-  rank_current: 44
-  rank_delta: -9
+  stars: 8022
+  last_commit: 2026-12-02T08:44:48Z
+  stars_delta_7d: 63
+  stars_growth_pct: 0.8
+  trending_score: 63.5
+  rank_current: 46
+  rank_delta: -2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 7780
     - 7832
     - 7904
     - 7959
+    - 8022
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +44,7 @@ readme_source:
   repo: devlikeapro/waha
   path: README.md
   branch: core
-  fetched_at: 2026-11-30T11:20:25.243Z
+  fetched_at: 2026-12-07T11:13:25.529Z
   truncated: false
 type: mcp_server
 launch:

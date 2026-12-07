@@ -15,10 +15,10 @@ tags:
   - anthropic
   - chatbot
 status: active
-quality_percentile: 83
+quality_percentile: 82
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: asgeirtj/system_prompts_leaks
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: CC0-1.0
 signals:
-  stars: 73756
-  last_commit: 2026-11-29T01:44:55Z
-  stars_delta_7d: 1279
-  stars_growth_pct: 1.8
-  trending_score: 1301.57
+  stars: 74224
+  last_commit: 2026-12-07T05:37:03Z
+  stars_delta_7d: 468
+  stars_growth_pct: 0.6
+  trending_score: 470.97
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 71063
     - 71532
     - 72477
     - 73756
+    - 74224
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: asgeirtj/system_prompts_leaks
   path: Anthropic/claude-code/skills/claude-in-chrome/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:07.183Z
+  fetched_at: 2026-12-07T11:13:55.181Z
   truncated: false
 type: agent_skill
 skill:
@@ -109,7 +109,7 @@ Explain what you attempted, what went wrong, and ask how the user would like to 
 
 ## Tab context and session startup
 
-IMPORTANT: At the start of each browser automation session, call mcp__claude-in-chrome__tabs_context_mcp first to get information about the user's current browser tabs. Use this context to understand what the user might want to work with before creating new tabs.
+IMPORTANT: At the start of each browser automation session, call mcp__claude-in-chrome__tabs_context_mcp first to see which tabs you can use, not every tab the user has open.
 
 Never reuse tab IDs from a previous/other session. Follow these guidelines:
 1. Only reuse an existing tab if the user explicitly asks to work with it

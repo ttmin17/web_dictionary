@@ -16,10 +16,10 @@ tags:
   - ai-security
   - autonomous-agents
 status: active
-quality_percentile: 89
+quality_percentile: 88
 selection_reason: quality_percentile
 first_seen: 2026-11-30
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: N1nEmAn/sapper-v2
@@ -27,14 +27,15 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 2716
+  stars: 2945
   last_commit: 2026-11-11T12:18:45Z
-  stars_delta_7d: 487
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars_delta_7d: 229
+  stars_growth_pct: 8.4
+  trending_score: 248.31
+  velocity_source: snapshot_delta
   sparkline_4w:
     - 2716
+    - 2945
 language: en
 needs_keys: false
 prerequisites: []
@@ -42,7 +43,7 @@ readme_source:
   repo: N1nEmAn/sapper-v2
   path: skill/SKILL.md
   branch: master
-  fetched_at: 2026-11-30T11:22:14.253Z
+  fetched_at: 2026-12-07T11:14:44.973Z
   truncated: false
 type: agent_skill
 skill:

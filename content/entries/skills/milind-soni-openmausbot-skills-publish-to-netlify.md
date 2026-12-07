@@ -13,10 +13,10 @@ tags:
   - codex
   - computer-use
 status: active
-quality_percentile: 79
+quality_percentile: 78
 selection_reason: quality_percentile
 first_seen: 2026-11-16
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: milind-soni/OpenMausBot
@@ -24,17 +24,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 29219
-  last_commit: 2026-11-30T11:13:33Z
-  stars_delta_7d: 2206
-  stars_growth_pct: 8.2
-  trending_score: 2386.15
+  stars: 31120
+  last_commit: 2026-12-07T11:10:44Z
+  stars_delta_7d: 1901
+  stars_growth_pct: 6.5
+  trending_score: 2024.68
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 18995
     - 23784
     - 27013
     - 29219
+    - 31120
 language: en
 needs_keys: false
 prerequisites: []
@@ -42,7 +42,7 @@ readme_source:
   repo: milind-soni/OpenMausBot
   path: skills/publish-to-netlify/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:13.325Z
+  fetched_at: 2026-12-07T11:13:56.913Z
   truncated: false
 type: agent_skill
 skill:
@@ -57,7 +57,7 @@ skill:
     - deploy.mjs
     - manifest.json
     - site-record.md
-  pack_total_skills: 8
+  pack_total_skills: 11
   is_pack_primary: false
   clients:
     - claude-code

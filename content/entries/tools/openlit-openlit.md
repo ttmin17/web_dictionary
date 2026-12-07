@@ -13,29 +13,29 @@ tags:
   - ai-agents
   - ai-engineering
 status: active
-quality_percentile: 66
+quality_percentile: 63
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: openlit/openlit
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 3113
-  last_commit: 2026-11-30T10:37:27Z
-  stars_delta_7d: 16
-  stars_growth_pct: 0.5
-  trending_score: 16.08
-  rank_current: 109
-  rank_delta: -1
+  stars: 3140
+  last_commit: 2026-12-07T10:37:22Z
+  stars_delta_7d: 27
+  stars_growth_pct: 0.9
+  trending_score: 27.23
+  rank_current: 94
+  rank_delta: 15
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 2970
     - 3083
     - 3097
     - 3113
+    - 3140
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: openlit/openlit
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:22:04.986Z
+  fetched_at: 2026-12-07T11:14:38.439Z
   truncated: false
 type: agent_tool
 tool:

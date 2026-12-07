@@ -11,29 +11,29 @@ tags:
   - anthropic
   - cursor
 status: active
-quality_percentile: 54
+quality_percentile: 46
 selection_reason: quality_percentile
 first_seen: 2025-02-10T09:20:38
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: AgentDeskAI/browser-tools-mcp
   official_vendor: false
   license: MIT
 signals:
-  stars: 7345
+  stars: 7349
   last_commit: 2026-10-28T19:06:19Z
-  stars_delta_7d: 1
-  stars_growth_pct: 0
-  trending_score: 1
-  rank_current: 107
-  rank_delta: 0
+  stars_delta_7d: 4
+  stars_growth_pct: 0.1
+  trending_score: 4
+  rank_current: 104
+  rank_delta: 3
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 7341
     - 7343
     - 7344
     - 7345
+    - 7349
 language: en
 needs_keys: false
 prerequisites:
@@ -42,7 +42,7 @@ readme_source:
   repo: AgentDeskAI/browser-tools-mcp
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:25.303Z
+  fetched_at: 2026-12-07T11:13:25.896Z
   truncated: false
 type: mcp_server
 launch:

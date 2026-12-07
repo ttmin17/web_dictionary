@@ -15,10 +15,10 @@ tags:
   - code-review-assistant
   - harness
 status: active
-quality_percentile: 68
+quality_percentile: 59
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: alibaba/open-code-review
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 57373
-  last_commit: 2026-11-30T11:04:28Z
-  stars_delta_7d: 1820
-  stars_growth_pct: 3.3
-  trending_score: 1879.63
+  stars: 58561
+  last_commit: 2026-12-04T15:08:47Z
+  stars_delta_7d: 1188
+  stars_growth_pct: 2.1
+  trending_score: 1212.6
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 49690
     - 52510
     - 55553
     - 57373
+    - 58561
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: alibaba/open-code-review
   path: plugins/open-code-review/skills/open-code-review/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:35.955Z
+  fetched_at: 2026-12-07T11:14:14.663Z
   truncated: false
 type: agent_skill
 skill:
@@ -83,6 +83,8 @@ Analyze the review target (commits, branch, or changes) to extract concise busin
 ### Step 2: Run Code Review
 
 **GitHub PR mode:** A bare positive number (e.g. `42`) selects a PR in the GitHub CLI's default repository for this checkout, which can be upstream of a fork. The `pr` prefix is optional. For a PR number or GitHub PR URL, run `python3 "$SKILL_DIR/scripts/review_pr.py" <id-or-url>` once, resolving `SKILL_DIR` from this installed skill. Forward an explicit `--repo OWNER/REPO` or `--background`. Read the printed `run.json` and its result file; report the resolved PR URL, reviewed revisions, freshness, and artifact path with Step 3. On failure report the failed step, not a fallback branch review. Only PR mode needs Python 3 and authenticated `gh`.
+
+The GitHub PR helper requires `OCR_HOME` to be unset or empty. For custom or mounted storage, run the native `ocr review` command directly.
 
 PR mode uses built-in and user review rules, not rules from the PR. It stops if MCP servers are configured or the PR changes Git filtering metadata; do not bypass a policy stop.
 

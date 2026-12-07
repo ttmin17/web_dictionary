@@ -1,8 +1,9 @@
 ---
 slug: zenstory-ai-oh-story-claudecode-skills-story-cover
 name: story-cover
-tagline: 小说封面生成与提示词设计。根据书名、作者名和题材构建封面提示词；用户只要提示词时不生图，要求封面图时调用 GPT-Image-2，Codex
-  CLI 优先使用内置 ImageGen。触发方式：/story-cover、/封面、「帮我做个封面」「生成封面图」「封面提示词」「封面设计」。
+tagline: 小说封面生成与提示词设计。根据书名、作者名和题材构建封面提示词；用户只要提示词时不生图，要求封面图时调用
+  GPT-Image-2.6，Codex CLI 优先使用内置
+  ImageGen。触发方式：/story-cover、/封面、「帮我做个封面」「生成封面图」「封面提示词」「封面设计」。
 summary: 仅提示词模式：用户只要提示词，或 story-publish 选了仅提示词时，只做 Step 1-3，交付完整提示词，不需要生图工具、API
   Key 或输出目录；要封面图才继续 Step 4-6。由 story-publish
   调用时，它传来的已确认书名、简介、笔名、平台和题材不再重问；结束时返回完整提示词原文，生图成功再附图片路径和质量检查结果，失败就说明原因。
@@ -14,10 +15,10 @@ tags:
   - ai-novel-writing
   - ai-writing
 status: active
-quality_percentile: 79
+quality_percentile: 76
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: zenstory-ai/oh-story-claudecode
@@ -25,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 9021
-  last_commit: 2026-11-29T03:25:37Z
-  stars_delta_7d: 176
-  stars_growth_pct: 2
-  trending_score: 179.5
+  stars: 9217
+  last_commit: 2026-12-06T05:53:29Z
+  stars_delta_7d: 196
+  stars_growth_pct: 2.2
+  trending_score: 200.26
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 8448
     - 8649
     - 8845
     - 9021
+    - 9217
 language: zh
 needs_keys: false
 prerequisites: []
@@ -43,13 +44,13 @@ readme_source:
   repo: zenstory-ai/oh-story-claudecode
   path: skills/story-cover/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:41.540Z
+  fetched_at: 2026-12-07T11:14:19.286Z
   truncated: false
 type: agent_skill
 skill:
   skill_name: story-cover
   description: 小说封面生成与提示词设计。根据书名、作者名和题材构建封面提示词；用户只要提示词时不生图，要求封面图时调用
-    GPT-Image-2，Codex CLI 优先使用内置
+    GPT-Image-2.6，Codex CLI 优先使用内置
     ImageGen。触发方式：/story-cover、/封面、「帮我做个封面」「生成封面图」「封面提示词」「封面设计」。
   folder_path: skills/story-cover
   extra_files:
@@ -109,7 +110,7 @@ skill:
 
 提示词 = **文字层** + **风格层** + **画面层**。设计指令用英文，书名和笔名保留作者提供的原文。所选题材的字体、标签、色彩、人物、背景、光效都在「风格库」同一节里查。
 
-**文字层**：GPT-Image-2 可直接渲染中文。书名上方居中，笔名下方居中；笔名用 `small`、`at bottom center`、底部留白，与书名呼应且不抢焦点，颜色与背景有对比，可加克制细线或微光（极简风可不加）。
+**文字层**：GPT-Image-2.6 可直接渲染中文。书名上方居中，笔名下方居中；笔名用 `small`、`at bottom center`、底部留白，与书名呼应且不抢焦点，颜色与背景有对比，可加克制细线或微光（极简风可不加）。
 
 **风格层**：目标平台在「平台风格」表里有对应时取其关键词串；无对应（如黑岩、点众）时省掉。
 

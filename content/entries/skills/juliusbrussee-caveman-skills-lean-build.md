@@ -15,10 +15,10 @@ tags:
   - claude
   - claude-code
 status: active
-quality_percentile: 63
+quality_percentile: 60
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: JuliusBrussee/caveman
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 123816
-  last_commit: 2026-11-30T06:19:05Z
-  stars_delta_7d: 1548
-  stars_growth_pct: 1.3
-  trending_score: 1567.6
+  stars: 125329
+  last_commit: 2026-12-07T01:26:02Z
+  stars_delta_7d: 1513
+  stars_growth_pct: 1.2
+  trending_score: 1531.49
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 118474
     - 120573
     - 122268
     - 123816
+    - 125329
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: JuliusBrussee/caveman
   path: skills/lean-build/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:00.113Z
+  fetched_at: 2026-12-07T11:13:49.919Z
   truncated: false
 type: agent_skill
 skill:

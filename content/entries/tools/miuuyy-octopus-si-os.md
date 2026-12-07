@@ -13,29 +13,29 @@ tags:
   - ai-agents
   - chatgpt
 status: active
-quality_percentile: 49
+quality_percentile: 46
 selection_reason: quality_percentile
 first_seen: 2026-11-09
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: miuuyy/Octopus-SI-OS
   official_vendor: false
   license: MIT
 signals:
-  stars: 947
-  last_commit: 2026-11-30T08:09:14Z
-  stars_delta_7d: 93
-  stars_growth_pct: 10.9
-  trending_score: 103.13
-  rank_current: 52
-  rank_delta: 5
+  stars: 976
+  last_commit: 2026-12-05T15:52:44Z
+  stars_delta_7d: 29
+  stars_growth_pct: 3.1
+  trending_score: 29.89
+  rank_current: 90
+  rank_delta: -38
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 741
     - 769
     - 854
     - 947
+    - 976
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: miuuyy/Octopus-SI-OS
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:22:27.348Z
+  fetched_at: 2026-12-07T11:14:54.026Z
   truncated: false
 type: agent_tool
 tool:

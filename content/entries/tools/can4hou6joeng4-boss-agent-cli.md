@@ -1,42 +1,42 @@
 ---
 slug: can4hou6joeng4-boss-agent-cli
 name: boss-agent-cli
-tagline: 🤖 Local-assist BOSS Zhipin CLI for AI agents — search, welfare
-  filtering, shortlist, JSON-envelope output; low-risk & compliant by default.
+tagline: A schema-driven BOSS Zhipin CLI and MCP harness with structured JSON,
+  resumable workflows, and platform-risk stop controls.
 summary: boss-agent-cli 把职位发现、福利筛选、本地简历与 AI、投递沟通、招聘者候选人处理和可恢复采集统一到一个 CLI。真人直接运行
   boss 进入纯终端向导；Agent 使用 JSON、schema、MCP 或 Python API 调用同一套 workflow 与状态。boss
   schema 始终是能力真源。
 categories:
-  - browser-web
+  - agent-frameworks
 tags:
   - agent-harness
   - agent-tools
   - ai-agent
   - boss-zhipin
 status: active
-quality_percentile: 64
+quality_percentile: 61
 selection_reason: quality_percentile
 first_seen: 2026-03-20T08:41:59
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: can4hou6joeng4/boss-agent-cli
   official_vendor: false
   license: MIT
 signals:
-  stars: 2310
-  last_commit: 2026-11-30T07:21:10Z
-  stars_delta_7d: 19
-  stars_growth_pct: 0.8
-  trending_score: 19.16
-  rank_current: 104
-  rank_delta: -34
+  stars: 2343
+  last_commit: 2026-12-07T10:45:37Z
+  stars_delta_7d: 33
+  stars_growth_pct: 1.4
+  trending_score: 33.47
+  rank_current: 87
+  rank_delta: 17
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 2202
     - 2225
     - 2291
     - 2310
+    - 2343
 language: zh
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: can4hou6joeng4/boss-agent-cli
   path: README.md
   branch: master
-  fetched_at: 2026-11-30T11:20:40.882Z
+  fetched_at: 2026-12-07T11:13:36.464Z
   truncated: false
 type: agent_tool
 tool:
@@ -95,6 +95,7 @@ tool:
 boss-agent-cli 把职位发现、福利筛选、本地简历与 AI、投递沟通、招聘者候选人处理和可恢复采集统一到一个 CLI。真人直接运行 `boss` 进入纯终端向导；Agent 使用 JSON、schema、MCP 或 Python API 调用同一套 workflow 与状态。`boss schema` 始终是能力真源。
 
 对 Agent 而言，它是一个可发现、可约束、可恢复的招聘 harness：`boss schema` 暴露能力，七键信封统一结果，MCP 与 Python API 复用同一套 workflow，长流程受平台风控边界与预算约束。
+它不是通用 Agent 运行时：接入方负责规划与工具选择，本项目负责执行招聘领域的命令和有状态流程。
 
 ## ⚠️ 运行边界
 
@@ -114,32 +115,22 @@ boss-agent-cli 把职位发现、福利筛选、本地简历与 AI、投递沟�
 
 ## 🚀 快速开始
 
+先用 [uv](https://docs.astral.sh/uv/getting-started/installation/) 安装：
+
 ```bash
-# 安装（uv 推荐；浏览器内核仅用于用户主动登录 / 本地导出）
 uv tool install boss-agent-cli
-boss doctor   # 缺浏览器内核时会给出可直接执行的安装命令
-
-# 真人入口：直接进入角色、平台和目标向导
-boss
-
-# Agent / 高级用户仍可直接调用命令
-boss doctor                                                   # 环境自检
-boss login                                                    # 登录（按平台选择链路）
-boss status                                                   # 验证登录态
-boss search "Golang" --city 广州 --welfare "双休,五险一金"     # 搜索 + 福利筛选
-boss search "Golang" --city 广州 --active 3d                  # 只看 3 日内活跃的 HR
-boss detail <security_id>                                     # 查看详情
-boss shortlist add <security_id> <job_id> --tags 后端,远程    # 加入本地候选池并打本地标签
-boss shortlist compare --tag 远程                             # 离线对比候选岗位
-boss stats                                                    # 本地统计
-
-# 招聘者模式
-boss hr candidates "Python" --city 101010100
-boss hr recommendations --job-id <encJobId>
-boss hr jobs list
 ```
 
-所有命令输出结构化 JSON（`ok` 判断成败，默认 `exit 0/1`；可选 `--exit-codes sysexits` 返回按错误类别区分的语义化退出码）。完整上手见 [快速上手](https://github.com/can4hou6joeng4/boss-agent-cli/blob/master/docs/getting-started.md)。
+安装后先验证能力目录和平台注册表。以下两条命令无需登录或浏览器，也不会请求招聘平台；成功时 stdout 返回 `ok: true` 的 JSON 信封。
+
+```bash
+boss schema --format native
+boss --json platforms
+```
+
+- **求职者或招聘者**：运行 `boss` 进入终端向导。需要操作平台时，再按[上手指南](https://github.com/can4hou6joeng4/boss-agent-cli/blob/master/docs/getting-started.md)登录。
+- **Agent 集成**：从 [Agent Quickstart](https://github.com/can4hou6joeng4/boss-agent-cli/blob/master/docs/agent-quickstart.md) 开始，或直接查看下方 MCP 配置。
+- **验证与贡献**：运行[离线 fixture 评测](https://github.com/can4hou6joeng4/boss-agent-cli/blob/master/evals/README.md)检查预置轨迹与评分规则（不是线上性能基准），或阅读[贡献指南](https://github.com/can4hou6joeng4/boss-agent-cli/blob/master/CONTRIBUTING.md)。
 
 ## 🎭 角色与平台
 
@@ -158,9 +149,17 @@ boss --platform zhipin search "Python"     # --platform 默认即 zhipin，可�
 
 推荐先读：[Agent Quickstart](https://github.com/can4hou6joeng4/boss-agent-cli/blob/master/docs/agent-quickstart.md) · [Capability Matrix](https://github.com/can4hou6joeng4/boss-agent-cli/blob/master/docs/capability-matrix.md) · [Host Examples](https://github.com/can4hou6joeng4/boss-agent-cli/blob/master/docs/agent-hosts.md)
 
+**方式一：MCP（推荐）**。支持 `mcpServers` 配置的宿主可直接复制：
+
 ```json
-// 方式一：MCP（推荐）—— Claude Desktop / Cursor 等 MCP 宿主，暴露 90 个已实现工具
-{ "mcpServers": { "boss-agent": { "command": "uvx", "args": ["--from", "boss-agent-cli[mcp]", "boss-mcp"] } } }
+{
+  "mcpServers": {
+    "boss-agent": {
+      "command": "uvx",
+      "args": ["--from", "boss-agent-cli[mcp]", "boss-mcp"]
+    }
+  }
+}
 ```
 
 已发布到[官方 MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=boss-agent-cli)（`io.github.can4hou6joeng4/boss-agent-cli`），支持 Registry 的宿主可直接发现。
@@ -227,15 +226,9 @@ boss doctor --live-probe
 
 错误信封统一携带 `code` + `recoverable` + `recovery_action`，可程序化恢复。`boss doctor` 检查 CDP 可达性并汇总 `browser_channel` 状态。`chat` / `chatmsg` 在默认 `auto` 来源下使用本地凭据的 httpx；显式选择 `--browser-source existing-browser` 才会通过 CDP 复用已有目标页，且不读取 CLI 保存的 Cookie。现有浏览器候选耗尽返回 `BROWSER_SESSION_NOT_FOUND` + `boss doctor`，普通未登录路径仍返回 `AUTH_REQUIRED` + `boss login`。所有来源命中平台风控时都停止当前 workflow 并保存 checkpoint；适配器必须有限运行、脱敏、可停止，并只在风险状态解除后显式恢复。
 
-**v3.0.0 迁移：Browser Bridge daemon、Chrome 扩展和 `[bridge]` 安装 extra 已移除。升级 CLI 不会停止旧 daemon，也不会卸载浏览器扩展。** 请手动停止旧 daemon，禁用或移除旧扩展，并从安装命令中去掉 `[bridge]`。浏览器默认降级链为 CDP → headless；若要只复用已有会话，先在本机 CDP 浏览器的官方页面手动登录，再运行：
+**v3.0.0 迁移：Browser Bridge daemon、Chrome 扩展与 `[bridge]` 安装 extra 已移除。升级 CLI 不会停止旧 daemon，也不会卸载旧扩展，需要在 `chrome://extensions` 手动禁用或移除；默认浏览器降级链为 CDP → headless，只复用已有会话时用 `--browser-source existing-browser`，不新建页面也不注入 Cookie。**
 
-```bash
-boss --browser-source existing-browser --cdp-url http://localhost:9222 chat
-```
-
-该来源不新建页面、不导航、不注入 Cookie，也不启动浏览器。CDP 调试端口仅用于本机可信环境，不要暴露到公网或用来绕过平台风控。
-
-完整检查项、CDP 启动示例与错误码见 **[诊断与排障](https://github.com/can4hou6joeng4/boss-agent-cli/blob/master/docs/troubleshooting.md)**；涉及 Cookie / CDP / patchright / 请求频率 / 接口漂移的问题先读 [平台风险边界](https://github.com/can4hou6joeng4/boss-agent-cli/blob/master/docs/platform-risk.md)。
+完整迁移步骤、CDP 启动示例、错误码与检查项见 **[诊断与排障](https://github.com/can4hou6joeng4/boss-agent-cli/blob/master/docs/troubleshooting.md)**；涉及 Cookie / CDP / patchright / 请求频率 / 接口漂移的问题先读 [平台风险边界](https://github.com/can4hou6joeng4/boss-agent-cli/blob/master/docs/platform-risk.md)。
 
 ## ⚙️ 配置
 
@@ -270,7 +263,7 @@ CLI (Click)
 
 ## 🤝 贡献者
 
-欢迎 Issue / PR：`git clone` → `feat/xxx` 分支 → 写测试 → `python scripts/quality_baseline.py`（Windows 中文系统可先 `$env:PYTHONUTF8='1'`）→ PR。详见 [CONTRIBUTING.md](https://github.com/can4hou6joeng4/boss-agent-cli/blob/master/CONTRIBUTING.md)，上手路径见 [快速上手](https://github.com/can4hou6joeng4/boss-agent-cli/blob/master/docs/getting-started.md)。可复现的离线 MCP 评测见 [`evals/README.md`](https://github.com/can4hou6joeng4/boss-agent-cli/blob/master/evals/README.md)。参与即表示同意遵守 [行为准则](https://github.com/can4hou6joeng4/boss-agent-cli/blob/master/CODE_OF_CONDUCT.md)。
+欢迎 Issue / PR：`git clone` → `feat/xxx` 分支 → 写测试 → `uv run python scripts/quality_baseline.py`（Windows 中文系统可先 `$env:PYTHONUTF8='1'`）→ PR。详见 [CONTRIBUTING.md](https://github.com/can4hou6joeng4/boss-agent-cli/blob/master/CONTRIBUTING.md)。参与即表示同意遵守 [行为准则](https://github.com/can4hou6joeng4/boss-agent-cli/blob/master/CODE_OF_CONDUCT.md)。
 
 感谢每一位让 boss-agent-cli 变得更好的贡献者，去关注他们！❤️
 

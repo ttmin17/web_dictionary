@@ -13,24 +13,27 @@ tags:
   - agent-verification
   - ai-agents
 status: active
-quality_percentile: 84
+quality_percentile: 83
 selection_reason: quality_percentile
 first_seen: 2026-11-30
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: reticlehq/reticle
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 1338
-  last_commit: 2026-11-29T05:57:16Z
-  stars_delta_7d: 54
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 1351
+  last_commit: 2026-12-07T11:06:21Z
+  stars_delta_7d: 13
+  stars_growth_pct: 1
+  trending_score: 13.13
+  rank_current: 82
+  rank_delta: null
+  velocity_source: snapshot_delta
   sparkline_4w:
     - 1338
+    - 1351
 language: en
 needs_keys: false
 prerequisites:
@@ -39,7 +42,7 @@ readme_source:
   repo: reticlehq/reticle
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:50.618Z
+  fetched_at: 2026-12-07T11:13:43.151Z
   truncated: false
 type: mcp_server
 launch:
@@ -383,10 +386,11 @@ Reticle puts a small, **dev-only** SDK inside your app. Your coding agent gets t
 
 ## On the computer
 
-A page is not the whole job. A download opens a save dialog, a sign-in opens a popup, a desktop app has no page at all. `@reticlehq/computer` joins any application on the screen as a Reticle session:
+A page is not the whole job. A download opens a save dialog, a sign-in opens a popup, a desktop app has no page at all. `@reticlehq/computer` joins any application on the screen as a Reticle session. `reticle computer` starts Reticle and opens the control panel, which shows what an agent does in every realm:
 
 ```bash
-npx -p @reticlehq/computer reticle-computer --app "Notes"
+npx @reticlehq/server computer                 # the control panel
+npx @reticlehq/server computer --app "Notes"   # join an application
 ```
 
 Your agent then uses the tools it has for a page: `reticle_look`, `reticle_act_and_wait`, `reticle_assert`.

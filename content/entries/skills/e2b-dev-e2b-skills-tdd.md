@@ -15,10 +15,10 @@ tags:
   - code-interpreter
   - copilot
 status: active
-quality_percentile: 66
+quality_percentile: 64
 selection_reason: quality_percentile
 first_seen: 2026-11-16
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: e2b-dev/E2B
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 15073
-  last_commit: 2026-11-30T10:59:49Z
-  stars_delta_7d: 95
+  stars: 15157
+  last_commit: 2026-12-07T09:45:34Z
+  stars_delta_7d: 84
   stars_growth_pct: 0.6
-  trending_score: 95.6
+  trending_score: 84.47
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 14776
     - 14887
     - 14978
     - 15073
+    - 15157
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: e2b-dev/E2B
   path: skills/tdd/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:57.128Z
+  fetched_at: 2026-12-07T11:14:33.810Z
   truncated: false
 type: agent_skill
 skill:

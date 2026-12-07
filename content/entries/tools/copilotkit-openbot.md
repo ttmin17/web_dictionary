@@ -14,29 +14,29 @@ tags:
   - ai-agents
   - browser-automation
 status: active
-quality_percentile: 93
+quality_percentile: 92
 selection_reason: quality_percentile
 first_seen: 2026-11-02
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: CopilotKit/OpenBot
   official_vendor: false
   license: MIT
 signals:
-  stars: 14053
-  last_commit: 2026-11-30T10:57:50Z
-  stars_delta_7d: 799
-  stars_growth_pct: 6
-  trending_score: 847.17
-  rank_current: 13
-  rank_delta: 0
+  stars: 14825
+  last_commit: 2026-12-07T07:22:41Z
+  stars_delta_7d: 772
+  stars_growth_pct: 5.5
+  trending_score: 814.41
+  rank_current: 12
+  rank_delta: 1
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 10518
     - 12493
     - 13254
     - 14053
+    - 14825
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: CopilotKit/OpenBot
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:21:58.894Z
+  fetched_at: 2026-12-07T11:14:33.677Z
   truncated: false
 type: agent_tool
 tool:
@@ -133,6 +133,22 @@ tool:
         required: true
         secret: true
         description: Required credentials for OKTA_OAUTH_CLIENT_SECRET
+      - name: APPLE_OAUTH_CLIENT_ID
+        required: true
+        secret: true
+        description: Required credentials for APPLE_OAUTH_CLIENT_ID
+      - name: APPLE_OAUTH_TEAM_ID
+        required: true
+        secret: true
+        description: Required credentials for APPLE_OAUTH_TEAM_ID
+      - name: APPLE_OAUTH_KEY_ID
+        required: true
+        secret: true
+        description: Required credentials for APPLE_OAUTH_KEY_ID
+      - name: APPLE_OAUTH_PRIVATE_KEY
+        required: true
+        secret: true
+        description: Required credentials for APPLE_OAUTH_PRIVATE_KEY
     confidence: readme
 ---
 
@@ -574,7 +590,7 @@ Old addresses redirect to the pages above:
 - **A computer per person**: the supervisor gives each person their own container, with a folder and browser profile for each of their Bots. Tick Isolated on a Bot to give it a container of its own. Set `COMPUTER_RUNTIME=runsc` to run them under gVisor where the host supports it.
 - **A shell, not just a browser**: a Bot can run a command in its workspace, install what it needs, and process a file it saved. Through the same gate as everything else, so a rule can refuse a shell outright or refuse particular commands, and the command is on the record either way. The command inherits PATH, locale, terminal and proxy variables, not the rest of the deployment's environment.
 - **The gateway is the only way in**: it resolves the target from a server-held snapshot, evaluates the policy, writes the audit row, and only then calls the computer. There is no path that acts without the record existing first.
-- **CEL policy, fail closed**: rules can inspect `tool.name`, `intent`, `bot.id`, `actor.id`, `page.url`, `page.host`, `element.*`, `key`, `command`, `file.*`, `mcp.*` and `initiator.*` (what started the run, so a rule can refuse a scheduled routine what it would allow a person). Deny is evaluated before allow, a missing policy permits nothing, and a broken rule refuses rather than opens.
+- **Cedar policy, fail closed**: rules are [Cedar](https://docs.cedarpolicy.com/) policies, checked against OpenBot's schema when they are saved, and can inspect `tool.name`, `intent`, `bot.id`, `actor.id`, `page.url`, `page.host`, `element.*`, `key`, `command`, `file.*`, `mcp.*` and `initiator.*` (what started the run, so a rule can refuse a scheduled routine what it would allow a person). Forbid is evaluated before permit, a missing policy permits nothing, and a rule that can't be evaluated refuses rather than opens. Rules written in CEL keep working, and move to Cedar once a Cedar rule decides the same.
 - **Watch what it is doing**: the screen shows what a Bot is looking at, and the Activity list under it shows what it ran, read and saved in this conversation, with the output. A command line in the transcript opens to the same thing. A saved file shows its path and size, never its contents.
 - **Take the wheel**: a Bot that hits a login wall or a 2FA prompt asks for help. Control is handed over in the same panel and recorded as `computer.help_requested`, `computer.control_taken` and `computer.control_released`. While a person is driving, Bot actions are refused rather than queued.
 - **Secrets never enter the transcript**: the trail records that a secret was requested and how long it was, not what it said.
@@ -582,7 +598,7 @@ Old addresses redirect to the pages above:
 - **Components instead of prose**: compiled React components live in `app/src/components/gallery/`, sandboxed ones are authored in `/admin/playground` and published with no deployment. Every call asks the server whether the component exists, is published, and is not withheld from that Bot. Data functions are granted per component.
 - **Governed MCP**: Google Drive, Notion and the [public-web research providers](https://github.com/CopilotKit/OpenBot/blob/main/docs/web-research.md) Parallel, Exa and Firecrawl ship in the catalogue, and Composio brokers a few hundred more apps behind one account (Arcade can be the broker instead), each reached as the person asking. The catalogue carries only vendors this deployment stands behind, so adding one is a review of that vendor. Custom servers must pass URL checks; unknown tools and custom-server tools are treated as writes, and a catalogue tool the server advertises but does not name as a write classifies as a read. A Bot is told which connectors exist here and which it holds, so it says it has not been granted one rather than browsing to the vendor's website.
 - **Skills are instructions, not capabilities**: personal skills attach only to Bots their author owns, deployment skills are admin-owned, and both are invoked with `/` in the composer. A Bot granted the shipped `skill-creator` skill can write one with you in the conversation, and saves it only when you press the button on the card.
-- **Sign in with what your company already has**: Google, Microsoft or Okta from the environment, or a company's own SAML or OpenID Connect provider registered while the deployment runs and routed by email domain. Any one turns sign-in on; several may be configured at once.
+- **Sign in with what your company already has**: Google, Microsoft, Okta or Apple from the environment, or a company's own SAML or OpenID Connect provider registered while the deployment runs and routed by email domain. Any one turns sign-in on; several may be configured at once.
 - **Decide who gets in**: `/admin/people` lists everybody who has signed in, promotes and demotes them, and removes access, which ends the session they are using and stops the next sign-in. Every change is on the audit trail.
 - **An audit trail you can read**: `/admin/audit` lists what was permitted, what was refused and what failed, and every refusal carries the rule that caused it.
 - **Credentials encrypted at rest**: stored through `/admin/credentials`, never returned by an API, and redacted from audit events.
@@ -649,8 +665,8 @@ Settings worth knowing:
 | `OPENAI_BASE_URL`                    | Answers the OpenAI-shaped calls from somewhere else: a gateway, a proxy.  |
 | `COPILOTKIT_OPENAI_API`              | `responses` or `chat`: the OpenAI API the built-in Bots call behind that `OPENAI_BASE_URL`. Unset, models that take tools only through the Responses API (`gpt-5.6` and later) get `responses` and the rest get `chat`. |
 | `ANTHROPIC_BASE_URL`, `GOOGLE_GENERATIVE_AI_BASE_URL` | The same, for those two APIs.            |
-| `COMPUTER_TOKEN`                     | Secret every Bot computer request must present. `start.sh` falls back to a fixed dev value. |
-| `SUPERVISOR_TOKEN`                   | Secret the supervisor requires. `start.sh` falls back to a fixed dev value. |
+| `COMPUTER_TOKEN`                     | Secret every Bot computer request must present. `start.sh` generates one and writes it to `.env`; there is no default. |
+| `SUPERVISOR_TOKEN`                   | Secret the supervisor requires. `start.sh` generates one and writes it to `.env`; there is no default. |
 | `AGENT_TOOL_TOKEN`                   | Secret a Bot presents to call a granted tool back. `start.sh` sets one. Without it no Bot may call tools. |
 | `COMPUTER_SUPERVISOR_URL`            | Gives each person a computer of their own instead of one shared computer. |
 | `COMPUTER_RUNTIME`                   | Set to `runsc` to run computers under gVisor, where the host has it.      |
@@ -703,7 +719,7 @@ The web app's client is generated from the spec (`bun run api:generate`, into `a
 
 `.env.example` ships `OPENBOT_SINGLE_USER=true`, which is one administrator and no sign-in: how a
 fresh clone reaches the product without registering an OAuth client first. Delete that line and
-configure **any one** of Google, Microsoft or Okta before anybody else can reach the deployment.
+configure **any one** of Google, Microsoft, Okta or Apple before anybody else can reach the deployment.
 With neither, it refuses to start rather than admitting everybody as an administrator. Configure
 more than one provider and the sign-in screen offers each of them.
 
@@ -732,6 +748,12 @@ MICROSOFT_OAUTH_TENANT_ID=common             # your directory GUID for staff onl
 OKTA_OAUTH_CLIENT_ID=
 OKTA_OAUTH_CLIENT_SECRET=
 OKTA_OAUTH_ISSUER=https://example.okta.com/oauth2/default
+
+# Apple: https://<your domain>/api/auth/callback/apple (HTTPS on a real domain only)
+APPLE_OAUTH_CLIENT_ID=                       # your Services ID
+APPLE_OAUTH_TEAM_ID=
+APPLE_OAUTH_KEY_ID=
+APPLE_OAUTH_PRIVATE_KEY=                     # the .p8 key's contents
 ```
 
 Restart. Accounts, sessions and roles are stored in the same PostgreSQL database as everything else.
@@ -749,6 +771,10 @@ provider's discovery document listed in `TRUSTED_ORIGINS`, not only the issuer.
   OpenBot falls back to `upn` and then `preferred_username`. If none of the three arrives the
   sign-in is refused and the reason is logged: add `email` as an optional claim, or use your
   directory GUID here.
+- **Apple** accepts only HTTPS on a real domain, never `localhost`, and has no client secret to
+  copy: the server makes it from the `.p8` key. Register the address OpenBot's mail comes from with
+  Apple, or mail to people who hid their address bounces. [Sign in with
+  Apple](https://github.com/CopilotKit/OpenBot/blob/main/docs/configuration.md#sign-in-with-apple) has the steps.
 - A half-configured provider is refused at start-up rather than at somebody's first attempt to sign
   in: a client id with no secret, a `BETTER_AUTH_SECRET` shorter than 32 characters, or an Okta issuer with no
   credentials behind it.

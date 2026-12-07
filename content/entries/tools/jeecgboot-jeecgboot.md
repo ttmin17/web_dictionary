@@ -13,29 +13,29 @@ tags:
   - claude-code
   - cli
 status: active
-quality_percentile: 99
+quality_percentile: 100
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: jeecgboot/JeecgBoot
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 48678
-  last_commit: 2026-11-11T14:09:01Z
-  stars_delta_7d: 90
-  stars_growth_pct: 0.2
-  trending_score: 90.17
-  rank_current: 57
-  rank_delta: 1
+  stars: 48749
+  last_commit: 2026-12-02T12:09:14Z
+  stars_delta_7d: 71
+  stars_growth_pct: 0.1
+  trending_score: 71.1
+  rank_current: 68
+  rank_delta: -11
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 48407
     - 48495
     - 48588
     - 48678
+    - 48749
 language: zh
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: jeecgboot/JeecgBoot
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:21:02.404Z
+  fetched_at: 2026-12-07T11:13:51.864Z
   truncated: false
 type: agent_tool
 tool:
@@ -71,6 +71,9 @@ JeecgBoot 免费开源的 AI 低代码平台
 [![GitHub forks](https://img.shields.io/github/forks/zhangdaiscott/jeecg-boot.svg?style=social&label=Fork)](https://github.com/jeecgboot/JeecgBoot)
 [![](https://img.shields.io/badge/开源免费-可商用-success.svg)](https://github.com/jeecgboot/JeecgBoot/blob/master/LICENSE)
 [![Skills](https://img.shields.io/badge/AI%20Skills-自然语言编程-ff4d4f.svg)](https://jeecg.com/skills)
+
+> [!TIP]
+> **🚀 新品推荐：[Prompt2App](https://prompt2app.dev/?utm_source=github_jeecgboot&utm_medium=readme) —— 说一句话，AI 帮你生成完整应用。** 不用写代码，在线生成、即刻可用，[立即免费体验 →](https://prompt2app.dev/?utm_source=github_jeecgboot&utm_medium=readme)
 
 > **JeecgBoot 是一款免费开源的 AI 低代码平台（Apache-2.0 协议，个人和企业均可免费商用），也是 AI 时代构建复杂业务系统的开源基座。**
 > 权限、多租户、数据权限、工作流、报表、大屏、AI 知识库等企业级通用能力已经内置并经过大量项目验证；AI 只需要通过 Skills 配置或生成「业务差异部分」，一句话就能得到一个可运行、可维护、可二次开发的业务系统。

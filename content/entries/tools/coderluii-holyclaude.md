@@ -13,29 +13,26 @@ tags:
   - claude
   - claude-code
 status: active
-quality_percentile: 46
+quality_percentile: 40
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: CoderLuii/HolyClaude
   official_vendor: false
   license: MIT
 signals:
-  stars: 2680
-  last_commit: 2026-11-22T09:52:44Z
-  stars_delta_7d: 19
-  stars_growth_pct: 0.7
-  trending_score: 19.14
-  rank_current: 102
-  rank_delta: 0
-  velocity_source: snapshot_delta
+  stars: 2689
+  last_commit: 2026-12-02T06:42:17Z
+  stars_delta_7d: 68
+  stars_growth_pct: 0
+  trending_score: 0
+  velocity_source: age_velocity
   sparkline_4w:
-    - 2615
-    - 2640
     - 2661
     - 2680
+    - 2689
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +41,7 @@ readme_source:
   repo: CoderLuii/HolyClaude
   path: README.md
   branch: master
-  fetched_at: 2026-11-23T10:34:03.884Z
+  fetched_at: 2026-12-07T11:14:38.455Z
   truncated: true
 type: agent_tool
 tool:
@@ -100,7 +97,9 @@ One command. Full AI development workstation. Claude Code, web UI, headless brow
 
 You know the drill. You want Claude Code. But you also want it in a browser. With a headless browser for screenshots and testing. With Playwright configured. With every AI CLI. With TypeScript, Python, deployment tools, database clients, GitHub CLI.
 
-v1.7.0 updates the Node runtime, Claude Code, Gemini CLI, Codex and Apprise using official upstream releases. Node and Python Playwright are aligned at 1.64.1, with Debian Chromium 156.0.8078.79 for AMD64 and ARM64. The Docker client remains an opt-in Full-derived recipe; stock images still ship without it. See the [deferred replacements](https://raw.githubusercontent.com/CoderLuii/HolyClaude/master/docs/official-dependency-updates.md) for integrations that still need an equivalent official release.
+v1.7.1 updates CloudCLI to 1.37.11, Node to 26.14.0, Python to 3.15.2 and the bundled AI and deployment tools. Node and Python Playwright use driver 1.65.1 with Debian Chromium 156.0.8078.114. The Docker client remains opt-in. See [official dependency updates](https://raw.githubusercontent.com/CoderLuii/HolyClaude/master/docs/official-dependency-updates.md) for the selected versions and upstream command changes.
+
+Pi 1.7.0 renames the Azure provider; use the [profile migration guide](https://github.com/CoderLuii/HolyClaude/blob/master/docs/pi-profile-migration.md) before opening existing sessions. Full selects FFmpeg 9.1. The legacy commands remain at `/usr/bin/ffmpeg`, `/usr/bin/ffprobe` and `/usr/bin/ffplay` for older filters, models and drivers.
 
 > [!WARNING]
 > Dependency scans still run. Accepted upstream vulnerabilities remain listed with their installed versions, raw severity and available fixes; acceptance does not mean fixed. Retained modified third-party artifacts are identified separately from official releases. HolyClaude source checks, artifact integrity and runtime tests still block delivery. See the [dependency policy](https://github.com/CoderLuii/HolyClaude/blob/master/security/upstream-dependency-policy.json) and the release's scan evidence before deploying.
@@ -640,7 +639,7 @@ This is not a minimal container. This is an entire development workstation.
 | `pyyaml`, `python-dotenv` | Config file parsing |
 | `rich`, `click`, `tqdm` | Beautiful CLIs and progress bars |
 | `desloppify`, `bandit`, `tree-sitter` | Code-quality scans, Python security checks, parser-backed code analysis |
-| `playwright` | Browser automation (Python and Node 1.64.1 are baked into both images) |
+| `playwright` | Browser automation (Node 1.65.1 and Python 1.65.2 use the same driver in both images) |
 | `pytest`, `pytest-asyncio`, `flake8` | Python tests, async tests, and linting |
 | `aiomqtt`, `aiohttp` | Async MQTT and HTTP clients |
 
@@ -672,10 +671,10 @@ This is not a minimal container. This is an entire development workstation.
 
 | CLI | Command | Version | What it's for |
 |-----|---------|---------|---------------|
-| **Claude Code** | `claude` | 2.1.325 | The main event — you're running inside this |
-| **Gemini CLI** | `gemini` | 0.68.0 | Google's AI coding agent |
-| **OpenAI Codex** | `codex` | 0.169.0 | OpenAI's coding agent |
-| **Cursor** | `cursor` | `2026.09.15-d2fe57e` | Cursor's AI agent |
+| **Claude Code** | `claude` | 2.1.334 | The main event — you're running inside this |
+| **Gemini CLI** | `gemini` | 0.71.1 | Google's AI coding agent |
+| **OpenAI Codex** | `codex` | 0.172.0 | OpenAI's coding agent |
+| **Cursor** | `cursor` | `2026.12.01-2cce722` | Cursor's AI agent |
 | **TaskMaster AI** | `task-master` | 0.43.1 | Task planning and orchestration |
 
 Five AI CLIs ship in both full and slim. The full image adds Junie, OpenCode, and Pi below, for eight AI CLIs total.
@@ -691,9 +690,9 @@ The full image includes everything above, plus:
 
 | CLI | Command | Version | What it's for |
 |-----|---------|---------|---------------|
-| **Junie** | `junie` | 4011.1 | JetBrains' AI coding agent |
-| **OpenCode** | `opencode` | 1.19.5 | Open source AI agent (OpenRouter and other providers) |
-| **Pi Coding Agent** | `pi` | 0.85.1 | Minimal agent harness (multiple providers) |
+| **Junie** | `junie` | 4269.1 | JetBrains' AI coding agent |
+| **OpenCode** | `opencode` | 1.19.6 | Open source AI agent (OpenRouter and other providers) |
+| **Pi Coding Agent** | `pi` | 1.7.0 | Minimal agent harness (multiple providers) |
 
 </details>
 
@@ -735,12 +734,12 @@ The full image includes everything above, plus:
 | Package | What it's for |
 |---------|---------------|
 | `pandoc` | Convert between any document format (markdown, HTML, PDF, docx, epub...) |
-| `ffmpeg` | Video and audio processing (extract, convert, transcode) |
+| `ffmpeg` | FFmpeg 9.1 for video and audio processing. Use `/usr/bin/ffmpeg` for the legacy 5.1.9 filters and models. |
 | `libvips-dev` | High-performance image processing library |
 
 </details>
 
-> **Slim users:** Missing a package? Ask Claude. It installs npm/pip packages in seconds. System packages (pandoc, ffmpeg) take 1-2 minutes. You get the same capabilities — the full image just has zero wait time.
+> **Slim users:** Ask Claude to install missing npm, pip or Debian packages. Installing FFmpeg with apt gives you Debian's version. The full image includes both upstream 9.1 and the patched Debian command.
 
 <p align="right">
   <a href="#top">↑ back to top</a>

@@ -1,9 +1,9 @@
 ---
 slug: agricidaniel-claude-obsidian-skills-wiki-retrieve
 name: wiki-retrieve
-tagline: Build and query a vault-local contextual BM25 retrieval index with
-  optional multilingual Nomic cosine reranking; use for retrieve, hybrid
-  retrieval, B
+tagline: Build, benchmark, diagnose, and query a vault-local contextual BM25
+  retrieval index with optional multilingual Nomic cosine reranking; use for
+  retriev
 summary: "Resolve the installed product root from this skill's own location, not
   from the vault or current working directory:"
 categories:
@@ -14,10 +14,10 @@ tags:
   - ai-second-brain
   - claude-code
 status: active
-quality_percentile: 58
+quality_percentile: 66
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-09T09:28:46.976Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: AgriciDaniel/claude-obsidian
@@ -25,17 +25,14 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 16274
-  last_commit: 2026-10-25T22:24:31Z
-  stars_delta_7d: 89
-  stars_growth_pct: 0.5
-  trending_score: 89.49
-  velocity_source: snapshot_delta
+  stars: 17012
+  last_commit: 2026-12-06T22:22:13Z
+  stars_delta_7d: 485
+  stars_growth_pct: 0
+  trending_score: 0
+  velocity_source: age_velocity
   sparkline_4w:
-    - 15634
-    - 15827
-    - 16185
-    - 16274
+    - 17012
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,16 +40,17 @@ readme_source:
   repo: AgriciDaniel/claude-obsidian
   path: skills/wiki-retrieve/SKILL.md
   branch: main
-  fetched_at: 2026-11-09T09:27:40.507Z
+  fetched_at: 2026-12-07T11:14:03.957Z
   truncated: false
 type: agent_skill
 skill:
   skill_name: wiki-retrieve
-  description: Build and query a vault-local contextual BM25 retrieval index with
-    optional multilingual Nomic cosine reranking; use for retrieve, hybrid
-    retrieval, BM25, rerank, contextual retrieval, chunk search, vault search,
-    semantic search, find relevant passages, or retrieval diagnostics. Derived
-    caches stay under .vault-meta, remote egress requires explicit consent, and
+  description: Build, benchmark, diagnose, and query a vault-local contextual BM25
+    retrieval index with optional multilingual Nomic cosine reranking; use for
+    retrieve index setup, hybrid retrieval, BM25, rerank, contextual prefixing,
+    retrieval benchmarks, or chunk-search diagnostics. Route general vault Q&A
+    to wiki-query and Obsidian CLI transport checks to wiki-cli. Derived caches
+    stay under .vault-meta, remote egress requires explicit consent, and
     unavailable reranking falls back deterministically.
   folder_path: skills/wiki-retrieve
   extra_files: []
@@ -140,7 +138,7 @@ older Ollama servers.
 Reranking and tiling use the same local-only proof before query, page, chunk,
 or embedding cache work. `--allow-remote-ollama` approves the endpoint, not
 cloud delegation by the server.
-See [prefix providers](https://github.com/AgriciDaniel/claude-obsidian/blob/main/skills/wiki-retrieve/../../docs/prefix-providers.md) for the exact policy,
+See `$PRODUCT_ROOT/docs/prefix-providers.md` for the exact policy,
 cloud model selection and verification limits. The reranker has its own model
 and endpoint policy; selecting local prefixes does not enable reranking.
 
@@ -196,7 +194,7 @@ python3 "$RERANK" --vault "$VAULT" "$QUERY" --model nomic-embed-text --peek
   benchmark produced them.
 
 Measure a prebuilt index against explicit labels with `bench --queries FILE
---vault VAULT`. See [offline retrieval evaluation](https://github.com/AgriciDaniel/claude-obsidian/blob/main/skills/wiki-retrieve/../../docs/retrieval-evaluation.md)
+--vault VAULT`. See `$PRODUCT_ROOT/docs/retrieval-evaluation.md`
 for recall, MRR, missing labels and negative cases. This is a read-only
 measurement and never silently rebuilds an index or calls a model.
 

@@ -15,10 +15,10 @@ tags:
   - alertmanager
   - clickhouse
 status: active
-quality_percentile: 81
+quality_percentile: 80
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: ccfos/nightingale
@@ -26,19 +26,19 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 13528
-  last_commit: 2026-11-30T10:02:32Z
-  stars_delta_7d: 15
-  stars_growth_pct: 0.1
-  trending_score: 15.02
-  rank_current: 121
-  rank_delta: -4
+  stars: 13553
+  last_commit: 2026-12-07T08:45:31Z
+  stars_delta_7d: 25
+  stars_growth_pct: 0.2
+  trending_score: 25.05
+  rank_current: 111
+  rank_delta: 10
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 13468
     - 13492
     - 13513
     - 13528
+    - 13553
 language: en
 needs_keys: false
 prerequisites: []
@@ -46,7 +46,7 @@ readme_source:
   repo: ccfos/nightingale
   path: aiagent/skill/embedded/builtin/alert-mute-copilot/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:20:24.927Z
+  fetched_at: 2026-12-07T11:13:25.365Z
   truncated: false
 type: agent_skill
 skill:

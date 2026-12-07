@@ -14,29 +14,29 @@ tags:
   - claude
   - cli
 status: active
-quality_percentile: 53
+quality_percentile: 46
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: apify/mcpc
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 1122
-  last_commit: 2026-11-30T11:00:44Z
-  stars_delta_7d: 11
-  stars_growth_pct: 1
-  trending_score: 11.11
-  rank_current: 87
-  rank_delta: 5
+  stars: 1130
+  last_commit: 2026-12-03T13:19:03Z
+  stars_delta_7d: 8
+  stars_growth_pct: 0.7
+  trending_score: 8.06
+  rank_current: 92
+  rank_delta: -5
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1092
     - 1104
     - 1111
     - 1122
+    - 1130
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: apify/mcpc
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:51.429Z
+  fetched_at: 2026-12-07T11:13:43.823Z
   truncated: true
 type: mcp_server
 launch:
@@ -1091,7 +1091,7 @@ Where `mcpc` stands on each part of the MCP specification:
 | 📁 **Roots**                                         | ❌ Not planned (deprecated by MCP)                                |
 | ❓ **Elicitation**                                   | 🚧 Planned                                                       |
 | 🔤 [**Completion**](#completion)                     | ✅ Supported                                                      |
-| 🤖 **Sampling**                                      | ❌ Not applicable (no LLM access)                                 |
+| 🤖 **Sampling**                                      | ❌ Not applicable ([deprecated by MCP](https://modelcontextprotocol.io/specification/2026-07-28/deprecated), no LLM access) |
 
 Beyond the interactive browser login, the **Authorization** row also covers the two
 [MCP authorization extensions](#mcp-authorization-extensions): OAuth client credentials and

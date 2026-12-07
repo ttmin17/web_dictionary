@@ -16,10 +16,10 @@ tags:
   - ai-agents
   - anthropic
 status: active
-quality_percentile: 91
+quality_percentile: 90
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: wshobson/agents
@@ -27,17 +27,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 43084
-  last_commit: 2026-11-30T01:08:36Z
-  stars_delta_7d: 263
-  stars_growth_pct: 0.6
-  trending_score: 264.62
+  stars: 43310
+  last_commit: 2026-12-07T01:07:22Z
+  stars_delta_7d: 226
+  stars_growth_pct: 0.5
+  trending_score: 227.19
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 42342
     - 42565
     - 42821
     - 43084
+    - 43310
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: wshobson/agents
   path: plugins/agent-teams/skills/multi-reviewer-patterns/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:06.557Z
+  fetched_at: 2026-12-07T11:13:54.386Z
   truncated: false
 type: agent_skill
 skill:

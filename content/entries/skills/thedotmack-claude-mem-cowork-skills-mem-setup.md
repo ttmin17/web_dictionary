@@ -14,10 +14,10 @@ tags:
   - anthropic
   - artificial-intelligence
 status: active
-quality_percentile: 70
+quality_percentile: 67
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: thedotmack/claude-mem
@@ -25,17 +25,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 120752
-  last_commit: 2026-11-30T00:44:01Z
-  stars_delta_7d: 1568
-  stars_growth_pct: 1.3
-  trending_score: 1588.63
+  stars: 122086
+  last_commit: 2026-12-07T10:12:29Z
+  stars_delta_7d: 1334
+  stars_growth_pct: 1.1
+  trending_score: 1348.74
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 115108
     - 117496
     - 119184
     - 120752
+    - 122086
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: thedotmack/claude-mem
   path: cowork/skills/mem-setup/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:00.672Z
+  fetched_at: 2026-12-07T11:13:50.588Z
   truncated: false
 type: agent_skill
 skill:
@@ -97,6 +97,8 @@ optional.
    this session. To make pairing permanent, repackage — zip the plugin
    directory as `<plugin-name>.plugin` and send it to the user to re-install
    (the cowork-plugin skill's packaging flow). Tell the user this is why.
+   Also tell them the `.plugin` file contains their sync token: keep it to
+   themselves and don't share or upload it.
 3. If this machine also has a local claude-mem install (a `~/.claude-mem/`
    directory exists), write the same values to
    `~/.claude-mem/settings.json` with mode 0600 (`CLAUDE_MEM_CLOUD_SYNC_TOKEN`,

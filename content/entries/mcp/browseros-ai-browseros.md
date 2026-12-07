@@ -14,29 +14,29 @@ tags:
   - browser
   - browser-automation
 status: active
-quality_percentile: 78
+quality_percentile: 75
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: browseros-ai/BrowserOS
   official_vendor: false
   license: AGPL-3.0
 signals:
-  stars: 14541
-  last_commit: 2026-11-30T11:07:53Z
-  stars_delta_7d: 87
-  stars_growth_pct: 0.6
-  trending_score: 87.52
-  rank_current: 30
-  rank_delta: -5
+  stars: 14610
+  last_commit: 2026-12-07T03:50:13Z
+  stars_delta_7d: 69
+  stars_growth_pct: 0.5
+  trending_score: 69.33
+  rank_current: 45
+  rank_delta: -15
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 14288
     - 14361
     - 14454
     - 14541
+    - 14610
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: browseros-ai/BrowserOS
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:21:56.982Z
+  fetched_at: 2026-12-07T11:14:33.704Z
   truncated: false
 type: mcp_server
 launch:
@@ -181,25 +181,21 @@ We would love your help. The [Contributing guide](https://github.com/browseros-a
 >
 > [![Star BrowserOS on GitHub](https://img.shields.io/github/stars/browseros-ai/BrowserOS?style=social)](https://github.com/browseros-ai/BrowserOS)
 
-Credits: [Chromium](https://www.chromium.org/) and [ungoogled-chromium](https://github.com/ungoogled-software/ungoogled-chromium) · [AGPL-3.0](https://raw.githubusercontent.com/browseros-ai/BrowserOS/main/LICENSE) · © 2026 Felafax, Inc.
-
-## Stargazers
-
-Thank you to all our supporters.
-
-<table>
-<tr>
-<td align="center">Nikhil</td>
-<td align="center">Nithin</td>
-<td align="center">Dani</td>
-</tr>
-<tr>
-<td align="center"><a href="https://x.com/intent/user?screen_name=nv_sonti"><img src="https://img.shields.io/twitter/follow/nv_sonti?style=social" alt="Follow Nikhil on X" /></a></td>
-<td align="center"><a href="https://x.com/intent/user?screen_name=ThatNithin"><img src="https://img.shields.io/twitter/follow/ThatNithin?style=social" alt="Follow Nithin on X" /></a></td>
-<td align="center"><a href="https://x.com/intent/user?screen_name=dani_akash_"><img src="https://img.shields.io/twitter/follow/dani_akash_?style=social" alt="Follow Dani on X" /></a></td>
-</tr>
-</table>
+---
 
 <p align="center">
-Built with ❤️ from San Francisco
+<strong>Built with ❤️ in San Francisco</strong><br>
+Thank you to everyone who uses neo, files bugs, sends PRs, and stars the repo.
+</p>
+
+<p align="center">
+<sub>Created by — come say hi</sub><br>
+<a href="https://x.com/nv_sonti"><img src="https://img.shields.io/badge/Nikhil-%40nv__sonti-555?style=flat&logo=x&logoColor=white&labelColor=24292f" alt="Nikhil on X (@nv_sonti)"></a>
+<a href="https://x.com/ThatNithin"><img src="https://img.shields.io/badge/Nithin-%40ThatNithin-555?style=flat&logo=x&logoColor=white&labelColor=24292f" alt="Nithin on X (@ThatNithin)"></a>
+<a href="https://x.com/dani_akash_"><img src="https://img.shields.io/badge/Dani-%40dani__akash__-555?style=flat&logo=x&logoColor=white&labelColor=24292f" alt="Dani on X (@dani_akash_)"></a>
+<a href="https://x.com/GretherMurray"><img src="https://img.shields.io/badge/Theo-%40GretherMurray-555?style=flat&logo=x&logoColor=white&labelColor=24292f" alt="Theo on X (@GretherMurray)"></a>
+</p>
+
+<p align="center">
+<sub>Credits: <a href="https://www.chromium.org/">Chromium</a> and <a href="https://github.com/ungoogled-software/ungoogled-chromium">ungoogled-chromium</a> · <a href="https://github.com/browseros-ai/BrowserOS/blob/main/LICENSE">AGPL-3.0</a> · © 2026 Felafax, Inc.</sub>
 </p>

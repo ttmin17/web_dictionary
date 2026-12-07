@@ -14,29 +14,29 @@ tags:
   - skills
   - visualization
 status: slowing
-quality_percentile: 21
+quality_percentile: 17
 selection_reason: quality_percentile
 first_seen: 2025-04-25T09:10:06
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: antvis/mcp-server-chart
   official_vendor: false
   license: MIT
 signals:
-  stars: 4423
+  stars: 4432
   last_commit: 2026-08-27T01:50:14Z
-  stars_delta_7d: 1
-  stars_growth_pct: 0
-  trending_score: 1
-  rank_current: 108
-  rank_delta: -4
+  stars_delta_7d: 9
+  stars_growth_pct: 0.2
+  trending_score: 9.02
+  rank_current: 90
+  rank_delta: 18
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 4416
     - 4418
     - 4422
     - 4423
+    - 4432
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: antvis/mcp-server-chart
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:28.662Z
+  fetched_at: 2026-12-07T11:13:27.759Z
   truncated: false
 type: mcp_server
 launch:

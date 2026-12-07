@@ -15,10 +15,10 @@ tags:
   - electron
   - flashcards
 status: active
-quality_percentile: 88
+quality_percentile: 91
 selection_reason: quality_percentile
 first_seen: 2026-11-30
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: MODSetter/SurfSense
@@ -26,14 +26,15 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 17252
-  last_commit: 2026-11-26T23:30:34Z
-  stars_delta_7d: 136
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 17421
+  last_commit: 2026-12-06T23:39:54Z
+  stars_delta_7d: 169
+  stars_growth_pct: 1
+  trending_score: 170.66
+  velocity_source: snapshot_delta
   sparkline_4w:
     - 17252
+    - 17421
 language: en
 needs_keys: false
 prerequisites: []
@@ -41,7 +42,7 @@ readme_source:
   repo: MODSetter/SurfSense
   path: surfsense_local/backend/modules/jobs/packs/bundled/security-questionnaire/skills/surfsense-job-security-questionnaire/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:20:20.247Z
+  fetched_at: 2026-12-07T11:13:21.142Z
   truncated: false
 type: agent_skill
 skill:

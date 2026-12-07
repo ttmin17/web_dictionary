@@ -14,10 +14,10 @@ tags:
   - ai-second-brain
   - claude-code
 status: active
-quality_percentile: 58
+quality_percentile: 66
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-09T09:28:46.976Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: AgriciDaniel/claude-obsidian
@@ -25,17 +25,14 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 16274
-  last_commit: 2026-10-25T22:24:31Z
-  stars_delta_7d: 89
-  stars_growth_pct: 0.5
-  trending_score: 89.49
-  velocity_source: snapshot_delta
+  stars: 17012
+  last_commit: 2026-12-06T22:22:13Z
+  stars_delta_7d: 485
+  stars_growth_pct: 0
+  trending_score: 0
+  velocity_source: age_velocity
   sparkline_4w:
-    - 15634
-    - 15827
-    - 16185
-    - 16274
+    - 17012
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +40,7 @@ readme_source:
   repo: AgriciDaniel/claude-obsidian
   path: skills/wiki-mode/SKILL.md
   branch: main
-  fetched_at: 2026-11-09T09:27:40.507Z
+  fetched_at: 2026-12-07T11:14:03.957Z
   truncated: false
 type: agent_skill
 skill:
@@ -168,8 +165,8 @@ A mode change is one configuration operation, dry-run first:
    ```
 
 Follow the [operation transaction contract](https://github.com/AgriciDaniel/claude-obsidian/blob/main/skills/wiki-mode/../wiki/references/operation-transactions.md).
-Do not use `scripts/wiki-mode.py`'s legacy direct-write `set` action or a setup
-script to bypass this workflow.
+`scripts/wiki-mode.py` is read-only; do not bypass this workflow with a setup
+script or direct edits to `.vault-meta/mode.json`.
 
 Changing mode affects routing for future operations only. Never bulk-create
 folders, move notes, rewrite wikilinks, or migrate existing pages as a side

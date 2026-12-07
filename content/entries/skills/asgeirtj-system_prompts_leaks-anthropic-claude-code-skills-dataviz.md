@@ -14,10 +14,10 @@ tags:
   - anthropic
   - chatbot
 status: active
-quality_percentile: 83
+quality_percentile: 82
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: asgeirtj/system_prompts_leaks
@@ -25,17 +25,17 @@ source:
   official_vendor: false
   license: CC0-1.0
 signals:
-  stars: 73756
-  last_commit: 2026-11-29T01:44:55Z
-  stars_delta_7d: 1279
-  stars_growth_pct: 1.8
-  trending_score: 1301.57
+  stars: 74224
+  last_commit: 2026-12-07T05:37:03Z
+  stars_delta_7d: 468
+  stars_growth_pct: 0.6
+  trending_score: 470.97
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 71063
     - 71532
     - 72477
     - 73756
+    - 74224
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: asgeirtj/system_prompts_leaks
   path: Anthropic/claude-code/skills/dataviz/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:07.184Z
+  fetched_at: 2026-12-07T11:13:55.182Z
   truncated: false
 type: agent_skill
 skill:
@@ -163,9 +163,12 @@ of what goes wrong. If your chart matches an entry, it's wrong.
   selective direct labels (never a number on every point); recessive grid/axes.**
   One exception, legend kept: the tall segmented bar (*Figures* in `references/marks-and-anatomy.md`).
 - **Text wears text tokens, never the series color** - values, labels, and legends
-  stay in primary/secondary/muted ink; a colored mark beside them carries identity.
+  stay in the system's text inks; a colored mark beside them carries identity.
 - **Status colors are reserved** (good/warning/serious/critical) and never reused
   for "series 4"; they ship with an icon + label, never color alone.
+- **Plot the data you have.** Summary numbers (mean, SD, n, r, a few known points)
+  support a summary form; if you simulate points, bins or gaps to fit them, the
+  figure itself says "simulated" - a note in chat or a comment does not travel with it.
 
 ## Plugging in a design system
 

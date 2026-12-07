@@ -2,9 +2,10 @@
 slug: hkuds-nanobot
 name: nanobot
 tagline: Your lightweight open-source personal agent.
-summary: 🐈 nanobot is a lightweight, open-source, self-hosted personal AI agent
-  written in Python. Chat with it from your browser, terminal, or favorite chat
-  app to work with files, remember preferences, use tools, and run sc...
+summary: A fast, self-hosted workspace for getting real work done with AI
+  models—from your browser, terminal, or the chat apps you already use. Built
+  around a single lightweight Python gateway and a WebUI we spend serious
+  time...
 categories:
   - productivity-ops
 tags:
@@ -13,29 +14,29 @@ tags:
   - ai-agents
   - chatbot
 status: active
-quality_percentile: 91
+quality_percentile: 90
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: HKUDS/nanobot
   official_vendor: false
   license: MIT
 signals:
-  stars: 50460
-  last_commit: 2026-11-30T09:48:40Z
-  stars_delta_7d: 181
-  stars_growth_pct: 0.4
-  trending_score: 181.65
-  rank_current: 34
-  rank_delta: 0
+  stars: 50604
+  last_commit: 2026-12-07T10:39:28Z
+  stars_delta_7d: 144
+  stars_growth_pct: 0.3
+  trending_score: 144.41
+  rank_current: 40
+  rank_delta: -6
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 49957
     - 50115
     - 50279
     - 50460
+    - 50604
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +45,7 @@ readme_source:
   repo: HKUDS/nanobot
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:35.898Z
+  fetched_at: 2026-12-07T11:13:32.889Z
   truncated: true
 type: agent_tool
 tool:
@@ -99,37 +100,26 @@ tool:
 
 # nanobot
 
-🐈 **nanobot** is a lightweight, open-source, self-hosted personal AI agent written in Python. Chat with it from your browser, terminal, or favorite chat app to work with files, remember preferences, use tools, and run scheduled tasks—powered by any supported cloud or local AI model.
+A fast, self-hosted workspace for getting real work done with AI models—from your browser, terminal, or the chat apps you already use. Built around a single lightweight Python gateway and a WebUI we spend serious time crafting, it keeps parallel conversations smooth without heavyweight desktop runtimes.
 
-## 💡 Why nanobot
+<a id="-webui"></a>
 
-- **Lightweight & low footprint:** Small Python core with fast startup and low memory usage—runs comfortably on a personal laptop or a modest VPS without heavyweight infrastructure.
-- **Polished WebUI & native TUI out of the box:** Includes a clean, responsive browser workbench (multi-pane topics, live tool activity, inline file diffs, context usage, themes, and custom backgrounds) plus a matching terminal UI—no separate frontend build needed.
-- **Works where you already chat:** Connect seamlessly to 15+ chat apps including Telegram, Discord, Slack, Feishu, WeChat, WhatsApp, Email, Mattermost, and Linear.
-- **Real tools, memory & automations:** Reads images, PDFs, and Office files (`.docx`, `.xlsx`, `.pptx`), edits files, connects to MCP servers and plugins, builds long-term memory with [Dream](https://github.com/HKUDS/nanobot/blob/main/docs/memory.md), and runs [scheduled tasks, local triggers, and sustained goals](https://github.com/HKUDS/nanobot/blob/main/docs/automations.md).
-- **Model freedom & full control:** Use any cloud API (OpenRouter, Anthropic, OpenAI, Gemini, DeepSeek), OAuth subscription (OpenAI Codex, GitHub Copilot, xAI Grok), or local server (Ollama, vLLM, LM Studio)—self-hosted on your own machine.
+<p align="center">
+  <a href="https://raw.githubusercontent.com/HKUDS/nanobot/preview/images/nanobot-demo-v10.mp4">
+    <img src="https://raw.githubusercontent.com/HKUDS/nanobot/preview/images/nanobot-demo-v10.webp" alt="nanobot WebUI demo: four live panes side by side with eight concurrent sessions" width="960">
+  </a>
+</p>
 
-## Start Here
+<p align="center">
+  <em>8 concurrent live sessions across a 4-pane workbench on a single Python gateway (~149 MiB), live split resizing, native BSP layouts, mid-stream queueing, and cross-session <code>@mentions</code> · <a href="https://raw.githubusercontent.com/HKUDS/nanobot/preview/images/nanobot-demo-v10.mp4">1080p 60fps MP4</a></em>
+</p>
 
-| What you want to do | Where to go |
-|---|---|
-| Install nanobot with no terminal or config experience | [Start Without Technical Background](https://github.com/HKUDS/nanobot/blob/main/docs/start-without-technical-background.md) |
-| Install quickly and get your first reply | [Install](#-install) → [Quick Start](#-quick-start) |
-| Explore the browser workbench | [WebUI](#-webui) |
-| Connect Telegram, Discord, Slack, Feishu, WeChat, Email, Linear, or others | [Chat Apps Guide](https://github.com/HKUDS/nanobot/blob/main/docs/guides/chat-app-ai-agent.md) |
-| Configure models, MCP tools, memory, or security | [Documentation](https://github.com/HKUDS/nanobot/blob/main/docs/README.md) · [Configuration](https://github.com/HKUDS/nanobot/blob/main/docs/configuration.md) |
-| Run nanobot continuously or on a server | [Deploy](#-deploy) · [Deployment Guide](https://github.com/HKUDS/nanobot/blob/main/docs/deployment.md) |
-| Embed nanobot in Python | [Python SDK](https://github.com/HKUDS/nanobot/blob/main/docs/python-sdk.md) |
-| Contribute or extend nanobot | [Architecture](https://github.com/HKUDS/nanobot/blob/main/docs/architecture.md) · [Contributing](https://github.com/HKUDS/nanobot/blob/main/CONTRIBUTING.md) |
+## Install
 
-## 📦 Install
-
-Requires **Python 3.11 or newer** and an account on a [supported AI provider or local model server](https://github.com/HKUDS/nanobot/blob/main/docs/providers.md). Packaged installs include both the WebUI and terminal UI—no frontend build tools required.
+Requires **Python 3.11+** and a [cloud provider, OAuth subscription, or local model server](https://github.com/HKUDS/nanobot/blob/main/docs/providers.md). Packaged installs bundle both the WebUI and terminal UI—no frontend build step needed.
 
 > [!NOTE]
-> This README tracks the latest development branch; the installer below installs the latest stable release. For published release docs, visit [nanobot.wiki](https://nanobot.wiki/docs/latest/getting-started/nanobot-overview).
-
-**Recommended: one-command installer** (installs into an isolated environment and opens the WebUI automatically on desktop)
+> This README tracks `main`; the installers below install the latest stable release. For published release docs, visit [nanobot.wiki](https://nanobot.wiki/docs/latest/getting-started/nanobot-overview).
 
 **macOS / Linux**
 
@@ -145,8 +135,6 @@ irm https://raw.githubusercontent.com/HKUDS/nanobot/main/scripts/install.ps1 | i
 
 <details>
 <summary>Preview the installer or inspect the scripts first</summary>
-
-Preview what the installer will do without changing anything:
 
 ```bash
 # macOS / Linux
@@ -165,23 +153,20 @@ Or read [`scripts/install.sh`](https://github.com/HKUDS/nanobot/blob/main/script
 <details>
 <summary>Other install methods: uv, pip, or from source</summary>
 
-**uv**
-
 ```bash
+# uv
 uv tool install nanobot-ai
 nanobot webui
 ```
 
-**pip (inside a virtual environment)**
-
 ```bash
+# pip (inside a virtual environment)
 python -m pip install nanobot-ai
 nanobot webui
 ```
 
-**From source (latest `main`, requires Git)**
-
 ```bash
+# From source (latest main)
 git clone https://github.com/HKUDS/nanobot.git
 cd nanobot
 python3 -m venv .venv
@@ -190,186 +175,84 @@ python -m pip install -e .
 nanobot webui
 ```
 
-For full install options, troubleshooting `nanobot: command not found`, or updating an existing install, see [Install and Quick Start](https://github.com/HKUDS/nanobot/blob/main/docs/quick-start.md) and [Updating nanobot](https://github.com/HKUDS/nanobot/blob/main/docs/updating.md).
+See [Install and Quick Start](https://github.com/HKUDS/nanobot/blob/main/docs/quick-start.md) and [Updating nanobot](https://github.com/HKUDS/nanobot/blob/main/docs/updating.md) for troubleshooting and upgrades.
 
 </details>
 
-## 🚀 Quick Start
+## Quick Start
 
-If the installer already opened the WebUI in your browser, continue right there. Otherwise run:
+If the installer already opened the WebUI, continue there. Otherwise run:
 
 ```bash
 nanobot webui
 ```
 
-**Your first three steps:**
-
-1. Open **Settings → Models**, create a preset, and add your provider API key (or sign in with OAuth). See [Configure Your Model](https://github.com/HKUDS/nanobot/blob/main/docs/quick-start.md#2-configure-your-model).
-2. Start a new topic and send `Hello!` to verify your model connection.
-3. Try a file task: pick a practice folder with **Restricted** access and ask *"Read notes.txt and write a short summary to summary.md."* See [Your first file task](https://github.com/HKUDS/nanobot/blob/main/docs/start-without-technical-background.md#your-first-file-task).
-
-Once that works, you can ask nanobot right in chat to help configure your next feature—for example: *"I am using the WebUI. Help me connect Telegram and allow only my account."* (See [Continue with nanobot](https://github.com/HKUDS/nanobot/blob/main/docs/quick-start.md#continue-with-nanobot).)
+1. Open **Settings → Models** and add a model preset (OpenRouter, Anthropic, OpenAI, Gemini, DeepSeek, Codex/Copilot OAuth, or local Ollama/vLLM/LM Studio).
+2. Pick a workspace folder and send your first message—or ask nanobot directly in chat to help connect a channel or tool.
+3. Group up to four topics in resizable panes, queue follow-ups mid-stream, and pull context across sessions with `@`.
 
 <details>
-<summary>Terminal-only setup and interactive TUI</summary>
+<summary>Terminal UI (TUI), remote SSH access, and background gateway</summary>
 
-Configure a model without a browser:
+**Terminal UI** (shares the same gateway and history as the WebUI):
 
 ```bash
 nanobot onboard --wizard
+nanobot                    # interactive TUI
+nanobot agent -m "Hello!"  # single-shot CLI
 ```
 
-Send a single test message or launch the interactive terminal UI (shares history and gateway with the WebUI):
+**Remote server over SSH:**
 
 ```bash
-nanobot agent -m "Hello!"
-nanobot
-```
-
-Useful TUI shortcuts: type `/` for commands, `@` for apps/topics, `$` for skills, `Ctrl+V` / `Alt+V` to paste images, `/diff` to view edits, `/context` to inspect usage, and `/detach` to keep the gateway running in the background after closing the TUI. See [CLI Reference](https://github.com/HKUDS/nanobot/blob/main/docs/cli-reference.md#agent-cli).
-
-</details>
-
-<details>
-<summary>Open a remote server's WebUI over SSH</summary>
-
-On the remote server:
-
-```bash
+# On the server
 nanobot webui --no-open
-```
 
-On your computer, forward port `8765`:
-
-```bash
+# On your machine
 ssh -N -L 127.0.0.1:8765:127.0.0.1:8765 user@SERVER
 ```
 
-Then open the **complete login link** printed on the server (including everything after `#`) in your local browser. You can also connect to existing remote servers directly from your local WebUI via **Manage connections…**—see [Connect to an Existing Remote nanobot](https://github.com/HKUDS/nanobot/blob/main/docs/guides/remote-instances.md).
+Open the complete login link printed on the server (including `#...`), or connect from an existing local WebUI via [Remote Instances](https://github.com/HKUDS/nanobot/blob/main/docs/guides/remote-instances.md).
 
-</details>
-
-<details>
-<summary>Keep nanobot running in the background</summary>
-
-With the official installer, nanobot already stays running in the background after you close the browser or terminal. For other installs, run:
+**Background gateway:**
 
 ```bash
 nanobot gateway --background
+nanobot gateway status | logs | restart | stop
 ```
 
-Manage the background gateway anytime:
-
-```bash
-nanobot gateway status
-nanobot gateway logs
-nanobot gateway restart
-nanobot gateway stop
-```
-
-For automatic startup across reboots, see [Deployment](https://github.com/HKUDS/nanobot/blob/main/docs/deployment.md).
-
 </details>
-
-If nanobot is helpful to you, giving the repo a star on GitHub is the simplest way to support the project!
-
-<a id="deploy-to-render"></a>
-
-## ☁️ Deploy
-
-**One-click on Render**
-
-Deploy the gateway and bundled WebUI with persistent storage (requires a paid Render Starter plan for the persistent disk):
-
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/HKUDS/nanobot)
-
-**Self-host**
-
-See the [Deployment Guide](https://raw.githubusercontent.com/HKUDS/nanobot/main/docs/deployment.md) for Docker Compose, Docker, Linux `systemd`, and macOS LaunchAgent setup.
-
-## 🌐 WebUI
-
-The WebUI is included out of the box—just run `nanobot webui`.
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/HKUDS/nanobot/main/images/nanobot-workbench.png" alt="Three conversations in one WebUI workbench" width="900">
-</p>
-
-<details>
-<summary>Mobile WebUI · dark theme</summary>
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/HKUDS/nanobot/main/images/nanobot-mobile.png" alt="Mobile WebUI in dark theme" width="390">
-</p>
-
-</details>
-
-### Keep related work side by side
-
-Group up to four topics in resizable panes, fork any conversation from an earlier reply, or mention another topic with `@` to pull in its context. Pick a project folder and access mode per topic—and use [Temporary chats](https://github.com/HKUDS/nanobot/blob/main/docs/webui.md#temporary-chats) for throwaway questions outside saved history and memory. [Explore topics and panes →](https://github.com/HKUDS/nanobot/blob/main/docs/webui.md#conversation-groups-and-panes)
-
-### Inspect every step and token
-
-Expand agent activity to inspect reasoning, tool calls, inline file diffs, and read-only file previews. Click the context indicator to review token usage, cache reuse, and the file graph across turns.
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/HKUDS/nanobot/main/images/nanobot-context.png" alt="Expanded file-edit diff and context usage chart" width="900">
-</p>
-
-[Explore activity and context →](https://github.com/HKUDS/nanobot/blob/main/docs/webui.md#activity-and-context-usage)
-
-### Connect tools, skills, and chat apps
-
-Use **Apps** to add MCP servers (with built-in OAuth and keyless presets), Agent Plugins, and CLI Apps, then attach them in chat with `@`. Manage built-in and marketplace skills in **Skills**, and connect chat platforms with guided setup in **Channels**.
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/HKUDS/nanobot/main/images/nanobot-apps.png" alt="The Apps MCP catalog with searchable integration presets" width="900">
-</p>
-
-[Explore Apps →](https://github.com/HKUDS/nanobot/blob/main/docs/webui.md#apps) · [Discover Skills →](https://github.com/HKUDS/nanobot/blob/main/docs/webui.md#skills) · [Connect chat apps →](https://github.com/HKUDS/nanobot/blob/main/docs/guides/chat-app-ai-agent.md)
-
-### Automate recurring work
-
-Ask nanobot in any topic to schedule reminders or recurring reports, or create local triggers (`/trigger`) for scripts and CI jobs. Manage everything from **Automations** with list and calendar views.
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/HKUDS/nanobot/main/images/nanobot-automations.png" alt="The Automations calendar view" width="900">
-</p>
-
-[Explore Automations →](https://github.com/HKUDS/nanobot/blob/main/docs/automations.md) · [Full WebUI Guide →](https://github.com/HKUDS/nanobot/blob/main/docs/webui.md)
-
-## Architecture
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/HKUDS/nanobot/main/images/nanobot_arch.png" alt="nanobot architecture" width="800">
-</p>
-
-A single Python gateway powers the WebUI, terminal UI, and all chat apps—handling sessions, tools, memory, automations, and security policy in one place. Use the [Python SDK](https://github.com/HKUDS/nanobot/blob/main/docs/python-sdk.md) to embed nanobot in your own Python applications, or read [Architecture](https://github.com/HKUDS/nanobot/blob/main/docs/architecture.md) for source-level details.
 
 ## Docs
 
-Browse the [documentation index](https://github.com/HKUDS/nanobot/blob/main/docs/README.md) (or [nanobot.wiki](https://nanobot.wiki/docs/latest/getting-started/nanobot-overview) for the latest stable release):
+- **First time?** [Beginner Walkthrough](https://github.com/HKUDS/nanobot/blob/main/docs/start-without-technical-background.md) · [Install & Quick Start](https://github.com/HKUDS/nanobot/blob/main/docs/quick-start.md) · [Documentation Index](https://github.com/HKUDS/nanobot/blob/main/docs/README.md)
+- **Interfaces:** [WebUI Guide](https://github.com/HKUDS/nanobot/blob/main/docs/webui.md) · [CLI & TUI Reference](https://github.com/HKUDS/nanobot/blob/main/docs/cli-reference.md) · [15+ Chat Apps](https://github.com/HKUDS/nanobot/blob/main/docs/guides/chat-app-ai-agent.md) (Telegram, Discord, Slack, Feishu, WeChat, WhatsApp, Email, Mattermost, Linear)
+- **Models & tools:** [Providers & Models](https://github.com/HKUDS/nanobot/blob/main/docs/providers.md) · [MCP Presets & Apps](https://github.com/HKUDS/nanobot/blob/main/docs/mcp-presets.md) · [Image Generation](https://github.com/HKUDS/nanobot/blob/main/docs/image-generation.md)
+- **Memory & automation:** [Memory & Dream](https://github.com/HKUDS/nanobot/blob/main/docs/memory.md) · [Scheduled Tasks & Triggers](https://github.com/HKUDS/nanobot/blob/main/docs/automations.md)
+- **Self-hosting & internals:** [Deployment](https://github.com/HKUDS/nanobot/blob/main/docs/deployment.md) · [Configuration](https://github.com/HKUDS/nanobot/blob/main/docs/configuration.md) · [Python SDK](https://github.com/HKUDS/nanobot/blob/main/docs/python-sdk.md) · [Architecture](https://github.com/HKUDS/nanobot/blob/main/docs/architecture.md) · [Troubleshooting](https://github.com/HKUDS/nanobot/blob/main/docs/troubleshooting.md)
 
-- **Get started:** [Beginner walkthrough](https://github.com/HKUDS/nanobot/blob/main/docs/start-without-technical-background.md) · [Install and Quick Start](https://github.com/HKUDS/nanobot/blob/main/docs/quick-start.md)
-- **Models & providers:** [Providers and Models](https://github.com/HKUDS/nanobot/blob/main/docs/providers.md) · [Provider Cookbook](https://github.com/HKUDS/nanobot/blob/main/docs/provider-cookbook.md)
-- **Chat apps & tools:** [Chat Apps Guide](https://github.com/HKUDS/nanobot/blob/main/docs/guides/chat-app-ai-agent.md) · [MCP Presets](https://github.com/HKUDS/nanobot/blob/main/docs/mcp-presets.md) · [Image Generation](https://github.com/HKUDS/nanobot/blob/main/docs/image-generation.md)
-- **Memory & automations:** [Memory](https://github.com/HKUDS/nanobot/blob/main/docs/memory.md) · [Automations](https://github.com/HKUDS/nanobot/blob/main/docs/automations.md) · [Deployment](https://github.com/HKUDS/nanobot/blob/main/docs/deployment.md)
-- **Reference & help:** [Concepts](https://github.com/HKUDS/nanobot/blob/main/docs/concepts.md) · [Configuration](https://github.com/HKUDS/nanobot/blob/main/docs/configuration.md) · [Troubleshooting](https://github.com/HKUDS/nanobot/blob/main/docs/troubleshooting.md) · [Task Guides](https://github.com/HKUDS/nanobot/blob/main/docs/guides/README.md)
+<a id="deploy-to-render"></a>
+
+## Deploy
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/HKUDS/nanobot)
+
+Self-host: [Docker&nbsp;Compose](https://raw.githubusercontent.com/HKUDS/nanobot/main/docs/deployment.md#docker-compose) · [Linux&nbsp;systemd](https://github.com/HKUDS/nanobot/blob/main/docs/deployment.md#linux-service) · [macOS&nbsp;LaunchAgent](https://github.com/HKUDS/nanobot/blob/main/docs/deployment.md#macos-launchagent)
 
 ## Releases
 
-**Latest release: [v0.4.1](https://github.com/HKUDS/nanobot/releases/tag/v0.4.1)** — improves workspace permissions, sandboxed commands, connection recovery, file-context previews, and navigation. See [release notes](https://github.com/HKUDS/nanobot/releases/tag/v0.4.1), [Updating nanobot](https://github.com/HKUDS/nanobot/blob/main/docs/updating.md), and the [release archive](https://github.com/HKUDS/nanobot/blob/main/docs/release-archive.md).
+**Latest release:** [v0.4.2 release notes](https://github.com/HKUDS/nanobot/releases/tag/v0.4.2) · [Update guide](https://github.com/HKUDS/nanobot/blob/main/docs/updating.md) · [Release archive](https://github.com/HKUDS/nanobot/blob/main/docs/release-archive.md)
 
 ## Open Source Partners
 
 <p align="center">
-  <a href="https://platform.kimi.com?aff=nanobot"><picture><source media="(prefers-color-scheme: dark)" srcset="https://kimi-file.moonshot.cn/prod-chat-kimi/kfs/4/1/2026-06-05/1d8h69mt3v89kkekg24gg"><img alt="Kimi Open Source Friends" height="44" src="https://kimi-file.moonshot.cn/prod-chat-kimi/kfs/4/1/2026-06-05/1d8h69fudcmosb3pipls0"></picture></a>
+  <a href="https://platform.kimi.com?aff=nanobot"><picture><source type="image/svg+xml" srcset="./images/kimi-open-source-friends.svg"><img alt="Kimi Open Source Friends" height="44" src="https://kimi-file.moonshot.cn/prod-chat-kimi/kfs/4/1/2026-06-05/1d8h69fudcmosb3pipls0"></picture></a>
   <a href="https://platform.minimaxi.com/subscribe/token-plan?code=GILTJpMTqZ&source=link"><img alt="MiniMax" height="40" src="https://mintcdn.com/minimax-zh/1UjvBcdoC6r0UeyA/logo/light.svg?fit=max&auto=format&n=1UjvBcdoC6r0UeyA&q=85&s=672d724b639b2d88d0702fae329ea4f8"></a>
 </p>
 
-## 🤝 Contribute
+## Contribute
 
-Everyone is welcome to [open an issue](https://github.com/HKUDS/nanobot/issues) with a bug, reproduction, use case, or suggestion. Discuss the problem first; pull requests are currently limited to repository collaborators. See [CONTRIBUTING.md](https://github.com/HKUDS/nanobot/blob/main/CONTRIBUTING.md) for the contribution process and recognition.
+Everyone is welcome to [open an issue](https://github.com/HKUDS/nanobot/issues) with a bug, reproduction, use case, or suggestion. Discuss the problem first; pull requests are limited to repository collaborators. See [CONTRIBUTING.md](https://github.com/HKUDS/nanobot/blob/main/CONTRIBUTING.md) for the process and&nbsp;recognition.
 
 ## Maintainers
 
@@ -656,6 +539,55 @@ Everyone is welcome to [open an issue](https://github.com/HKUDS/nanobot/issues) 
 <a href="https://github.com/spinvettel"><img src="https://avatars.githubusercontent.com/u/82635206?v=4&s=48" width="48" height="48" alt="spinvettel"></a>
 <a href="https://github.com/li-yazhou"><img src="https://avatars.githubusercontent.com/u/17548940?v=4&s=48" width="48" height="48" alt="li-yazhou"></a>
 <a href="https://github.com/ALIZE126"><img src="https://avatars.githubusercontent.com/u/79365356?v=4&s=48" width="48" height="48" alt="ALIZE126"></a>
-<a href="https://github.com/Rheasilvia"><img src="htt
+<a href="https://github.com/Rheasilvia"><img src="https://avatars.githubusercontent.com/u/29389840?v=4&s=48" width="48" height="48" alt="Rheasilvia"></a>
+<a href="https://github.com/mru4913"><img src="https://avatars.githubusercontent.com/u/31579276?v=4&s=48" width="48" height="48" alt="mru4913"></a>
+<a href="https://github.com/mt-huerta"><img src="https://avatars.githubusercontent.com/u/5499466?v=4&s=48" width="48" height="48" alt="mt-huerta"></a>
+<a href="https://github.com/mytechdream"><img src="https://avatars.githubusercontent.com/u/114465679?v=4&s=48" width="48" height="48" alt="mytechdream"></a>
+<a href="https://github.com/nikube"><img src="https://avatars.githubusercontent.com/u/63295277?v=4&s=48" width="48" height="48" alt="nikube"></a>
+<a href="https://github.com/npodbielski"><img src="https://avatars.githubusercontent.com/u/796782?v=4&s=48" width="48" height="48" alt="npodbielski"></a>
+<a href="https://github.com/oriengy"><img src="https://avatars.githubusercontent.com/u/50244473?v=4&s=48" width="48" height="48" alt="oriengy"></a>
+<a href="https://github.com/popcell"><img src="https://avatars.githubusercontent.com/u/70359868?v=4&s=48" width="48" height="48" alt="popcell"></a>
+<a href="https://github.com/qixinbo"><img src="https://avatars.githubusercontent.com/u/6218739?v=4&s=48" width="48" height="48" alt="qixinbo"></a>
+<a href="https://github.com/qulllee"><img src="https://avatars.githubusercontent.com/u/113170232?v=4&s=48" width="48" height="48" alt="qulllee"></a>
+<a href="https://github.com/rav-melisono"><img src="https://avatars.githubusercontent.com/u/165779938?v=4&s=48" width="48" height="48" alt="rav-melisono"></a>
+<a href="https://github.com/razzh7"><img src="https://avatars.githubusercontent.com/u/67299806?v=4&s=48" width="48" height="48" alt="razzh7"></a>
+<a href="https://github.com/rise2689"><img src="https://avatars.githubusercontent.com/u/268597299?v=4&s=48" width="48" height="48" alt="rise2689"></a>
+<a href="https://github.com/hlibr"><img src="https://avatars.githubusercontent.com/u/5793607?v=4&s=48" width="48" height="48" alt="hlibr"></a>
+<a href="https://github.com/gthieleb"><img src="https://avatars.githubusercontent.com/u/21332468?v=4&s=48" width="48" height="48" alt="gthieleb"></a>
+<a href="https://github.com/Rafa-Ross"><img src="https://avatars.githubusercontent.com/u/279471146?v=4&s=48" width="48" height="48" alt="Rafa-Ross"></a>
+<a href="https://github.com/korruz"><img src="https://avatars.githubusercontent.com/u/79794883?v=4&s=48" width="48" height="48" alt="korruz"></a>
+<a href="https://github.com/hyudryu"><img src="https://avatars.githubusercontent.com/u/22283864?v=4&s=48" width="48" height="48" alt="hyudryu"></a>
+<a href="https://github.com/breitburg"><img src="https://avatars.githubusercontent.com/u/25728414?v=4&s=48" width="48" height="48" alt="breitburg"></a>
+<a href="https://github.com/IlyaSemenov"><img src="https://avatars.githubusercontent.com/u/128121?v=4&s=48" width="48" height="48" alt="IlyaSemenov"></a>
+<a href="https://github.com/Tevkanbot"><img src="https://avatars.githubusercontent.com/u/143351134?v=4&s=48" width="48" height="48" alt="Tevkanbot"></a>
+<a href="https://github.com/JakeRowe19"><img src="https://avatars.githubusercontent.com/u/117069245?v=4&s=48" width="48" height="48" alt="JakeRowe19"></a>
+<a href="https://github.com/JamesWrigley"><img src="https://avatars.githubusercontent.com/u/5361518?v=4&s=48" width="48" height="48" alt="JamesWrigley"></a>
+<a href="https://github.com/La-Volpe"><img src="https://avatars.githubusercontent.com/u/5852615?v=4&s=48" width="48" height="48" alt="La-Volpe"></a>
+<a href="https://github.com/JavisPeng"><img src="https://avatars.githubusercontent.com/u/18676680?v=4&s=48" width="48" height="48" alt="JavisPeng"></a>
+<a href="https://github.com/Jefsky"><img src="https://avatars.githubusercontent.com/u/7386165?v=4&s=48" width="48" height="48" alt="Jefsky"></a>
+<a href="https://github.com/letzdoo-js"><img src="https://avatars.githubusercontent.com/u/12003829?v=4&s=48" width="48" height="48" alt="letzdoo-js"></a>
+<a href="https://github.com/95256155o"><img src="https://avatars.githubusercontent.com/u/74103710?v=4&s=48" width="48" height="48" alt="95256155o"></a>
+<a href="https://github.com/joel611"><img src="https://avatars.githubusercontent.com/u/5180124?v=4&s=48" width="48" height="48" alt="joel611"></a>
+<a href="https://github.com/NiceLargeHuo"><img src="https://avatars.githubusercontent.com/u/306099191?v=4&s=48" width="48" height="48" alt="NiceLargeHuo"></a>
+<a href="https://github.com/kamalakarrao"><img src="https://avatars.githubusercontent.com/u/15045455?v=4&s=48" width="48" height="48" alt="kamalakarrao"></a>
+<a href="https://github.com/KEEPSLAMDUNK"><img src="https://avatars.githubusercontent.com/u/155275575?v=4&s=48" width="48" height="48" alt="KEEPSLAMDUNK"></a>
+<a href="https://github.com/krisLu"><img src="https://avatars.githubusercontent.com/u/92515202?v=4&s=48" width="48" height="48" alt="krisLu"></a>
+<a href="https://github.com/kyya"><img src="https://avatars.githubusercontent.com/u/13448248?v=4&s=48" width="48" height="48" alt="kyya"></a>
+<a href="https://github.com/rreben"><img src="https://avatars.githubusercontent.com/u/4026131?v=4&s=48" width="48" height="48" alt="rreben"></a>
+<a href="https://github.com/ATECHPCS"><img src="https://avatars.githubusercontent.com/u/125108010?v=4&s=48" width="48" height="48" alt="ATECHPCS"></a>
+<a href="https://github.com/adrianhoehne"><img src="https://avatars.githubusercontent.com/u/19731088?v=4&s=48" width="48" height="48" alt="adrianhoehne"></a>
+<a href="https://github.com/Aisht669"><img src="https://avatars.githubusercontent.com/u/36147411?v=4&s=48" width="48" height="48" alt="Aisht669"></a>
+<a href="https://github.com/AlbertWang688"><img src="https://avatars.githubusercontent.com/u/36430404?v=4&s=48" width="48" height="48" alt="AlbertWang688"></a>
+<a href="https://github.com/AlexanderMerkel"><img src="https://avatars.githubusercontent.com/u/105279319?v=4&s=48" width="48" height="48" alt="AlexanderMerkel"></a>
+<a href="https://github.com/khmylov"><img src="https://avatars.githubusercontent.com/u/1044282?v=4&s=48" width="48" height="48" alt="khmylov"></a>
+<a href="https://github.com/karimluna"><img src="https://avatars.githubusercontent.com/u/195384419?v=4&s=48" width="48" height="48" alt="karimluna"></a>
+<a href="https://github.com/Bayern4ever-dot"><img src="https://avatars.githubusercontent.com/u/67447782?v=4&s=48" width="48" height="48" alt="Bayern4ever-dot"></a>
+<a href="https://github.com/abhinavaditya811"><img src="https://avatars.githubusercontent.com/u/40894851?v=4&s=48" width="48" height="48" alt="abhinavaditya811"></a>
+<a href="https://github.com/bjoshuanoah"><img src="https://avatars.githubusercontent.com/u/1885253?v=4&s=48" width="48" height="48" alt="bjoshuanoah"></a>
+<a href="https://github.com/hanouticelina"><img src="https://avatars.githubusercontent.com/u/36770234?v=4&s=48" width="48" height="48" alt="hanouticelina"></a>
+<a href="https://github.com/quanmou"><img src="https://avatars.githubusercontent.com/u/7821404?v=4&s=48" width="48" height="48" alt="quanmou"></a>
+<a href="https://github.com/ClaytonWWilson"><img src="https://avatars.githubusercontent.com/u/31804874?v=4&s=48" width="48" height="48" alt="ClaytonWWilson"></a>
+<a href="https://github.com/kaseru"><img src="https://avatars.githubusercontent.com/u/5975972?v=4&s=48" width="48" height="48" alt="kaseru"></a>
+<a
 
 *(README truncated for display. [Read the full README on GitHub](https://github.com/HKUDS/nanobot)).*

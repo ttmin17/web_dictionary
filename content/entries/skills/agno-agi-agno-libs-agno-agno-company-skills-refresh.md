@@ -14,10 +14,10 @@ tags:
   - developer-tools
   - python
 status: active
-quality_percentile: 67
+quality_percentile: 65
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: agno-agi/agno
@@ -25,17 +25,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 43340
-  last_commit: 2026-11-30T11:12:48Z
-  stars_delta_7d: 71
+  stars: 43418
+  last_commit: 2026-12-07T10:56:57Z
+  stars_delta_7d: 78
   stars_growth_pct: 0.2
-  trending_score: 71.12
+  trending_score: 78.14
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 43113
     - 43204
     - 43269
     - 43340
+    - 43418
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: agno-agi/agno
   path: libs/agno/agno/company/skills/refresh/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:54.494Z
+  fetched_at: 2026-12-07T11:14:28.305Z
   truncated: false
 type: agent_skill
 skill:
@@ -66,17 +66,20 @@ window (metadata.archive_window_days, default 14) and returns Project completion
 proposals saved in the wiki. It never completes a Project. Present those proposals
 for a human to accept through the Project transition API; never transition directly.
 Read the remaining Projects and Tasks, then inspect configured Sources with read_goal_source.
-Reflect observed progress and failures in status.md using its current version.
-On a conflict, read again and incorporate intervening changes. Propose changes
-for human review; never accept work or mark a Task Ready or Done.
+Reflect observed progress and failures in status.md using its current version:
+change the lines the records contradict and keep the rest as written, including what
+a person added. On a conflict, read again and incorporate intervening changes.
+Refresh reports. It creates and edits no Task or Project, and never accepts work or
+marks a Task Ready or Done. Work a Source shows that no Task covers is one line in
+status.md, for Intake or a person to propose.
 Remove references to archived work from status.md so it no longer enters executor
-context. Keep brief.md and status.md; maintenance only deletes recognized generated
-pages older than the window. If nothing changed, return a quiet successful check
-without writing duplicate pages. Report a maintenance failure instead of claiming success.
+context. Maintenance only deletes recognized generated pages older than the
+window. Say what maintenance archived or deleted in your reply, not in status.md.
+If nothing changed, return a quiet successful check without writing
+duplicate pages. Report a maintenance failure instead of claiming success.
 
 For each Source, call read_goal_source without path for a paged, content-free
 index. Use pattern and next_offset to narrow discovery. Pass a returned path to
 read one document; next_content_offset continues large documents. Compare the
 full-document content_hash across fragments and reread if it changes. Never infer
-content from an index entry. Use intake_goal_source for Task proposals;
-propose_company_task is unavailable to Routines.
+content from an index entry.

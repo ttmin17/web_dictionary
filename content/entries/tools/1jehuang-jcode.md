@@ -13,29 +13,29 @@ tags:
   - claude
   - cli
 status: active
-quality_percentile: 89
+quality_percentile: 88
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: 1jehuang/jcode
   official_vendor: false
   license: MIT
 signals:
-  stars: 22169
-  last_commit: 2026-11-30T10:59:27Z
-  stars_delta_7d: 173
-  stars_growth_pct: 0.8
-  trending_score: 174.36
-  rank_current: 35
-  rank_delta: -5
+  stars: 22365
+  last_commit: 2026-12-07T09:08:43Z
+  stars_delta_7d: 196
+  stars_growth_pct: 0.9
+  trending_score: 197.73
+  rank_current: 32
+  rank_delta: 3
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 21633
     - 21807
     - 21996
     - 22169
+    - 22365
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: 1jehuang/jcode
   path: README.md
   branch: master
-  fetched_at: 2026-11-30T11:22:00.227Z
+  fetched_at: 2026-12-07T11:14:33.989Z
   truncated: false
 type: agent_tool
 tool:
@@ -108,13 +108,22 @@ tool:
 curl -fsSL https://jcode.sh/install | bash
 ```
 
+**Windows:** Open PowerShell (not Git Bash) and run:
+
+```powershell
+irm https://jcode.sh/install.ps1 | iex
+jcode
+```
+
+The installer picks x64 or ARM64 automatically. You can use your existing terminal. See [Windows setup and troubleshooting](https://raw.githubusercontent.com/1jehuang/jcode/master/docs/WINDOWS.md) if `jcode` is not found.
+
 Want to switch to prereleases (Linux x86_64) and live-update running sessions? Run:
 
 ```bash
 curl -fsSL https://jcode.sh/install | bash -s -- --prerelease
 ```
 
-Already on a recent build? You can also run `jcode update --prerelease` (or `/update prerelease` inside jcode), and switch back anytime with `jcode update --stable` (or `/update stable`). See [Update channels](https://raw.githubusercontent.com/1jehuang/jcode/master/docs/UPDATE_CHANNELS.md) and [Linux self-dev prereleases](https://github.com/1jehuang/jcode/blob/master/RELEASING.md#linux-self-dev-prereleases).
+Already on a recent build? You can also run `jcode update --prerelease` (or `/update prerelease` inside jcode), and switch back anytime with `jcode update --stable` (or `/update stable`). See [Update channels](https://github.com/1jehuang/jcode/blob/master/docs/UPDATE_CHANNELS.md) and [Linux self-dev prereleases](https://github.com/1jehuang/jcode/blob/master/RELEASING.md#linux-self-dev-prereleases).
 
 <div align="center">
 

@@ -14,10 +14,10 @@ tags:
   - codex-skills
   - distributed-scraper
 status: active
-quality_percentile: 83
+quality_percentile: 76
 selection_reason: quality_percentile
 first_seen: 2023-04-22T14:35:13
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: gosom/google-maps-scraper
@@ -25,19 +25,19 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 8518
-  last_commit: 2026-11-28T11:14:41Z
-  stars_delta_7d: 177
-  stars_growth_pct: 2.1
-  trending_score: 180.76
-  rank_current: 69
-  rank_delta: -8
+  stars: 8659
+  last_commit: 2026-12-04T17:52:23Z
+  stars_delta_7d: 141
+  stars_growth_pct: 1.7
+  trending_score: 143.33
+  rank_current: 75
+  rank_delta: -6
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 7668
     - 8124
     - 8341
     - 8518
+    - 8659
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: gosom/google-maps-scraper
   path: skills/google-maps-scraper/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:39.305Z
+  fetched_at: 2026-12-07T11:14:17.500Z
   truncated: false
 type: agent_skill
 skill:

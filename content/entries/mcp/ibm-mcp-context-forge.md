@@ -18,26 +18,26 @@ status: active
 quality_percentile: 97
 selection_reason: quality_percentile
 first_seen: 2025-05-08T08:16:59
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: IBM/mcp-context-forge
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 4914
-  last_commit: 2026-11-30T05:06:02Z
-  stars_delta_7d: 38
-  stars_growth_pct: 0.8
-  trending_score: 38.3
-  rank_current: 54
-  rank_delta: -9
+  stars: 4958
+  last_commit: 2026-12-07T10:10:57Z
+  stars_delta_7d: 44
+  stars_growth_pct: 0.9
+  trending_score: 44.39
+  rank_current: 56
+  rank_delta: -2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 4777
     - 4830
     - 4876
     - 4914
+    - 4958
 language: en
 needs_keys: false
 prerequisites:
@@ -47,7 +47,7 @@ readme_source:
   repo: IBM/mcp-context-forge
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:36.106Z
+  fetched_at: 2026-12-07T11:13:33.027Z
   truncated: false
 type: mcp_server
 launch:

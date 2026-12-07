@@ -13,29 +13,29 @@ tags:
   - desktop-app
   - electron
 status: active
-quality_percentile: 85
+quality_percentile: 84
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: vastsa/PI-Desktop
   official_vendor: false
   license: LGPL-3.0
 signals:
-  stars: 8354
-  last_commit: 2026-11-30T00:52:16Z
-  stars_delta_7d: 193
-  stars_growth_pct: 2.4
-  trending_score: 197.56
-  rank_current: 33
-  rank_delta: 6
+  stars: 8467
+  last_commit: 2026-12-07T09:54:19Z
+  stars_delta_7d: 113
+  stars_growth_pct: 1.4
+  trending_score: 114.53
+  rank_current: 46
+  rank_delta: -13
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 7815
     - 8011
     - 8161
     - 8354
+    - 8467
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: vastsa/PI-Desktop
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:22:00.179Z
+  fetched_at: 2026-12-07T11:14:33.980Z
   truncated: false
 type: agent_tool
 tool:
@@ -94,7 +94,7 @@ Local-first · Model-agnostic · Plugin-powered · macOS / Windows / Linux
 
 </div>
 
-> **Current release line: 0.24.x.**
+> **Current release line: 0.25.x.**
 
 ---
 
@@ -448,7 +448,7 @@ Leave PI-Desktop running and pick up the same work from a phone, tablet, or anot
 * Switch the model for the next turn and answer the agent's ordinary questions
 * Remove a paired device or turn the service off at any time
 
-In **Settings → System → LAN WebUI → Devices**, turn on **Tool approvals** beside a trusted device. That browser can choose **Allow once** or **Deny** for Bash, Write, and Edit requests in work it started. Plan / Goal approvals stay on Desktop. Using the WebUI never switches the project or session open on Desktop.
+Paired browsers follow the Desktop session's permission mode. Auto runs tools under the same policy as Desktop. When approval is required, a paired browser can choose **Allow once** or **Deny** for Bash, Write, and Edit in work it started. Turn this off per device under **Settings → System → LAN WebUI → Devices**. Plan / Goal approvals stay on Desktop. Using the WebUI keeps the current Desktop project and session open.
 
 > **LAN only.** Traffic uses plain HTTP on your local network. PI-Desktop never opens router ports or sets up a tunnel.
 

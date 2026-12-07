@@ -3,8 +3,8 @@ slug: agno-agi-agno-libs-agno-agno-company-skills-intake
 name: intake
 tagline: Inspect configured Sources and propose evidence-backed Backlog work.
 summary: Read the Goal identified in the message and list its Sources, Projects
-  and existing Tasks. Every new Task must belong to a Project. Reuse a suitable
-  Project; when none fits, call proposecompanyproject and create evide...
+  and existing Tasks. A Task that is part of an existing Project's outcome names
+  that Project. A single piece of work that fits none goes in the Def...
 categories:
   - coding-agents
 tags:
@@ -13,10 +13,10 @@ tags:
   - developer-tools
   - python
 status: active
-quality_percentile: 67
+quality_percentile: 65
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: agno-agi/agno
@@ -24,17 +24,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 43340
-  last_commit: 2026-11-30T11:12:48Z
-  stars_delta_7d: 71
+  stars: 43418
+  last_commit: 2026-12-07T10:56:57Z
+  stars_delta_7d: 78
   stars_growth_pct: 0.2
-  trending_score: 71.12
+  trending_score: 78.14
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 43113
     - 43204
     - 43269
     - 43340
+    - 43418
 language: en
 needs_keys: false
 prerequisites: []
@@ -42,7 +42,7 @@ readme_source:
   repo: agno-agi/agno
   path: libs/agno/agno/company/skills/intake/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:54.494Z
+  fetched_at: 2026-12-07T11:14:28.305Z
   truncated: false
 type: agent_skill
 skill:
@@ -60,9 +60,10 @@ skill:
 ---
 
 Read the Goal identified in the message and list its Sources, Projects and existing Tasks.
-Every new Task must belong to a Project. Reuse a suitable Project; when none fits,
-call propose_company_project and create evidence-backed Backlog Tasks for review.
-Report that the Project needs human approval before its Tasks can be accepted or run.
+A Task that is part of an existing Project's outcome names that Project. A single piece of
+work that fits none goes in the Default Project: leave project_id out. Propose a Project only
+for an outcome that needs several Tasks, and report that it needs human approval before its
+Tasks can be accepted or run.
 Use read_goal_source to inspect evidence, then decide whether it supports
 actionable work. Reading or changing a file alone is not a reason for a Task.
 For each useful proposal, call intake_goal_source with a concise title and
@@ -84,7 +85,11 @@ full-document content_hash across fragments and reread if it changes. Never infe
 content from an index entry. Use intake_goal_source for Task proposals;
 propose_company_task is unavailable to Routines.
 
-When proposing work, name the proposed executor and required Project through the
-Intake tool. If auto_accept metadata names an executor, it is a suggested target,
+Leave the executor out unless these instructions name one. If auto_accept metadata names
+an executor, it is a suggested target,
 not permission to accept work. The server checks the current human authorization
 and its bounds separately; proposals remain Backlog until that check succeeds.
+
+If a read reports a skipped Source, continue scanning the other Sources. Use the
+source_id returned by a corrected document read for its proposal. Report the
+skipped document or channel and the reason alongside the saved Tasks.

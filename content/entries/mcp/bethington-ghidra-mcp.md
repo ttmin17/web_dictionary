@@ -15,29 +15,29 @@ tags:
   - ghidra-extension
   - java
 status: active
-quality_percentile: 77
+quality_percentile: 69
 selection_reason: quality_percentile
 first_seen: 2025-08-30T06:40:03
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: bethington/ghidra-mcp
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 6400
-  last_commit: 2026-11-28T09:07:39Z
-  stars_delta_7d: 73
-  stars_growth_pct: 1.2
-  trending_score: 73.84
-  rank_current: 37
-  rank_delta: -9
+  stars: 6457
+  last_commit: 2026-12-04T01:41:27Z
+  stars_delta_7d: 57
+  stars_growth_pct: 0.9
+  trending_score: 57.51
+  rank_current: 49
+  rank_delta: -12
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 6173
     - 6244
     - 6327
     - 6400
+    - 6457
 language: en
 needs_keys: false
 prerequisites:
@@ -47,7 +47,7 @@ readme_source:
   repo: bethington/ghidra-mcp
   path: README.md
   branch: dev
-  fetched_at: 2026-11-30T11:20:25.699Z
+  fetched_at: 2026-12-07T11:13:25.852Z
   truncated: true
 type: mcp_server
 launch:

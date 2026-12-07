@@ -13,29 +13,29 @@ tags:
   - claude-code
   - claude-design
 status: active
-quality_percentile: 53
+quality_percentile: 50
 selection_reason: quality_percentile
 first_seen: 2026-11-09
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: feimacode/open-design-agent-kit
   official_vendor: false
   license: MIT
 signals:
-  stars: 1220
-  last_commit: 2026-11-30T10:38:41Z
-  stars_delta_7d: 42
-  stars_growth_pct: 3.6
-  trending_score: 43.5
-  rank_current: 52
-  rank_delta: -6
+  stars: 1239
+  last_commit: 2026-12-07T10:49:24Z
+  stars_delta_7d: 19
+  stars_growth_pct: 1.6
+  trending_score: 19.3
+  rank_current: 76
+  rank_delta: -24
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1071
     - 1135
     - 1178
     - 1220
+    - 1239
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: feimacode/open-design-agent-kit
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:50.579Z
+  fetched_at: 2026-12-07T11:13:43.787Z
   truncated: false
 type: mcp_server
 launch:
@@ -57,20 +57,20 @@ launch:
   confidence: readme
 ---
 
-# Open Design Agent Kit
+# Feima Design
 English | [简体中文](https://github.com/feimacode/open-design-agent-kit/blob/main/README.zh-CN.md) | [日本語](https://github.com/feimacode/open-design-agent-kit/blob/main/README.ja.md)
 
 **Pro-grade design, built right into the coding agent you already use.**
 
-Open Design Agent Kit brings [Open Design](https://github.com/nexu-io/open-design)'s design skills, brand design systems, and remixable examples into **GitHub Copilot Chat, Claude Code, Codex, Cursor**, and any other MCP-capable agent. Ask for a pitch deck, landing page, dashboard, or mobile prototype in the chat you already have open. Your agent's own model builds it with its own file tools, guided by a library that keeps the result from looking AI-generated.
+Feima Design brings [Open Design](https://github.com/nexu-io/open-design)'s design skills, brand design systems, and remixable examples into **GitHub Copilot Chat, Claude Code, Codex, Cursor**, and any other MCP-capable agent. Ask for a pitch deck, landing page, dashboard, or mobile prototype in the chat you already have open. Your agent's own model builds it with its own file tools, guided by a library that keeps the result from looking AI-generated.
 
 **No desktop app. No daemon. No extra account, API key, or model settings.** Install it, ask, and the files show up in your repo.
 
 ## Why built-in beats another app
 
-Open Design itself is a full local-first desktop app with its own daemon, project database, and model setup. It's excellent, but it's one more thing to install, keep running, configure, and switch into. Most of what makes it valuable day to day isn't the app. It's the **content**: 181 skills, 114 design templates, 198 brand design systems, 193 remixable example artifacts, and 13 craft docs (typography, color, accessibility, anti-"AI slop"). Agent Kit takes that content and the generation workflow around it and builds them directly into your agent:
+Open Design itself is a full local-first desktop app with its own daemon, project database, and model setup. It's excellent, but it's one more thing to install, keep running, configure, and switch into. Most of what makes it valuable day to day isn't the app. It's the **content**: 181 skills, 114 design templates, 198 brand design systems, 193 remixable example artifacts, and 13 craft docs (typography, color, accessibility, anti-"AI slop"). Feima Design takes that content and the generation workflow around it and builds them directly into your agent:
 
-| | Open Design desktop app | Open Design Agent Kit |
+| | Open Design desktop app | Feima Design |
 |---|---|---|
 | **Install** | Desktop app plus a background daemon | One VS Code extension, Claude Code plugin, or `npx` command |
 | **Where you work** | A separate app window | The agent chat you already have open |
@@ -92,7 +92,7 @@ Open Design itself is a full local-first desktop app with its own daemon, projec
 Ways in:
 
 - **[VS Code extension](https://github.com/feimacode/open-design-agent-kit/blob/main/packages/vscode/README.md)**: native tools for GitHub Copilot Chat, plus a gallery, a live artifact preview with comments, WYSIWYG editing and a Tweaks panel, multi-screen collections and explorations, and an Integrations view.
-- **[Claude Code plugin](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/getting-started/claude-code.md)**: `/plugin install open-design` gives you skills that trigger on design requests (including social posts, posters, campaigns, explorations and decks from documents), 27 curated `/open-design:*` commands, and the MCP server, registered automatically.
+- **[Claude Code plugin](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/getting-started/claude-code.md)**: `/plugin install feima-design` gives you skills that trigger on design requests (including social posts, posters, campaigns, explorations and decks from documents), 27 curated `/feima-design:*` commands, and the MCP server, registered automatically.
 - **[Claude Desktop](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/getting-started/claude-desktop.md)**: the same plugin in the Code tab, Chat and Cowork, with designs shown inline in the conversation. An optional desktop extension (`.mcpb`) needs no Node.js and works in a Chat with no folder.
 - **[ChatGPT desktop](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/getting-started/chatgpt-desktop.md)**: a desktop plugin for the Work and Codex tabs, installed with one `npx` command.
 - **[Claude and ChatGPT on the web](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/getting-started/claude-and-chatgpt-web.md)**: a hosted connector, nothing to install, for when you can't run anything locally.
@@ -140,15 +140,15 @@ Six of the ~280 vendored skills and templates, rendered exactly as-is — no ret
 </tr>
 </table>
 
-Every one of these started from `remix_open_design_example` (copy a real example, then modify it) or `prepare_open_design_brief` (compose instructions and generate from scratch) — the same two tools regardless of which surface below you use.
+Every one of these started from `remix_feima_design_example` (copy a real example, then modify it) or `prepare_feima_design_brief` (compose instructions and generate from scratch) — the same two tools regardless of which surface below you use.
 
 ## Get started
 
-- **VS Code (GitHub Copilot Chat):** install "Open Design Agent Kit" from the [Marketplace](https://marketplace.visualstudio.com/items?itemName=feima.open-design-agent-kit). See the [getting-started guide](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/getting-started/vscode.md).
-- **GitHub Copilot CLI and the Copilot app:** `copilot plugin install open-design@awesome-copilot` (needs Node.js). See the [plugin README](https://github.com/feimacode/open-design-agent-kit/blob/main/packages/copilot-plugin/README.md).
-- **Claude Code:** `/plugin marketplace add feimacode/open-design-agent-kit`, then `/plugin install open-design`. No Node.js, or Node blocked at work? Install `open-design-hosted` instead: the same skills, with the tools on our [hosted server](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/getting-started/claude-and-chatgpt-web.md) (designs live there and you get links, not files). Or run `npx @feimacode/open-design-agent-kit init --tools claude` in your project. See the [getting-started guide](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/getting-started/claude-code.md).
-- **Claude Desktop:** install the same plugin (**Open Design**, or **Open Design Hosted** without Node.js) from **Customize → Plugins**, then use it in the Code tab or in a Chat with a folder. Optionally add the desktop extension (`open-design-<version>.mcpb` from the [releases](https://github.com/feimacode/open-design-agent-kit/releases/latest)) for the tools without Node.js, a Figma token form, and Chat without a folder. See the [getting-started guide](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/getting-started/claude-desktop.md).
-- **ChatGPT desktop (macOS, Windows):** `npx @feimacode/open-design-agent-kit install chatgpt`, restart ChatGPT, and turn on Open Design under **Plugins → Personal**. Works in the Work and Codex tabs; needs Node.js. See the [getting-started guide](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/getting-started/chatgpt-desktop.md).
+- **VS Code (GitHub Copilot Chat):** install "Feima Design" from the [Marketplace](https://marketplace.visualstudio.com/items?itemName=feima.open-design-agent-kit). See the [getting-started guide](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/getting-started/vscode.md).
+- **GitHub Copilot CLI and the Copilot app:** `copilot plugin install feima-design@awesome-copilot` (needs Node.js). See the [plugin README](https://github.com/feimacode/open-design-agent-kit/blob/main/packages/copilot-plugin/README.md).
+- **Claude Code:** `/plugin marketplace add feimacode/open-design-agent-kit`, then `/plugin install feima-design`. No Node.js, or Node blocked at work? Install `feima-design-hosted` instead: the same skills, with the tools on our [hosted server](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/getting-started/claude-and-chatgpt-web.md) (designs live there and you get links, not files). Or run `npx @feimacode/open-design-agent-kit init --tools claude` in your project. See the [getting-started guide](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/getting-started/claude-code.md).
+- **Claude Desktop:** install the same plugin (**Feima Design**, or **Feima Design Hosted** without Node.js) from **Customize → Plugins**, then use it in the Code tab or in a Chat with a folder. Optionally add the desktop extension (`open-design-<version>.mcpb` from the [releases](https://github.com/feimacode/open-design-agent-kit/releases/latest)) for the tools without Node.js, a Figma token form, and Chat without a folder. See the [getting-started guide](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/getting-started/claude-desktop.md).
+- **ChatGPT desktop (macOS, Windows):** `npx @feimacode/open-design-agent-kit install chatgpt`, restart ChatGPT, and turn on Feima Design under **Plugins → Personal**. Works in the Work and Codex tabs; needs Node.js. See the [getting-started guide](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/getting-started/chatgpt-desktop.md).
 - **Claude or ChatGPT on the web, or your phone:** add the hosted connector `https://open-design.feimacode.com/mcp`. See the [getting-started guide](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/getting-started/claude-and-chatgpt-web.md).
 - **Codex CLI:** `npx @feimacode/open-design-agent-kit init --tools codex`. See the [getting-started guide](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/getting-started/codex.md).
 - **Any MCP agent (Cursor and others):** register `npx -y @feimacode/open-design-agent-kit-mcp` as a stdio MCP server. See the [MCP server README](https://github.com/feimacode/open-design-agent-kit/blob/main/packages/mcp-server/README.md).
@@ -157,7 +157,7 @@ Every one of these started from `remix_open_design_example` (copy a real example
 
 ## Works with the tools you already use
 
-When your agent is connected to one of these services' official MCP servers, Open Design's workflows use it directly instead of handing you a file to upload: importing into Canva, pushing designs into Figma, saving to Drive, posting through a scheduler. Nothing is installed without your yes. See [Connect other services](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/guides/integrations.md).
+When your agent is connected to one of these services' official MCP servers, Feima Design's workflows use it directly instead of handing you a file to upload: importing into Canva, pushing designs into Figma, saving to Drive, posting through a scheduler. Nothing is installed without your yes. See [Connect other services](https://github.com/feimacode/open-design-agent-kit/blob/main/docs/guides/integrations.md).
 
 <!-- integrations:start -->
 | Integration | What your agent can do with it |

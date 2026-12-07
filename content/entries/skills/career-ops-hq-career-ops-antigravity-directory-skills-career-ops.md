@@ -15,10 +15,10 @@ tags:
   - ai-job-search
   - ats
 status: active
-quality_percentile: 87
+quality_percentile: 86
 selection_reason: quality_percentile
 first_seen: 2026-11-02
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: career-ops-hq/career-ops
@@ -26,19 +26,19 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 85636
-  last_commit: 2026-11-30T10:48:58Z
-  stars_delta_7d: 1345
+  stars: 87030
+  last_commit: 2026-12-07T11:10:35Z
+  stars_delta_7d: 1394
   stars_growth_pct: 1.6
-  trending_score: 1366.46
-  rank_current: 27
-  rank_delta: -1
+  trending_score: 1416.69
+  rank_current: 22
+  rank_delta: 5
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 81293
     - 82878
     - 84291
     - 85636
+    - 87030
 language: en
 needs_keys: false
 prerequisites: []
@@ -46,7 +46,7 @@ readme_source:
   repo: career-ops-hq/career-ops
   path: antigravity-directory/skills/career-ops/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:01.420Z
+  fetched_at: 2026-12-07T11:13:51.227Z
   truncated: false
 type: agent_skill
 skill:
@@ -80,10 +80,9 @@ Resolve every path in this router against one of these two roots, never against 
 
 A skills catalog, or the career-ops plugin from a plugin directory (Claude or OpenAI), installs only this `SKILL.md`. The modes, scripts and `AGENTS.md` it routes to live in the career-ops repository, so no mode can run until career-ops is installed. Never improvise a mode from this file alone: an evaluation without the repo's modes and the user's CV is not a career-ops evaluation.
 
-1. Look for an existing install before offering a new one: the directory in `CAREER_OPS_ROOT` if it is set, then `./career-ops`, then `~/career-ops`. The first one that contains both `AGENTS.md` and `modes/` is `PROJECT_ROOT`; tell the user which one you are using, read `PROJECT_ROOT/AGENTS.md` in full, and continue with their request.
-2. If there is none, tell the user in a few lines that career-ops runs from its own folder, and offer to set it up with `npx @santifer/career-ops@1.40.0 init`. It needs Node.js, downloads the latest release from https://github.com/career-ops-hq/career-ops into `./career-ops` and installs its dependencies. Ask before running it: it downloads and installs software. <!-- x-release-please-version -->
-3. With a yes, run it from the current directory (or the folder the user picks). Then treat the new `career-ops` folder as `PROJECT_ROOT`: read its `AGENTS.md` in full, run every script from it, and pick up the user's original request (a pasted job URL or JD included). If their CV and profile are not there yet, the first-run setup in `AGENTS.md` comes first: it walks them through it by chatting. Tell them that next time they can open their AI CLI inside that folder.
-4. If they prefer to install it themselves, give the one command (`npx @santifer/career-ops@1.40.0 init`, then `cd career-ops` and open the AI CLI there) and, for Claude Code, the plugin alternative: `/plugin marketplace add career-ops-hq/career-ops` then `/plugin install career-ops@career-ops`. Then stop. <!-- x-release-please-version -->
+1. Look for an existing install first: the directory in `CAREER_OPS_ROOT` if it is set, then `./career-ops`, then `~/career-ops`. The first one that contains both `AGENTS.md` and `modes/` is `PROJECT_ROOT`; tell the user which one you are using, read `PROJECT_ROOT/AGENTS.md` in full, and continue with their request.
+2. If there is none, tell the user in a few lines that career-ops is installed separately and runs from its own folder, and point them to its install instructions: https://career-ops.org/docs. Do not install it yourself. Once it is installed, they open their AI CLI inside that folder and ask again (a pasted job URL or JD included).
+3. For Claude Code, also give the plugin alternative: `/plugin marketplace add career-ops-hq/career-ops` then `/plugin install career-ops@career-ops`. Then stop.
 
 ### Claude Code plugin install
 

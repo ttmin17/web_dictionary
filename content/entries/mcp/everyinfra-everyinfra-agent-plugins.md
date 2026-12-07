@@ -15,24 +15,27 @@ tags:
   - captcha-solver
   - claude-code
 status: active
-quality_percentile: 27
+quality_percentile: 25
 selection_reason: quality_percentile
 first_seen: 2026-11-30
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: everyinfra/everyinfra-agent-plugins
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 1035
-  last_commit: 2026-11-30T11:09:20Z
-  stars_delta_7d: 81
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 1374
+  last_commit: 2026-12-06T11:22:34Z
+  stars_delta_7d: 339
+  stars_growth_pct: 32.8
+  trending_score: 339
+  rank_current: 13
+  rank_delta: null
+  velocity_source: snapshot_delta
   sparkline_4w:
     - 1035
+    - 1374
 language: en
 needs_keys: false
 prerequisites:
@@ -41,7 +44,7 @@ readme_source:
   repo: everyinfra/everyinfra-agent-plugins
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:51.398Z
+  fetched_at: 2026-12-07T11:13:43.168Z
   truncated: false
 type: mcp_server
 launch:
@@ -448,5 +451,11 @@ Read [installation details](https://github.com/everyinfra/everyinfra-agent-plugi
 before using paid or state-changing operations. Contributions are welcome through
 [CONTRIBUTING.md](https://github.com/everyinfra/everyinfra-agent-plugins/blob/main/CONTRIBUTING.md); include the affected host, manifest or skill, evidence for
 changed API behavior, and the validation command you ran.
+
+<!-- company-info -->
+## Company
+
+EveryInfra LLC · 30 N Gould St, Ste N, Sheridan, WY 82801, USA · +1 (307) 418-3419 · [everyinfra.com](https://everyinfra.com)
+<!-- /company-info -->
 
 <sub>Platform icons: [Simple Icons](https://simpleicons.org) (CC0). Brand names and logos belong to their owners.</sub>

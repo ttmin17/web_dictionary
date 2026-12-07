@@ -14,10 +14,10 @@ tags:
   - deepseek
   - kimi
 status: active
-quality_percentile: 66
+quality_percentile: 63
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: openinterpreter/openinterpreter
@@ -25,17 +25,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 69009
-  last_commit: 2026-11-28T23:09:29Z
-  stars_delta_7d: 59
-  stars_growth_pct: 0.1
-  trending_score: 59.05
+  stars: 69035
+  last_commit: 2026-12-07T06:32:03Z
+  stars_delta_7d: 26
+  stars_growth_pct: 0
+  trending_score: 26.01
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 68843
     - 68894
     - 68950
     - 69009
+    - 69035
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: openinterpreter/openinterpreter
   path: codex-rs/skills/src/assets/samples/review-agent/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:22:00.005Z
+  fetched_at: 2026-12-07T11:14:34.831Z
   truncated: false
 type: agent_skill
 skill:

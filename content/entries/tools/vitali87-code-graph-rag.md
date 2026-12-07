@@ -15,29 +15,29 @@ tags:
   - code-analysis
   - code-understanding
 status: active
-quality_percentile: 88
+quality_percentile: 87
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: vitali87/code-graph-rag
   official_vendor: false
   license: MIT
 signals:
-  stars: 5456
-  last_commit: 2026-11-30T08:00:06Z
-  stars_delta_7d: 57
-  stars_growth_pct: 1.1
-  trending_score: 57.6
-  rank_current: 75
-  rank_delta: 12
+  stars: 5470
+  last_commit: 2026-12-07T10:02:03Z
+  stars_delta_7d: 14
+  stars_growth_pct: 0.3
+  trending_score: 14.04
+  rank_current: 104
+  rank_delta: -29
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 5347
     - 5355
     - 5399
     - 5456
+    - 5470
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: vitali87/code-graph-rag
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:25.659Z
+  fetched_at: 2026-12-07T11:13:27.609Z
   truncated: false
 type: agent_tool
 tool:
@@ -127,11 +127,9 @@ Code-Graph-RAG parses a multi-language codebase with Tree-sitter, sharpened by c
 ## Latest News 🔥
 
 <!-- SECTION:latest_news -->
-- **Engine Improvements**: The Rust engine now includes a thread pool for hashing files in input order, and its skeleton is complete. It performs discovery and file plan generation, checked against Python's walk on each index.
-- **Python and Rust Engine Integration**: Design phase 1 and 2 are complete, establishing the seams between the Python and Rust engines, with hand-off files being compared in both modes.
-- **Index Enhancements**: The GraphUpdater now resolves the index engine once, routing files through a single point. The Python engine writes its file plan and project index on request.
-- **Improved Error Handling**: The system now fails on Python def <-> async def flips and on a Python def <-> async def flip. It also handles cases where a caller still reaches a moved symbol through a re-export.
-- **Refined Code Checking**: `cgr check` now leaves out names that are not UTF-8 and reads escaped trailing spaces and byte-order marks in ignore files as Git does.
+- **Handoff Enhancements**: Go index sections, engine comparison, and a preview flag have been added to the handoff feature. Imports are now listed after incremental runs on a new updater, and deleted module imports are dropped from reused updaters.
+- **Go Type Checker Fixes**: Several fixes address issues with the Go type checker, including handling bad input as failed runs, ensuring bare calls name the package function, and managing GOFLAGS -modfile in various scenarios.
+- **Lean 4 Support**: Lean 4 is now officially supported.
 <!-- /SECTION:latest_news -->
 
 See [NEWS.md](https://github.com/vitali87/code-graph-rag/blob/main/NEWS.md) for the full history.

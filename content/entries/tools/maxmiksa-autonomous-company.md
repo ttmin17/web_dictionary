@@ -2,8 +2,8 @@
 slug: maxmiksa-autonomous-company
 name: Autonomous-Company
 tagline: An autonomous company working 24/7 on your own PC - Windows/Linux/macOS.
-summary: Autonomous Company was formerly Auto-Company. For existing
-  installations, follow the one-time v3 migration guide before starting.
+summary: Autonomous Company — An AI company framework for continuous autonomous
+  work (formerly Auto-Company; v3 migration guide)
 categories:
   - agent-frameworks
 tags:
@@ -12,29 +12,29 @@ tags:
   - autonomous-agents
   - claude-code
 status: active
-quality_percentile: 59
+quality_percentile: 57
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: MaxMiksa/Autonomous-Company
   official_vendor: false
   license: MIT
 signals:
-  stars: 3225
-  last_commit: 2026-11-28T21:02:40Z
-  stars_delta_7d: 13
-  stars_growth_pct: 0.4
-  trending_score: 13.05
-  rank_current: 114
-  rank_delta: 0
+  stars: 3230
+  last_commit: 2026-12-07T03:43:53Z
+  stars_delta_7d: 5
+  stars_growth_pct: 0.2
+  trending_score: 5.01
+  rank_current: 122
+  rank_delta: -8
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3195
     - 3201
     - 3212
     - 3225
+    - 3230
 language: en
 needs_keys: false
 prerequisites:
@@ -43,7 +43,7 @@ readme_source:
   repo: MaxMiksa/Autonomous-Company
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:22:13.839Z
+  fetched_at: 2026-12-07T11:14:44.758Z
   truncated: false
 type: agent_tool
 tool:
@@ -54,20 +54,11 @@ tool:
   has_mcp_support: false
 ---
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/MaxMiksa/Autonomous-Company/main/assets/banners/autonomous-company-hero.png" alt="Autonomous Company — An AI company framework for continuous autonomous work" width="100%" />
+</p>
+
 <div align="center">
-
-# Autonomous Company
-
-Autonomous Company was formerly Auto-Company. For existing installations, follow [the one-time v3 migration guide](https://github.com/MaxMiksa/Autonomous-Company/blob/main/docs/rename-migration.md) before starting.
-
-**An AI company framework for continuous autonomous work**
-
-Powered by **Agentic Workflows**, this project provides 14 **AI agent role definitions**, each drawing on an expert's approach to its domain.
-The team can research products, make decisions, and write code autonomously within human-configured goals, permissions, and budgets. Deployment, publication, and marketing depend on the tools and authorization available; continuous operation depends on services and model availability.
-
-Powered by Claude Code (default) and [Codex CLI](https://www.npmjs.com/package/@openai/codex) on macOS + Windows/WSL, with a local dashboard on both hosts.
-
-Optional Cursor and OpenAI-compatible adapters require explicit configuration. See the [adapter guide](https://github.com/MaxMiksa/Autonomous-Company/blob/main/ENGINE_ADAPTERS.md) for their capabilities and limits.
 
 [![macOS](https://img.shields.io/badge/Platform-macOS-blue?logo=apple&logoColor=white)](#dependencies)
 [![Windows WSL](https://img.shields.io/badge/Platform-Windows%20WSL-blue?logo=windows&logoColor=white)](#windows-wsl-quick-start)
@@ -76,9 +67,13 @@ Optional Cursor and OpenAI-compatible adapters require explicit configuration. S
 [![License: MIT](https://img.shields.io/badge/license-MIT-green?logo=opensourceinitiative&logoColor=white)](https://raw.githubusercontent.com/MaxMiksa/Autonomous-Company/main/LICENSE)
 <a href="https://github.com/MaxMiksa/Autonomous-Company/blob/main/README-ZH.md"><img alt="[中文说明]" src="https://img.shields.io/badge/%5B%E4%B8%AD%E6%96%87%E8%AF%B4%E6%98%8E%5D-2f3640.svg" /></a>
 
-</div>
+**Autonomous Company — An AI company framework for continuous autonomous work** *(formerly Auto-Company; [v3 migration guide](https://github.com/MaxMiksa/Autonomous-Company/blob/main/docs/rename-migration.md))*
+
+Powered by **Agentic Workflows**, this project provides 14 **AI agent role definitions**, each drawing on an expert's approach to its domain. The team can research products, make decisions, and write code autonomously within human-configured goals, permissions, and budgets. Powered by Claude Code (default) and [Codex CLI](https://www.npmjs.com/package/@openai/codex) on macOS + Windows/WSL, with a local dashboard on both hosts ([adapter guide](https://github.com/MaxMiksa/Autonomous-Company/blob/main/ENGINE_ADAPTERS.md)).
 
 **v2.2.0: A refined Dashboard with continuous work journals, smoother navigation and improved mobile layouts.**
+
+</div>
 
 ---
 
@@ -566,3 +561,9 @@ Any questions or suggestions? Please contact Zheyuan (Max) Kong (Carnegie Mellon
 
 Zheyuan (Max) Kong: kongzheyuan@outlook.com | zheyuank@tepper.cmu.edu
 GitHub: https://github.com/MaxMiksa/Autonomous-Company
+
+<!-- Project view counter -->
+<img src="https://count.getloli.com/@MaxMiksa-Autonomous-Company?theme=3d-num&length=7&darkmode=auto" width="1" height="1" alt="" />
+
+<!-- Global view counter (aggregates into MaxMiksa profile README) -->
+<img src="https://count.getloli.com/@MaxMiksa?theme=3d-num&length=7&darkmode=auto" width="1" height="1" alt="" />

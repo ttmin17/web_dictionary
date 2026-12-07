@@ -13,29 +13,29 @@ tags:
   - cli
   - codex
 status: active
-quality_percentile: 62
+quality_percentile: 59
 selection_reason: quality_percentile
 first_seen: 2026-04-13T22:11:53
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: getagentseal/codeburn
   official_vendor: false
   license: MIT
 signals:
-  stars: 11945
-  last_commit: 2026-11-27T10:51:19Z
-  stars_delta_7d: 54
-  stars_growth_pct: 0.5
-  trending_score: 54.25
-  rank_current: 47
-  rank_delta: -11
+  stars: 12026
+  last_commit: 2026-12-05T02:04:58Z
+  stars_delta_7d: 81
+  stars_growth_pct: 0.7
+  trending_score: 81.55
+  rank_current: 38
+  rank_delta: 9
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 11736
     - 11825
     - 11891
     - 11945
+    - 12026
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: getagentseal/codeburn
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:21:26.308Z
+  fetched_at: 2026-12-07T11:14:07.287Z
   truncated: false
 type: mcp_server
 launch:
@@ -326,13 +326,25 @@ MIT licensed. Development happens in this repo.
   <img src="https://img.shields.io/badge/Salesforce-1f1f1f?style=flat" alt="Salesforce" />
 </p>
 
+<table align="center">
+  <tr>
+    <td align="center">
+      <br />
+      <strong>Sponsored by</strong>
+      <br /><br />
+      <a href="https://agentapigate.ai/?utm_source=github&utm_medium=readme_sponsor&utm_campaign=codeburn_trial"><img src="https://raw.githubusercontent.com/getagentseal/codeburn/main/assets/readme/sponsors/agentapigate.png" alt="AgentAPIGate" width="340" /></a>
+      <br /><br />
+      <a href="https://agentapigate.ai/?utm_source=github&utm_medium=readme_sponsor&utm_campaign=codeburn_trial">AgentAPIGate</a>: 500+ real-time web, social, search &amp; B2B APIs<br />under one unified MCP &amp; REST key with hard daily spend caps.
+      <br /><br />
+    </td>
+  </tr>
+</table>
+
 <p align="center"><sub>Keeping 42 integrations working takes constant time. The tools underneath change often, and each change means a config path to follow or a stored format to relearn. Sponsorship pays for that work.</sub></p>
 
 <p align="center">
   <a href="https://github.com/sponsors/iamtoruk"><img src="https://img.shields.io/badge/Sponsor_CodeBurn-%E2%99%A5-F97316?style=for-the-badge&logo=github&labelColor=1a1a1a" alt="Sponsor CodeBurn" /></a>
 </p>
-
-<p align="center"><sub>Companies sponsor at <a href="https://github.com/sponsors/iamtoruk">Bronze, Silver or Gold</a>. Your logo goes in a sponsors block in this section, separate from the stargazer badges above. Silver and Gold also put it on <a href="https://codeburn.app">codeburn.app</a>. Gold puts it at the top of this README as well, and issues your team files get triaged first. The first company sponsor has the space to itself until the next one shows up.</sub></p>
 
 <a href="https://www.star-history.com/?repos=getagentseal%2Fcodeburn&type=date&legend=top-left">
  <picture>

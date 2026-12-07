@@ -14,10 +14,10 @@ tags:
   - ai-coding
   - ai-governance
 status: active
-quality_percentile: 76
+quality_percentile: 74
 selection_reason: quality_percentile
 first_seen: 2026-03-23T19:48:59
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: yvgude/lean-ctx
@@ -25,19 +25,19 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 3968
-  last_commit: 2026-11-30T07:58:23Z
-  stars_delta_7d: 9
-  stars_growth_pct: 0.2
-  trending_score: 9.02
-  rank_current: 127
-  rank_delta: 2
+  stars: 3972
+  last_commit: 2026-12-06T15:46:58Z
+  stars_delta_7d: 4
+  stars_growth_pct: 0.1
+  trending_score: 4
+  rank_current: 131
+  rank_delta: -4
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3936
     - 3952
     - 3959
     - 3968
+    - 3972
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: yvgude/lean-ctx
   path: rust/src/templates/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:20:31.340Z
+  fetched_at: 2026-12-07T11:13:29.332Z
   truncated: false
 type: agent_skill
 skill:
@@ -132,7 +132,8 @@ small core) is still callable: `ctx_call(name="ctx_knowledge", arguments={…})`
 
 Compressed or archived output ends with a recovery handle. Fetch only the
 slice you need: `ctx_expand(id, search=… | head=N | json_path=…)`, or
-`ctx_read(path, raw=true)` for exact bytes. Do not re-run the command.
+`ctx_read(path, raw=true)` for exact bytes. Do not re-run the command; narrow
+the next command at the source instead (`grep -m N`, `head`, a `--jq` filter).
 
 ## Without MCP (CLI)
 

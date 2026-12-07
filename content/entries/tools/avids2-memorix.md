@@ -16,27 +16,28 @@ tags:
   - antigravity
   - claude-code
 status: active
-quality_percentile: 44
+quality_percentile: 46
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: AVIDS2/memorix
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 958
-  last_commit: 2026-11-27T14:43:36Z
-  stars_delta_7d: 13
-  stars_growth_pct: 1.4
-  trending_score: 13.18
-  rank_current: 113
-  rank_delta: null
+  stars: 973
+  last_commit: 2026-12-06T14:38:47Z
+  stars_delta_7d: 15
+  stars_growth_pct: 1.6
+  trending_score: 15.23
+  rank_current: 102
+  rank_delta: 11
   velocity_source: snapshot_delta
   sparkline_4w:
     - 945
     - 958
+    - 973
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +46,7 @@ readme_source:
   repo: AVIDS2/memorix
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:51.760Z
+  fetched_at: 2026-12-07T11:13:43.949Z
   truncated: false
 type: agent_tool
 tool:
@@ -606,6 +607,8 @@ For [API Route](https://www.api-route.com), choose API Route in `memorix init` o
 For [Cheaper Inference](https://cheaperinference.com), choose Cheaper Inference in `memorix init` or set `provider = "cheaperinference"` in `[memory.llm]`. The preset uses `https://api.cheaperinference.com/v1` and `gpt-5.4-mini`, with your own `CHEAPER_INFERENCE_API_KEY` or `MEMORIX_LLM_API_KEY`. It is opt-in memory LLM processing; embeddings and memcode's model registry are configured separately. See [configuration](https://github.com/AVIDS2/memorix/blob/main/docs/CONFIGURATION.md#cheaper-inference-memory-preset).
 
 For [Runcrate](https://runcrate.ai), choose Runcrate in `memorix init` or set `provider = "runcrate"` in `[memory.llm]`. The preset uses `https://api.runcrate.ai/v1` and the open-weight `deepseek-ai/DeepSeek-V4.1-Flash`, with your own `RUNCRATE_API_KEY` or `MEMORIX_LLM_API_KEY`. It is opt-in memory LLM processing; embeddings and memcode's model registry are configured separately. See [configuration](https://github.com/AVIDS2/memorix/blob/main/docs/CONFIGURATION.md#runcrate-memory-preset).
+
+For [Morse](https://trymorse.ai/inference?src=gh-memorix), choose Morse in `memorix init` or set `provider = "morse"` in `[memory.llm]`. Morse is a private, OpenAI-compatible inference API whose catalog includes uncensored open-weight models alongside standard ones. The preset uses `https://inference.trymorse.ai/v1` and `z-ai/glm-5.3-flash-uncensored`, with your own `MORSE_API_KEY` or `MEMORIX_LLM_API_KEY`. It is opt-in memory LLM processing; embeddings and memcode's model registry are configured separately. See [configuration](https://github.com/AVIDS2/memorix/blob/main/docs/CONFIGURATION.md#morse-memory-preset).
 
 For controlled MiniMax media generation, set `MINIMAX_API_KEY` (global) or
 `MINIMAX_CN_API_KEY` (China region) in your environment or `.env`. The media

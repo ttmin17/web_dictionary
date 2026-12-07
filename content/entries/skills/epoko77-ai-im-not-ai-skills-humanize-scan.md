@@ -4,7 +4,7 @@ name: humanize-scan
 tagline: 한글 글에 AI 티가 얼마나 있는지 재고, 실제로 고치면 어떻게 되는지 표본으로 보여주는 정찰 스킬. 실측 판별력 상위 6개만
   본다. 워크스페이스·진단·게이트·서브에이전트 없이 이 대화 안에서 끝낸다(파일 0개, 서브에이전트 0회). 손볼 게 많다고 나오면 전수
   윤문은
-summary: humanize-korean은 85패턴 전수 + shim + 진단 + 게이트라 증적이 남지만 오래 걸린다. 그걸 돌릴 값어치가
+summary: humanize-korean은 86패턴 전수 + shim + 진단 + 게이트라 증적이 남지만 오래 걸린다. 그걸 돌릴 값어치가
   있는지 확인하는 자리가 여기다. 실측으로 판별력이 확인된 6개만 보고, 나머지는 아예 보지 않는다.
 categories:
   - other
@@ -14,10 +14,10 @@ tags:
   - claude
   - claude-code
 status: active
-quality_percentile: 61
+quality_percentile: 65
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: epoko77-ai/im-not-ai
@@ -25,16 +25,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 6850
-  last_commit: 2026-11-23T14:47:55Z
-  stars_delta_7d: 119
-  stars_growth_pct: 1.8
-  trending_score: 121.1
+  stars: 6950
+  last_commit: 2026-12-05T05:35:58Z
+  stars_delta_7d: 100
+  stars_growth_pct: 1.5
+  trending_score: 101.46
   velocity_source: snapshot_delta
   sparkline_4w:
     - 6592
     - 6731
     - 6850
+    - 6950
 language: en
 needs_keys: false
 prerequisites: []
@@ -42,7 +43,7 @@ readme_source:
   repo: epoko77-ai/im-not-ai
   path: skills/humanize-scan/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:45.164Z
+  fetched_at: 2026-12-07T11:14:21.430Z
   truncated: false
 type: agent_skill
 skill:
@@ -65,7 +66,7 @@ skill:
 # /humanize-scan — 고칠 값어치가 있는지 먼저 본다
 이 스킬은 윤문본을 만드는 게 목적이 아니다. **판단 재료**를 만든다.
 
-`humanize-korean`은 85패턴 전수 + shim + 진단 + 게이트라 증적이 남지만 오래 걸린다.
+`humanize-korean`은 86패턴 전수 + shim + 진단 + 게이트라 증적이 남지만 오래 걸린다.
 그걸 돌릴 값어치가 있는지 확인하는 자리가 여기다. **실측으로 판별력이 확인된 6개만**
 보고, 나머지는 아예 보지 않는다.
 

@@ -10,29 +10,29 @@ tags:
   - acp
   - ai-agents
 status: active
-quality_percentile: 90
+quality_percentile: 89
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: aaif-goose/goose
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 57157
-  last_commit: 2026-11-30T09:46:18Z
-  stars_delta_7d: 267
-  stars_growth_pct: 0.5
-  trending_score: 268.25
-  rank_current: 22
-  rank_delta: 5
+  stars: 57388
+  last_commit: 2026-12-04T18:38:00Z
+  stars_delta_7d: 231
+  stars_growth_pct: 0.4
+  trending_score: 231.93
+  rank_current: 24
+  rank_delta: -2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 56387
     - 56675
     - 56890
     - 57157
+    - 57388
 language: en
 needs_keys: false
 prerequisites:
@@ -41,7 +41,7 @@ readme_source:
   repo: aaif-goose/goose
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:21:53.221Z
+  fetched_at: 2026-12-07T11:14:27.516Z
   truncated: false
 type: agent_tool
 tool:

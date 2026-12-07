@@ -12,29 +12,29 @@ tags:
   - book
   - coding-agent
 status: active
-quality_percentile: 90
+quality_percentile: 89
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: bojieli/ai-agent-book
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 60376
-  last_commit: 2026-11-29T10:59:03Z
-  stars_delta_7d: 898
-  stars_growth_pct: 1.5
-  trending_score: 911.56
-  rank_current: 12
+  stars: 60968
+  last_commit: 2026-12-07T09:26:25Z
+  stars_delta_7d: 592
+  stars_growth_pct: 1
+  trending_score: 597.8
+  rank_current: 15
   rank_delta: -3
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 57539
     - 58264
     - 59478
     - 60376
+    - 60968
 language: zh
 needs_keys: false
 prerequisites:
@@ -43,7 +43,7 @@ readme_source:
   repo: bojieli/ai-agent-book
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:21:58.836Z
+  fetched_at: 2026-12-07T11:14:34.009Z
   truncated: false
 type: agent_tool
 tool:

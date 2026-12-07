@@ -12,25 +12,27 @@ tags:
   - csv
   - dataclass
 status: active
-quality_percentile: 56
+quality_percentile: 53
 selection_reason: quality_percentile
 first_seen: 2026-11-30
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: datamodel-code-generator/datamodel-code-generator
   official_vendor: false
   license: MIT
 signals:
-  stars: 4067
-  last_commit: 2026-11-30T10:30:19Z
-  stars_delta_7d: 10
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 4072
+  last_commit: 2026-12-07T10:45:47Z
+  stars_delta_7d: 5
+  stars_growth_pct: 0.1
+  trending_score: 5.01
+  rank_current: 121
+  rank_delta: null
+  velocity_source: snapshot_delta
   sparkline_4w:
-    - 4053
     - 4067
+    - 4072
 language: en
 needs_keys: false
 prerequisites:
@@ -39,7 +41,7 @@ readme_source:
   repo: datamodel-code-generator/datamodel-code-generator
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:21:44.418Z
+  fetched_at: 2026-12-07T11:14:24.025Z
   truncated: false
 type: agent_tool
 tool:
@@ -76,6 +78,7 @@ tool:
 [![codecov](https://codecov.io/gh/datamodel-code-generator/datamodel-code-generator/graph/badge.svg?token=plzSSFb9Li)](https://codecov.io/gh/datamodel-code-generator/datamodel-code-generator)
 ![license](https://img.shields.io/github/license/datamodel-code-generator/datamodel-code-generator.svg)
 [![Pydantic v2](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/pydantic/pydantic/main/docs/badge/v2.json)](https://pydantic.dev)
+[![heki](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/koxudaxi/heki/main/docs/assets/badge/v1.json)](https://github.com/koxudaxi/heki)
 
 ## ✨ What it does
 
@@ -191,11 +194,11 @@ datamodel-codegen \
   --input schema.json \
   --input-file-type jsonschema \
   --output-model-type pydantic_v2.BaseModel \
-  --preset standard-py312-20261128 \
+  --preset standard-py312-20261206 \
   --output model.py
 ```
 
-This quick start uses `standard-py312-20261128` as the modern Python 3.12 baseline.
+This quick start uses `standard-py312-20261206` as the modern Python 3.12 baseline.
 Preset names include the target Python version: `py312` means Python 3.12.
 
 See [CLI Reference](https://datamodel-code-generator.koxudaxi.dev/cli-reference/) for all options. See [Presets](https://datamodel-code-generator.koxudaxi.dev/presets/),
@@ -203,7 +206,7 @@ See [CLI Reference](https://datamodel-code-generator.koxudaxi.dev/cli-reference/
 [`--output-model-type`](https://datamodel-code-generator.koxudaxi.dev/cli-reference/model-customization/#output-model-type) for this command.
 
 For more schema-aware output that preserves schema-authored names, reuses models, and embeds generated
-documentation, use [`practical-py312-20261128`](https://datamodel-code-generator.koxudaxi.dev/presets/#practical-py312-20261128).
+documentation, use [`practical-py312-20261206`](https://datamodel-code-generator.koxudaxi.dev/presets/#practical-py312-20261206).
 
 **Not sure which options fit your schema?** Add `--recommend-options` to the command above (experimental). It
 analyses the schema and prints the options to add on top of the latest preset with the reason for each, and a ready
@@ -431,7 +434,7 @@ datamodel-codegen \
   --input-file-type openapi \
   --openapi-scopes schemas api \
   --output-model-type pydantic_v2.BaseModel \
-  --preset standard-py312-20261128 \
+  --preset standard-py312-20261206 \
   --output app/models.py \
   --generate-server fastapi \
   --server-output app/server \
@@ -444,7 +447,7 @@ datamodel-codegen \
   --input-file-type openapi \
   --openapi-scopes schemas api \
   --output-model-type pydantic_v2.BaseModel \
-  --preset standard-py312-20261128 \
+  --preset standard-py312-20261206 \
   --output app/models.py \
   --generate-client httpx2 \
   --client-output app/client \
@@ -635,6 +638,10 @@ CI exercises datamodel-code-generator against pinned external corpora for XML Sc
 Avro, and Protocol Buffers. See the [Conformance Dashboard](https://datamodel-code-generator.koxudaxi.dev/conformance/)
 for the generated summary of runner scripts, tox environments, CI jobs, expected corpus counts, and upstream sources.
 
+CI also runs [heki](https://github.com/koxudaxi/heki), a static checker for Python, on the generator's source: it
+checks that the shared model graph changes only through the generation store's operations, and that each module
+imports only what its layer allows.
+
 ---
 
 ## 🍳 Common Recipes
@@ -781,6 +788,7 @@ These public examples are grouped by how each project uses datamodel-code-genera
 
 - **[fastapi-code-generator](https://github.com/koxudaxi/fastapi-code-generator)** - Generate FastAPI app from OpenAPI. To generate a FastAPI server with this project, see `--generate-server fastapi` and the [migration guide](https://datamodel-code-generator.koxudaxi.dev/fastapi-code-generator-migration/)
 - **[pydantic-pycharm-plugin](https://github.com/koxudaxi/pydantic-pycharm-plugin)** - PyCharm plugin for Pydantic
+- **[heki](https://github.com/koxudaxi/heki)** - Rust static checker for Python that catches cross-file side effects, mutations and architecture rule violations. Used in this project's CI.
 
 ---
 

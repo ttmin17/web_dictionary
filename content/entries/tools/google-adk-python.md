@@ -17,26 +17,26 @@ status: active
 quality_percentile: 100
 selection_reason: official_vendor
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: google/adk-python
   official_vendor: true
   license: Apache-2.0
 signals:
-  stars: 22450
-  last_commit: 2026-11-30T07:38:27Z
-  stars_delta_7d: 130
+  stars: 22582
+  last_commit: 2026-12-07T08:32:12Z
+  stars_delta_7d: 132
   stars_growth_pct: 0.6
-  trending_score: 130.76
-  rank_current: 43
-  rank_delta: 18
+  trending_score: 132.78
+  rank_current: 41
+  rank_delta: 2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 22155
     - 22234
     - 22320
     - 22450
+    - 22582
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: google/adk-python
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:21:56.945Z
+  fetched_at: 2026-12-07T11:14:33.661Z
   truncated: false
 type: agent_tool
 tool:

@@ -13,24 +13,27 @@ tags:
   - coding-agent
   - deepseek-harness
 status: active
-quality_percentile: 95
+quality_percentile: 96
 selection_reason: quality_percentile
 first_seen: 2026-11-30
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: ZiChuanLan/agent-purge
   official_vendor: false
   license: MIT
 signals:
-  stars: 2253
-  last_commit: 2026-11-23T11:28:19Z
-  stars_delta_7d: 402
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 2481
+  last_commit: 2026-12-07T02:37:48Z
+  stars_delta_7d: 228
+  stars_growth_pct: 10.1
+  trending_score: 251.07
+  rank_current: 23
+  rank_delta: null
+  velocity_source: snapshot_delta
   sparkline_4w:
     - 2253
+    - 2481
 language: zh
 needs_keys: false
 prerequisites:
@@ -39,7 +42,7 @@ readme_source:
   repo: ZiChuanLan/agent-purge
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:22:04.964Z
+  fetched_at: 2026-12-07T11:14:38.473Z
   truncated: false
 type: agent_tool
 tool:

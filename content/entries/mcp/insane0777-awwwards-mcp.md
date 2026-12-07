@@ -4,7 +4,7 @@ name: Awwwards-mcp
 tagline: Free, open-source MCP server that gives AI coding agents (Claude Code,
   Codex, Cursor, OpenCode, ZCode…) design inspiration from award-winning
   websites
-summary: "Project site: https://awwwards-mcp.vercel.app"
+summary: Shared memory for Claude Code, Codex and OpenCode, by past.dev.
 categories:
   - media-creative
 tags:
@@ -13,29 +13,29 @@ tags:
   - claude-code
   - codex
 status: active
-quality_percentile: 38
+quality_percentile: 40
 selection_reason: quality_percentile
 first_seen: 2026-11-09
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: INSANE0777/Awwwards-mcp
   official_vendor: false
   license: MIT
 signals:
-  stars: 998
-  last_commit: 2026-11-28T08:30:51Z
-  stars_delta_7d: 80
-  stars_growth_pct: 8.7
-  trending_score: 86.97
-  rank_current: 31
-  rank_delta: -11
+  stars: 1141
+  last_commit: 2026-12-06T13:43:29Z
+  stars_delta_7d: 143
+  stars_growth_pct: 14.3
+  trending_score: 163.49
+  rank_current: 25
+  rank_delta: 6
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 525
     - 787
     - 918
     - 998
+    - 1141
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: INSANE0777/Awwwards-mcp
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:22:13.497Z
+  fetched_at: 2026-12-07T11:14:42.286Z
   truncated: true
 type: mcp_server
 launch:
@@ -64,7 +64,7 @@ sourced from the web's best award-winning websites.
 
 [![M8ven Score](https://m8ven.ai/badge/mcp/insane0777-awwwards-mcp-1ll2az?v=2f46bb2a1c85764573ed2516bfbb1c9b)](https://m8ven.ai/mcp/insane0777-awwwards-mcp-1ll2az?s=readme) [![mcp.market](https://mcp.market/badge/insane0777-awwwards-mcp.svg)](https://mcp.market/server/insane0777-awwwards-mcp) [![Website](https://img.shields.io/badge/Website-awwwards--mcp.vercel.app-2ea44f)](https://awwwards-mcp.vercel.app) [![Sponsor](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa)](https://github.com/sponsors/INSANE0777)
 
-Project site: **https://awwwards-mcp.vercel.app**
+<img src="https://raw.githubusercontent.com/INSANE0777/Awwwards-mcp/main/assets/past-icon.svg" alt="past.dev" width="20" height="20" align="absmiddle"> Shared memory for Claude Code, Codex and OpenCode, by **[past.dev](https://past.dev)**.
 
 <p align="center">
   <picture>

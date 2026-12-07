@@ -15,10 +15,10 @@ tags:
   - claude
   - copilot
 status: active
-quality_percentile: 84
+quality_percentile: 79
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: CoplayDev/unity-mcp
@@ -26,19 +26,19 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 16297
+  stars: 16495
   last_commit: 2026-11-17T15:17:43Z
-  stars_delta_7d: 164
-  stars_growth_pct: 1
-  trending_score: 165.67
-  rank_current: 73
-  rank_delta: 4
+  stars_delta_7d: 198
+  stars_growth_pct: 1.2
+  trending_score: 200.41
+  rank_current: 67
+  rank_delta: 6
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 15824
     - 16000
     - 16133
     - 16297
+    - 16495
 language: en
 needs_keys: false
 prerequisites: []
@@ -46,7 +46,7 @@ readme_source:
   repo: CoplayDev/unity-mcp
   path: unity-mcp-skill/SKILL.md
   branch: beta
-  fetched_at: 2026-11-30T11:20:35.807Z
+  fetched_at: 2026-12-07T11:13:32.870Z
   truncated: false
 type: agent_skill
 skill:

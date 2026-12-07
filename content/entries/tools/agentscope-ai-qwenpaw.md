@@ -15,26 +15,26 @@ status: active
 quality_percentile: 85
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: agentscope-ai/QwenPaw
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 38337
-  last_commit: 2026-11-30T08:50:42Z
-  stars_delta_7d: 213
+  stars: 38557
+  last_commit: 2026-12-07T09:47:55Z
+  stars_delta_7d: 220
   stars_growth_pct: 0.6
-  trending_score: 214.19
-  rank_current: 29
-  rank_delta: -7
+  trending_score: 221.26
+  rank_current: 26
+  rank_delta: 3
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 37523
     - 37811
     - 38124
     - 38337
+    - 38557
 language: en
 needs_keys: false
 prerequisites:
@@ -43,7 +43,7 @@ readme_source:
   repo: agentscope-ai/QwenPaw
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:21:53.335Z
+  fetched_at: 2026-12-07T11:14:30.725Z
   truncated: false
 type: agent_tool
 tool:
@@ -171,7 +171,7 @@ Then open the Console in your browser at **http://127.0.0.1:8088/** to configure
 
 Codex and Qoder backends are optional plugins installed separately in **Settings → Plugins**. The `full` extra excludes their SDKs; transitional `codex`/`qoder` extras only prepare dependencies. Existing users should follow the [prepared migration instructions](https://qwenpaw.agentscope.io/docs/plugins#optional-codex-and-qoder-backends) before restarting an upgraded host.
 
-![Console](https://img.alicdn.com/imgextra/i2/O1CN01EP1ra01iOAcBvF0TC_!!6000000004402-2-tps-3822-2070.png)
+![QwenPaw Console chat home](https://img.alicdn.com/imgextra/i3/O1CN01RkVYIjIiWRJ5qXns_!!6000000000875-2-tps-2880-1800.png)
 
 ---
 

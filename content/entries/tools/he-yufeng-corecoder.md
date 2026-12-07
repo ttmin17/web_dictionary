@@ -3,7 +3,7 @@ slug: he-yufeng-corecoder
 name: CoreCoder
 tagline: Minimal AI coding agent (~1,000 lines of Python) inspired by Claude
   Code. Works with any LLM. Think NanoGPT for coding agents. Formerly NanoCoder.
-summary: "The nanoGPT of coding agents. A 1.7k-line engine inside 3,820 readable
+summary: "The nanoGPT of coding agents. A 1.7k-line engine inside 3,892 readable
   lines of pure Python: understand how a coding agent actually works, then fork
   your own."
 categories:
@@ -14,29 +14,29 @@ tags:
   - cli
   - coding-agent
 status: active
-quality_percentile: 78
+quality_percentile: 75
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: he-yufeng/CoreCoder
   official_vendor: false
   license: MIT
 signals:
-  stars: 1984
-  last_commit: 2026-11-30T02:26:40Z
-  stars_delta_7d: 35
-  stars_growth_pct: 1.8
-  trending_score: 35.63
-  rank_current: 92
-  rank_delta: 6
+  stars: 1990
+  last_commit: 2026-12-01T07:19:44Z
+  stars_delta_7d: 6
+  stars_growth_pct: 0.3
+  trending_score: 6.02
+  rank_current: 117
+  rank_delta: -25
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1900
     - 1920
     - 1949
     - 1984
+    - 1990
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: he-yufeng/CoreCoder
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:22:09.938Z
+  fetched_at: 2026-12-07T11:14:38.484Z
   truncated: false
 type: agent_tool
 tool:
@@ -69,7 +69,7 @@ tool:
 
 # CoreCoder
 
-**The nanoGPT of coding agents. A 1.7k-line engine inside 3,820 readable lines of pure Python: understand how a coding agent actually works, then fork your own.**
+**The nanoGPT of coding agents. A 1.7k-line engine inside 3,892 readable lines of pure Python: understand how a coding agent actually works, then fork your own.**
 
 *learn from it · fork it · ship something better*
 
@@ -79,7 +79,7 @@ tool:
 [![Python](https://img.shields.io/badge/python-3.10+-blue)](https://python.org)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](https://raw.githubusercontent.com/he-yufeng/CoreCoder/main/LICENSE)
 [![Tests](https://github.com/he-yufeng/CoreCoder/actions/workflows/ci.yml/badge.svg)](https://github.com/he-yufeng/CoreCoder/actions)
-[![engine](https://img.shields.io/badge/engine-1708_LoC-blue)](https://raw.githubusercontent.com/he-yufeng/CoreCoder/main/article/00-index_EN.md)
+[![engine](https://img.shields.io/badge/engine-1758_LoC-blue)](https://raw.githubusercontent.com/he-yufeng/CoreCoder/main/article/00-index_EN.md)
 [![essays](https://img.shields.io/badge/source--reading-8_bilingual-orange)](https://raw.githubusercontent.com/he-yufeng/CoreCoder/main/article/00-index_EN.md)
 
 </div>
@@ -92,7 +92,7 @@ tool:
 
 | | CoreCoder | Claude Code | aider | nanoGPT |
 |---|---|---|---|---|
-| Lines of code | ~1,708 engine / 3,820 total | hundreds of thousands (closed) | tens of thousands of Python | ~600 (two files) |
+| Lines of code | ~1,758 engine / 3,892 total | hundreds of thousands (closed) | tens of thousands of Python | ~600 (two files) |
 | Time to read it all | one afternoon | can't (closed) | a few days of slogging | one afternoon |
 | Breakpoint, change, rerun? | yes, every line | no | yes, but there's a lot | yes |
 | What it's for | understand one, then fork your own | production coding assistant | terminal pair-programming | minimal GPT for teaching |
@@ -103,7 +103,7 @@ The nanoGPT column is there as a reference point: minimal, readable, but it teac
 
 I've always felt coding agents get talked about as if they were arcane. Strip a tool like Claude Code or Cursor all the way down and the core is a `while` loop wrapped around a large model, plus seven or eight tools that let it actually do things. The hard part was never the loop; it's everything the loop has to cope with once it meets the real world. CoreCoder is the minimal version that writes that core out honestly.
 
-The engine (loop, model interface, context, tools, sessions) is 1,708 lines once you drop blank lines and comments. Counting the outer CLI, config and packaging too, the whole package is 26 files: 3,820 physical lines, 3,206 net, every one short enough to read in a single sitting. The growth since the original 1,161-line snapshot went into visible features: plan mode, hooks and checkpoints, each documented below.
+The engine (loop, model interface, context, tools, sessions) is 1,758 lines once you drop blank lines and comments. Counting the outer CLI, config and packaging too, the whole package is 26 files: 3,892 physical lines, 3,275 net, every one short enough to read in a single sitting. The growth since the original 1,161-line snapshot went into visible features: plan mode, hooks and checkpoints, each documented below.
 
 And it really runs: reads and writes files, executes shell, spawns sub-agents, compacts context in three tiers, and tells you the tokens and dollars a run burned whenever you ask. Anything that would mutate your disk or run a command stops for your consent first. The offline suite runs on Linux, macOS and Windows, with a separate opt-in live smoke test. But the point of it running isn't to become your daily driver. It runs so the walkthrough can't lie: a reference that shows how an agent works has to actually work.
 
@@ -216,7 +216,7 @@ Three decisions are worth a closer look, because they're the kind of call you ca
 
 **Context isn't cut all at once when it's full; it gives ground in three tiers, cheapest first.** At half full (50%) it trims over-long tool outputs in place, a tier that's purely mechanical and costs no model call. If 70% still isn't enough, it has the model summarize the older turns into a single paragraph while keeping the most recent ones verbatim. Only at 90% does it hit the emergency tier and pull everything, summary and recent turns alike, down to its tightest form. Blunt truncation tends to throw away exactly the early decision a long task leans on most; tiering lets it surrender the least important things first instead of lopping off the oldest decisions wholesale from the start. Each pass also summarizes only the turns that arrived since the last one and carries the earlier summary forward untouched, so a long session does not slowly grind an early fact into nothing through repeated summaries of summaries.
 
-**You constrain a sub-agent by withholding the tool, not by writing rules and hoping it obeys.** A spawned sub-agent gets an isolated context and its own separate history, with a toolset exactly one item shorter than the parent's: the `agent` tool itself, so it can't recursively spawn more sub-agents. Handing it one fewer tool is cleaner than legislating a rule after the fact. It also reuses the parent's model connection (its spend folded into the same running total), truncates its output once it runs past 5,000 characters down to just the opening, and runs on a shorter round limit than the parent. The same restraint, end to end.
+**You constrain a sub-agent by withholding the tool, not by writing rules and hoping it obeys.** A spawned sub-agent gets an isolated context and its own separate history. The default `coder` mode removes only the `agent` tool itself, so it can't recursively spawn more sub-agents. An explicit `research` mode goes further and keeps only the read-only tools, dropping writes, edits, shell and MCP calls as well as recursive agents. The restriction lives in the actual toolset, not in a prompt. Both modes reuse the parent's model connection (spend folded into the same running total), truncate output past 5,000 characters, and use a shorter round limit than the parent.
 
 ### Multi-agent, without an orchestration framework
 
@@ -224,7 +224,7 @@ The same `agent` tool now fans out a small team. Give each worker a name and an 
 
 ```python
 report = agent_tool.execute(tasks=[
-    {"name": "researcher", "task": "Map the parser and its failure modes"},
+    {"name": "researcher", "task": "Map the parser and its failure modes", "mode": "research"},
     {"name": "implementer", "task": "Propose the smallest fix"},
     {"name": "reviewer", "task": "Attack the proposed fix with edge cases"},
 ])
@@ -277,7 +277,7 @@ Going deeper, the directions are out in the open too. None of the following is i
 
 - **The dangerous-command blocking in bash is just a regex blacklist.** It guards against slips, not a security sandbox. Facing untrusted input means reaching for seccomp or container isolation. This is the hardest of the four; it goes all the way down to the syscall and isolation layer.
 - **Retry and opt-in fallback stay in the provider layer.** There is still no hard dollar budget. Follow `llm.py` down and add a stop-on-over-budget gate without moving policy into the agent loop.
-- **Agent teams join before returning.** Named workers already run concurrently with isolated contexts; asynchronous background jobs, streaming progress and role-specific tool presets remain open extension points rather than another orchestration layer to add by default.
+- **Agent teams join before returning.** Named workers already run concurrently with isolated contexts and optional read-only research presets; asynchronous background jobs, streaming progress and additional tool presets remain open extension points rather than another orchestration layer to add by default.
 - **No RAG or resource subscriptions.** MCP text references and prompt templates are fetched on demand; CoreCoder does not build a retrieval index or run a background synchronization loop. Retrieval-based code location for big repos is still open.
 
 The README only points; the seventh essay picks up the code details for each. Pick one and start; that's the whole reason the core is kept this small.
@@ -316,6 +316,8 @@ When a long session is close to compaction, `/context` shows what is taking room
 Run `corecoder --inspect-session ID --context --json` to check a saved buffer offline. It adds a `context` object with the estimates and a count of non-text message bodies that were left out. It does not show the message bodies or infer a budget for an old save. Without `--context`, the JSON fields are unchanged.
 
 To review a conversation without resuming it, run `corecoder --export-session ID > dialogue.md`. The UTF-8 Markdown includes retained user and assistant text in order. It leaves out internal summaries and structured tool data, does not change the archive, and needs no API key. Compacted turns are not recovered, and the text is not redacted.
+
+For a backup or migration, run `corecoder --export-all-sessions ./session-backup`. It writes one Markdown file per readable archive plus an `index.json` containing each ID, model, save time, filename, stored message count and retained turn count. `--here` limits the export to sessions recorded in the current directory. The destination must be new: all files are completed in a sibling staging directory before it is renamed into place, so an existing path is never replaced and a failed export does not publish a partial backup. Original archives are unchanged and the text is not redacted.
 
 To try the last prompt again without showing the model the first attempt, check the turn count and fork just before that prompt. If the original has three retained turns:
 

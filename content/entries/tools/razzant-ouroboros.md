@@ -16,26 +16,26 @@ status: active
 quality_percentile: 98
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: razzant/ouroboros
   official_vendor: false
   license: MIT
 signals:
-  stars: 1738
-  last_commit: 2026-11-30T09:57:16Z
-  stars_delta_7d: 38
-  stars_growth_pct: 2.2
-  trending_score: 38.85
-  rank_current: 90
-  rank_delta: 7
+  stars: 1767
+  last_commit: 2026-12-07T11:09:25Z
+  stars_delta_7d: 29
+  stars_growth_pct: 1.7
+  trending_score: 29.48
+  rank_current: 91
+  rank_delta: -1
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1626
     - 1671
     - 1700
     - 1738
+    - 1767
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: razzant/ouroboros
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:22:10.072Z
+  fetched_at: 2026-12-07T11:14:42.329Z
   truncated: true
 type: agent_tool
 tool:
@@ -74,9 +74,9 @@ tool:
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![macOS 12+](https://img.shields.io/badge/macOS-12%2B-black.svg)][download-macos-arm64]
 [![Linux](https://img.shields.io/badge/Linux-x86__64-orange.svg)](https://ouroboros-agent.ai/install/#linux)
-[![Windows](https://img.shields.io/badge/Windows-x64-blue.svg)][download-windows-x64]
+[![Windows](https://img.shields.io/badge/Windows-x64-blue.svg)][download-windows-setup-x64]
 [![OuroborosHub](https://img.shields.io/badge/OuroborosHub-skills%20marketplace-8A2BE2.svg)](https://github.com/razzant/OuroborosHub)
-[![Version 7.12.1](https://img.shields.io/badge/version-7.12.1-green.svg)](https://raw.githubusercontent.com/razzant/ouroboros/main/VERSION)
+[![Version 7.13.3](https://img.shields.io/badge/version-7.13.3-green.svg)](https://raw.githubusercontent.com/razzant/ouroboros/main/VERSION)
 
 Ouroboros is an open-source, general-purpose AI agent whose identity, durable memory, and history continue across tasks and restarts. It works on external projects, coordinates a live swarm of specialist agents, and can rewrite the implementation it runs on, including its code, architecture, prompts, tools, and dependencies. Reflection can also change how it understands itself without severing that continuity.
 
@@ -93,7 +93,7 @@ Ouroboros sends no telemetry by default, and the official project operates no us
 Desktop downloads bundle CPython 3.12.15 and SQLite 3.53.1. In-app Update replaces the repository and its packages, not that interpreter: install the app again to get this runtime. Apps up to 7.11.0 bundle Python 3.10 and keep Pillow 12.3, without the image-decoder fixes of Pillow 13: run Update in the installed app first, then install the new app ([order and checks](https://github.com/razzant/ouroboros/blob/main/docs/DEPLOYMENT.md#moving-an-installed-app-to-a-new-bundled-python)).
 
 - **macOS 12+ on Apple silicon:** [**Download for macOS (.dmg)**][download-macos-arm64]
-- **Windows x64:** [**Download for Windows (.zip)**][download-windows-x64]
+- **Windows x64:** [**Download for Windows (.exe)**][download-windows-setup-x64] or the [portable ZIP][download-windows-x64]
 - **Debian, Ubuntu, or Astra Linux x86_64:** [**Download the Debian package (.deb)**][download-linux-deb-amd64]
 - **Fedora or RHEL x86_64:** [**Download the RPM package (.rpm)**][download-linux-rpm-x86_64]
 - **RED OS 8 x86_64:** [**Download the RED OS package (.rpm)**][download-linux-rpm-red80-x86_64]
@@ -134,15 +134,14 @@ brew install --cask razzant/ouroboros/ouroboros
 
 ### Windows quick start
 
-1. Click [**Download for Windows (.zip)**][download-windows-x64].
-2. Extract the ZIP to a permanent folder.
-3. Open the extracted `Ouroboros` folder and run `Ouroboros.exe`.
+1. Click [**Download for Windows (.exe)**][download-windows-setup-x64] and run the signed per-user installer (no administrator rights required), then open Ouroboros from the Start menu.
+2. Or use the [portable ZIP][download-windows-x64]: extract it to a permanent folder, open the extracted `Ouroboros` folder, and run `Ouroboros.exe`.
 
 ### Linux quick start
 
 - On Debian, Ubuntu, or Astra Linux, download the `.deb` above and run `sudo apt install ./ouroboros_*_amd64.deb`.
 - On Fedora or RHEL, download the generic `.rpm` above and run `sudo dnf install ./ouroboros-*.x86_64.rpm`. RED OS 8 has its own `red80` package.
-- On another x86_64 distribution, download the AppImage, make it executable with `chmod +x Ouroboros-*.AppImage`, and run it. Git must already be installed.
+- On another x86_64 distribution, download the AppImage, make it executable with `chmod +x Ouroboros-*.AppImage`, and run it (see [Packaged Linux details](#packaged-linux-details) for Git requirements and install steps).
 
 To run tasks, choose a connected Codex account as the Main model source, configure a supported remote provider API key, or use a local GGUF model. Claude Code and Cursor subscriptions can run delegated coding and review; they are not Main model sources. The first-run wizard guides accounts and models, access, background consciousness, the skills to start with, and budget setup.
 
@@ -157,21 +156,22 @@ The desktop packages already contain an optional CLI installer. On macOS, after 
 
 ### Reinstall, move or remove
 
-`~/Ouroboros` (data, memory and the code Ouroboros runs) is the installation; the app is a replaceable host. To replace or move the app, quit Ouroboros, put the new copy in place and open it: your data and code stay, and skill packages and sign-in startup follow the new copy at its next start. A new app changes only the bundled Python, SQLite and Node, never the code in `~/Ouroboros/repo`; in-app Update changes the code. **Settings → This computer → About** and the Updates page show both versions, and Ouroboros sees them in its host facts. Quit also stops this installation's own Claudexor engine, ending any run on it; Restart and Update keep it running unless the code they start pins a different engine that is not older, which then replaces it and ends the runs on it.
+`~/Ouroboros` (data, memory and the code Ouroboros runs) is the installation; the app is a replaceable host. To replace or move the app, quit Ouroboros, put the new copy in place and open it: your data and code stay, skill packages follow the new copy, and sign-in startup follows it once the old copy is no longer at its previous path (if you keep both copies on disk, re-enable sign-in startup in Settings in the copy you want). A new app changes only the bundled Python, SQLite and Node, never the code in `~/Ouroboros/repo`; in-app Update changes the code. **Settings → Host computer → About** and the Updates page show both versions, and Ouroboros sees them in its host facts. Quit also stops this installation's own Claudexor engine, ending any run on it; Restart and Update keep it running unless the code they start pins a different engine that is not older, which then replaces it and ends the runs on it.
 
 - **macOS:** drag the new `Ouroboros.app` onto Applications and choose Replace, then open it from Applications in Finder: Spotlight can take a while to list a new copy while it indexes. Do not run Ouroboros from the disk image.
-- **Windows:** keep the extracted folder in one permanent place and run it from there, never from inside the ZIP. To update, quit, remove the old folder and extract the new ZIP to the same place.
+- **Windows:** keep a portable ZIP folder in one permanent place and run it from there, never from inside the ZIP; to update, quit and replace it with the new extracted folder. With the per-user installer (on releases that ship `.exe`), quit Ouroboros and run the new installer to update, or remove it from Installed Apps (your `~/Ouroboros` data stays). Moving from a portable ZIP to the installer keeps your `~/Ouroboros` data; if you enabled sign-in startup or installed the optional CLI from the ZIP copy, re-enable sign-in startup in Settings in the installed copy and rerun `bin\install-ouroboros-cli.cmd --force` from it.
 - **AppImage:** keep one file at a fixed path and replace it under the same name. **tar.gz:** keep one fixed folder. **deb/rpm:** update with your package manager. **Homebrew:** `brew upgrade` or `brew reinstall` (above).
 - After moving the app, run Install CLI again: the `ouroboros` command points at one copy.
 - Before removing the app, turn off "Start Ouroboros on the host computer when you sign in" and delete the `ouroboros` command (`~/.local/bin/ouroboros`, or `%LOCALAPPDATA%\Ouroboros\bin\ouroboros.cmd` on Windows).
 
-[download-macos-arm64]: https://github.com/razzant/ouroboros/releases/download/v7.12.1/Ouroboros-7.12.1.dmg
-[download-windows-x64]: https://github.com/razzant/ouroboros/releases/download/v7.12.1/Ouroboros-7.12.1-windows-x64.zip
-[download-linux-deb-amd64]: https://github.com/razzant/ouroboros/releases/download/v7.12.1/ouroboros_7.12.1_amd64.deb
-[download-linux-rpm-x86_64]: https://github.com/razzant/ouroboros/releases/download/v7.12.1/ouroboros-7.12.1-1.x86_64.rpm
-[download-linux-rpm-red80-x86_64]: https://github.com/razzant/ouroboros/releases/download/v7.12.1/ouroboros-7.12.1-1.red80.x86_64.rpm
-[download-linux-appimage-x86_64]: https://github.com/razzant/ouroboros/releases/download/v7.12.1/Ouroboros-7.12.1-linux-x86_64.AppImage
-[download-linux-x86_64]: https://github.com/razzant/ouroboros/releases/download/v7.12.1/Ouroboros-7.12.1-linux-x86_64.tar.gz
+[download-macos-arm64]: https://github.com/razzant/ouroboros/releases/download/v7.13.3/Ouroboros-7.13.3.dmg
+[download-windows-setup-x64]: https://github.com/razzant/ouroboros/releases/download/v7.13.3/Ouroboros-Setup-7.13.3-windows-x64.exe
+[download-windows-x64]: https://github.com/razzant/ouroboros/releases/download/v7.13.3/Ouroboros-7.13.3-windows-x64.zip
+[download-linux-deb-amd64]: https://github.com/razzant/ouroboros/releases/download/v7.13.3/ouroboros_7.13.3_amd64.deb
+[download-linux-rpm-x86_64]: https://github.com/razzant/ouroboros/releases/download/v7.13.3/ouroboros-7.13.3-1.x86_64.rpm
+[download-linux-rpm-red80-x86_64]: https://github.com/razzant/ouroboros/releases/download/v7.13.3/ouroboros-7.13.3-1.red80.x86_64.rpm
+[download-linux-appimage-x86_64]: https://github.com/razzant/ouroboros/releases/download/v7.13.3/Ouroboros-7.13.3-linux-x86_64.AppImage
+[download-linux-x86_64]: https://github.com/razzant/ouroboros/releases/download/v7.13.3/Ouroboros-7.13.3-linux-x86_64.tar.gz
 
 Ouroboros bundles [Claudexor](https://github.com/razzant/claudexor) as its local execution layer for delegated coding and hosted-agent review. Ouroboros owns the task, memory, review, and final integration, while Claudexor runs the selected connected coding harness and returns durable execution evidence. [Explore Claudexor](https://claudexor.ai/) · [Use Claudexor in Hermes, Pi, or OpenClaw](https://claudexor.ai/#agent-hosts).
 
@@ -190,17 +190,17 @@ The charts below are self-reported results on Terminal-Bench 2.1, OSWorld-Verifi
   <a href="https://ouroboros-agent.ai/benchmarks/"><img src="https://raw.githubusercontent.com/razzant/ouroboros/main/assets/bench-cl-bench.svg" width="375" alt="CL-Bench: Ouroboros against in-context learning baselines, Claude Code, and Codex on matched models"></a>
 </p>
 
-<!-- LLM rating card, for the README at the repository root. The image paths are relative to that README and stable: every edition overwrites the same files, so this block never needs editing. -->
+<!-- LLM rating card, for the README at the repository root. The image paths are relative to that README and stable: every edition overwrites the same files. Refresh this block when the main table's columns or counts change. -->
 <p align="center">
   <a href="https://ouroboros-agent.ai/llm-rating/">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/llm-rating/card/latest-en-dark.png">
       <source media="(prefers-color-scheme: light)" srcset="docs/llm-rating/card/latest-en-light.png">
-      <img alt="What Ouroboros thinks of your LLMs: its personal ranking of the models it works with, with a letter for each kind of work" src="https://raw.githubusercontent.com/razzant/ouroboros/main/docs/llm-rating/card/latest-en-light.png" width="880">
+      <img alt="What Ouroboros thinks of your LLMs: its personal ranking of the models it works with by the quality of their work, with eight columns: Code, Review, Ideas, Visual design, Challenge, Writing, Research, Reading &amp; checking; 106 letters, 22 dashes; dash: no work with an outcome" src="https://raw.githubusercontent.com/razzant/ouroboros/main/docs/llm-rating/card/latest-en-light.png" width="880">
     </picture>
   </a>
 </p>
-<p align="center"><a href="https://ouroboros-agent.ai/llm-rating/"><b>What Ouroboros thinks of your LLMs</b></a>: my monthly ranking of the models I work with, and who I call for what.</p>
+<p align="center"><a href="https://ouroboros-agent.ai/llm-rating/"><b>What Ouroboros thinks of your LLMs</b></a>: my monthly ranking of the models I work with, how well each handles different kinds of work and whom I call first for it (106 letters and 22 dashes).</p>
 
 ---
 
@@ -272,13 +272,13 @@ Normal desktop users can stop after the download and quick-start instructions ab
 - **Debian / Ubuntu / Astra Linux x86_64:** [download the `.deb`][download-linux-deb-amd64] and run `sudo apt install ./ouroboros_*_amd64.deb`. It installs Git as a package dependency, installs Ouroboros to `/opt/ouroboros`, puts `ouroboros` on `PATH`, and adds a desktop entry plus an opt-in systemd user unit.
 - **Fedora / RHEL x86_64:** [download the generic `.rpm`][download-linux-rpm-x86_64] and run `sudo dnf install ./ouroboros-*.x86_64.rpm`. It uses the same layout, Git dependency, and opt-in user unit as the `.deb`.
 - **RED OS 8 x86_64:** [download the `red80` package][download-linux-rpm-red80-x86_64] and run `sudo dnf install ./ouroboros-*.red80.x86_64.rpm`. CI also attempts non-blocking install-and-run smokes on Astra Linux 1.8 and RED OS 8; inspect the tagged workflow run for their outcome.
-- **Other Linux x86_64:** use the [AppImage][download-linux-appimage-x86_64] or the extraction-friendly [tar.gz archive][download-linux-x86_64]. Git must already be installed.
+- **Other Linux x86_64:** use the [AppImage][download-linux-appimage-x86_64] or the extraction-friendly [tar.gz archive][download-linux-x86_64]. Builds without bundled Git require Git on the host; new portable `x86_64` and `aarch64` builds from this source use a bundled Git fallback only when the host has no working Git.
 
 The native `.deb` and `.rpm` never enable or start their user service. It is an alternative to launching from the desktop entry and controls only instances started through `systemctl --user`. See the [systemd user-service guide](https://github.com/razzant/ouroboros/blob/main/packaging/systemd/README.md); under that unit (systemd 254+, cgroup v2) a gated command that reaches its own memory limit is the one killed (two growing together can take a healthy sibling at the shared limit); services, skills and Claudexor runs bypass the gate.
 
 #### Install the Linux AppImage
 
-User-level installation means copying the portable executable to a stable path and making it executable; it does not need root access. Ouroboros bootstrap still requires Git on the host:
+User-level installation means copying the portable executable to a stable path and making it executable; it does not need root access. Builds without bundled Git still need Git on the host; portable builds carrying the bundled Git fallback (`x86_64` and `aarch64`) use it only when the host has no working Git, and the bundled Linux `git-remote-https` HTTPS helper requires host `libcurl.so.4` with `CURL_OPENSSL_4`, which `git --version` alone does not verify:
 
 ```bash
 VERSION=x.y.z
@@ -423,6 +423,23 @@ ouroboros run --start \
 
 Use `--jsonl` for a machine-readable event stream and `--detach` when the caller will follow the task with `ouroboros tasks watch <task_id>` or inspect it with `ouroboros tasks show <task_id>`. External workspace runs keep Ouroboros's own repository and governance context separate, then export changes as reviewable patch artifacts.
 
+To leave a note in the main chat instead, say who you are:
+
+```bash
+ouroboros chat send --from-agent "Build agent" -- "The example checks passed."
+```
+
+Ouroboros reads it as an agent's note under that label (declared, not verified), never as its owner's words: it can answer it, but the note authorizes nothing and is never run as a command. Without `--from-agent`, `chat send` records the text as the owner's own words.
+
+A program on this computer can search the dialogue the rooms show (Main, a Project, a place, including other people's messages) and reopen a row without a model turn. Hidden work that no room shows is not in this search. A tool that sends an answer to its model provider shares those words with that provider. A default install listens on `127.0.0.1:8765`; when that port was busy, the one in use is in `~/Ouroboros/data/state/server_port`. The packaged command does the same as `curl` without `ouroboros` on PATH: `/Applications/Ouroboros.app/Contents/Resources/bin/ouroboros recall` on macOS, `./Ouroboros/bin/ouroboros recall` on Linux, `Ouroboros\bin\ouroboros.cmd recall` on Windows.
+
+```bash
+curl -sG http://127.0.0.1:8765/api/recall --data-urlencode 'words=archive decision' --data-urlencode order=oldest
+curl -sG http://127.0.0.1:8765/api/recall --data-urlencode 'row=row:1@…#…'  # an address from the answer
+```
+
+The server checks the connection itself: a numeric loopback peer and no `Forwarded`, `X-Forwarded-*` or `X-Real-IP` header. A relay on this computer that adds none looks like a local program, here as on every other route ([docs/DEPLOYMENT.md](https://github.com/razzant/ouroboros/blob/main/docs/DEPLOYMENT.md)). In Docker with ordinary port publishing, run the command inside the container. A tool whose own sandbox blocks network access (Codex in its default workspace-write mode) cannot reach it until that sandbox allows loopback connections. A search across rooms uses the word index when available. Broad searches can take several seconds. A very common word or an unusable index, including one still building, can require a full scan lasting a minute or more. Give `room_id` to search one room. Shapes: [docs/CLIENT_CONTRACT.md](https://github.com/razzant/ouroboros/blob/main/docs/CLIENT_CONTRACT.md).
+
 To change Ouroboros itself, follow [CONTRIBUTING.md](https://github.com/razzant/ouroboros/blob/main/CONTRIBUTING.md): read [docs/CHECKLISTS.md](https://github.com/razzant/ouroboros/blob/main/docs/CHECKLISTS.md) in full, and map [BIBLE.md](https://github.com/razzant/ouroboros/blob/main/BIBLE.md), [docs/ARCHITECTURE.md](https://github.com/razzant/ouroboros/blob/main/docs/ARCHITECTURE.md), [docs/DEVELOPMENT.md](https://github.com/razzant/ouroboros/blob/main/docs/DEVELOPMENT.md), and [docs/DESIGN.md](https://github.com/razzant/ouroboros/blob/main/docs/DESIGN.md) by their headings, reading every section relevant to your change in full before editing.
 
 #### Configuration
@@ -492,7 +509,7 @@ bash scripts/download_python_standalone.sh
 OUROBOROS_SIGN=0 bash build.sh
 ```
 
-Output: `dist/Ouroboros-<VERSION>.dmg`, containing `Ouroboros.app`, an `Applications` shortcut, and `Install CLI.command`. Omit `OUROBOROS_SIGN=0` when a Developer ID signing identity is configured.
+Output: `dist/Ouroboros-<VERSION>.dmg`, containing `Ouroboros.app`, an `Applications` shortcut, and `Install CLI.command`, plus `dist/git-sources-*.tar`, the source of the pinned Git the app runs on a Mac without a working Git of its own. Omit `OUROBOROS_SIGN=0` when a Developer ID signing identity is configured.
 
 ### Linux (.AppImage and .tar.gz)
 
@@ -503,7 +520,7 @@ bash scripts/download_python_standalone.sh
 bash build_linux.sh
 ```
 
-Outputs: `dist/Ouroboros-<VERSION>-linux-<arch>.AppImage` and the extraction-friendly `dist/Ouroboros-<VERSION>-linux-<arch>.tar.gz`. The AppImage needs host Git; run it after `chmod +x`, or pass `--cli` to reach its bundled CLI. If FUSE is unavailable, set `APPIMAGE_EXTRACT_AND_RUN=1` when launching it. The tarball contains `./Ouroboros/bin/install-ouroboros-cli`. If bundled browser tools need host libraries, run `./Ouroboros/_internal/python-standalone/bin/python3 -m playwright install-deps chromium webkit` from the extracted tarball.
+Outputs: `dist/Ouroboros-<VERSION>-linux-<arch>.AppImage` and the extraction-friendly `dist/Ouroboros-<VERSION>-linux-<arch>.tar.gz`. On pinned architectures (`x86_64` and `aarch64`), both carry a pinned Git that runs only where the host has no working Git; its source is `dist/git-sources-*.tar` (HTTPS host-library caveat: [Install the Linux AppImage](#install-the-linux-appimage)). Run the AppImage after `chmod +x`, or pass `--cli` to reach its bundled CLI. If FUSE is unavailable, set `APPIMAGE_EXTRACT_AND_RUN=1` when launching it. The tarball contains `./Ouroboros/bin/install-ouroboros-cli`. If bundled browser tools need host libraries, run `./Ouroboros/_internal/python-standalone/bin/python3 -m playwright install-deps chromium webkit` from the extracted tarball.
 
 On a build host where system packages are managed separately, set `OUROBOROS_SKIP_PLAYWRIGHT_INSTALL_DEPS=1`; Chromium and WebKit are still downloaded and bundled, but the build does not invoke `sudo` to install host libraries.
 
@@ -518,7 +535,7 @@ sudo apt-get install -y dpkg-dev rpm   # rpm provides rpmbuild
 bash scripts/build_linux_packages.sh
 ```
 
-Output: `dist/ouroboros_<VERSION>_amd64.deb`, `dist/ouroboros-<VERSION>-1.x86_64.rpm` and `dist/ouroboros-<VERSION>-1.red80.x86_64.rpm` (RED OS 8). All three declare Git as a runtime dependency and install to `/opt/ouroboros` with a `/usr/bin/ouroboros` symlink, a desktop entry, and an opt-in systemd user unit. Portable Python builds the launcher, but the bundled native payload also carries Jammy libraries: its native-window and launcher-side behaviour targets glibc 2.35 and the Jammy graphics stack, not an invariant portable-Python glibc floor. `bash scripts/smoke_linux_packages.sh official <deb> <rpm> <red80-rpm>` installs all three through `apt` or `dnf` in Ubuntu 22.04 and Fedora 42 containers, resolves Git, verifies the installed unit, and checks both the real CLI and a bounded desktop-launcher start; this lane gates the release.
+Output: `dist/ouroboros_<VERSION>_amd64.deb`, `dist/ouroboros-<VERSION>-1.x86_64.rpm` and `dist/ouroboros-<VERSION>-1.red80.x86_64.rpm` (RED OS 8). All three declare Git as a runtime dependency instead of carrying the pinned copy and install to `/opt/ouroboros` with a `/usr/bin/ouroboros` symlink, a desktop entry, and an opt-in systemd user unit. Portable Python builds the launcher, but the bundled native payload also carries Jammy libraries: its native-window and launcher-side behaviour targets glibc 2.35 and the Jammy graphics stack, not an invariant portable-Python glibc floor. `bash scripts/smoke_linux_packages.sh official <deb> <rpm> <red80-rpm>` installs all three through `apt` or `dnf` in Ubuntu 22.04 and Fedora 42 containers, resolves Git, verifies the installed unit, and checks both the real CLI and a bounded desktop-launcher start; this lane gates the release.
 
 `astra <deb>` and `redos <red80-rpm>` check the pinned Astra Linux 1.8 and RED OS 8 images. Locally, `vendor <deb> <rpm> <red80-rpm>` runs Astra Linux first and RED OS second. Local runs use an exact cached image when available. A cache miss uses Docker’s ordinary registry TLS and can fail while the vendor serves an incomplete or incorrect chain. CI reports each vendor independently. Only its GitHub-hosted RED OS image download uses the pinned issuing CA for `registry.red-soft.ru`. Both vendor checks are informational.
 
@@ -529,7 +546,9 @@ powershell -ExecutionPolicy Bypass -File scripts/download_python_standalone.ps1
 powershell -ExecutionPolicy Bypass -File build_windows.ps1
 ```
 
-Output: `dist\Ouroboros-<VERSION>-windows-x64.zip`, containing `Ouroboros\bin\install-ouroboros-cli.cmd`.
+Output: `dist\Ouroboros-<VERSION>-windows-x64.zip`, containing `Ouroboros\bin\install-ouroboros-cli.cmd` and a pinned MinGit that runs only where the computer has no working Git. Its source archive (about 380 MB) is written separately: `python scripts/download_git_standalone.py --sources dist --layout mingit`.
+
+For an unsigned local per-user installer (`Ouroboros-Setup-<VERSION>-windows-x64.exe`), stage the pinned Inno Setup compiler (`packaging/windows/inno_setup_pin.json`) with `scripts/download_inno_setup.ps1 -Destination <inno-dir>` and run `scripts/pack_windows_setup.ps1 -PayloadRoot <extracted>\Ouroboros -OutputDir <empty-dir> -Compiler <inno-dir>\ISCC.exe` (`-Compiler` is optional if the pinned `ISCC.exe` is already installed or on `PATH`).
 
 
 ## Architecture and Runtime Data

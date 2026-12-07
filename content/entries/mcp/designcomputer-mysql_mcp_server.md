@@ -13,29 +13,29 @@ tags:
   - database
   - llm
 status: active
-quality_percentile: 53
+quality_percentile: 46
 selection_reason: quality_percentile
 first_seen: 2024-12-03T20:53:52
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: designcomputer/mysql_mcp_server
   official_vendor: false
   license: MIT
 signals:
-  stars: 1424
+  stars: 1425
   last_commit: 2026-10-28T19:14:33Z
-  stars_delta_7d: 2
+  stars_delta_7d: 1
   stars_growth_pct: 0.1
-  trending_score: 2
-  rank_current: 106
+  trending_score: 1
+  rank_current: 110
   rank_delta: -4
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1410
     - 1418
     - 1422
     - 1424
+    - 1425
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: designcomputer/mysql_mcp_server
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:45.881Z
+  fetched_at: 2026-12-07T11:13:43.152Z
   truncated: false
 type: mcp_server
 launch:

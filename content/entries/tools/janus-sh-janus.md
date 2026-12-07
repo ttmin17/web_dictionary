@@ -14,24 +14,27 @@ tags:
   - cli
   - coding-agent
 status: active
-quality_percentile: 72
+quality_percentile: 63
 selection_reason: quality_percentile
 first_seen: 2026-11-30
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: janus-sh/Janus
   official_vendor: false
   license: MIT
 signals:
-  stars: 6557
+  stars: 6562
   last_commit: 2026-11-26T11:26:01Z
-  stars_delta_7d: 70
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars_delta_7d: 5
+  stars_growth_pct: 0.1
+  trending_score: 5
+  rank_current: 125
+  rank_delta: null
+  velocity_source: snapshot_delta
   sparkline_4w:
     - 6557
+    - 6562
 language: en
 needs_keys: false
 prerequisites:
@@ -40,7 +43,7 @@ readme_source:
   repo: janus-sh/Janus
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:22:00.215Z
+  fetched_at: 2026-12-07T11:14:36.645Z
   truncated: false
 type: agent_tool
 tool:

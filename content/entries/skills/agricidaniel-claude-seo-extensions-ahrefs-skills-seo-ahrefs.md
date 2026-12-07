@@ -6,7 +6,7 @@ tagline: Ahrefs API analyst (extension). Reads referring domains, backlinks,
   serv
 summary: "- Run extensions/ahrefs/install.sh (Linux/macOS) or install.ps1
   (Windows) before using this skill. - An Ahrefs API token
-  (https://ahrefs.com/api). - Node 18+ on $PATH for the MCP server."
+  (https://ahrefs.com/api). - Node.js 22+ on $PATH for the MCP server."
 categories:
   - browser-web
 tags:
@@ -15,10 +15,10 @@ tags:
   - claude-code-skill
   - marketing-automation
 status: active
-quality_percentile: 75
+quality_percentile: 73
 selection_reason: quality_percentile
 first_seen: 2026-02-07T08:17:38
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: AgriciDaniel/claude-seo
@@ -26,19 +26,19 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 33431
-  last_commit: 2026-11-30T06:20:43Z
-  stars_delta_7d: 1681
-  stars_growth_pct: 5.3
-  trending_score: 1770
+  stars: 34997
+  last_commit: 2026-12-01T02:24:56Z
+  stars_delta_7d: 1566
+  stars_growth_pct: 4.7
+  trending_score: 1639.36
   rank_current: 20
-  rank_delta: -2
+  rank_delta: 0
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 27547
     - 29837
     - 31750
     - 33431
+    - 34997
 language: en
 needs_keys: false
 prerequisites: []
@@ -46,7 +46,7 @@ readme_source:
   repo: AgriciDaniel/claude-seo
   path: extensions/ahrefs/skills/seo-ahrefs/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:11.566Z
+  fetched_at: 2026-12-07T11:13:58.381Z
   truncated: false
 type: agent_skill
 skill:
@@ -74,7 +74,7 @@ Package check (2026-07-10): verify the current Ahrefs MCP package source before 
 
 - Run `extensions/ahrefs/install.sh` (Linux/macOS) or `install.ps1` (Windows) before using this skill.
 - An Ahrefs API token (https://ahrefs.com/api).
-- Node 18+ on `$PATH` for the MCP server.
+- Node.js 22+ on `$PATH` for the MCP server.
 
 Before calling any Ahrefs tool, verify the MCP is connected by checking
 that any Ahrefs MCP tool is available in this session. If tools are

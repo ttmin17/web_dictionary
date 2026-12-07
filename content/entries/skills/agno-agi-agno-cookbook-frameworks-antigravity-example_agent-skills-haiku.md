@@ -13,10 +13,10 @@ tags:
   - developer-tools
   - python
 status: active
-quality_percentile: 67
+quality_percentile: 65
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: agno-agi/agno
@@ -24,17 +24,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 43340
-  last_commit: 2026-11-30T11:12:48Z
-  stars_delta_7d: 71
+  stars: 43418
+  last_commit: 2026-12-07T10:56:57Z
+  stars_delta_7d: 78
   stars_growth_pct: 0.2
-  trending_score: 71.12
+  trending_score: 78.14
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 43113
     - 43204
     - 43269
     - 43340
+    - 43418
 language: en
 needs_keys: false
 prerequisites: []
@@ -42,7 +42,7 @@ readme_source:
   repo: agno-agi/agno
   path: cookbook/frameworks/antigravity/example_agent/skills/haiku/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:54.494Z
+  fetched_at: 2026-12-07T11:14:28.305Z
   truncated: false
 type: agent_skill
 skill:

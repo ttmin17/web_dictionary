@@ -15,29 +15,29 @@ tags:
   - c2pa
   - cli
 status: active
-quality_percentile: 61
+quality_percentile: 59
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: wiltodelta/remove-ai-watermarks
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 6593
-  last_commit: 2026-11-30T01:46:33Z
-  stars_delta_7d: 107
-  stars_growth_pct: 1.6
-  trending_score: 108.77
-  rank_current: 25
-  rank_delta: 5
+  stars: 6667
+  last_commit: 2026-12-06T22:39:46Z
+  stars_delta_7d: 74
+  stars_growth_pct: 1.1
+  trending_score: 74.83
+  rank_current: 40
+  rank_delta: -15
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 6324
     - 6406
     - 6486
     - 6593
+    - 6667
 language: en
 needs_keys: false
 prerequisites:
@@ -47,7 +47,7 @@ readme_source:
   repo: wiltodelta/remove-ai-watermarks
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:21:26.290Z
+  fetched_at: 2026-12-07T11:14:10.549Z
   truncated: false
 type: mcp_server
 launch:
@@ -77,9 +77,9 @@ npx skills add wiltodelta/remove-ai-watermarks    # agent skill for Claude Code,
 ```
 
 Video support covers provenance identification, complete visible-plus-metadata
-cleaning, directory batches, 23 visible AI video marks (including Sora, Veo,
+cleaning, directory batches, visible AI video marks (including Sora, Veo,
 Seedance, Doubao, Dola, Hailuo AI, Vidu, Wan, Qwen, PixVerse, Luma AI, HeyGen,
-Sync Labs, TikTok AI, and Kling AI) with selective GOP stream-copy, and
+sync. labs, TikTok AI, and Kling AI) with selective GOP stream-copy, and
 oracle-certified native-resolution 2D VAE and 3D `Wan 2.1`
 regeneration for video SynthID and Seedance removal.
 
@@ -443,7 +443,7 @@ remove-ai-watermarks all data/fixtures/provenance/google-gemini-omni-app.mp4 -o 
 remove-ai-watermarks all data/fixtures/provenance/dreamina-seedance-2-mini.mp4 -o seedance_clean.mp4
 remove-ai-watermarks video message marked.mp4 -o clean.mp4 --scheme videoseal
 
-# Audio (AudioSeal, WavMark, Perth, SilentCipher, Google SynthID, ElevenLabs, Cartesia)
+# Audio (AudioSeal, WavMark, Perth, SilentCipher, Google SynthID, Producer.ai, ElevenLabs, Cartesia)
 remove-ai-watermarks all track.wav -o track_clean.wav
 remove-ai-watermarks all speech.mp3 -o speech_clean.mp3 --vendor elevenlabs
 ```
@@ -510,11 +510,13 @@ remove-ai-watermarks batch ./images --mode all
 Visible mark support includes:
 
 - Google Gemini and Nano Banana visible sparkle watermark;
-- Doubao, the Jimeng wordmark and top-left `AI生成` layouts, Qwen, Kling AI,
+- Doubao, the Jimeng wordmark and top-left `AI生成` layouts, Qwen, Wan, Kling AI,
   Yuanbao, Dola, WorkBuddy, Baidu, LiblibAI's bottom-center wordmark and compact
-  top-left pill, and RunningHub labels;
+  top-left pill, RunningHub, MindVideo AI, Higgsfield AI, CapCut AI, and
+  Jianying AI (`剪映AI`) labels;
 - calibrated Microsoft top-right white and beige AI-badge layouts;
-- calibrated Italian and Korean Samsung Galaxy AI disclosures;
+- calibrated Italian, Korean, Russian, English, Spanish, and French Samsung
+  Galaxy AI disclosures;
 - a generic brand-less bottom-right `AI生成` fallback for OS/gallery-level
   AI-edit stamps that carry no vendor wordmark of their own (vivo and Xiaomi
   Gallery confirmed); synthetic-only calibration, weaker evidence than the

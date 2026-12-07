@@ -1,8 +1,8 @@
 ---
 slug: stickerdaniel-linkedin-mcp-server
 name: linkedin-mcp-server
-tagline: Open-source MCP server for LinkedIn. Give Claude and any MCP-compatible
-  AI agent access to profiles, companies, jobs, and messages.
+tagline: Open-source MCP server for LinkedIn. Give any MCP-compatible AI agent
+  access to profiles, companies, jobs, and messages.
 summary: Give your AI agents access to LinkedIn through your own browser
   session. Read profiles, research companies, find jobs, and manage
   conversations and connection requests.
@@ -14,29 +14,29 @@ tags:
   - chatgpt
   - chatgpt-desktop
 status: active
-quality_percentile: 94
+quality_percentile: 93
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: stickerdaniel/linkedin-mcp-server
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 4345
-  last_commit: 2026-11-30T05:09:42Z
-  stars_delta_7d: 60
-  stars_growth_pct: 1.4
-  trending_score: 60.84
+  stars: 4414
+  last_commit: 2026-12-07T10:31:59Z
+  stars_delta_7d: 69
+  stars_growth_pct: 1.6
+  trending_score: 70.1
   rank_current: 43
-  rank_delta: -5
+  rank_delta: 0
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 4155
     - 4226
     - 4285
     - 4345
+    - 4414
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: stickerdaniel/linkedin-mcp-server
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:28.731Z
+  fetched_at: 2026-12-07T11:13:27.792Z
   truncated: true
 type: mcp_server
 launch:
@@ -76,19 +76,6 @@ Give your AI agents access to LinkedIn through your own browser session. Read pr
 <details open>
 <summary><strong>LinkedIn MCP Sponsor</strong></summary>
 <br/>
-<a href="https://golink.onl/linkupapi-banner" target="_blank">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/df9f3784-4db3-4a30-a908-ca9aae32f54c">
-    <img src="https://github.com/user-attachments/assets/e3a019f0-0dbe-4b91-8e41-684d5ea69893" alt="LinkupAPI, the outreach API for your AI agents" width="100%">
-  </picture>
-</a>
-
-> Running LinkedIn agents in production? [**LinkupAPI**](https://golink.onl/linkupapi-link) is the hosted outreach API built for scale, across LinkedIn Classic, Sales Navigator, and Recruiter, plus email, WhatsApp, and iMessage.
-
-[Try LinkupAPI free →](https://golink.onl/linkupapi-free)
-
-<br/>
-
 <a href="https://golink.onl/cadenza-banner" target="_blank">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/e7dc04a7-4b2c-4f8f-bffa-77895f02a9b4">
@@ -98,7 +85,7 @@ Give your AI agents access to LinkedIn through your own browser session. Read pr
 
 > [**Cadenza**](https://golink.onl/cadenza-link) is the single hosted MCP server for all your LinkedIn needs. It covers Classic, Sales Navigator, and Recruiter with 100+ actions, each within limits you set. Works on web, desktop, and mobile.
 
-Use code <strong>FOUNDING20</strong> for 20% off your first year. <a href="https://golink.onl/cadenza-cta">Try Cadenza →</a>
+<a href="https://golink.onl/cadenza-cta">Try Cadenza →</a>
 
 <br/>
 
@@ -158,11 +145,13 @@ Use code <strong>FOUNDING20</strong> for 20% off your first year. <a href="https
 | `get_company_employees` | Find company employees, optionally filtered by name, title, or skill. |
 | `search_jobs` | Find job postings by keyword and location, with job IDs for reading details. |
 | `get_saved_jobs` | List your saved job postings, with job IDs for looking up their details. |
+| `save_job` | Save a job posting to your saved jobs. Leaves an already saved job alone. |
 | `dismiss_job` | Dismiss a job from job search so later searches no longer show it. Irreversible. |
 | `search_people` | Find people by keyword, location, degree, company, and mutual connections. |
 | `get_job_details` | Read a job posting's description, requirements, and company details. |
 | `get_job_apply_url` | Check whether a job uses Easy Apply or links to an employer's application. |
 | `get_easy_apply_form` | Read an Easy Apply form's fields, options and prefilled values. Never submits. |
+| `submit_easy_apply` | Answer an Easy Apply form by label and send it. Every run saves the answers. |
 | `get_feed` | Read recent posts from your home feed, with links to the original posts. |
 | `search_posts` | Search posts by keyword, optionally filtered by recency or content type. |
 | `get_session_status` | Check your saved login and browser state without opening a browser. |
@@ -1043,5 +1032,14 @@ Any other `--host` needs a token: set `LINKEDIN_MCP_HTTP_TOKEN` or pass `--http-
 
 <details>
 <summary>Custom Chrome path</summary>
+
+- If Chrome is installed in a non-standard location, use `--chrome-path /path/to/chrome`
+- Can also set via environment variable: `CHROME_PATH=/path/to/chrome`
+- On macOS and Linux the browser must be at least as new as the one that last opened your profile, and the server refuses the launch otherwise. (Not on Windows: a browser there cannot be asked its version without starting one, so the check is off.) An older browser can silently drop stores a newer one wrote, the saved session among them, and the failure then looks exactly like an expired login. The message names both versions. Going back to the bundled Chromium after running a newer Chrome once is the usual way to meet this; either run the newer browser again, whichever one that was, or run `--login`, which moves the stored session aside and signs in fresh with the browser you have. `--logout` also clears it but discards the old session instead of keeping it recoverable, and it asks for confirmation on the terminal, so it is not usable from a server an MCP client started.
+- Only Chrome, Chromium and Chrome for Testing are compared this way. Forks number themselves differently (Vivaldi is on 7.x, Edge's build number sits far below Chrome's under the same major), so pointing `CHROME_PATH` at one turns the check off rather than producing a refusal nothing could satisfy.
+
+</details>
+
+</details>
 
 *(README truncated for display. [Read the full README on GitHub](https://github.com/stickerdaniel/linkedin-mcp-server)).*

@@ -13,29 +13,29 @@ tags:
   - claude
   - claude-4
 status: active
-quality_percentile: 47
+quality_percentile: 41
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: winfunc/opcode
   official_vendor: false
   license: AGPL-3.0
 signals:
-  stars: 22475
+  stars: 22489
   last_commit: 2026-11-06T14:23:42Z
   stars_delta_7d: 14
   stars_growth_pct: 0.1
   trending_score: 14.01
-  rank_current: 112
-  rank_delta: 9
+  rank_current: 105
+  rank_delta: 7
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 22431
     - 22452
     - 22461
     - 22475
+    - 22489
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: winfunc/opcode
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:21:16.370Z
+  fetched_at: 2026-12-07T11:14:02.083Z
   truncated: false
 type: agent_tool
 tool:

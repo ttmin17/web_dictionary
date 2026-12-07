@@ -15,10 +15,10 @@ tags:
   - browser-agent
   - browser-automation
 status: active
-quality_percentile: 60
+quality_percentile: 58
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: browserbase/stagehand
@@ -26,19 +26,19 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 26193
-  last_commit: 2026-11-30T11:13:38Z
-  stars_delta_7d: 72
+  stars: 26279
+  last_commit: 2026-12-07T01:47:15Z
+  stars_delta_7d: 86
   stars_growth_pct: 0.3
-  trending_score: 72.2
-  rank_current: 92
-  rank_delta: 3
+  trending_score: 86.28
+  rank_current: 86
+  rank_delta: 6
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 25990
     - 26068
     - 26121
     - 26193
+    - 26279
 language: en
 needs_keys: false
 prerequisites: []
@@ -46,7 +46,7 @@ readme_source:
   repo: browserbase/stagehand
   path: packages/cli/skills/browse/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:54.870Z
+  fetched_at: 2026-12-07T11:14:32.500Z
   truncated: false
 type: agent_skill
 skill:

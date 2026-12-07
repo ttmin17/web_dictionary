@@ -8,34 +8,36 @@ summary: Modern agent skills are usually hand-crafted, generated one-shot by a
   strong LLM, or evolved through loosely controlled self-revision — none of
   which behaves like a deep-learning optimizer for the skill itself, and no...
 categories:
-  - other
+  - agent-frameworks
 tags:
   - agent-skills
-  - self-evolving-agents
+  - agentopt
+  - ai-agents
+  - llm-agents
 status: active
 quality_percentile: 98
 selection_reason: official_vendor
 first_seen: 2026-10-26
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: microsoft/SkillOpt
   official_vendor: true
   license: MIT
 signals:
-  stars: 19434
-  last_commit: 2026-11-28T09:40:50Z
-  stars_delta_7d: 244
-  stars_growth_pct: 1.3
-  trending_score: 247.1
-  rank_current: 27
-  rank_delta: 29
+  stars: 19702
+  last_commit: 2026-12-02T18:58:58Z
+  stars_delta_7d: 268
+  stars_growth_pct: 1.4
+  trending_score: 271.7
+  rank_current: 22
+  rank_delta: 5
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 18955
     - 19096
     - 19190
     - 19434
+    - 19702
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +46,7 @@ readme_source:
   repo: microsoft/SkillOpt
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:21:35.677Z
+  fetched_at: 2026-12-07T11:14:14.162Z
   truncated: false
 type: agent_tool
 tool:
@@ -66,6 +68,10 @@ tool:
 *Train agent skills like you train neural networks — with epochs, (mini-)batchsize, learning rates, and validation gates — but without touching model weights.*
 
 [![Project Page](https://img.shields.io/badge/Project%20Page-SkillOpt-8dbb3c)](https://microsoft.github.io/SkillOpt/) [![Paper](https://img.shields.io/badge/Paper-arXiv-b31b1b)](https://arxiv.org/abs/2605.23904) [![Project Video](https://img.shields.io/badge/Project%20Video-Watch%20Demo-ff0000)](https://youtu.be/JUBMDTCiM0M) [![PyPI](https://img.shields.io/badge/PyPI-skillopt-green.svg)](https://pypi.org/project/skillopt/) [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://raw.githubusercontent.com/microsoft/SkillOpt/main/LICENSE)
+
+<!-- agentopt-series-line:start -->
+> 🧭 **SkillOpt is part of the AgentOpt series**, which covers each part of an agent system: [SkillLens](https://microsoft.github.io/SkillLens/) · **SkillOpt** · [Resource2Skill](https://microsoft.github.io/Resource2Skill/) · [EnvOpt](https://microsoft.github.io/EnvOpt/) · [EvalOpt](https://microsoft.github.io/EvalOpt/) · [Freehand](https://microsoft.github.io/FreeHand/). See the [AgentOpt series page](https://microsoft.github.io/SkillOpt/agentopt/).
+<!-- agentopt-series-line:end -->
 
 <p align="center">
   <a href="https://trendshift.io/repositories/38498?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-38498" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/38498" alt="microsoft%2FSkillOpt | Trendshift" width="250" height="55"/></a>
@@ -170,6 +176,23 @@ The default host is loopback-only. Exposing the dashboard (`--host 0.0.0.0` or `
 `--auth-user`/`--auth-pass` (or `SKILLOPT_WEBUI_USER`/`SKILLOPT_WEBUI_PASS`).
 
 ---
+
+<!-- agentopt-series:start -->
+## 🧭 AgentOpt Series
+
+SkillOpt is part of the **AgentOpt** series from Microsoft Research. Each project tackles one part of an agent system: its skills, its training environments, the evaluator that judges it, or the harness it runs in. Projects are listed by release date.
+
+| Project | What it does | Paper | Code | Project page |
+|---|---|---|---|---|
+| SkillLens | Studies what makes model-generated skills useful, from experience to extraction to use | [arXiv](https://arxiv.org/abs/2605.23899) | [Code](https://github.com/microsoft/SkillLens) | [Project page](https://microsoft.github.io/SkillLens/) |
+| **SkillOpt** (this repo) | Trains reusable natural-language skills for frozen agents | [arXiv](https://arxiv.org/abs/2605.23904) | [Code](https://github.com/microsoft/SkillOpt) | [Project page](https://microsoft.github.io/SkillOpt/) |
+| Resource2Skill | Distills human tutorials and resources into executable agent skills | [arXiv](https://arxiv.org/abs/2606.29538) | [Code](https://github.com/microsoft/Resource2Skill) | [Project page](https://microsoft.github.io/Resource2Skill/) |
+| EnvOpt | Builds the training environments an agent needs | [arXiv](https://arxiv.org/abs/2611.41901) | [Code](https://github.com/microsoft/EnvOpt) | [Project page](https://microsoft.github.io/EnvOpt/) |
+| EvalOpt | Evolves evaluators for open-ended tasks from human feedback | [arXiv](https://arxiv.org/abs/2612.02431) | [Code](https://github.com/microsoft/EvalOpt) | [Project page](https://microsoft.github.io/EvalOpt/) |
+| Freehand | An agent harness that leaves the decisions to the model | [arXiv](https://arxiv.org/abs/2612.02442) | [Code](https://github.com/microsoft/FreeHand) | [Project page](https://microsoft.github.io/FreeHand/) |
+
+More AgentOpt projects are on the way. Overview: [AgentOpt series page](https://microsoft.github.io/SkillOpt/agentopt/).
+<!-- agentopt-series:end -->
 
 ## Citation
 

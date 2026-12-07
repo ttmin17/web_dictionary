@@ -13,28 +13,29 @@ tags:
   - demo-video
   - model-context-protocol
 status: active
-quality_percentile: 53
+quality_percentile: 50
 selection_reason: quality_percentile
 first_seen: 2026-11-16
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: Remocn/remocn
   official_vendor: false
   license: MIT
 signals:
-  stars: 2036
-  last_commit: 2026-11-30T10:06:27Z
-  stars_delta_7d: 194
-  stars_growth_pct: 10.5
-  trending_score: 214.43
-  rank_current: 15
-  rank_delta: 11
+  stars: 2117
+  last_commit: 2026-12-06T17:56:17Z
+  stars_delta_7d: 81
+  stars_growth_pct: 4
+  trending_score: 84.22
+  rank_current: 36
+  rank_delta: -21
   velocity_source: snapshot_delta
   sparkline_4w:
     - 1758
     - 1842
     - 2036
+    - 2117
 language: en
 needs_keys: false
 prerequisites:
@@ -43,7 +44,7 @@ readme_source:
   repo: Remocn/remocn
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:40.918Z
+  fetched_at: 2026-12-07T11:13:36.453Z
   truncated: false
 type: mcp_server
 launch:
@@ -237,6 +238,9 @@ Remocn is free and MIT-licensed. These sponsors keep the registry growing and th
   <tbody>
     <tr>
       <td colspan="15" width="850" align="center"><a href="https://neon.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://remocn.dev/sponsors/neon-dark.svg" /><img src="https://remocn.dev/sponsors/neon.svg" alt="Neon" height="48" align="middle" /></picture></a></td>
+    </tr>
+    <tr>
+      <td colspan="15" width="850" align="center"><a href="https://www.remotion.dev/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://remocn.dev/sponsors/remotion-dark.png" /><img src="https://remocn.dev/sponsors/remotion.png" alt="Remotion" height="40" align="middle" /></picture></a></td>
     </tr>
     <tr>
       <td colspan="3" width="170" align="center"><a href="https://21st.dev/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://remocn.dev/sponsors/21st-dark.svg" /><img src="https://remocn.dev/sponsors/21st.svg" alt="21st.dev" height="32" align="middle" /></picture></a></td>

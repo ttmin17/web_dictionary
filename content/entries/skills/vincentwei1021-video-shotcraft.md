@@ -15,10 +15,10 @@ tags:
   - ai-video
   - claude-code
 status: active
-quality_percentile: 69
+quality_percentile: 66
 selection_reason: quality_percentile
 first_seen: 2026-11-02
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: Vincentwei1021/video-shotcraft
@@ -26,19 +26,19 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 23706
-  last_commit: 2026-11-29T06:01:37Z
-  stars_delta_7d: 1512
-  stars_growth_pct: 6.8
-  trending_score: 1615.01
-  rank_current: 23
-  rank_delta: -6
+  stars: 25507
+  last_commit: 2026-12-05T14:35:03Z
+  stars_delta_7d: 1801
+  stars_growth_pct: 7.6
+  trending_score: 1937.83
+  rank_current: 15
+  rank_delta: 8
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 18034
     - 20295
     - 22194
     - 23706
+    - 25507
 language: zh
 needs_keys: false
 prerequisites: []
@@ -46,7 +46,7 @@ readme_source:
   repo: Vincentwei1021/video-shotcraft
   path: SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:12.193Z
+  fetched_at: 2026-12-07T11:13:58.961Z
   truncated: false
 type: agent_skill
 skill:
@@ -60,7 +60,6 @@ skill:
     做视频、复刻模板、制作单镜头，或给已完成的产品片/镜头找音效候选、加音效、换音效、对齐声音时使用。
   folder_path: .
   extra_files:
-    - .claude-plugin/plugin.json
     - .github/FUNDING.yml
     - .github/ISSUE_TEMPLATE/showcase.yml
     - .github/scripts/showcase-publish.py
@@ -70,6 +69,7 @@ skill:
     - .github/workflows/showcase-publish.yml
     - .gitignore
     - LICENSE
+    - README.md
   pack_total_skills: 1
   is_pack_primary: true
   clients:

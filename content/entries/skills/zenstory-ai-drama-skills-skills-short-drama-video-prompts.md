@@ -14,10 +14,10 @@ tags:
   - ai-video
   - aigc
 status: active
-quality_percentile: 74
+quality_percentile: 72
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: zenstory-ai/drama-skills
@@ -25,17 +25,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 5237
-  last_commit: 2026-11-27T17:43:05Z
-  stars_delta_7d: 421
-  stars_growth_pct: 8.7
-  trending_score: 457.8
+  stars: 5470
+  last_commit: 2026-12-01T10:17:22Z
+  stars_delta_7d: 233
+  stars_growth_pct: 4.4
+  trending_score: 243.37
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3980
     - 4327
     - 4816
     - 5237
+    - 5470
 language: zh
 needs_keys: false
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: zenstory-ai/drama-skills
   path: skills/short-drama-video-prompts/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:46.116Z
+  fetched_at: 2026-12-07T11:14:25.663Z
   truncated: false
 type: agent_skill
 skill:
@@ -54,13 +54,13 @@ skill:
     - agents/openai.yaml
     - references/camera-audio-continuity.md
     - references/format-spec.md
+    - references/kling-4.0.md
+    - references/magi-2.md
     - references/minimax-h3.md
     - references/model-and-delivery-profiles.md
     - references/performance-action-timing.md
     - references/seedance-2.0.md
     - references/seedance-2.5.md
-    - references/stage-contract.md
-    - references/video-prompt-guide.md
   pack_total_skills: 13
   is_pack_primary: false
   clients:
@@ -127,3 +127,5 @@ skill:
 - Seedance 2.0 标记语法与三种互斥起点：[Seedance 2.0 提示词写法](https://github.com/zenstory-ai/drama-skills/blob/main/skills/short-drama-video-prompts/references/seedance-2.0.md)
 - Seedance 2.5 时间戳分段、`任务类型` 与合生注意项：[Seedance 2.5 提示词写法](https://github.com/zenstory-ai/drama-skills/blob/main/skills/short-drama-video-prompts/references/seedance-2.5.md)
 - Wan 3.0 自然指令、`图N` 编号与扩写开关：[Wan 3.0 提示词写法](https://github.com/zenstory-ai/drama-skills/blob/main/skills/short-drama-video-prompts/references/wan-3.0.md)
+- Kling 4.0 四段结构、`@ImageN` 点名、智能分镜与音色：[Kling 4.0 提示词写法](https://github.com/zenstory-ai/drama-skills/blob/main/skills/short-drama-video-prompts/references/kling-4.0.md)
+- MAGI-2 分段时间轴、首尾帧与参考互斥、增强开关：[MAGI-2 提示词写法](https://github.com/zenstory-ai/drama-skills/blob/main/skills/short-drama-video-prompts/references/magi-2.md)

@@ -13,10 +13,10 @@ tags:
   - cc2api
   - claude
 status: active
-quality_percentile: 94
+quality_percentile: 92
 selection_reason: quality_percentile
 first_seen: 2025-12-18T02:26:18
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: Wei-Shaw/sub2api
@@ -24,19 +24,19 @@ source:
   official_vendor: false
   license: LGPL-3.0
 signals:
-  stars: 46817
-  last_commit: 2026-11-30T09:19:35Z
-  stars_delta_7d: 324
-  stars_growth_pct: 0.7
-  trending_score: 326.26
-  rank_current: 55
-  rank_delta: -8
+  stars: 47095
+  last_commit: 2026-12-07T09:42:30Z
+  stars_delta_7d: 278
+  stars_growth_pct: 0.6
+  trending_score: 279.65
+  rank_current: 53
+  rank_delta: 2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 45705
     - 46092
     - 46493
     - 46817
+    - 47095
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: Wei-Shaw/sub2api
   path: skills/sub2api-admin/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:02.351Z
+  fetched_at: 2026-12-07T11:13:51.869Z
   truncated: false
 type: agent_skill
 skill:

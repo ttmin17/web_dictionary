@@ -15,29 +15,29 @@ tags:
   - aec
   - agent-skills
 status: active
-quality_percentile: 92
+quality_percentile: 94
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: pascalorg/editor
   official_vendor: false
   license: MIT
 signals:
-  stars: 25898
-  last_commit: 2026-11-28T06:46:10Z
-  stars_delta_7d: 209
-  stars_growth_pct: 0.8
-  trending_score: 210.7
-  rank_current: 31
-  rank_delta: 7
+  stars: 26047
+  last_commit: 2026-12-07T06:49:09Z
+  stars_delta_7d: 149
+  stars_growth_pct: 0.6
+  trending_score: 149.86
+  rank_current: 39
+  rank_delta: -8
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 25407
     - 25536
     - 25689
     - 25898
+    - 26047
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: pascalorg/editor
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:13.166Z
+  fetched_at: 2026-12-07T11:13:16.179Z
   truncated: false
 type: agent_tool
 tool:

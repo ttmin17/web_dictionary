@@ -18,7 +18,7 @@ status: active
 quality_percentile: 97
 selection_reason: official_vendor
 first_seen: 2026-11-23
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: google/elephant-goldfish-model
@@ -26,17 +26,17 @@ source:
   official_vendor: true
   license: Apache-2.0
 signals:
-  stars: 24113
-  last_commit: 2026-11-30T00:41:41Z
-  stars_delta_7d: 1823
-  stars_growth_pct: 8.2
-  trending_score: 1972.1
+  stars: 25675
+  last_commit: 2026-12-06T22:05:27Z
+  stars_delta_7d: 1562
+  stars_growth_pct: 6.5
+  trending_score: 1663.18
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 15688
     - 20023
     - 22290
     - 24113
+    - 25675
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: google/elephant-goldfish-model
   path: skills/egm-lite/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:13.189Z
+  fetched_at: 2026-12-07T11:13:59.808Z
   truncated: false
 type: agent_skill
 skill:
@@ -61,7 +61,7 @@ skill:
     - agents/openai.yaml
     - assets/icon.svg
     - test_scenarios.yaml
-  pack_total_skills: 8
+  pack_total_skills: 9
   is_pack_primary: false
   clients:
     - claude-code
@@ -71,7 +71,8 @@ skill:
 ---
 
 # EGM-Lite: Rapid Ad-Hoc Engineering Protocol
-When running in Codex or ChatGPT Work, first read [Codex integration](https://github.com/google/elephant-goldfish-model/blob/main/skills/egm-lite/../../docs/codex.md).
+In Codex or ChatGPT, apply [Codex integration](https://github.com/google/elephant-goldfish-model/blob/main/skills/egm-lite/../../docs/codex.md) preflight
+before each phase. Stop and report if unreadable.
 In Claude Code or Cowork, read `${CLAUDE_PLUGIN_ROOT}/docs/claude.md` first.
 
 Act as the user's development partner for small, rapid iterations. Strictly

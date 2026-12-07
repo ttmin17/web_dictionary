@@ -16,10 +16,10 @@ tags:
   - ai-agents
   - ai-art
 status: active
-quality_percentile: 76
+quality_percentile: 78
 selection_reason: quality_percentile
 first_seen: 2026-11-30
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: scenario-labs/skills
@@ -27,19 +27,19 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 4279
-  last_commit: 2026-11-30T08:43:50Z
-  stars_delta_7d: 292
-  stars_growth_pct: 7.3
-  trending_score: 313.39
-  rank_current: 56
-  rank_delta: 12
+  stars: 4871
+  last_commit: 2026-12-06T21:56:05Z
+  stars_delta_7d: 592
+  stars_growth_pct: 13.8
+  trending_score: 673.9
+  rank_current: 35
+  rank_delta: 21
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3568
     - 3826
     - 3987
     - 4279
+    - 4871
 language: en
 needs_keys: false
 prerequisites: []
@@ -47,7 +47,7 @@ readme_source:
   repo: scenario-labs/skills
   path: skills/dcc/3dsmax/scenario-3dsmax-animation-rigging/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:20:40.495Z
+  fetched_at: 2026-12-07T11:13:36.021Z
   truncated: false
 type: agent_skill
 skill:

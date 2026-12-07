@@ -14,10 +14,10 @@ tags:
   - architecture-diagram
   - asyncapi
 status: active
-quality_percentile: 65
+quality_percentile: 62
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: Agents365-ai/drawio-skill
@@ -25,19 +25,19 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 11054
-  last_commit: 2026-11-30T06:52:31Z
-  stars_delta_7d: 146
-  stars_growth_pct: 1.3
-  trending_score: 147.95
-  rank_current: 76
-  rank_delta: 5
+  stars: 11171
+  last_commit: 2026-12-05T00:29:02Z
+  stars_delta_7d: 117
+  stars_growth_pct: 1.1
+  trending_score: 118.24
+  rank_current: 80
+  rank_delta: -4
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 10649
     - 10789
     - 10908
     - 11054
+    - 11171
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: Agents365-ai/drawio-skill
   path: skills/drawio-skill/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:20:20.409Z
+  fetched_at: 2026-12-07T11:13:22.424Z
   truncated: false
 type: agent_skill
 skill:

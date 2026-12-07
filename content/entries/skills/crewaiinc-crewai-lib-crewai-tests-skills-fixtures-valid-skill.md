@@ -11,10 +11,10 @@ tags:
   - aiagentframework
   - llms
 status: active
-quality_percentile: 82
+quality_percentile: 81
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: crewAIInc/crewAI
@@ -22,17 +22,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 61381
-  last_commit: 2026-11-30T11:11:09Z
-  stars_delta_7d: 190
-  stars_growth_pct: 0.3
-  trending_score: 190.59
+  stars: 61597
+  last_commit: 2026-12-07T11:01:29Z
+  stars_delta_7d: 216
+  stars_growth_pct: 0.4
+  trending_score: 216.76
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 60679
     - 60977
     - 61191
     - 61381
+    - 61597
 language: en
 needs_keys: false
 prerequisites: []
@@ -40,7 +40,7 @@ readme_source:
   repo: crewAIInc/crewAI
   path: lib/crewai/tests/skills/fixtures/valid-skill/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:53.450Z
+  fetched_at: 2026-12-07T11:14:27.803Z
   truncated: false
 type: agent_skill
 skill:

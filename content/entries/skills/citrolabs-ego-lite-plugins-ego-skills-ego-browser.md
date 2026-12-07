@@ -14,10 +14,10 @@ tags:
   - automation
   - browser
 status: active
-quality_percentile: 62
+quality_percentile: 60
 selection_reason: quality_percentile
 first_seen: 2026-11-05
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: citrolabs/ego-lite
@@ -25,17 +25,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 25039
-  last_commit: 2026-11-30T04:28:09Z
-  stars_delta_7d: 933
-  stars_growth_pct: 3.9
-  trending_score: 969.11
+  stars: 26618
+  last_commit: 2026-12-07T08:21:01Z
+  stars_delta_7d: 1579
+  stars_growth_pct: 6.3
+  trending_score: 1678.57
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 22231
     - 23046
     - 24106
     - 25039
+    - 26618
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: citrolabs/ego-lite
   path: plugins/ego/skills/ego-browser/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:12.502Z
+  fetched_at: 2026-12-07T11:13:59.074Z
   truncated: false
 type: agent_skill
 skill:
@@ -62,13 +62,11 @@ skill:
     - agents/openai.yaml
     - assets/composer-icon.png
     - assets/logo.png
-    - learnings/github/browser-tools/repo-stats.js
-    - learnings/github/manifest.json
-    - learnings/github/notes/overview.md
-    - learnings/github/tools/open-issues.js
-    - learnings/github/tools/search-repos.js
-    - learnings/google/browser-tools/autocomplete.js
-    - learnings/google/manifest.json
+    - references/clearing-state.md
+    - references/install-macos.md
+    - references/install-windows.md
+    - references/install.md
+    - scripts/install.sh
   pack_total_skills: 2
   is_pack_primary: false
   clients:

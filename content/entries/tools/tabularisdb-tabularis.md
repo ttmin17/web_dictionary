@@ -15,29 +15,29 @@ tags:
   - cross-platform
   - database-client
 status: active
-quality_percentile: 76
+quality_percentile: 74
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: TabularisDB/tabularis
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 5577
-  last_commit: 2026-11-29T15:44:52Z
-  stars_delta_7d: 51
+  stars: 5626
+  last_commit: 2026-12-06T15:50:20Z
+  stars_delta_7d: 49
   stars_growth_pct: 0.9
-  trending_score: 51.47
-  rank_current: 79
-  rank_delta: 4
+  trending_score: 49.43
+  rank_current: 77
+  rank_delta: 2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 5411
     - 5479
     - 5526
     - 5577
+    - 5626
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: TabularisDB/tabularis
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:20:25.664Z
+  fetched_at: 2026-12-07T11:13:25.973Z
   truncated: false
 type: agent_tool
 tool:
@@ -127,11 +127,11 @@ sudo snap install tabularis       # Linux
 
 Or grab an installer directly:
 
-- **Windows:** [![Windows](https://img.shields.io/badge/Windows-Download-blue?logo=windows)](https://github.com/TabularisDB/tabularis/releases/download/v0.34.0/tabularis_0.34.0_x64-setup.exe)
+- **Windows:** [![Windows](https://img.shields.io/badge/Windows-Download-blue?logo=windows)](https://github.com/TabularisDB/tabularis/releases/download/v0.35.0/tabularis_0.35.0_x64-setup.exe)
 
-- **macOS:** [![macOS (Apple Silicon)](https://img.shields.io/badge/macOS-Apple%20Silicon-black?logo=apple)](https://github.com/TabularisDB/tabularis/releases/download/v0.34.0/tabularis_0.34.0_aarch64.dmg) [![macOS (Intel)](https://img.shields.io/badge/macOS-Intel-black?logo=apple)](https://github.com/TabularisDB/tabularis/releases/download/v0.34.0/tabularis_0.34.0_x64.dmg)
+- **macOS:** [![macOS (Apple Silicon)](https://img.shields.io/badge/macOS-Apple%20Silicon-black?logo=apple)](https://github.com/TabularisDB/tabularis/releases/download/v0.35.0/tabularis_0.35.0_aarch64.dmg) [![macOS (Intel)](https://img.shields.io/badge/macOS-Intel-black?logo=apple)](https://github.com/TabularisDB/tabularis/releases/download/v0.35.0/tabularis_0.35.0_x64.dmg)
 
-- **Linux:** [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-green?logo=linux)](https://github.com/TabularisDB/tabularis/releases/download/v0.34.0/tabularis_0.34.0_amd64.AppImage) [![Linux .deb](https://img.shields.io/badge/Linux-.deb-orange?logo=debian)](https://github.com/TabularisDB/tabularis/releases/download/v0.34.0/tabularis_0.34.0_amd64.deb) [![Linux .rpm](https://img.shields.io/badge/Linux-.rpm-red?logo=redhat)](https://github.com/TabularisDB/tabularis/releases/download/v0.34.0/tabularis-0.34.0-1.x86_64.rpm)
+- **Linux:** [![Linux AppImage](https://img.shields.io/badge/Linux-AppImage-green?logo=linux)](https://github.com/TabularisDB/tabularis/releases/download/v0.35.0/tabularis_0.35.0_amd64.AppImage) [![Linux .deb](https://img.shields.io/badge/Linux-.deb-orange?logo=debian)](https://github.com/TabularisDB/tabularis/releases/download/v0.35.0/tabularis_0.35.0_amd64.deb) [![Linux .rpm](https://img.shields.io/badge/Linux-.rpm-red?logo=redhat)](https://github.com/TabularisDB/tabularis/releases/download/v0.35.0/tabularis-0.35.0-1.x86_64.rpm)
 
 The app UI is available in English, Italian, Spanish, Chinese (Simplified), Chinese (Traditional), French, German, Japanese, Russian, Korean, Tagalog, Portuguese (Brazilian) and Vietnamese.
 
@@ -149,6 +149,7 @@ The app UI is available in English, Italian, Spanish, Chinese (Simplified), Chin
   - [Linux (Flatpak)](#linux-flatpak)
   - [Linux (AppImage)](#linux-appimage)
   - [Arch Linux (AUR)](#arch-linux-aur)
+  - [Solus Linux (eopkg)](#solus-linux-eopkg)
 - [Updates](#updates)
 - [Discord](#discord)
 - [Changelog](#changelog)
@@ -309,6 +310,12 @@ chmod +x tabularis_x.x.x_amd64.AppImage
 yay -S tabularis-bin
 ```
 
+### Solus Linux (eopkg)
+
+```bash
+sudo eopkg it tabularis
+```
+
 ## Updates
 
 Tabularis checks for updates automatically on startup and notifies you when a new version is available. You can also download the latest version directly from the [Releases page](https://github.com/TabularisDB/tabularis/releases).
@@ -394,7 +401,7 @@ Every release is documented in [CHANGELOG.md](https://raw.githubusercontent.com/
 <sub>[Full reference on tabularis.dev →](https://tabularis.dev/wiki/data-grid)</sub>
 
 - **Inline & Batch Editing:** Modify cells and commit multiple changes at once; create, delete, and multi-select rows.
-- **Export:** Save results as CSV or JSON, or copy selected rows straight to the clipboard.
+- **Export:** Save results as CSV, JSON, NDJSON, Markdown, HTML or Excel (`.xlsx`), or copy selected rows straight to the clipboard. An Excel sheet holds up to 1,048,575 rows below its header; longer results continue on a new sheet that repeats the header.
 - **JSON & JSONB Cells:** Syntax-highlighted in the grid, with a dedicated editor window (Tree / Monaco / Raw modes).
 - **Spatial Data:** Initial GEOMETRY support for MySQL.
 

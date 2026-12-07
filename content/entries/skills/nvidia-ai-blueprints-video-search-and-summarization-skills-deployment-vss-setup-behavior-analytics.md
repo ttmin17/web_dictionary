@@ -14,10 +14,10 @@ tags:
   - long-video-understanding
   - model-context-protocol
 status: active
-quality_percentile: 75
+quality_percentile: 73
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: NVIDIA-AI-Blueprints/video-search-and-summarization
@@ -25,17 +25,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 2015
-  last_commit: 2026-11-30T11:12:48Z
-  stars_delta_7d: 10
-  stars_growth_pct: 0.5
-  trending_score: 10.05
+  stars: 2032
+  last_commit: 2026-12-07T07:16:45Z
+  stars_delta_7d: 17
+  stars_growth_pct: 0.8
+  trending_score: 17.14
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1971
     - 1986
     - 2005
     - 2015
+    - 2032
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: NVIDIA-AI-Blueprints/video-search-and-summarization
   path: skills/deployment/vss-setup-behavior-analytics/SKILL.md
   branch: develop
-  fetched_at: 2026-11-30T11:20:45.504Z
+  fetched_at: 2026-12-07T11:13:42.967Z
   truncated: false
 type: agent_skill
 skill:

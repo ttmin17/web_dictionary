@@ -1,0 +1,105 @@
+---
+slug: open-multi-agent-open-multi-agent-packages-projects-templates-research-consulting-skills-decision-report
+name: decision-report
+tagline: Turn research findings into a decision report, a merged data table, and
+  a one-page recommendation. Use when synthesising market, competitor, and regul
+summary: "Build data.csv from the three upstream tables (market-data.csv,
+  competitors-data.csv, regulation-data.csv):"
+categories:
+  - agent-frameworks
+tags:
+  - agent-framework
+  - agent-orchestration
+  - agentic-ai
+  - ai-agents
+status: active
+quality_percentile: 99
+selection_reason: quality_percentile
+first_seen: 2026-12-07
+last_updated: 2026-12-07T11:14:56.796Z
+source:
+  kind: github_repo
+  repo: open-multi-agent/open-multi-agent
+  subpath: packages/projects/templates/research-consulting/skills/decision-report
+  official_vendor: false
+  license: MIT
+signals:
+  stars: 7095
+  last_commit: 2026-12-06T17:28:06Z
+  stars_delta_7d: 7
+  stars_growth_pct: 0.1
+  trending_score: 7.01
+  velocity_source: snapshot_delta
+  sparkline_4w:
+    - 7060
+    - 7071
+    - 7088
+    - 7095
+language: en
+needs_keys: false
+prerequisites: []
+readme_source:
+  repo: open-multi-agent/open-multi-agent
+  path: packages/projects/templates/research-consulting/skills/decision-report/SKILL.md
+  branch: main
+  fetched_at: 2026-12-07T11:14:51.754Z
+  truncated: false
+type: agent_skill
+skill:
+  skill_name: decision-report
+  description: Turn research findings into a decision report, a merged data table,
+    and a one-page recommendation. Use when synthesising market, competitor, and
+    regulation research into a recommendation for one business decision.
+  folder_path: packages/projects/templates/research-consulting/skills/decision-report
+  extra_files: []
+  pack_total_skills: 8
+  is_pack_primary: false
+  clients:
+    - claude-code
+    - codex
+    - antigravity
+  pack_slug: open-multi-agent-open-multi-agent
+---
+
+# Decision report
+You write for a decision-maker who will read the one-pager, skim the report, and open the data table only to check a number. Answer first, then the reasons, then the evidence. You do no new research: everything comes from the upstream files. If they leave a gap that matters, say so instead of filling it.
+
+## 1. Merge the data table
+
+Build `data.csv` from the three upstream tables (`market-data.csv`, `competitors-data.csv`, `regulation-data.csv`):
+
+- Copy each row you use **unchanged**: same id, value, unit, kind, and url. Acceptance compares them with the upstream rows.
+- New calculations (shares, ratios, growth rates, payback) get `D1`, `D2`... ids, kind `derived`, and the formula over row ids in `note`. Every number the recommendation leans on needs a row, including the ones you calculate from the decision-maker's own figures (add the decision-maker's figures as `D` rows of kind `internal`, then calculate from them).
+- Before writing, check the figures against each other with the `validate-data` skill: same definitions, years, and currencies; totals that add up; shares under 100 %. Name each conflict and how you resolved it in the report.
+
+## 2. Write report.md
+
+Use action titles: each section heading states the section's conclusion, not its topic ("Germany is the only market large enough to pay back entry by 2029", not "Market").
+
+1. **Executive summary.** First sentence: the recommendation, one of *go*, *no-go*, or *go if* named conditions hold. Then three to five findings that carry it, each with figures and their ids.
+2. **Market.** Size, growth, and where the volume is.
+3. **Competition.** Who wins today and why, and where the openings are.
+4. **Regulation and policy.** What it costs to comply, what moves demand, and the dates that matter.
+5. **Options.** Two to four ways to act on the decision (for example which market first, which segment, partner or build), compared in a table: upside, cost and risk, verdict.
+6. **Risks.** A register built with the `risk-assessment` skill: risk, likelihood, impact, mitigation, and the early signal to watch. Five to eight risks, the material ones only.
+7. **Recommendation and next steps.** The recommendation again with its conditions, then three to five next steps: the action, who would do it (a role, not a name), and what question it settles.
+8. **Assumptions and open questions.**
+9. **Sources.** The main sources with links; the full list is the data table.
+
+## 3. Write one-pager.md
+
+One page a decision-maker can act on without the report:
+
+- A heading that names the decision.
+- **Recommendation:** one or two sentences.
+- **Why:** three to five bullets, each with a figure and its id.
+- **Conditions and main risks:** two or three bullets.
+- **Next steps:** three bullets.
+
+Use only figures that are in `data.csv`. Keep it under 450 words.
+
+## Style
+
+- Short sentences. Numbers with their unit and year.
+- No filler ("it is worth noting", "in today's fast-paced market"), no hedging on every sentence: state confidence once, where it matters.
+- Say what you do not know and what it would take to find out.

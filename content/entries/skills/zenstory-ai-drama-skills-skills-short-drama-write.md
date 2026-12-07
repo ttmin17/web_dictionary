@@ -16,10 +16,10 @@ tags:
   - ai-video
   - aigc
 status: active
-quality_percentile: 74
+quality_percentile: 72
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: zenstory-ai/drama-skills
@@ -27,17 +27,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 5237
-  last_commit: 2026-11-27T17:43:05Z
-  stars_delta_7d: 421
-  stars_growth_pct: 8.7
-  trending_score: 457.8
+  stars: 5470
+  last_commit: 2026-12-01T10:17:22Z
+  stars_delta_7d: 233
+  stars_growth_pct: 4.4
+  trending_score: 243.37
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3980
     - 4327
     - 4816
     - 5237
+    - 5470
 language: zh
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: zenstory-ai/drama-skills
   path: skills/short-drama-write/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:46.116Z
+  fetched_at: 2026-12-07T11:14:25.664Z
   truncated: false
 type: agent_skill
 skill:
@@ -78,7 +78,7 @@ skill:
 
 只维护一份剧本 Markdown，不另建单集卡片、节拍表、段落索引、录音表、质检单或确认记录。
 一级标题写 `# EP001 集名`，场景标题写 `## EP001-SC001 内 · 地点 · 时间/天气`（`·` 两侧空白可灵活排版）。
-对白写 `角色（可选语气/顺手小动作提示）：台词`，支持带空格的外文角色名（如 `Dr. Lin`、`Agent K`）与全半角括号提示；制作标记使用 `[VO]`、`[OS]`、`[SFX]`、`[画面文字]`、`[连续性]`、`[转场]`。动作段开头避免写“短词组＋全角冒号”，以免与对白撞车。
+对白写 `角色（可选语气/顺手小动作提示）：台词`，支持带空格的外文角色名（如 `Dr. Lin`、`Agent K`）与全半角括号提示；制作标记使用 `[VO]`、`[OS]`、`[SFX]`、`[画面文字]`、`[连续性]`、`[转场]`，一律写在行首，如 `[VO] 系统（冰冷机械音）：任务开始。`。动作段开头避免写“短词组＋全角冒号”，以免与对白撞车。
 
 ## 入口
 
@@ -130,7 +130,7 @@ skill:
 
 > **无终端 / 无 Python 兜底**：若当前对话环境不支持运行本地脚本，可直接在对话中按台词字数/词数与动作段落数结合项目语速（如中文快节奏参考约 4 字/秒、英文约 3 词/秒）给出透明的估算范围，并标明为口头估算。
 
-有 `short-drama.json` 时可追加 `--project short-drama.json` 读取项目语速与节奏设定；本集单独设了目标时长时可追加 `--target-seconds <秒数>`；若罕见单次角色名触发 `incomplete`，可追加 `--extra-speaker <角色名>`（可重复传入，在自动识别与篇首/场首 `人物：` 声明之上补充；`--speaker <角色名>` 则覆盖说话人白名单）。
+有 `short-drama.json` 时可追加 `--project short-drama.json` 读取项目语速与节奏设定；本集单独设了目标时长时可追加 `--target-seconds <秒数>`；若罕见单次角色名触发 `incomplete`，可追加 `--extra-speaker <角色名>`（可重复传入，在自动识别与篇首/场首 `人物：` 声明之上补充；`--speaker <角色名>` 则覆盖说话人白名单）。没有 `人物：` 也没传 `--speaker` 时，说话人是从冒号行里猜的，报告会在 `auto_discovered_speakers` 列出猜到的名字；其中若有 `字幕`、`手机屏幕` 这类标签，补上 `人物：` 再估一次。`人物：` 只按 `、，,；;｜|/` 分隔，名字里的空格（如 `Dr. Lin`）不拆。
 
 统计说明：
 - `dialogue_characters`（含标点）用来算 `vo_share`（`[VO]` 占全部台词字数比例；`[OS]` 计入分母、不计入分子）；`voiced_characters`（去标点实读字）与空格分词外语 `voiced_words` 分别按字数/词数语速折算秒数，未配置语速的单位列在 `untimed_speech`。

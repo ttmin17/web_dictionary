@@ -13,29 +13,29 @@ tags:
   - ai-automation
   - aihawk
 status: active
-quality_percentile: 78
+quality_percentile: 75
 selection_reason: quality_percentile
 first_seen: 2026-11-09
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: feder-cr/Jobs_Applier_AI_Agent
   official_vendor: false
   license: MIT
 signals:
-  stars: 32687
-  last_commit: 2026-11-24T15:30:02Z
+  stars: 32760
+  last_commit: 2026-12-02T05:30:55Z
   stars_delta_7d: 73
   stars_growth_pct: 0.2
   trending_score: 73.16
-  rank_current: 65
-  rank_delta: 7
+  rank_current: 67
+  rank_delta: -2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 32417
     - 32550
     - 32614
     - 32687
+    - 32760
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: feder-cr/Jobs_Applier_AI_Agent
   path: README.md
   branch: main
-  fetched_at: 2026-11-30T11:22:13.461Z
+  fetched_at: 2026-12-07T11:14:42.577Z
   truncated: false
 type: agent_tool
 tool:
@@ -95,7 +95,7 @@ Give it your resume. The job search finds the postings that fit, you pick, and i
 | Step | What happens |
 |---|---|
 | **1. Reads your resume** | Turns it into a search: the titles, the skills and the places that fit you. |
-| **2. Searches** | Millions of postings of the last 30 days from 37 public sources, rebuilt every five hours, searched on your computer. |
+| **2. Searches** | Millions of postings of the last 30 days from 38 public sources, rebuilt every five hours, searched on your computer. |
 | **3. Scores** | Asks of every posting, against your resume, one question: is it in line with you? How sure the answer is makes the score, from 1 to 5. 50 jobs to a page, the next one ready while you read this one. |
 | **4. You pick** | Select the jobs you want and say yes once. |
 | **5. Applies** | First a quick check that the posting is still open, on the sites where that can be told without a browser. Then a real Firefox opens the company's form, fills every required field, attaches your CV and sends. |

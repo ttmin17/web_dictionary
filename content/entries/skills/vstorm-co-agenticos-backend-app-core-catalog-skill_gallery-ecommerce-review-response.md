@@ -14,10 +14,10 @@ tags:
   - agents
   - ai-agents
 status: active
-quality_percentile: 80
+quality_percentile: 83
 selection_reason: quality_percentile
 first_seen: 2026-11-30
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-07T11:14:56.796Z
 source:
   kind: github_repo
   repo: vstorm-co/agenticos
@@ -25,14 +25,15 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 941
-  last_commit: 2026-11-30T11:02:23Z
-  stars_delta_7d: 54
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 986
+  last_commit: 2026-12-07T11:06:33Z
+  stars_delta_7d: 45
+  stars_growth_pct: 4.8
+  trending_score: 47.15
+  velocity_source: snapshot_delta
   sparkline_4w:
     - 941
+    - 986
 language: en
 needs_keys: false
 prerequisites: []
@@ -40,7 +41,7 @@ readme_source:
   repo: vstorm-co/agenticos
   path: backend/app/core/catalog/skill_gallery/ecommerce/review-response/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:20:55.860Z
+  fetched_at: 2026-12-07T11:13:47.051Z
   truncated: false
 type: agent_skill
 skill:
