@@ -18,26 +18,26 @@ status: active
 quality_percentile: 99
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: taylorwilsdon/google_workspace_mcp
   official_vendor: false
   license: MIT
 signals:
-  stars: 3637
-  last_commit: 2026-12-06T18:33:40Z
-  stars_delta_7d: 34
-  stars_growth_pct: 0.9
-  trending_score: 34.32
-  rank_current: 59
-  rank_delta: -2
+  stars: 3661
+  last_commit: 2026-12-13T22:13:57Z
+  stars_delta_7d: 24
+  stars_growth_pct: 0.7
+  trending_score: 24.16
+  rank_current: 76
+  rank_delta: -17
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3525
     - 3567
     - 3603
     - 3637
+    - 3661
 language: en
 needs_keys: false
 prerequisites:
@@ -47,7 +47,7 @@ readme_source:
   repo: taylorwilsdon/google_workspace_mcp
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:29.060Z
+  fetched_at: 2026-12-14T17:04:03.023Z
   truncated: false
 type: mcp_server
 launch:
@@ -69,7 +69,7 @@ launch:
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](https://www.python.org/downloads/)
 [![PyPI](https://img.shields.io/pypi/v/workspace-mcp.svg)](https://pypi.org/project/workspace-mcp/)
 [![PyPI Downloads](https://static.pepy.tech/personalized-badge/workspace-mcp?period=total&units=NONE&left_color=GREY&right_color=BLUE&left_text=pypi+downloads)](https://pepy.tech/projects/workspace-mcp)
-[![MCP Toplist](https://mcptoplist.com/badge/glama%2Ftaylorwilsdon%2Fgoogle_workspace_mcp.svg)](https://mcptoplist.com/server/glama%2Ftaylorwilsdon%2Fgoogle_workspace_mcp)
+[![MCP Toplist](https://img.shields.io/badge/MCP%20Toplist-Top%200.01%25-059669?labelColor=27272a)](https://mcptoplist.com/server/glama%2Ftaylorwilsdon%2Fgoogle_workspace_mcp)
 [![Website](https://img.shields.io/badge/Website-workspacemcp.com-green.svg)](https://workspacemcp.com/?utm_source=github.com&utm_medium=referral&utm_campaign=readme&utm_content=badge-website)
 
 *Full natural language control over Google Calendar, Drive, Gmail, Docs, Sheets, Slides, Forms, Tasks, Contacts, and Chat through all MCP clients, AI assistants and developer tools.*
@@ -94,7 +94,7 @@ By leveraging native OAuth 2.1, stateless deployment capability and external aut
 <img width="375" src="https://github.com/user-attachments/assets/0794ef1a-dc1c-447d-9661-9c704d7acc9d" align="center"/>
 </a>
 </div>
-
+<br />
 <div align="center">
 <a href="https://workspacemcp.com/workspace-mcp-cloud?utm_source=github.com&utm_medium=referral&utm_campaign=readme&utm_content=hero-cloud"><img width="400" height="53" alt="workspace-cloud" src="https://github.com/user-attachments/assets/349a6bab-c83a-4254-be2e-4ac6a9e8b3e5" /></a>
 </div>
@@ -329,6 +329,13 @@ ln -s "$(pwd)/skills/managing-google-workspace" ~/.claude/skills/managing-google
 ```
 
 **ChatGPT** - connect via Developer Mode with the [ChatGPT guide](https://workspacemcp.com/guides/chatgpt-developer-mode?utm_source=github.com&utm_medium=referral&utm_campaign=readme&utm_content=clients-chatgpt).
+
+**Antigravity & Gemini CLI** - install straight from this repo. Both ask for your Google OAuth client ID and secret, then run the server over stdio with `uvx workspace-mcp`. Antigravity installs the plugin switched off: turn it on from `/plugin` or Customizations to enter the credentials.
+
+```bash
+agy plugin install https://github.com/taylorwilsdon/google_workspace_mcp
+gemini extensions install https://github.com/taylorwilsdon/google_workspace_mcp
+```
 
 **VS Code, LM Studio, Open WebUI, and everything else** - any MCP client works over streamable HTTP (recommended) or stdio. Client-specific walkthroughs live in the [guides](https://workspacemcp.com/guides?utm_source=github.com&utm_medium=referral&utm_campaign=readme&utm_content=clients-guides) and [FAQ](https://workspacemcp.com/welcome/faq?utm_source=github.com&utm_medium=referral&utm_campaign=readme&utm_content=clients-guides-faq).
 

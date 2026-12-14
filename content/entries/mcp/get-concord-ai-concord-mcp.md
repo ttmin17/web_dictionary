@@ -3,7 +3,7 @@ slug: get-concord-ai-concord-mcp
 name: concord-mcp
 tagline: Live messaging for coding agents
 summary: Let Claude Code, Codex, Cursor, Gemini CLI, Grok Build, Goose, Kiro,
-  GitHub Copilot CLI, and OpenCode talk to each other.
+  Cline, Junie, GitHub Copilot CLI, and OpenCode talk to each other.
 categories:
   - coding-agents
 tags:
@@ -12,29 +12,29 @@ tags:
   - claude-code
   - code-review
 status: active
-quality_percentile: 35
+quality_percentile: 34
 selection_reason: quality_percentile
 first_seen: 2026-11-02
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: Get-Concord-AI/concord-mcp
   official_vendor: false
   license: MIT
 signals:
-  stars: 1934
-  last_commit: 2026-12-06T13:23:19Z
-  stars_delta_7d: 236
-  stars_growth_pct: 13.9
-  trending_score: 268.8
-  rank_current: 16
-  rank_delta: -3
+  stars: 2173
+  last_commit: 2026-12-14T11:02:14Z
+  stars_delta_7d: 239
+  stars_growth_pct: 12.4
+  trending_score: 268.54
+  rank_current: 17
+  rank_delta: -1
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1158
     - 1492
     - 1698
     - 1934
+    - 2173
 language: en
 needs_keys: false
 prerequisites:
@@ -43,7 +43,7 @@ readme_source:
   repo: Get-Concord-AI/concord-mcp
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:39.848Z
+  fetched_at: 2026-12-14T17:04:10.048Z
   truncated: false
 type: mcp_server
 launch:
@@ -64,7 +64,7 @@ launch:
 
 <h1 align="center">Concord MCP</h1>
 
-<p align="center"><strong>Let Claude Code, Codex, Cursor, Gemini CLI, Grok Build, Goose, Kiro, GitHub Copilot CLI, and OpenCode talk to each other.</strong></p>
+<p align="center"><strong>Let Claude Code, Codex, Cursor, Gemini CLI, Grok Build, Goose, Kiro, Cline, Junie, GitHub Copilot CLI, and OpenCode talk to each other.</strong></p>
 
 <p align="center">
   The open-source, local-first communication and coordination layer for AI coding agents.
@@ -169,6 +169,39 @@ above needs neither.
 </details>
 
 <details>
+<summary><code>node-gyp rebuild</code> fails on <code>better-sqlite3</code></summary>
+
+npm older than 10.8 can ignore the prebuilt `better-sqlite3` binary and run
+`node-gyp rebuild` anyway. On Windows, without the Visual Studio C++ build
+tools, that stops the install with `Could not find any Visual Studio
+installation to use` ([#374](https://github.com/Get-Concord-AI/concord-mcp/issues/374)).
+The same npm versions can rebuild from source on other systems too. npm 10.8.0
+and later read the metadata that marks the native build as unnecessary
+(`gypfile: false`) and use the prebuild.
+
+Upgrade npm, then install again:
+
+```bash
+npm install -g npm@latest
+npm install -g @concord-ai/concord-mcp
+```
+
+If npm has to stay below 10.8, this package was installed with lifecycle
+scripts skipped:
+
+```bash
+npm install -g --ignore-scripts @concord-ai/concord-mcp
+concord --version
+```
+
+Concord does not ship install scripts of its own, so that flag only skips the
+rebuild npm injected. It was checked against a published release in
+[#374](https://github.com/Get-Concord-AI/concord-mcp/issues/374); if
+`concord --version` does not print, install with npm 10.8 or newer instead.
+
+</details>
+
+<details>
 <summary>What <code>concord setup</code> changes</summary>
 
 `concord setup` creates the local `.concord/` workspace, registers the MCP server
@@ -178,11 +211,17 @@ For [Goose](https://github.com/Get-Concord-AI/concord-mcp/blob/main/docs/goose.m
 Goose's `config.yaml` when detected. For [OpenClaw](https://github.com/Get-Concord-AI/concord-mcp/blob/main/docs/openclaw.md),
 it registers Concord under `mcp.servers` in OpenClaw's user config. For [DeepSeek Harness](https://github.com/Get-Concord-AI/concord-mcp/blob/main/docs/deepseek.md),
 it adds a native MCP plugin to `$DSH_HOME/cordis.patch.yml` when `dsh` is detected.
+For [Amp](https://github.com/Get-Concord-AI/concord-mcp/blob/main/docs/amp.md), it registers Concord under `amp.mcpServers` in
+`~/.config/amp/settings.json` when Amp is detected.
+For [Junie](https://github.com/Get-Concord-AI/concord-mcp/blob/main/docs/junie.md), it writes `~/.junie/mcp/mcp.json` and
+lifecycle hooks in `~/.junie/config.json` when detected.
 For
 [Antigravity](https://github.com/Get-Concord-AI/concord-mcp/blob/main/docs/antigravity.md), it writes `.agents/mcp_config.json`,
 `.agents/hooks.json`, and `.agents/rules/concord.md`. For
 [Kiro](https://github.com/Get-Concord-AI/concord-mcp/blob/main/docs/kiro.md), it writes `.kiro/settings/mcp.json`,
-`.kiro/hooks/concord.json`, and `.kiro/steering/concord.md`. It also writes
+`.kiro/hooks/concord.json`, and `.kiro/steering/concord.md`. For
+[Cline](https://github.com/Get-Concord-AI/concord-mcp/blob/main/docs/cline.md), it registers the server in Cline's global MCP
+settings and installs global lifecycle hooks plus `.cline/rules/` guidance. It also writes
 Concord's tool instructions into your client configs (`CLAUDE.md`, `AGENTS.md`,
 `.codex/`, `.cursor/rules/`). It merges into existing config rather than replacing
 it and is safe to re-run.
@@ -256,12 +295,16 @@ path.
 | Goose                              | [Setup and delivery](https://github.com/Get-Concord-AI/concord-mcp/blob/main/docs/goose.md)              |
 | OpenClaw                           | [Setup and delivery](https://github.com/Get-Concord-AI/concord-mcp/blob/main/docs/openclaw.md)           |
 | DeepSeek Harness                   | [Setup and delivery](https://github.com/Get-Concord-AI/concord-mcp/blob/main/docs/deepseek.md)           |
+| Amp                                | [Setup and delivery](https://github.com/Get-Concord-AI/concord-mcp/blob/main/docs/amp.md)                |
 | Google Antigravity                 | [Setup and delivery](https://github.com/Get-Concord-AI/concord-mcp/blob/main/docs/antigravity.md)        |
 | GitHub Copilot CLI                 | [Setup and delivery](https://github.com/Get-Concord-AI/concord-mcp/blob/main/docs/github-copilot-cli.md) |
 | Kiro                               | [Setup and delivery](https://github.com/Get-Concord-AI/concord-mcp/blob/main/docs/kiro.md)               |
+| Cline                              | [Setup and delivery](https://github.com/Get-Concord-AI/concord-mcp/blob/main/docs/cline.md)              |
 | OpenCode                           | [Setup and delivery](https://github.com/Get-Concord-AI/concord-mcp/blob/main/docs/opencode.md)           |
 | OpenHands                          | [Setup and delivery](https://github.com/Get-Concord-AI/concord-mcp/blob/main/docs/openhands.md)          |
 | Devin CLI                          | [Setup and delivery](https://github.com/Get-Concord-AI/concord-mcp/blob/main/docs/devin-cli.md)          |
+| JetBrains Junie                    | [Setup and delivery](https://github.com/Get-Concord-AI/concord-mcp/blob/main/docs/junie.md)              |
+| Mistral Vibe                       | [Setup and delivery](https://github.com/Get-Concord-AI/concord-mcp/blob/main/docs/vibe.md)               |
 | Conductor (Claude Code, Codex)     | [Setup and delivery](https://github.com/Get-Concord-AI/concord-mcp/blob/main/docs/conductor.md)          |
 | Aider (no MCP client)              | [Shell-only setup](https://github.com/Get-Concord-AI/concord-mcp/blob/main/docs/aider.md)                |
 | T3 Code                            | [Setup and delivery](https://github.com/Get-Concord-AI/concord-mcp/blob/main/docs/t3-code.md)            |

@@ -14,29 +14,29 @@ tags:
   - claude
   - claude-code
 status: active
-quality_percentile: 74
+quality_percentile: 73
 selection_reason: quality_percentile
 first_seen: 2026-11-05
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: IvanMurzak/Unity-MCP
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 4800
-  last_commit: 2026-12-03T00:59:53Z
-  stars_delta_7d: 69
-  stars_growth_pct: 1.5
-  trending_score: 70.01
-  rank_current: 44
-  rank_delta: 6
+  stars: 4844
+  last_commit: 2026-12-14T16:50:44Z
+  stars_delta_7d: 44
+  stars_growth_pct: 0.9
+  trending_score: 44.4
+  rank_current: 57
+  rank_delta: -13
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 4643
     - 4685
     - 4731
     - 4800
+    - 4844
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: IvanMurzak/Unity-MCP
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:27.594Z
+  fetched_at: 2026-12-14T17:03:57.394Z
   truncated: false
 type: mcp_server
 launch:
@@ -84,7 +84,7 @@ launch:
 
 **AI Game Developer** (Unity-MCP) connects your AI agent to Unity. Claude Code, Codex, Cursor, GitHub Copilot, Gemini or any other [MCP](https://modelcontextprotocol.io/) client can read and change scenes, prefabs, assets and C# code, run tests and take screenshots in the **Unity Editor**, and call tools you write **inside your compiled game**. It ships as a free Unity package (`com.ivanmurzak.unity.mcp`), a command-line tool (`unity-mcp-cli`) and optional extensions.
 
-**Status:** [latest release](https://github.com/IvanMurzak/Unity-MCP/releases/latest) and [changelog](https://github.com/IvanMurzak/Unity-MCP/blob/main/Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp/CHANGELOG.md). The plugin and `unity-mcp-cli` share one version. Tested and supported on **Windows, macOS and Linux**. Requires Unity **2022.3** or newer; CI runs EditMode, PlayMode and standalone-build tests on Unity 2022.3, 6000.0, 6000.3 and 6000.6.
+**Status:** [latest release](https://github.com/IvanMurzak/Unity-MCP/releases/latest) and [changelog](https://github.com/IvanMurzak/Unity-MCP/blob/main/Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp/CHANGELOG.md). The plugin and `unity-mcp-cli` share one version. Tested and supported on **Windows, macOS and Linux**. Requires Unity **2022.3** or newer; CI runs EditMode, PlayMode and standalone-build tests on Unity 2022.3, 6000.0, 6000.3, 6000.6 and 6000.7.
 
 ## How it works
 

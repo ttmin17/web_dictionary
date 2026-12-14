@@ -16,24 +16,25 @@ status: active
 quality_percentile: 96
 selection_reason: quality_percentile
 first_seen: 2026-11-30
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: ZiChuanLan/agent-purge
   official_vendor: false
   license: MIT
 signals:
-  stars: 2481
-  last_commit: 2026-12-07T02:37:48Z
-  stars_delta_7d: 228
-  stars_growth_pct: 10.1
-  trending_score: 251.07
-  rank_current: 23
-  rank_delta: null
+  stars: 2625
+  last_commit: 2026-12-14T06:27:34Z
+  stars_delta_7d: 144
+  stars_growth_pct: 5.8
+  trending_score: 152.36
+  rank_current: 41
+  rank_delta: -18
   velocity_source: snapshot_delta
   sparkline_4w:
     - 2253
     - 2481
+    - 2625
 language: zh
 needs_keys: false
 prerequisites:
@@ -42,7 +43,7 @@ readme_source:
   repo: ZiChuanLan/agent-purge
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:14:38.473Z
+  fetched_at: 2026-12-14T17:05:13.994Z
   truncated: false
 type: agent_tool
 tool:

@@ -18,7 +18,7 @@ status: active
 quality_percentile: 58
 selection_reason: quality_percentile
 first_seen: 2026-01-14T18:23:21
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: trailofbits/skills
@@ -26,19 +26,19 @@ source:
   official_vendor: false
   license: CC-BY-SA-4.0
 signals:
-  stars: 8691
-  last_commit: 2026-12-02T16:36:49Z
-  stars_delta_7d: 173
-  stars_growth_pct: 2
-  trending_score: 176.51
-  rank_current: 71
-  rank_delta: 3
+  stars: 8817
+  last_commit: 2026-12-10T13:01:06Z
+  stars_delta_7d: 126
+  stars_growth_pct: 1.4
+  trending_score: 127.83
+  rank_current: 77
+  rank_delta: -6
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 8221
     - 8362
     - 8518
     - 8691
+    - 8817
 language: en
 needs_keys: false
 prerequisites: []
@@ -46,7 +46,7 @@ readme_source:
   repo: trailofbits/skills
   path: plugins/agentic-actions-auditor/skills/agentic-actions-auditor/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:20.452Z
+  fetched_at: 2026-12-14T17:04:55.448Z
   truncated: false
 type: agent_skill
 skill:

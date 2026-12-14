@@ -17,7 +17,7 @@ status: active
 quality_percentile: 58
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: mvschwarz/openrig
@@ -25,17 +25,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 9050
-  last_commit: 2026-12-07T11:07:27Z
-  stars_delta_7d: 36
-  stars_growth_pct: 0.4
-  trending_score: 36.14
+  stars: 9093
+  last_commit: 2026-12-14T16:55:48Z
+  stars_delta_7d: 43
+  stars_growth_pct: 0.5
+  trending_score: 43.2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 8867
     - 8953
     - 9014
     - 9050
+    - 9093
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: mvschwarz/openrig
   path: packages/daemon/assets/plugins/openrig-core/skills/retiring-and-inheriting-a-seat/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:20.552Z
+  fetched_at: 2026-12-14T17:04:54.865Z
   truncated: false
 type: agent_skill
 skill:
@@ -115,6 +115,21 @@ threshold you can see coming; fall back to compaction only when a transition was
    cadence, on which surface, and who will hold it after cutover. Carry each duty both in this
    packet and in durable seat state, because recurring duties are the content most often lost at
    a generation boundary while urgent one-off work carries cleanly.
+   **Check outbound reviews and decisions before finalizing the packet and recap.**
+   Use `rig queue list --source <seat@rig> --all --limit 20` to find recent requests,
+   including closed ones. For each request you cite, even one outside that list, read
+   `rig queue show <id> --full` and `rig queue transitions <id> --full`. For a remote
+   request, add `--host <host-id>` to all three commands to query the host that holds
+   the row. Use the source address as that host records it. If `show` reports
+   `senderLocalQitemId`, discard the unrelated row and rerun both `show` and
+   `transitions` with that remote ID. If `show` lists `senderLocalQitemIds`,
+   run both commands with `--full` for each listed ID directly on the host holding
+   the rows, without `--host`. One ID can equal the original ID, for which
+   `transitions --host` returns `sender_item_ambiguous` (409). Cite a verdict
+   only after matching the request and its history to the same local ID.
+   Check the closure note and any later corrections in the transition history. Carry the
+   latest verdict, the exact candidate it covers, and who acts next into both documents. For example,
+   a review closed with `REQUEST_CHANGES` leaves the author with revisions to make.
    **Write the seat's recap too:** run `rig context recap-write --file <draft>`
    alongside updating `LEARNED.md`. A `rebuild` reads `RECAP.md` before anything else. The format
    the store checks is in `seat-continuity-and-handover`, "Write the seat's recap before a handover".

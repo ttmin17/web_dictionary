@@ -17,26 +17,26 @@ status: active
 quality_percentile: 99
 selection_reason: official_vendor
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: microsoft/agent-governance-toolkit
   official_vendor: true
   license: MIT
 signals:
-  stars: 6649
-  last_commit: 2026-12-07T03:31:26Z
-  stars_delta_7d: 23
-  stars_growth_pct: 0.3
-  trending_score: 23.08
-  rank_current: 69
-  rank_delta: -7
+  stars: 6656
+  last_commit: 2026-12-14T09:20:38Z
+  stars_delta_7d: 7
+  stars_growth_pct: 0.1
+  trending_score: 7.01
+  rank_current: 103
+  rank_delta: -34
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 6568
     - 6596
     - 6626
     - 6649
+    - 6656
 language: en
 needs_keys: true
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: microsoft/agent-governance-toolkit
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:14:50.777Z
+  fetched_at: 2026-12-14T17:05:24.153Z
   truncated: false
 type: mcp_server
 launch:
@@ -94,7 +94,6 @@ launch:
 </p>
 
 [![CI](https://github.com/microsoft/agent-governance-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/microsoft/agent-governance-toolkit/actions/workflows/ci.yml)
-[![Discord](https://dcbadge.limes.pink/api/server/TxMRqY3pFr?style=flat)](https://discord.gg/TxMRqY3pFr)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://raw.githubusercontent.com/microsoft/agent-governance-toolkit/main/LICENSE)
 [![PyPI version](https://img.shields.io/pypi/v/agent-governance-toolkit?label=PyPI)](https://pypi.org/project/agent-governance-toolkit/)
 [![npm](https://img.shields.io/npm/v/%40microsoft/agent-governance-sdk?label=npm)](https://www.npmjs.com/package/@microsoft/agent-governance-sdk)
@@ -490,7 +489,7 @@ See [Known Limitations](https://github.com/microsoft/agent-governance-toolkit/bl
 
 ## Contributing
 
-[Contributing Guide](https://github.com/microsoft/agent-governance-toolkit/blob/main/CONTRIBUTING.md) · [Community](https://github.com/microsoft/agent-governance-toolkit/blob/main/docs/COMMUNITY.md) · [Discord](https://discord.gg/TxMRqY3pFr) · [Security Policy](https://github.com/microsoft/agent-governance-toolkit/blob/main/SECURITY.md) · [Changelog](https://github.com/microsoft/agent-governance-toolkit/blob/main/CHANGELOG.md)
+[Contributing Guide](https://github.com/microsoft/agent-governance-toolkit/blob/main/CONTRIBUTING.md) · [Community](https://github.com/microsoft/agent-governance-toolkit/blob/main/docs/COMMUNITY.md) · [Security Policy](https://github.com/microsoft/agent-governance-toolkit/blob/main/SECURITY.md) · [Changelog](https://github.com/microsoft/agent-governance-toolkit/blob/main/CHANGELOG.md)
 
 **Using AGT?** Add your organization to [ADOPTERS.md](https://github.com/microsoft/agent-governance-toolkit/blob/main/docs/ADOPTERS.md).
 

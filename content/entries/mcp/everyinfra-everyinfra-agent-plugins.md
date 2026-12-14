@@ -2,10 +2,10 @@
 slug: everyinfra-everyinfra-agent-plugins
 name: everyinfra-agent-plugins
 tagline: "EveryInfra MCP server & agent plugin: scraper API for TikTok,
-  Instagram, Amazon, YouTube, Xiaohongshu & Douyin. 750 data APIs across 110
+  Instagram, Amazon, YouTube, Xiaohongshu & Douyin. 871 data APIs across 121
   platforms, fr"
-summary: "One API key and one MCP endpoint for public web data: 612 data APIs
-  across 106 platforms, 17 web search tools and CAPTCHA solving for 52 types.
+summary: "One API key and one MCP endpoint for public web data: 816 data APIs
+  across 114 platforms, 17 web search tools and CAPTCHA solving for 52 types.
   From $0.56 per 1,000 calls; failed or empty calls are not charged."
 categories:
   - browser-web
@@ -15,27 +15,28 @@ tags:
   - captcha-solver
   - claude-code
 status: active
-quality_percentile: 25
+quality_percentile: 28
 selection_reason: quality_percentile
 first_seen: 2026-11-30
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: everyinfra/everyinfra-agent-plugins
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 1374
-  last_commit: 2026-12-06T11:22:34Z
-  stars_delta_7d: 339
-  stars_growth_pct: 32.8
-  trending_score: 339
-  rank_current: 13
-  rank_delta: null
+  stars: 1691
+  last_commit: 2026-12-14T11:17:59Z
+  stars_delta_7d: 317
+  stars_growth_pct: 23.1
+  trending_score: 317
+  rank_current: 14
+  rank_delta: -1
   velocity_source: snapshot_delta
   sparkline_4w:
     - 1035
     - 1374
+    - 1691
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +45,7 @@ readme_source:
   repo: everyinfra/everyinfra-agent-plugins
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:43.168Z
+  fetched_at: 2026-12-14T17:04:13.378Z
   truncated: false
 type: mcp_server
 launch:
@@ -62,7 +63,7 @@ launch:
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
-    <img alt="A line spider walks across a Xiaohongshu note, a TikTok video and an Amazon product; each field it lands on is typed out as JSON. 612 data APIs across 106 platforms." src="https://raw.githubusercontent.com/everyinfra/everyinfra-agent-plugins/main/assets/hero-light.svg" width="100%">
+    <img alt="A line spider walks across a Xiaohongshu note, a TikTok video and an Amazon product; each field it lands on is typed out as JSON. 816 data APIs across 114 platforms." src="https://raw.githubusercontent.com/everyinfra/everyinfra-agent-plugins/main/assets/hero-light.svg" width="100%">
   </picture>
 </p>
 
@@ -71,7 +72,7 @@ launch:
   <a href="https://vscode.dev/redirect/mcp/install?name=everyinfra&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fapi.everyinfra.com%2Fmcp%22%2C%22headers%22%3A%7B%22Authorization%22%3A%22Bearer%20%3CAPI%20Key%3E%22%7D%7D"><img src="https://img.shields.io/badge/Install_in_VS_Code-0065A9?style=for-the-badge&logo=githubcopilot&logoColor=white" alt="Install in VS Code"></a>
   <a href="#claude-code"><img src="https://img.shields.io/badge/Claude_Code-one_command-B4532A?style=for-the-badge&logo=claude&logoColor=white" alt="Claude Code: one command"></a>
   <a href="#codex"><img src="https://img.shields.io/badge/Codex-one_command-2F363D?style=for-the-badge" alt="Codex: one command"></a>
-  <a href="https://glama.ai/mcp/connectors/io.github.xiaoxihexiaoyu/everyinfra"><img src="https://glama.ai/mcp/connectors/io.github.xiaoxihexiaoyu/everyinfra/badges/score.svg" alt="EveryInfra MCP connector rated on Glama" height="28"></a>
+  <a href="https://glama.ai/mcp/connectors/com.everyinfra/everyinfra"><img src="https://glama.ai/mcp/connectors/com.everyinfra/everyinfra/badges/score.svg" alt="EveryInfra MCP connector rated on Glama" height="28"></a>
 </p>
 
 <p align="center">
@@ -82,7 +83,7 @@ launch:
 
 # EveryInfra MCP Server & Agent Plugin
 
-One API key and one MCP endpoint for public web data: **612 data APIs across 106 platforms**, 17 web search tools and CAPTCHA solving for 52 types. From $0.56 per 1,000 calls; failed or empty calls are not charged.
+One API key and one MCP endpoint for public web data: **816 data APIs across 114 platforms**, 17 web search tools and CAPTCHA solving for 52 types. From $0.56 per 1,000 calls; failed or empty calls are not charged.
 
 <table>
 <tr><th width="50%">Without EveryInfra</th><th width="50%">With EveryInfra</th></tr>
@@ -111,28 +112,28 @@ Each card opens our listing on that directory.
   <a href="https://cursor.directory/plugins/everyinfra-tiktok-instagram-amazon-data"><img src="https://raw.githubusercontent.com/everyinfra/everyinfra-agent-plugins/main/assets/launch-cards/cursor-en.jpg" width="32%" alt="EveryInfra on Cursor Directory"></a>
   <a href="https://clawhub.ai/skills/everyinfra"><img src="https://raw.githubusercontent.com/everyinfra/everyinfra-agent-plugins/main/assets/launch-cards/clawhub-en.jpg" width="32%" alt="EveryInfra on ClawHub"></a>
   <a href="https://registry.modelcontextprotocol.io/v0/servers?search=everyinfra"><img src="https://raw.githubusercontent.com/everyinfra/everyinfra-agent-plugins/main/assets/launch-cards/mcp-registry-en.jpg" width="32%" alt="EveryInfra on MCP Registry"></a>
-  <a href="https://glama.ai/mcp/connectors/io.github.xiaoxihexiaoyu/everyinfra"><img src="https://raw.githubusercontent.com/everyinfra/everyinfra-agent-plugins/main/assets/launch-cards/glama-en.jpg" width="32%" alt="EveryInfra on Glama"></a>
+  <a href="https://glama.ai/mcp/connectors/com.everyinfra/everyinfra"><img src="https://raw.githubusercontent.com/everyinfra/everyinfra-agent-plugins/main/assets/launch-cards/glama-en.jpg" width="32%" alt="EveryInfra on Glama"></a>
   <a href="https://lobehub.com/mcp/everyinfra"><img src="https://raw.githubusercontent.com/everyinfra/everyinfra-agent-plugins/main/assets/launch-cards/lobehub-en.jpg" width="32%" alt="EveryInfra on LobeHub"></a>
   <a href="https://qoder.com/en/marketplace/skill?id=ed671cc1-a1c5-400e-9179-9fa7c097a3da"><img src="https://raw.githubusercontent.com/everyinfra/everyinfra-agent-plugins/main/assets/launch-cards/qoder-en.jpg" width="32%" alt="EveryInfra on Qoder"></a>
   <a href="https://rapidapi.com/xiaoxihexiaoyu/api/xiaohongshu-rednote-scraper-api"><img src="https://raw.githubusercontent.com/everyinfra/everyinfra-agent-plugins/main/assets/launch-cards/rapidapi-en.jpg" width="32%" alt="EveryInfra on RapidAPI"></a>
   <a href="https://integrations.sh/everyinfra.com"><img src="https://raw.githubusercontent.com/everyinfra/everyinfra-agent-plugins/main/assets/launch-cards/integrations-sh-en.jpg" width="32%" alt="EveryInfra on integrations.sh"></a>
 </p>
 
-## 106 platforms, one JSON shape
+## 114 platforms, one JSON shape
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/platform-wall-en-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/platform-wall-en-light.svg">
-    <img alt="Logos of 23 of the 106 platforms with their number of data APIs" src="https://raw.githubusercontent.com/everyinfra/everyinfra-agent-plugins/main/assets/platform-wall-en-light.svg" width="100%">
+    <img alt="Logos of 23 of the 114 platforms with their number of data APIs" src="https://raw.githubusercontent.com/everyinfra/everyinfra-agent-plugins/main/assets/platform-wall-en-light.svg" width="100%">
   </picture>
 </p>
 
-<p align="center"><a href="https://everyinfra.com/en/market?utm_source=github&utm_medium=readme&utm_campaign=everyinfra-agent-plugins&utm_content=all_platforms"><b>All 90 platforms and their APIs →</b></a></p>
+<p align="center"><a href="https://everyinfra.com/en/market?utm_source=github&utm_medium=readme&utm_campaign=everyinfra-agent-plugins&utm_content=all_platforms"><b>All 114 platforms and their APIs →</b></a></p>
 
 ## Quick start
 
-**1. Get an API key** at [everyinfra.com](https://everyinfra.com/en/docs?utm_source=github&utm_medium=readme&utm_campaign=everyinfra-agent-plugins&utm_content=quickstart#quickstart). Listing the tools works without a key.
+**1. Get an API key** in the [EveryInfra console](https://everyinfra.com/app?utm_source=github&utm_medium=readme&utm_campaign=everyinfra-agent-plugins&utm_content=quickstart_key#keys) (signing up creates your first key; [quickstart guide](https://everyinfra.com/en/docs?utm_source=github&utm_medium=readme&utm_campaign=everyinfra-agent-plugins&utm_content=quickstart#quickstart)). Listing the tools works without a key.
 
 **2. Add it to your agent.**
 
@@ -174,7 +175,7 @@ Plugin install for <img src="https://raw.githubusercontent.com/everyinfra/everyi
 
 [<img src="https://raw.githubusercontent.com/everyinfra/everyinfra-agent-plugins/main/assets/icons/discord.svg" width="16" height="16" alt=""> Discord](https://discord.gg/9f6KmfekZC) · [<img src="https://raw.githubusercontent.com/everyinfra/everyinfra-agent-plugins/main/assets/icons/telegram.svg" width="16" height="16" alt=""> Telegram: Everyinfra bot](https://t.me/everyinfra_bot) · [Issues](https://github.com/everyinfra/everyinfra-agent-plugins/issues) · [Pricing](https://everyinfra.com/en/pricing?utm_source=github&utm_medium=readme&utm_campaign=everyinfra-agent-plugins&utm_content=community_pricing)
 
-Listed on [<img src="https://raw.githubusercontent.com/everyinfra/everyinfra-agent-plugins/main/assets/icons/glama.svg" width="16" height="16" alt=""> Glama](https://glama.ai/mcp/connectors/io.github.xiaoxihexiaoyu/everyinfra) · [<img src="https://raw.githubusercontent.com/everyinfra/everyinfra-agent-plugins/main/assets/icons/cursor.svg" width="16" height="16" alt=""> Cursor Directory](https://cursor.directory/plugins/everyinfra-tiktok-instagram-amazon-data) · [<img src="https://raw.githubusercontent.com/everyinfra/everyinfra-agent-plugins/main/assets/icons/modelscope.svg" width="16" height="16" alt=""> ModelScope MCP](https://www.modelscope.cn/mcp/servers/xiaoyuaimaomao/EveryInfra) · [<img src="https://raw.githubusercontent.com/everyinfra/everyinfra-agent-plugins/main/assets/icons/clawhub.svg" width="16" height="16" alt=""> ClawHub](https://clawhub.ai/skills/everyinfra) · [<img src="https://raw.githubusercontent.com/everyinfra/everyinfra-agent-plugins/main/assets/icons/lobehub.svg" width="16" height="16" alt=""> LobeHub](https://lobehub.com/mcp/everyinfra) · [<img src="https://raw.githubusercontent.com/everyinfra/everyinfra-agent-plugins/main/assets/icons/qoder.svg" width="16" height="16" alt=""> Qoder marketplace](https://qoder.com/en/marketplace/skill?id=ed671cc1-a1c5-400e-9179-9fa7c097a3da) · [<img src="https://raw.githubusercontent.com/everyinfra/everyinfra-agent-plugins/main/assets/icons/rapidapi.svg" width="16" height="16" alt=""> RapidAPI](https://rapidapi.com/xiaoxihexiaoyu/api/xiaohongshu-rednote-scraper-api) · [integrations.sh](https://integrations.sh/everyinfra.com) · the official <img src="https://raw.githubusercontent.com/everyinfra/everyinfra-agent-plugins/main/assets/icons/mcp.svg" width="16" height="16" alt=""> MCP Registry (`io.github.xiaoxihexiaoyu/everyinfra`).
+Listed on [<img src="https://raw.githubusercontent.com/everyinfra/everyinfra-agent-plugins/main/assets/icons/glama.svg" width="16" height="16" alt=""> Glama](https://glama.ai/mcp/connectors/com.everyinfra/everyinfra) · [<img src="https://raw.githubusercontent.com/everyinfra/everyinfra-agent-plugins/main/assets/icons/cursor.svg" width="16" height="16" alt=""> Cursor Directory](https://cursor.directory/plugins/everyinfra-tiktok-instagram-amazon-data) · [<img src="https://raw.githubusercontent.com/everyinfra/everyinfra-agent-plugins/main/assets/icons/modelscope.svg" width="16" height="16" alt=""> ModelScope MCP](https://www.modelscope.cn/mcp/servers/xiaoyuaimaomao/EveryInfra) · [<img src="https://raw.githubusercontent.com/everyinfra/everyinfra-agent-plugins/main/assets/icons/clawhub.svg" width="16" height="16" alt=""> ClawHub](https://clawhub.ai/skills/everyinfra) · [<img src="https://raw.githubusercontent.com/everyinfra/everyinfra-agent-plugins/main/assets/icons/lobehub.svg" width="16" height="16" alt=""> LobeHub](https://lobehub.com/mcp/everyinfra) · [<img src="https://raw.githubusercontent.com/everyinfra/everyinfra-agent-plugins/main/assets/icons/qoder.svg" width="16" height="16" alt=""> Qoder marketplace](https://qoder.com/en/marketplace/skill?id=ed671cc1-a1c5-400e-9179-9fa7c097a3da) · [<img src="https://raw.githubusercontent.com/everyinfra/everyinfra-agent-plugins/main/assets/icons/rapidapi.svg" width="16" height="16" alt=""> RapidAPI](https://rapidapi.com/xiaoxihexiaoyu/api/xiaohongshu-rednote-scraper-api) · [integrations.sh](https://integrations.sh/everyinfra.com) · the official <img src="https://raw.githubusercontent.com/everyinfra/everyinfra-agent-plugins/main/assets/icons/mcp.svg" width="16" height="16" alt=""> MCP Registry (`io.github.xiaoxihexiaoyu/everyinfra`).
 
 <sub>Numbers come from the live catalog on 2026-10-24. The live catalog and MCP tool schemas are authoritative.</sub>
 
@@ -259,7 +260,7 @@ combined). It is meant for organizing the data you collect with EveryInfra.
 
 ## Live numbers and activity
 
-<!-- readme-stats: charts are regenerated daily, do not edit by hand -->
+<!-- readme-stats: charts are regenerated weekly, do not edit by hand -->
 
 The badges read the live catalogs on every page view. The two charts are regenerated every day, from the same catalogs and from the git history of all EveryInfra repositories, including the private gateway (counts only); each chart prints its update time.
 

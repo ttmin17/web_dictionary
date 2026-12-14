@@ -13,29 +13,29 @@ tags:
   - claude-code
   - cli
 status: active
-quality_percentile: 99
+quality_percentile: 98
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: morluto/rea
   official_vendor: false
   license: MIT
 signals:
-  stars: 491959
-  last_commit: 2026-12-07T11:09:05Z
-  stars_delta_7d: 7892
-  stars_growth_pct: 1.6
-  trending_score: 8020.67
+  stars: 499250
+  last_commit: 2026-12-14T16:16:29Z
+  stars_delta_7d: 7291
+  stars_growth_pct: 1.5
+  trending_score: 7399.06
   rank_current: 1
   rank_delta: 0
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 462772
     - 474789
     - 484067
     - 491959
+    - 499250
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: morluto/rea
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:43.947Z
+  fetched_at: 2026-12-14T17:04:14.813Z
   truncated: false
 type: agent_tool
 tool:

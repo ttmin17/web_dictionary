@@ -5,8 +5,8 @@ tagline: Use this skill when a melonJS game drops frames, allocates heavily, or
   needs to scale to many objects. Covers object pooling, draw-call batching,
   atla
 summary: "It reports update and draw time, FPS, heap and object counts, and can
-  overlay collision shapes, bounds, velocities and the quadtree. Its #draws is
-  the number of the world's direct children drawn this frame, not GPU dr..."
+  overlay collision shapes, bounds, velocities and the broadphase's boxes. Its
+  #draws is the number of the world's direct children drawn this frame,..."
 categories:
   - media-creative
 tags:
@@ -15,10 +15,10 @@ tags:
   - agent-skills
   - canvas
 status: active
-quality_percentile: 58
+quality_percentile: 57
 selection_reason: quality_percentile
 first_seen: 2026-10-26
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: melonjs/melonJS
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 6545
-  last_commit: 2026-12-07T07:32:42Z
-  stars_delta_7d: 9
-  stars_growth_pct: 0.1
-  trending_score: 9.01
+  stars: 6562
+  last_commit: 2026-12-14T10:17:36Z
+  stars_delta_7d: 17
+  stars_growth_pct: 0.3
+  trending_score: 17.04
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 6506
     - 6517
     - 6536
     - 6545
+    - 6562
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: melonjs/melonJS
   path: packages/melonjs/skills/melonjs-performance/SKILL.md
   branch: master
-  fetched_at: 2026-12-07T11:14:23.881Z
+  fetched_at: 2026-12-14T17:04:58.745Z
   truncated: false
 type: agent_skill
 skill:
@@ -56,7 +56,7 @@ skill:
     performance, slow, frame rate, fps, lag, pool, pool.register, pool.pull,
     batching, draw calls, InstancedMesh, culling, alwaysUpdate, inViewport,
     CanvasRenderTarget, optimise, profiling, debug plugin, memory, render
-    targets, hdr."
+    targets, hdr, autoInstancing, automatic instancing, many meshes."
   folder_path: packages/melonjs/skills/melonjs-performance
   extra_files: []
   pack_total_skills: 25
@@ -82,7 +82,7 @@ plugin.register(DebugPanelPlugin, "debugPanel");
 ```
 
 It reports update and draw time, FPS, heap and object counts, and can overlay
-collision shapes, bounds, velocities and the quadtree. Its `#draws` is the
+collision shapes, bounds, velocities and the broadphase's boxes. Its `#draws` is the
 number of the world's direct children drawn this frame, **not** GPU draw
 calls. Draw calls are usually the number that matters, and nothing in the
 engine counts them: on WebGL, count them the way the `linkProgram` counter
@@ -268,11 +268,18 @@ collapse to one.
 
 ## Instancing in 3D
 
-`InstancedMesh` draws one mesh many times in a single call — the difference
-between a hundred trees and a hundred thousand. glTF scenes using
-`EXT_mesh_gpu_instancing` load as an `InstancedMesh` automatically.
+Opaque meshes of one model and one material are drawn as one instanced draw
+by themselves, each keeping its own transform, tint and depth sort (setting
+`autoInstancing`, on by default). See `melonjs-3d` for what makes two meshes
+share a draw.
 
-It trades per-object control for the draw call: the set gets ONE depth sort key
+What that leaves is the per-object cost: each `Mesh` is still updated and
+walked on its own. `InstancedMesh` draws one mesh many times as **one**
+object — the difference between a thousand trees and a hundred thousand.
+glTF scenes using `EXT_mesh_gpu_instancing` load as an `InstancedMesh`
+automatically.
+
+It trades per-object control for that: the set gets ONE depth sort key
 and ONE ground shadow, and `removeInstance` swaps the last instance into the
 hole so held indices go stale. Scenery yes; anything the game removes or
 queries one at a time, usually not. See `melonjs-3d` for the decision table.
@@ -283,6 +290,11 @@ queries one at a time, usually not. See `melonjs-3d` for the decision table.
   `true` unconditionally forces redraw work every frame.
 - Use `dt` for motion rather than assuming a fixed step — the engine already
   paces it, and a fixed assumption breaks on high-refresh displays.
+- Move an object in **one** write: `setPosition(x, y, z)`, not `pos.x += …`,
+  `pos.y = …` and `depth += …` in turn. Every write to `pos` recomputes the
+  object's bounds, so three writes cost three. On 10,000 moving meshes that
+  was about a sixth of the frame. For a player, a camera or a few dozen
+  objects it is a few microseconds: not worth rewriting code that works.
 - Use `timer.setTimeout` / `setInterval`, which are pause-aware. `window` timers
   keep firing behind a pause menu.
 
@@ -437,9 +449,10 @@ In rough order for a typical 2D game:
 |---|---|
 | the game stops updating for good after a long hitch, or freezes on the first frame of a new state, while `requestAnimationFrame` keeps running (20.12 and 20.13) | one update slower than ten frames made the next step need more saved time than the loop keeps: update |
 | high draw-call count | the texture-unit pool overflows, or primitives/meshes are interleaved with sprites |
+| frame time grows with the number of moving objects, `updateBounds` near the top of a profile | each object's `pos` is written one axis at a time: move it with one `setPosition(x, y, z)` |
+| one draw call per mesh for many copies of a model | they differ in material or texture image object, or are transparent, `depthTest: false` or hosting an effect (see `melonjs-3d`) |
 | draw calls jump when one effect is enabled | a custom shader on the quad batcher disables multi-texture batching |
 | frame time spikes and GC pauses | allocating per frame instead of pooling |
-| the built-in physics step grows with hundreds of bodies in one area of a large world | each body is tested against dozens of neighbours: set `collision.maxDepth = 6` before the `Application` is created (see `melonjs-physics`, "Built-in world quirks") |
 | a recycled object looks wrong | `onResetEvent` does not restore every mutated property |
 | sprite grows every frame | `scale()` is multiplicative — reset the transform |
 | off-screen enemies stop moving | `update()` and built-in physics both gate on `inViewport`; set `alwaysUpdate` |

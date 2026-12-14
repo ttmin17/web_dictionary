@@ -13,10 +13,10 @@ tags:
   - agent-memory
   - agent-runtime
 status: active
-quality_percentile: 63
+quality_percentile: 55
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: CodeSoul-co/Hypha
@@ -25,16 +25,16 @@ source:
 signals:
   stars: 453
   last_commit: 2026-11-15T17:19:15Z
-  stars_delta_7d: 1
-  stars_growth_pct: 0.2
-  trending_score: 1
-  rank_current: 113
-  rank_delta: 5
+  stars_delta_7d: 0
+  stars_growth_pct: 0
+  trending_score: 0
+  rank_current: 125
+  rank_delta: -12
   velocity_source: snapshot_delta
   sparkline_4w:
     - 452
     - 452
-    - 452
+    - 453
     - 453
 language: en
 needs_keys: false
@@ -44,7 +44,7 @@ readme_source:
   repo: CodeSoul-co/Hypha
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:14:54.037Z
+  fetched_at: 2026-12-14T17:05:31.698Z
   truncated: false
 type: mcp_server
 launch:

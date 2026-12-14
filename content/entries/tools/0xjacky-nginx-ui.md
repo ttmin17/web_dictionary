@@ -14,26 +14,26 @@ status: active
 quality_percentile: 74
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: 0xJacky/nginx-ui
   official_vendor: false
   license: AGPL-3.0
 signals:
-  stars: 11950
-  last_commit: 2026-12-07T11:08:52Z
-  stars_delta_7d: 22
-  stars_growth_pct: 0.2
-  trending_score: 22.04
-  rank_current: 97
-  rank_delta: -47
+  stars: 11966
+  last_commit: 2026-12-14T03:05:19Z
+  stars_delta_7d: 16
+  stars_growth_pct: 0.1
+  trending_score: 16.02
+  rank_current: 102
+  rank_delta: -5
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 11790
     - 11824
     - 11928
     - 11950
+    - 11966
 language: en
 needs_keys: false
 prerequisites:
@@ -42,7 +42,7 @@ readme_source:
   repo: 0xJacky/nginx-ui
   path: README.md
   branch: dev
-  fetched_at: 2026-12-07T11:13:22.519Z
+  fetched_at: 2026-12-14T17:03:50.560Z
   truncated: false
 type: agent_tool
 tool:

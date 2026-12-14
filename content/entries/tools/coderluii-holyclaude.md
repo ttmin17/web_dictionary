@@ -13,26 +13,28 @@ tags:
   - claude
   - claude-code
 status: active
-quality_percentile: 40
+quality_percentile: 43
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: CoderLuii/HolyClaude
   official_vendor: false
   license: MIT
 signals:
-  stars: 2689
-  last_commit: 2026-12-02T06:42:17Z
-  stars_delta_7d: 68
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 2692
+  last_commit: 2026-12-13T09:51:51Z
+  stars_delta_7d: 3
+  stars_growth_pct: 0.1
+  trending_score: 3
+  rank_current: 131
+  rank_delta: null
+  velocity_source: snapshot_delta
   sparkline_4w:
-    - 2661
     - 2680
     - 2689
+    - 2692
 language: en
 needs_keys: false
 prerequisites:
@@ -41,7 +43,7 @@ readme_source:
   repo: CoderLuii/HolyClaude
   path: README.md
   branch: master
-  fetched_at: 2026-12-07T11:14:38.455Z
+  fetched_at: 2026-12-14T17:05:14.055Z
   truncated: true
 type: agent_tool
 tool:

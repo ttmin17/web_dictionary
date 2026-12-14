@@ -14,10 +14,10 @@ tags:
   - codex
   - docx
 status: active
-quality_percentile: 60
+quality_percentile: 59
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: iOfficeAI/OfficeCLI
@@ -25,17 +25,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 33811
-  last_commit: 2026-12-07T07:52:15Z
-  stars_delta_7d: 123
-  stars_growth_pct: 0.4
-  trending_score: 123.45
+  stars: 34042
+  last_commit: 2026-12-14T16:30:11Z
+  stars_delta_7d: 231
+  stars_growth_pct: 0.7
+  trending_score: 232.58
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 33344
     - 33535
     - 33688
     - 33811
+    - 34042
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: iOfficeAI/OfficeCLI
   path: skills/officecli-pitch-deck/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:13:57.013Z
+  fetched_at: 2026-12-14T17:04:31.556Z
   truncated: true
 type: agent_skill
 skill:

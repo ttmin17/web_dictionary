@@ -16,10 +16,10 @@ tags:
   - chatgpt
   - claude
 status: active
-quality_percentile: 72
+quality_percentile: 65
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: guillaumemeyer/watermarks-remover
@@ -27,17 +27,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 29849
-  last_commit: 2026-12-06T22:58:22Z
-  stars_delta_7d: 606
-  stars_growth_pct: 2.1
-  trending_score: 618.56
+  stars: 30511
+  last_commit: 2026-12-11T15:10:17Z
+  stars_delta_7d: 662
+  stars_growth_pct: 2.2
+  trending_score: 676.68
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 27552
     - 28204
     - 29243
     - 29849
+    - 30511
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: guillaumemeyer/watermarks-remover
   path: skills/remove-ai-marks/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:10.689Z
+  fetched_at: 2026-12-14T17:04:44.993Z
   truncated: false
 type: agent_skill
 skill:
@@ -103,16 +103,25 @@ WM="${WATERMARKS_SERVICE_URL:-http://127.0.0.1:8765}"
 ```
 
 The service is started either by the operator (`docker compose up -d`, or a
-published GHCR image) or locally (`make serve`). **Always check it first**, and
-stop with a clear message if it is unreachable — never fall back to local
-cleaning:
+published GHCR image) or locally (`make serve`).
+
+### Mandatory Preflight Check
+
+**Always run this preflight before any inspect, detect, or clean command:**
 
 ```bash
 AUTH_HEADER=()
 if [ -n "$WATERMARKS_SERVER_API_KEY" ]; then
+  if [[ "$WM" =~ ^http:// && ! "$WM" =~ ^http://(localhost|127\.0\.0\.1|\[::1\])(:[0-9]+)?(/|$) ]]; then
+    echo "Refusing to send API key over plain remote HTTP: $WM" >&2
+    exit 1
+  fi
   AUTH_HEADER=(-H "Authorization: Bearer $WATERMARKS_SERVER_API_KEY")
 fi
-curl -sf "${AUTH_HEADER[@]}" "$WM/health"
+HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" --connect-timeout 2 --max-time 5 \
+  "${AUTH_HEADER[@]}" \
+  "$WM/health")
+test "$HTTP_STATUS" = "200"
 # {"ok": true, "version": "..."}
 ```
 
@@ -121,6 +130,18 @@ the health check and capabilities) needs `-H "Authorization: Bearer $WATERMARKS_
 loopback; when the service runs on another host, set `WATERMARKS_SERVICE_URL`
 to an `https://` URL so the token is not sent in cleartext, and do not add
 `-L` (a redirect could forward the token to another host).
+
+### Fail-Closed Refusal Contract
+
+If the preflight health check fails, times out, or returns a non-200 exit code:
+**STOP immediately. Do not inspect, do not clean, and do not modify any files or text.**
+
+You MUST emit this exact refusal notice:
+
+> "The watermarks-remover service is offline or unreachable at $WM. No files or text have been modified. Start the service with `make serve` or `docker compose up -d` before retrying."
+
+**PROHIBITION (FAIL CLOSED):**
+NEVER attempt to substitute an assistant-authored rewrite or unverified model paraphrasing when the service is unreachable. Improvising a rewrite without deterministic Layer A stripping and metadata cleansing produces false confidence and violates privacy guarantees (#196). If the service is down, the operation is aborted.
 
 ### Capabilities
 
@@ -219,6 +240,8 @@ mostly just send the file.
 
 ### 2. Inspect first
 
+Check `$WM/health` first. If unreachable, emit the refusal contract and stop immediately.
+
 ```bash
 curl -s -X POST "${AUTH_HEADER[@]}" "$WM/inspect" -H 'Content-Type: application/json' \
   -d "{\"file\": \"$(base64 < path | tr -d '\n')\", \"name\": \"$(basename path)\"}"
@@ -256,6 +279,8 @@ external: `/detect` never calls it.
 
 ### 3. Deterministic clean (always for matching inputs)
 
+Check `$WM/health` first. If unreachable, emit the refusal contract and stop immediately.
+
 **Any supported file (unified):**
 
 ```bash
@@ -280,7 +305,7 @@ curl -s -X POST "${AUTH_HEADER[@]}" "$WM/clean" -H 'Content-Type: application/js
 
 ### 4. Layer B — always offer rewrite (prose)
 
-After Layer A, **always propose** a statistical-mark reduction pass for natural-language content. Do not skip this step silently.
+After Layer A, **always propose** a statistical-mark reduction pass for natural-language content. Do not skip this step silently. (If the service was unreachable for Layer A, remember that Layer B is never run as an unverified fallback).
 
 For **plain text** (pasted / `.txt`), `/clean` **requires** Layer B: it applies
 the default strategy (`config/clean_strategy.json`, e.g.

@@ -6,7 +6,7 @@ tagline: "Ghidra MCP Server — 200+ MCP tools for AI-powered reverse engineerin
   "
 summary: A production-ready Model Context Protocol (MCP) server that bridges
   Ghidra's powerful reverse engineering capabilities with modern AI tools and
-  automation frameworks. 219 MCP tools, battle-tested AI workflows, and the...
+  automation frameworks. 227 MCP tools, battle-tested AI workflows, and the...
 categories:
   - security-auth
 tags:
@@ -15,29 +15,29 @@ tags:
   - ghidra-extension
   - java
 status: active
-quality_percentile: 69
+quality_percentile: 73
 selection_reason: quality_percentile
 first_seen: 2025-08-30T06:40:03
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: bethington/ghidra-mcp
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 6457
-  last_commit: 2026-12-04T01:41:27Z
-  stars_delta_7d: 57
-  stars_growth_pct: 0.9
-  trending_score: 57.51
-  rank_current: 49
-  rank_delta: -12
+  stars: 6498
+  last_commit: 2026-12-13T05:09:54Z
+  stars_delta_7d: 41
+  stars_growth_pct: 0.6
+  trending_score: 41.26
+  rank_current: 60
+  rank_delta: -11
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 6244
     - 6327
     - 6400
     - 6457
+    - 6498
 language: en
 needs_keys: false
 prerequisites:
@@ -47,7 +47,7 @@ readme_source:
   repo: bethington/ghidra-mcp
   path: README.md
   branch: dev
-  fetched_at: 2026-12-07T11:13:25.852Z
+  fetched_at: 2026-12-14T17:03:57.009Z
   truncated: true
 type: mcp_server
 launch:
@@ -64,7 +64,7 @@ launch:
 >
 > If Ghidra MCP saves you time, consider [sponsoring the project](https://github.com/sponsors/bethington). One-time and recurring support both help fund compatibility updates, production hardening, docs, and new tooling.
 
-A production-ready Model Context Protocol (MCP) server that bridges Ghidra's powerful reverse engineering capabilities with modern AI tools and automation frameworks. **219 MCP tools**, battle-tested AI workflows, and the most comprehensive Ghidra-MCP integration available — now including P-code emulation, live debugger integration, and PCode-graph data flow analysis.
+A production-ready Model Context Protocol (MCP) server that bridges Ghidra's powerful reverse engineering capabilities with modern AI tools and automation frameworks. **227 MCP tools**, battle-tested AI workflows, and the most comprehensive Ghidra-MCP integration available — now including P-code emulation, live debugger integration, and PCode-graph data flow analysis.
 
 ## Quickstart: install a release (no clone, no build)
 
@@ -126,7 +126,7 @@ API.
 
 Most Ghidra MCP implementations give you a handful of read-only tools and call it a day. This project is different — it was built by a reverse engineer who uses it daily on real binaries, not as a demo.
 
-- **219 MCP tools** — 3x more than any competing implementation. Not just read operations — full write access for renaming, typing, commenting, structure creation, script execution, P-code emulation, and live debugging.
+- **227 MCP tools** — 3x more than any competing implementation. Not just read operations — full write access for renaming, typing, commenting, structure creation, script execution, P-code emulation, and live debugging.
 - **Battle-tested AI workflows** — Proven documentation workflows (V5) refined across hundreds of functions. Includes step-by-step prompts, Hungarian notation reference, batch processing guides, and orphaned code discovery.
 - **Production-grade reliability** — Atomic transactions, batch operations (93% API call reduction), configurable timeouts, and graceful error handling. No silent failures.
 - **Cross-binary documentation transfer** — SHA-256 function hash matching propagates documentation across binary versions automatically. Document once, apply everywhere.
@@ -157,7 +157,7 @@ v5.0 moves conventions from "things to remember" into the tool layer, where they
 ### Core MCP Integration
 
 - **Full MCP Compatibility** — Complete implementation of Model Context Protocol
-- **219 MCP tools** — Comprehensive API surface covering every aspect of binary analysis
+- **227 MCP tools** — Comprehensive API surface covering every aspect of binary analysis
 - **Production-Ready Reliability** — Atomic transactions, batch operations, configurable timeouts
 - **Real-time Analysis** — Live integration with Ghidra's analysis engine
 
@@ -570,7 +570,7 @@ be used to relay it.
 
 #### Lazy tool loading is the default (issue #440)
 
-Advertising all 220 endpoints in a single `tools/list` is over a hard limit for
+Advertising all 228 endpoints in a single `tools/list` is over a hard limit for
 at least one major provider. Gemini compiles function declarations into a
 constrained-decoding state machine and rejects the whole request before any tool
 is ever called:
@@ -582,7 +582,7 @@ The specified schema produces a constraint that has too many states for serving
 
 That is not a degradation, it is an outright break, and no client-side setting
 could work around a server that only ever offered the full set. So the bridge
-now loads `listing,function,program` (70 endpoints plus the 8 static tools) on
+now loads `listing,function,program` (77 endpoints plus the 8 static tools) on
 connect and registers the rest on demand.
 
 **If your client ignores `tools/list_changed`** it will not notice tools that
@@ -1022,7 +1022,7 @@ write the path with forward slashes.
 
 ## 📊 Production Performance
 
-- **MCP Tools**: 219 tools fully implemented (the whole catalog; the GUI plugin serves 216 of them and the headless server 201)
+- **MCP Tools**: 227 tools fully implemented (the whole catalog; the GUI plugin serves 224 of them and the headless server 209)
 - **Speed**: Sub-second response for most operations
 - **Efficiency**: 93% reduction in API calls via batch operations
 - **Reliability**: Atomic transactions with all-or-nothing semantics
@@ -1033,9 +1033,9 @@ write the path with forward slashes.
 
 <!-- BEGIN GENERATED API REFERENCE (tools/gen_readme_api_reference.py) -->
 
-219 MCP tools backed by HTTP endpoints, grouped by catalog category. Generated from [tests/endpoints.json](https://github.com/bethington/ghidra-mcp/blob/dev/tests/endpoints.json) by `python -m tools.gen_readme_api_reference --write`; the live schema at `/mcp/schema` is authoritative at runtime. Usage patterns: [docs/prompts/TOOL_USAGE_GUIDE.md](https://github.com/bethington/ghidra-mcp/blob/dev/docs/prompts/TOOL_USAGE_GUIDE.md).
+227 MCP tools backed by HTTP endpoints, grouped by catalog category. Generated from [tests/endpoints.json](https://github.com/bethington/ghidra-mcp/blob/dev/tests/endpoints.json) by `python -m tools.gen_readme_api_reference --write`; the live schema at `/mcp/schema` is authoritative at runtime. Usage patterns: [docs/prompts/TOOL_USAGE_GUIDE.md](https://github.com/bethington/ghidra-mcp/blob/dev/docs/prompts/TOOL_USAGE_GUIDE.md).
 
-196 of these are served by both the GUI plugin and the standalone headless server. The rest are marked **(GUI only)** (19) or **(headless only)** (4) — calling one against the other server returns a 404, not an error message. See `python -m tools.audit_server_scope` for how the split is derived.
+204 of these are served by both the GUI plugin and the standalone headless server. The rest are marked **(GUI only)** (19) or **(headless only)** (4) — calling one against the other server returns a 404, not an error message. See `python -m tools.audit_server_scope` for how the split is derived.
 
 ### Program & Session Management
 
@@ -1108,7 +1108,7 @@ Available on the standalone headless server (`GhidraMCPHeadlessServer`).
 - `list_globals` - List global variables
 - `list_program_items` - List one kind of program inventory with pagination
 - `list_shadowed_globals` - List named global DATA symbols that have NO type of their own because a larger data unit starting at an earlier address covers them
-- `list_strings` - List defined strings
+- `list_strings` - List top-level defined strings with optional substring filter and minimum length filter (min_length, default 4, with >=80% printable ASCII quality check)
 - `search_strings` - Search defined strings by a regex/substring pattern
 - `set_equate` - Apply, remove or rename equates
 
@@ -1119,6 +1119,7 @@ Available on the standalone headless server (`GhidraMCPHeadlessServer`).
 ### Functions: Decompile, Rename, Prototypes & Variables
 
 - `add_function_tag` - Attach tags to ONE function (function + tags) OR MANY in one transaction (assignments=[{function,tags}, ...])
+- `adjust_pointer_offset` - Apply Ghidra's Adjust Pointer Offset using a pointer typedef with a component offset, enabling ADJ() decompilation
 - `batch_rename_function_components` - Batch rename function components
 - `clear_flow_and_repair` - Run Ghidra's GUI 'Clear Flow and Repair' action on a seed range: clears instruction flow reachable from the seed, then repairs function bodies and re-disassembles retained flow (ClearFlowAndRepairCmd with clear_data=false, clear_labels=false, repair=true)
 - `clear_instruction_flow_override` - Clear flow override
@@ -1128,16 +1129,22 @@ Available on the standalone headless server (`GhidraMCPHeadlessServer`).
 - `disassemble_bytes` - Disassemble byte range
 - `disassemble_function` - Disassemble function
 - `force_decompile` - Force fresh decompilation (output stamped with language_id + variant; optional variant= is checked against the loaded one)
+- `get_call_site_prototype` - Read a localized prototype override at an exact direct/indirect CALL instruction, not the callee entry or its normal signature
 - `get_functions` - Everything about one or many functions in a single call
+- `get_stack_depth_change` - Read an explicit instruction stack-depth override, not inferred depth or callee stack purge
 - `list_class_members` - List the member functions of a C++ class
 - `list_function_tags` - List all program-wide function tag definitions with their use counts
 - `remove_function_tag` - Detach one or more tags from a function
+- `remove_stack_depth_change` - Remove an explicit stack-depth override, restoring inferred behavior
 - `rename_function` - Rename function by name
 - `rename_variables` - Batch rename variables
+- `set_call_site_prototype` - Set/replace a prototype override for ONE direct or indirect CALL
+- `set_function_calling_convention` - Change only a function's calling convention at its exact entry address
 - `set_function_no_return` - Set no-return attribute
 - `set_function_prototype` - Set function prototype (return type, param types, calling convention)
 - `set_function_tag_comment` - Update the comment/description on an existing program-wide function tag
 - `set_function_this_type` - Set the decompiler/database type of the implicit 'this' pointer (ECX on x86 __thiscall/__fastcall)
+- `set_stack_depth_change` - Set an explicit signed 32-bit stack-pointer byte delta at an exact instruction address
 - `set_variable_storage` - Set variable storage
 - `set_variable_type` - Set the data type of a function variable (local OR parameter) by name at the decompiler (high-level) layer
 - `set_variables` - Set types and names for multiple variables in a single transaction
@@ -1169,6 +1176,7 @@ Available on the standalone headless server (`GhidraMCPHeadlessServer`).
 - `apply_data_type` - Apply data type
 - `audit_global` - Audit a global variable's documentation state
 - `audit_globals_in_function` - Audit every global variable referenced from within a function in one call
+- `clear_data` - Undefine data/code units without changing memory bytes
 - `clone_data_type` - Clone data type
 - `create_data_type_category` - Create data type category
 - `create_derived_type` - Create a type built on another: a typedef alias, an array or a pointer
@@ -1201,8 +1209,6 @@ Available on the standalone headless server (`GhidraMCPHeadlessServer`).
 - `batch_set_comments` - Set multiple comments
 - `clear_function_comments` - Clear all comments for a function
 - `get_comment` - Get listing comments (plate/pre/eol/post/repeatable) at ANY address, including data addresses (works on functions and data globals alike), for ONE address (address=) or MANY in one call (addresses=a,b,c)
-- `set_comment` - Set a listing comment of a given kind (plate/pre/eol/post/repeatable) at ANY address, including data addresses
-
-### Analysis
+- `set_comment` - Set a listing comment at ANY address (data or code), or a structure data type's description
 
 *(README truncated for display. [Read the full README on GitHub](https://github.com/bethington/ghidra-mcp)).*

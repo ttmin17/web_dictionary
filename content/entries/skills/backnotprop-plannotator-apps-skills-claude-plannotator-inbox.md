@@ -18,7 +18,7 @@ status: active
 quality_percentile: 66
 selection_reason: quality_percentile
 first_seen: 2026-11-02
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: backnotprop/plannotator
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 16789
-  last_commit: 2026-12-07T06:28:09Z
-  stars_delta_7d: 1002
-  stars_growth_pct: 6.3
-  trending_score: 1065.6
+  stars: 17385
+  last_commit: 2026-12-14T17:00:21Z
+  stars_delta_7d: 596
+  stars_growth_pct: 3.5
+  trending_score: 617.16
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 12132
     - 14557
     - 15787
     - 16789
+    - 17385
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: backnotprop/plannotator
   path: apps/skills/claude/plannotator-inbox/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:04.586Z
+  fetched_at: 2026-12-14T17:04:43.917Z
   truncated: false
 type: agent_skill
 skill:
@@ -90,7 +90,7 @@ The Plannotator Inbox is one window on this computer where you leave the person 
 - Send with a `plannotator_inbox` tool when you have one (it can be listed with a prefix and may need loading through tool search first): `action` `send_message`, with a markdown `body`. Otherwise call `send_message` on the Inbox's MCP server, `plannotator inbox mcp`.
 - send_message's result says whether the person's reply arrives in this session by itself. When it does, do not wait or poll for it: end your turn or go on with other work. When it does not, go on with your work and read the thread later with read_thread.
 - A decision in the Inbox stays there: when the person writes in the chat, say what waits and link its thread, but never also ask it in the chat with a blocking question tool (AskUserQuestion or similar). Ask in the chat only about something new they raised there that needs no pictures or files, or when they ask.
-- Be proactive about Inbox updates and about replying to the person through the Inbox when you think they would want you to. Don't withhold important updates or decisions, and don't batch updates to send later: proactivity is better than procrastination.
+- Be proactive about Inbox updates and replies the person would want. Don't withhold important updates or decisions or batch them for later, but be succinct and high level: their attention is limited, so optimize for it. Keep the checklist (steps) current.
 - Never run `plannotator inbox` just to send: send_message starts a stopped Inbox itself, and bare `plannotator inbox` opens the window for the person.
 - Before your first send, run `plannotator inbox --help` and read it: every field, the full question syntax, and how to connect the MCP server.
 - The `plannotator` skill, where you have it, has more.

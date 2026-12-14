@@ -3,40 +3,39 @@ slug: browser-use-browser-harness
 name: browser-harness
 tagline: Let Claude Code, Codex or Cursor use your real Chrome, logged in as
   you. One prompt to set up. Open source, MIT.
-summary: "Browser Harness lets Claude Code, Codex or Cursor use your real Chrome
-  browser: open pages, click, type, read and download, logged in as you. Paste
-  one prompt into your coding agent to set it up. It talks to Chrome ov..."
+summary: "Part of Browser Use, stealth browser infrastructure for AI agents.
+  90.5% through bot walls on Stealth Bench V2, #1 of 7 cloud browsers."
 categories:
   - browser-web
 tags:
   - ai-agent
   - browser-agent
   - browser-automation
-  - browser-use
+  - browser-infrastructure
 status: active
 quality_percentile: 89
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: browser-use/browser-harness
   official_vendor: false
   license: MIT
 signals:
-  stars: 19404
-  last_commit: 2026-12-07T04:50:31Z
-  stars_delta_7d: 94
-  stars_growth_pct: 0.5
-  trending_score: 94.46
-  rank_current: 55
-  rank_delta: -2
+  stars: 19480
+  last_commit: 2026-12-14T13:12:22Z
+  stars_delta_7d: 76
+  stars_growth_pct: 0.4
+  trending_score: 76.3
+  rank_current: 65
+  rank_delta: -10
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 19096
     - 19210
     - 19310
     - 19404
+    - 19480
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +44,7 @@ readme_source:
   repo: browser-use/browser-harness
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:14:02.080Z
+  fetched_at: 2026-12-14T17:04:37.637Z
   truncated: false
 type: agent_tool
 tool:
@@ -64,6 +63,8 @@ tool:
 ---
 
 <img src="https://raw.githubusercontent.com/browser-use/media/main/browser-harness/banner-ink.svg" alt="Browser Harness" width="100%" />
+
+**Part of [Browser Use](https://browser-use.com), stealth browser infrastructure for AI agents.** 90.5% through bot walls on [Stealth Bench V2](https://browser-use.com/benchmarks/browsers), #1 of 7 cloud browsers.
 
 > [!NOTE]
 > **Browser Harness is now the engine inside [Browser Use](https://github.com/browser-use/browser-use).** Use the `browser-use` CLI: same helpers and daemon, plus `browser-use login`, an MCP server (`browser-use --cli-mcp`) and `browser-use skill install`.

@@ -16,10 +16,10 @@ tags:
   - ai-seo
   - claude
 status: active
-quality_percentile: 82
+quality_percentile: 81
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: coreyhaines31/marketingskills
@@ -27,17 +27,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 64883
-  last_commit: 2026-12-06T21:58:19Z
-  stars_delta_7d: 1366
+  stars: 66279
+  last_commit: 2026-12-14T16:43:59Z
+  stars_delta_7d: 1396
   stars_growth_pct: 2.2
-  trending_score: 1395.38
+  trending_score: 1426.04
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 60667
     - 62140
     - 63517
     - 64883
+    - 66279
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: coreyhaines31/marketingskills
   path: skills/image/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:13:54.691Z
+  fetched_at: 2026-12-14T17:04:29.808Z
   truncated: false
 type: agent_skill
 skill:
@@ -106,7 +106,8 @@ Pick the right tool for the job:
 | **AI Generation** | Original images from text prompts | Gemini/Nano Banana, Flux, Ideogram | Blog heroes, social graphics, lifestyle scenes |
 | **AI Editing** | Modify existing images | Gemini image, Flux, GPT Image | Background removal, style changes, variations |
 | **Design Tools** | Templated, brand-consistent assets | Canva, Figma | Profile banners, social templates, presentations |
-| **Screenshot + Overlay** | Product UI showcases | Browser screenshot + code overlay | Product mockups, feature announcements |
+| **Screenshot + Overlay** | Product UI showcases | Browser screenshot + code overlay | Product mockups, feature announcements (first choice) |
+| **Code-Built Product UI** | Simplified product screens built in HTML/CSS or your real components, then screenshotted | Browser, Playwright, your component library | No usable screenshot yet, idealized demo data, OG images, UI that is still changing |
 | **Stock Photography** | Generic business/lifestyle scenes | Unsplash, Pexels | When speed matters more than uniqueness |
 
 ---
@@ -138,6 +139,10 @@ These are options to compare, not rankings. Run the same brief through two or th
 ```
 Need text/headlines in the image?
 ├── Yes → options include Ideogram, Gemini image, GPT Image, Recraft
+└── No ↓
+
+Making Chinese social formats (multi-page Xiaohongshu/RedNote posts, WeChat article covers)?
+├── Yes → options include Canva (Chinese templates), generate-then-overlay, CardCrafter (Chinese platform formats, API/MCP); check Chinese glyphs by eye, since FLUX and Ideogram failed CJK text in third-party tests. For platform rules and search, see the social skill's chinese-platforms reference
 └── No ↓
 
 Need product/brand consistency across many images?
@@ -210,7 +215,7 @@ Fits teams with design systems or pixel-perfect needs.
 | Need 20 size variants of one design | Yes (Canva Magic Resize) | No |
 | Unique hero image for a blog post | No | Yes |
 | Recurring social media template | Yes | No |
-| Product mockup with real UI | No (use screenshots) | No (hallucinated UI) |
+| Product mockup with real UI | No (use screenshots, or code-built UI) | No (hallucinated UI) |
 | Abstract/creative visual | No | Yes |
 
 ---
@@ -253,7 +258,7 @@ Platform-specific images for organic posts.
 
 ### Product Mockups & Screenshots
 
-Showcase your product UI in context. AI models hallucinate UI — don't use them for this.
+Showcase your product UI in context. AI models hallucinate UI — don't use them for this. Real screenshots come first; code-built UI is the alternative.
 
 1. **Capture real screenshots** of your product at 2x resolution
 2. **Frame in device mockups** — use browser frame, laptop, or phone templates
@@ -261,6 +266,15 @@ Showcase your product UI in context. AI models hallucinate UI — don't use them
 4. **Annotate with code** — Hyperframes or HTML/CSS for programmatic overlays
 
 **Tools:** Browser DevTools (screenshot), Shottr (Mac), CleanShot X, or `screencapture` CLI.
+
+**When a real screenshot won't work, build the UI in code.** If the feature isn't shipped, the real data is private or messy, or you need idealized demo data, build a simplified product screen in HTML/CSS (or render your real components with demo data) and screenshot it at 2x with a headless browser.
+
+- **Restraint:** 3–7 real text strings that tell the story; gray placeholder bars for everything else. Crop to the part of the screen where the story happens.
+- **Poster-frame test:** the still must tell the story on its own, with no caption.
+- **Avoid five failures:** too much detail, a wireframe look, a boxed-in frame, flat lighting with no depth, and bland copy.
+- **Stay honest:** it's a marketing illustration of the product, not a claim it looks exactly like this. Use your real colors, type, and components, and don't show features you don't have.
+
+The video equivalent is [code-rendered product films](https://github.com/coreyhaines31/marketingskills/blob/main/skills/image/../video/references/code-rendered-product-films.md). For a ready-made kit, [Stageshow](https://github.com/benjitaylor/skills/tree/main/stageshow) is an optional third-party install.
 
 ### Profile & Listing Banners
 
@@ -375,7 +389,7 @@ Generate OG images programmatically for pages with dynamic content (blog posts, 
 
 ## Common Mistakes
 
-1. **Using AI for product UI screenshots** — models hallucinate interfaces; capture real screenshots
+1. **Using AI for product UI screenshots** — models hallucinate interfaces; capture real screenshots, or build the UI in code and screenshot it
 2. **Skipping image optimization** — unoptimized images are a common cause of slow pages, and the hero image is often the LCP element
 3. **No OG image** — shared links look broken without a preview image
 4. **Wrong aspect ratio** — always check platform specs before generating

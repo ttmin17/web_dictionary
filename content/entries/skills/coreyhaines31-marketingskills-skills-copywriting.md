@@ -16,10 +16,10 @@ tags:
   - ai-seo
   - claude
 status: active
-quality_percentile: 82
+quality_percentile: 81
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: coreyhaines31/marketingskills
@@ -27,17 +27,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 64883
-  last_commit: 2026-12-06T21:58:19Z
-  stars_delta_7d: 1366
+  stars: 66279
+  last_commit: 2026-12-14T16:43:59Z
+  stars_delta_7d: 1396
   stars_growth_pct: 2.2
-  trending_score: 1395.38
+  trending_score: 1426.04
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 60667
     - 62140
     - 63517
     - 64883
+    - 66279
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: coreyhaines31/marketingskills
   path: skills/copywriting/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:13:54.690Z
+  fetched_at: 2026-12-14T17:04:29.806Z
   truncated: false
 type: agent_skill
 skill:
@@ -173,6 +173,15 @@ a written guarantee policy, a certification, a citable study or dataset.
 A declined claim with an unlock path is an action item for the client;
 without one it's a dead end.
 
+Four ways an unsupported claim gets back into the copy:
+
+- **A condition dropped from a fact.** "Up to 40% off annual plans" can't become "Up to 40% off" in the headline with the condition in a footnote. The headline is read alone. Cutting hedges ("almost," "very") never means cutting a fact's own condition.
+- **An implication stated as a fact.** "Syncs every hour" doesn't supply "always up to date." "SOC 2 Type II" doesn't supply "bank-grade security." Write what the source states. The same goes for absolutes ("every," "always," "zero"), which need a source that states them.
+- **A softer version of a declined claim.** A review count you can't cite doesn't return as "trusted by many," or a guarantee as "usually there fast." If a line only works because the reader infers the declined claim, it is the declined claim.
+- **A credential nobody supplied.** "Licensed," "certified," "expert," and "trained" are claims about the people. With no credential in the source, describe what the service does and leave out who does it.
+
+A rationale or annotation is held to the same standard as the copy it explains.
+
 ---
 
 ## Writing Style Rules
@@ -256,6 +265,11 @@ Puns and wit make copy memorable when they fit the brand and don't cost clarity.
 
 ### Above the Fold
 
+**Eyebrow (optional)**
+- One short line above the H1 that names the category and audience: "Affiliate and referral software for SaaS"
+- It answers "what is this?" so the headline is free to carry the promise
+- 3–7 words, no slogan, no second headline
+
 **Headline**
 - Your single most important message
 - Communicate core value proposition
@@ -293,6 +307,15 @@ Puns and wit make copy memorable when they fit the brand and don't cost clarity.
 | Objection Handling | FAQ, comparisons, guarantees |
 | Final CTA | Recap value, repeat CTA, risk reversal |
 
+### Eyebrows
+
+A page gets eyebrows in two places only:
+
+1. **Above the hero H1**, naming the category and audience (see Above the Fold).
+2. **On feature sections**, where the eyebrow is the feature's name ("Automatic payouts") and the headline under it is the benefit, outcome, or value of that feature ("Partners get paid without you approving each run").
+
+Everywhere else, the heading stands alone. Eyebrows stacked over every section ("HOW IT WORKS," "PRICING," "WHY US") are a template habit and read as AI. Write the eyebrow in sentence case; whether it displays in uppercase is the brand's design choice.
+
 **For detailed section types and page templates**: See [references/copy-frameworks.md](https://github.com/coreyhaines31/marketingskills/blob/main/skills/copywriting/references/copy-frameworks.md)
 
 ---
@@ -315,6 +338,18 @@ Examples:
 - "Start My Free Trial"
 - "Get the Complete Checklist"
 - "See Pricing for My Team"
+
+### On a Page You Build, the CTA Works
+
+When the deliverable is a built page (HTML, a component, a template), the primary CTA is a control a visitor can use: a link to the destination the brief or brand supplies (a URL, or `tel:` / `mailto:` when that is what the brief gives), or a form's own submit button. A placeholder (`#`, `example.com`, "TBD") is not a destination.
+
+With no destination supplied:
+
+- Link the CTA to a section the page already has, such as its closing "next step" section, and repeat the CTA there
+- Keep a form's fields, submit button, and `method="post"`, and don't script a fake success state
+- Tell the owner which link or form `action` to swap, in a code comment or the hand-off note, where the visitor won't read it
+
+Never ship the CTA disabled, or beside copy saying the action is unavailable, because you lack a URL. A limit the brief states (a date, a region, a waitlist) is a fact and stays next to the CTA. A missing URL is a note for the owner, and never a reason to invent one.
 
 ---
 
@@ -371,6 +406,8 @@ Maintain consistency, but adjust intensity:
 ## Output Format
 
 For a point edit (Situation C), return only the changed lines with a one-line reason each. Skip the annotations and alternatives below unless asked.
+
+When the request fixes the form of the deliverable (only a complete HTML document, exactly these sections, a table with this many rows), deliver that form and nothing else. An HTML document starts at `<!DOCTYPE html>` and ends at `</html>`, with no code fence, preamble, or commentary around it. Anything else you need to say goes inside the deliverable or in a separate message.
 
 When writing page copy, provide:
 

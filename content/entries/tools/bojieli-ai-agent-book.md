@@ -12,29 +12,29 @@ tags:
   - book
   - coding-agent
 status: active
-quality_percentile: 89
+quality_percentile: 88
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: bojieli/ai-agent-book
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 60968
-  last_commit: 2026-12-07T09:26:25Z
-  stars_delta_7d: 592
-  stars_growth_pct: 1
-  trending_score: 597.8
-  rank_current: 15
-  rank_delta: -3
+  stars: 61513
+  last_commit: 2026-12-10T03:52:43Z
+  stars_delta_7d: 545
+  stars_growth_pct: 0.9
+  trending_score: 549.87
+  rank_current: 16
+  rank_delta: -1
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 58264
     - 59478
     - 60376
     - 60968
+    - 61513
 language: zh
 needs_keys: false
 prerequisites:
@@ -43,7 +43,7 @@ readme_source:
   repo: bojieli/ai-agent-book
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:14:34.009Z
+  fetched_at: 2026-12-14T17:05:09.224Z
   truncated: false
 type: agent_tool
 tool:
@@ -198,6 +198,10 @@ uv run python chapter1/context/main.py
 | **TeamoRouter** | <https://teamorouter.com/> | 一个 Key 通过 OpenAI 兼容接口访问 Claude、GPT、Gemini、DeepSeek、GLM、Kimi、Qwen 等模型，按量预付，支持银行卡、微信、支付宝和 USDT | 全球 |
 | **Straitly** | <https://straitly.ai/> | 一个 Key 通过 OpenAI 兼容接口访问 100+ 模型（Claude、GPT、Gemini、Grok、DeepSeek 等），按 token 预付费，无订阅 | 全球 |
 | **LLMTR** | <https://llmtr.com/> | 一个 Key 通过 OpenAI 兼容接口访问多个厂商的模型（Qwen、Mistral 等），按 token 预付费 | 全球 |
+| **Morse** | <https://trymorse.ai/inference> | 一个 Key 通过 OpenAI 兼容接口访问 DeepSeek、GLM、Qwen、Kimi、Gemma 等开源权重模型 | 全球 |
+| **Impact Relay** | <https://impact-relay.com/> | 一个 Key 通过 OpenAI 兼容接口访问 GPT、Claude、Gemini、Grok 等模型，另有免费模型，按 token 预付费 | 全球 |
+| **TopxAI** | <https://api.topxai.xyz/> | 一个 Key 通过 OpenAI 兼容接口访问 TopxAI 的模型（topx-pip、topx-arc、topx-orb），预付余额或月度套餐 | 全球 |
+| **Lunomi** | <https://lunomi.io/> | 通过 OpenAI 兼容接口访问开源权重模型（DeepSeek V4.1 Flash、Qwen4 35B-A3B 的无审查版本），按量预付费 | 全球 |
 | **Krill AI** | [www.krill-code.com](https://www.krill-code.com/register?invite=Q8D3L35725) | 一站式访问全球及国内主流模型（OpenAI、Claude、Gemini、Grok、Kimi、GLM、DeepSeek、Qwen、Minimax） | 全球 + 中国大陆 |
 | **OpenRouter** | <https://openrouter.ai/> | 一站式访问全球及国内主流模型（GPT、Claude、Gemini、Kimi、GLM、DeepSeek、Qwen 等） | 全球 |
 

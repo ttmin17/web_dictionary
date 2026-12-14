@@ -12,10 +12,10 @@ tags:
   - berkshire-hathaway
   - charlie-munger
 status: active
-quality_percentile: 95
+quality_percentile: 92
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: xbtlin/ai-berkshire
@@ -23,17 +23,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 17379
-  last_commit: 2026-12-06T16:46:04Z
-  stars_delta_7d: 85
-  stars_growth_pct: 0.5
-  trending_score: 85.42
+  stars: 17456
+  last_commit: 2026-12-12T18:49:34Z
+  stars_delta_7d: 77
+  stars_growth_pct: 0.4
+  trending_score: 77.34
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 17150
     - 17222
     - 17294
     - 17379
+    - 17456
 language: zh
 needs_keys: false
 prerequisites: []
@@ -41,7 +41,7 @@ readme_source:
   repo: xbtlin/ai-berkshire
   path: codex-skills/earnings-team/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:07.085Z
+  fetched_at: 2026-12-14T17:04:41.186Z
   truncated: false
 type: agent_skill
 skill:
@@ -50,7 +50,7 @@ skill:
     skills/earnings-team.md."
   folder_path: codex-skills/earnings-team
   extra_files: []
-  pack_total_skills: 23
+  pack_total_skills: 24
   is_pack_primary: false
   clients:
     - codex
@@ -63,6 +63,7 @@ This skill is generated from `skills/earnings-team.md` so Claude Code and Codex 
 
 - Treat `$ARGUMENTS` as the user's request in the current Codex thread.
 - When the source mentions Claude-only surfaces such as Task, Agent, WebSearch, Bash, Read, or Write, use the closest Codex capability available in this session: subagents when available, web search when needed, shell commands for local tools, and normal file edits for workspace files.
+- If the source uses Claude Code team orchestration (TeamCreate, TaskCreate, TaskUpdate, SendMessage, TeamDelete) and this client has no equivalent, run each role as an independent parallel subagent (or sequentially if subagents are unavailable), collect each role's full report directly, and skip team creation, messaging, shutdown and cleanup steps. Keep every role's research requirements unchanged.
 - Use shared project tools from `tools/` in this repository. Prefer running commands from the repository root with paths like `python3 tools/financial_rigor.py ...`; if the current thread starts outside the repo, locate the actual checkout path first instead of assuming a fixed home-directory path.
 - Before starting research, run the `date` command to confirm today's date; treat it as the baseline for "latest" data and state the data cutoff date in the report header. Never assume the current date from training data.
 - Preserve the research quality rules from `AGENTS.md`: cross-check financial data, use exact arithmetic tools for valuation/math, and clearly label uncertainty and source gaps.
@@ -71,7 +72,9 @@ This skill is generated from `skills/earnings-team.md` so Claude Code and Codex 
 
 对 $ARGUMENTS 进行团队化财报精读分析。四位大师并行解读财报，编辑润色成文，读者评审把关质量，最终产出可直接发布的公众号文章。
 
-**支持输入格式**：`公司名 季度`，例如：`腾讯 2025Q4`、`PDD 2025年报`、`美团 最新`
+**支持输入格式**：`公司名 季度`，例如：`腾讯 {YYYY}Q{N}`、`PDD {YYYY}年报`、`美团 最新`
+
+**确定"最近一期"**：先运行 `date` 确认当日日期，按 `skills/financial-data.md`「最新财报期数与业绩预告规范」推算最新应已披露的财季；A 股同步检索业绩预告/快报，数据源未更新时标注「数据源尚未更新至 {期数}」。
 
 ## 设计理念
 
@@ -175,10 +178,11 @@ This skill is generated from `skills/earnings-team.md` so Claude Code and Codex 
    - 收入、毛利、经营利润、净利润——GAAP和Non-GAAP都要
    - GAAP vs Non-GAAP差异：差了多少、差在哪里、差距扩大还是缩小
    - 关键数据至少两个来源交叉验证
+   - 运行前统一两来源的币种和单位，将 `{值1}`、`{值2}` 替换为实际数值，`{单位}` 替换为对应单位。
 
    ```bash
    python3 tools/financial_rigor.py cross-validate \
-     --metric "revenue" --values {值1} {值2} --sources "来源1" "来源2"
+     --field "revenue" --values '{"来源1": {值1}, "来源2": {值2}}' --unit "{单位}"
    ```
 
 2. **现金流分析（最重要）**

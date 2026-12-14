@@ -13,29 +13,29 @@ tags:
   - a-stock
   - ai-agents
 status: active
-quality_percentile: 55
+quality_percentile: 54
 selection_reason: quality_percentile
 first_seen: 2026-11-16
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: rootSunc/CNEquity
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 1152
-  last_commit: 2026-12-07T06:14:46Z
-  stars_delta_7d: 43
-  stars_growth_pct: 3.9
-  trending_score: 44.67
-  rank_current: 55
-  rank_delta: 4
+  stars: 1186
+  last_commit: 2026-12-13T22:15:44Z
+  stars_delta_7d: 34
+  stars_growth_pct: 3
+  trending_score: 35
+  rank_current: 64
+  rank_delta: -9
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1041
     - 1076
     - 1109
     - 1152
+    - 1186
 language: zh
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: rootSunc/CNEquity
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:43.788Z
+  fetched_at: 2026-12-14T17:04:13.653Z
   truncated: false
 type: mcp_server
 launch:
@@ -128,7 +128,7 @@ bars = load("daily_bars", symbols=["600519.SH"])
 print(bars.tail())
 ```
 
-之后每天运行一次 `cne run daily` 保持更新。想要更长的历史（`cne init --profile full`），或了解 `init` 的范围与续跑方式，见[快速开始](https://github.com/rootSunc/CNEquity/blob/main/docs/zh/getting-started/quickstart.md#init-scope)。
+之后每天运行一次 `cne sync` 保持更新。想要更长的历史（`cne init --profile full`），或了解 `init` 的范围与续跑方式，见[快速开始](https://github.com/rootSunc/CNEquity/blob/main/docs/zh/getting-started/quickstart.md#init-scope)。
 
 ## 能用它研究什么
 
@@ -175,7 +175,7 @@ print(bars.tail())
 
 ```bash
 cne schedule install   # 为当前用户安装每日定时任务（macOS / Linux / Windows）
-cne run daily          # 或者自己每天运行一次
+cne sync               # 或者自己每天运行一次
 cne check              # 验收；有缺口或质量 error 时返回非零
 ```
 

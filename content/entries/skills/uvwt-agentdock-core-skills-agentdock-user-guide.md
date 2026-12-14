@@ -13,10 +13,10 @@ tags:
   - automation
   - devops
 status: active
-quality_percentile: 61
+quality_percentile: 54
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: uvwt/agentdock
@@ -24,19 +24,19 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 1312
+  stars: 1316
   last_commit: 2026-12-06T12:25:34Z
   stars_delta_7d: 4
   stars_growth_pct: 0.3
   trending_score: 4.01
-  rank_current: 128
-  rank_delta: 2
+  rank_current: 136
+  rank_delta: -8
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1297
     - 1302
     - 1308
     - 1312
+    - 1316
 language: zh
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: uvwt/agentdock
   path: core-skills/agentdock-user-guide/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:13:43.625Z
+  fetched_at: 2026-12-14T17:04:14.664Z
   truncated: false
 type: agent_skill
 skill:

@@ -14,29 +14,29 @@ tags:
   - hacktoberfest
   - javascript
 status: active
-quality_percentile: 69
+quality_percentile: 74
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: reactive-resume/reactive-resume
   official_vendor: false
   license: MIT
 signals:
-  stars: 46430
-  last_commit: 2026-12-03T22:11:48Z
-  stars_delta_7d: 199
+  stars: 46611
+  last_commit: 2026-12-13T00:46:49Z
+  stars_delta_7d: 181
   stars_growth_pct: 0.4
-  trending_score: 199.86
-  rank_current: 30
-  rank_delta: -2
+  trending_score: 181.71
+  rank_current: 36
+  rank_delta: -6
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 45802
     - 46008
     - 46231
     - 46430
+    - 46611
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: reactive-resume/reactive-resume
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:15.650Z
+  fetched_at: 2026-12-14T17:03:42.941Z
   truncated: false
 type: agent_tool
 tool:

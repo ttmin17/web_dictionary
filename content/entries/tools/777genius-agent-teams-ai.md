@@ -4,10 +4,9 @@ name: agent-teams-ai
 tagline: You're the boss. Set a goal, organize AI agents into teams, assign
   roles and decide how they communicate. Teams can coordinate directly. Ask your
   lead
-summary: You're the boss. Give your teams a goal. Choose the teams and roles,
-  then tell your leads how to work together. They can delegate tasks and
-  coordinate handoffs across teams. Ask them to bring you the result, flag
-  bloc...
+summary: Choose the teams and roles, then tell your leads how to work together.
+  They can delegate tasks and coordinate handoffs across teams. Ask them to
+  bring you the result, flag blockers they can't resolve and call on you f...
 categories:
   - agent-frameworks
 tags:
@@ -16,29 +15,29 @@ tags:
   - agent-to-agent
   - ai-agents
 status: active
-quality_percentile: 57
+quality_percentile: 56
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: 777genius/agent-teams-ai
   official_vendor: false
   license: AGPL-3.0
 signals:
-  stars: 2618
-  last_commit: 2026-12-07T10:47:57Z
-  stars_delta_7d: 32
-  stars_growth_pct: 1.2
-  trending_score: 32.4
-  rank_current: 89
-  rank_delta: -11
+  stars: 2659
+  last_commit: 2026-12-14T16:15:14Z
+  stars_delta_7d: 41
+  stars_growth_pct: 1.6
+  trending_score: 41.64
+  rank_current: 85
+  rank_delta: 4
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 2495
     - 2535
     - 2586
     - 2618
+    - 2659
 language: en
 needs_keys: false
 prerequisites:
@@ -47,7 +46,7 @@ readme_source:
   repo: 777genius/agent-teams-ai
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:14:38.443Z
+  fetched_at: 2026-12-14T17:05:14.035Z
   truncated: false
 type: agent_tool
 tool:
@@ -58,8 +57,8 @@ tool:
   has_mcp_support: false
 ---
 
-# Lead your AI agent teams
-[Watch the team in action](https://agentteams.live/)
+# You're the boss - give your teams a goal
+[Boss, watch video](https://agentteams.live/)
 
 <p align="center">
   <a href="https://agentteams.live/">
@@ -76,7 +75,6 @@ tool:
 </p>
 
 <p align="center">
-  <strong>You're the boss. Give your teams a goal.</strong><br />
   Choose the teams and roles, then tell your leads how to work together. They can delegate tasks and coordinate handoffs across teams. Ask them to bring you the result, flag blockers they can't resolve and call on you for the decisions you want to own.<br />
   <sub>Free, open-source desktop app for macOS, Windows and Linux. For coding and broader project work. <strong>300+ models · 200+ LLM providers · Free models with no auth</strong> — no signup, API key or credit card needed to get started. Connect Claude Code, Codex, OpenCode, Cursor, SuperGrok, GitHub Copilot, Kiro, Z.AI, Xiaomi, MiniMax, Kimi and more.</sub>
 
@@ -306,7 +304,7 @@ For example, give the lead a brief in your own words.
 - **Integrated terminal workspace** — run commands in a visual PTY scoped to each team and project, with local shell tabs, persistent history, autocomplete, and terminal settings
 - **Solo mode** — one-member team: a single agent that creates its own tasks and shows live progress. Saves tokens; can expand to a full team anytime
 - **Multi-provider orchestration** — choose a runtime and model for each teammate. Auto-detect installed Claude Code, Codex and OpenCode runtimes, or connect Cursor, SuperGrok, GitHub Copilot, Z.AI, MiniMax, Kiro and more. Mix them in the same team, start with a free model with no auth, or use the subscriptions or API keys you already have
-- **Local and self-hosted models** — use Ollama, LM Studio, llama.cpp or other supported OpenAI-compatible endpoints on your computer, local network or a remote HTTPS server. Make models available per project or globally, configure context/output limits, and test compatibility before launch.
+- **Local and self-hosted models** — use Ollama, LM Studio, llama.cpp, [OpenDesign Go](https://go.open-design.ai/), or other supported OpenAI-compatible endpoints on your computer, local network or a remote HTTPS server. Make models available per project or globally, configure context/output limits, and test compatibility before launch.
 - **Separate project context** — reuse a team across projects without mixing their tasks and conversations. New teams use separate project histories by default; existing teams retain their shared history
 - **Scheduled automation** — schedule individual agents or entire teams, including recurring cron schedules and time zones. Preview upcoming runs, optionally link them to board tasks, inspect run history and set scheduled-run budget caps.
 - **Local-first workspace** — teams, tasks and project data are managed locally by the desktop app. No Agent Teams cloud backend stores your code; connected AI runtimes and providers may process project data under their own terms.

@@ -14,29 +14,29 @@ tags:
   - agent-orchestration
   - agentic-ai
 status: active
-quality_percentile: 71
+quality_percentile: 70
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: Mintplex-Labs/anything-llm
   official_vendor: false
   license: MIT
 signals:
-  stars: 68979
-  last_commit: 2026-12-06T07:59:48Z
-  stars_delta_7d: 197
-  stars_growth_pct: 0.3
-  trending_score: 197.56
-  rank_current: 33
-  rank_delta: -7
+  stars: 69221
+  last_commit: 2026-12-11T23:49:48Z
+  stars_delta_7d: 242
+  stars_growth_pct: 0.4
+  trending_score: 242.85
+  rank_current: 28
+  rank_delta: 5
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 68331
     - 68531
     - 68782
     - 68979
+    - 69221
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: Mintplex-Labs/anything-llm
   path: README.md
   branch: master
-  fetched_at: 2026-12-07T11:14:27.616Z
+  fetched_at: 2026-12-14T17:05:02.012Z
   truncated: false
 type: agent_tool
 tool:
@@ -126,6 +126,7 @@ AnythingLLM supports multiple users as well where you can control the access and
 - [Multi-modal support (both closed and open-source LLMs!)](https://docs.anythingllm.com/features/language-models)
 - [Custom AI Agents](https://docs.anythingllm.com/agent/custom/introduction)
 - 👤 Multi-user instance support and permissioning _Docker version only_
+- 🔐 [Custom Roles](https://docs.anythingllm.com/features/custom-roles) - Build your own user roles and choose exactly what each person on your team can do. _Docker version only_
 - 🎨 [Custom color themes & white-labeling](https://docs.anythingllm.com/features/branding) - Pick a built-in palette like True Dark or create your own from your brand colors, and set it for everyone on your instance. _Docker version only_
 - 🦾 Agents inside your workspace (browse the web, etc)
 - 💬 [Custom Embeddable Chat widget for your website](https://github.com/Mintplex-Labs/anythingllm-embed/blob/main/README.md) _Docker version only_
@@ -220,7 +221,7 @@ AnythingLLM supports multiple users as well where you can control the access and
 - [PGVector](https://github.com/pgvector/pgvector)
 - [Astra DB](https://www.datastax.com/products/datastax-astra)
 - [Pinecone](https://pinecone.io)
-- [Chroma & ChromaCloud](https://trychroma.com)
+- [Chroma](https://trychroma.com)
 - [Weaviate](https://weaviate.io)
 - [Qdrant](https://qdrant.tech)
 - [Milvus](https://milvus.io)

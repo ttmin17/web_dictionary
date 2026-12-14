@@ -13,29 +13,29 @@ tags:
   - development-environment
   - docker-alternative
 status: active
-quality_percentile: 79
+quality_percentile: 73
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: xpf0000/FlyEnv
   official_vendor: false
   license: BSD-3-Clause
 signals:
-  stars: 3406
-  last_commit: 2026-12-06T16:10:39Z
-  stars_delta_7d: 10
-  stars_growth_pct: 0.3
-  trending_score: 10.03
-  rank_current: 86
-  rank_delta: 2
+  stars: 3418
+  last_commit: 2026-12-07T15:57:44Z
+  stars_delta_7d: 12
+  stars_growth_pct: 0.4
+  trending_score: 12.04
+  rank_current: 93
+  rank_delta: -7
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3368
     - 3385
     - 3396
     - 3406
+    - 3418
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: xpf0000/FlyEnv
   path: README.md
   branch: master
-  fetched_at: 2026-12-07T11:13:32.518Z
+  fetched_at: 2026-12-14T17:04:02.969Z
   truncated: false
 type: mcp_server
 launch:
@@ -165,8 +165,8 @@ Choose the package for your operating system below. The links download the insta
 
 ### Windows
 
-- **Installer (recommended):** [FlyEnv-Setup-4.21.1.exe](https://github.com/xpf0000/FlyEnv/releases/download/v4.21.1/FlyEnv-Setup-4.21.1.exe)
-- **Portable:** [FlyEnv-Portable-4.21.1.exe](https://github.com/xpf0000/FlyEnv/releases/download/v4.21.1/FlyEnv-Portable-4.21.1.exe)
+- **Installer (recommended):** [FlyEnv-Setup-4.21.2.exe](https://github.com/xpf0000/FlyEnv/releases/download/v4.21.2/FlyEnv-Setup-4.21.2.exe)
+- **Portable:** [FlyEnv-Portable-4.21.2.exe](https://github.com/xpf0000/FlyEnv/releases/download/v4.21.2/FlyEnv-Portable-4.21.2.exe)
 
 ### macOS
 
@@ -178,17 +178,17 @@ brew install flyenv
 
 Or download a disk image directly:
 
-- **Apple Silicon (M1/M2/M3/M4 and newer):** [FlyEnv-4.21.1-arm64.dmg](https://github.com/xpf0000/FlyEnv/releases/download/v4.21.1/FlyEnv-4.21.1-arm64.dmg)
-- **Intel:** [FlyEnv-4.21.1.dmg](https://github.com/xpf0000/FlyEnv/releases/download/v4.21.1/FlyEnv-4.21.1.dmg)
+- **Apple Silicon (M1/M2/M3/M4 and newer):** [FlyEnv-4.21.2-arm64.dmg](https://github.com/xpf0000/FlyEnv/releases/download/v4.21.2/FlyEnv-4.21.2-arm64.dmg)
+- **Intel:** [FlyEnv-4.21.2.dmg](https://github.com/xpf0000/FlyEnv/releases/download/v4.21.2/FlyEnv-4.21.2.dmg)
 
 ### Linux
 
 | Package | x86_64 | ARM64 |
 | :--- | :--- | :--- |
-| **Debian / Ubuntu (.deb)** | [Download .deb](https://github.com/xpf0000/FlyEnv/releases/download/v4.21.1/FlyEnv-4.21.1-x64.deb) | [Download .deb](https://github.com/xpf0000/FlyEnv/releases/download/v4.21.1/FlyEnv-4.21.1-arm64.deb) |
-| **Fedora / RHEL (.rpm)** | [Download .rpm](https://github.com/xpf0000/FlyEnv/releases/download/v4.21.1/FlyEnv-4.21.1-x64.rpm) | [Download .rpm](https://github.com/xpf0000/FlyEnv/releases/download/v4.21.1/FlyEnv-4.21.1-arm64.rpm) |
+| **Debian / Ubuntu (.deb)** | [Download .deb](https://github.com/xpf0000/FlyEnv/releases/download/v4.21.2/FlyEnv-4.21.2-x64.deb) | [Download .deb](https://github.com/xpf0000/FlyEnv/releases/download/v4.21.2/FlyEnv-4.21.2-arm64.deb) |
+| **Fedora / RHEL (.rpm)** | [Download .rpm](https://github.com/xpf0000/FlyEnv/releases/download/v4.21.2/FlyEnv-4.21.2-x64.rpm) | [Download .rpm](https://github.com/xpf0000/FlyEnv/releases/download/v4.21.2/FlyEnv-4.21.2-arm64.rpm) |
 
-> **Version:** The direct links above point to **v4.21.1**. For newer versions and other files, visit the [official download page](https://flyenv.com/download) or [GitHub Releases](https://github.com/xpf0000/FlyEnv/releases).
+> **Version:** The direct links above point to **v4.21.2**. For newer versions and other files, visit the [official download page](https://flyenv.com/download) or [GitHub Releases](https://github.com/xpf0000/FlyEnv/releases).
 
 ## Getting started
 

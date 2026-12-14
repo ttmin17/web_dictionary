@@ -18,26 +18,26 @@ status: active
 quality_percentile: 98
 selection_reason: official_vendor
 first_seen: 2026-10-26
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: microsoft/SkillOpt
   official_vendor: true
   license: MIT
 signals:
-  stars: 19702
-  last_commit: 2026-12-02T18:58:58Z
-  stars_delta_7d: 268
-  stars_growth_pct: 1.4
-  trending_score: 271.7
-  rank_current: 22
-  rank_delta: 5
+  stars: 19924
+  last_commit: 2026-12-14T02:10:33Z
+  stars_delta_7d: 222
+  stars_growth_pct: 1.1
+  trending_score: 224.5
+  rank_current: 31
+  rank_delta: -9
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 19096
     - 19190
     - 19434
     - 19702
+    - 19924
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: microsoft/SkillOpt
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:14:14.162Z
+  fetched_at: 2026-12-14T17:04:51.916Z
   truncated: false
 type: agent_tool
 tool:
@@ -87,6 +87,7 @@ tool:
 ---
 
 ## News 🔥🔥🔥
+- **[2026-12]** ⭐ **Thank you, stargazers!** See everyone who starred SkillOpt on the new [stargazers page](https://microsoft.github.io/SkillOpt/stargazers/).
 - **[2026-11]** 🎤 **SkillOpt is accepted to NeurIPS 2026 as a Spotlight!** See you in Sydney!
 - **[2026-11]** 🏆 **SkillOpt won 1st Place in the Executive Challenge at the Microsoft Global Hackathon 2026** ([badge](https://www.credly.com/badges/d9fd6cd8-e310-4e9b-9f63-ed7a3383fc85/public_url), issued by The Microsoft Garage).
 - **[2026-07-24]** 📰 **SkillOpt in the news.** Read the official [Microsoft Research feature](https://www.microsoft.com/en-us/research/blog/skillopt-agent-skills-as-trainable-parameters/), along with recent coverage from [VentureBeat](https://venturebeat.com/orchestration/microsofts-open-source-skillopt-automatically-upgrades-ai-agent-skills-without-touching-model-weights), [Synced (机器之心)](https://mp.weixin.qq.com/s/pMlyj3a3KOh8L7cIHClRXA), [Flowtivity](https://flowtivity.ai/blog/microsoft-skillopt-train-ai-agent-skills/), and [The Decoder](https://the-decoder.com/microsofts-skillopt-boosts-gpt-5-5-by-using-nothing-but-a-trained-markdown-file/).

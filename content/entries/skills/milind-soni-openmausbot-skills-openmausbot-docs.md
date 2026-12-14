@@ -15,10 +15,10 @@ tags:
   - codex
   - computer-use
 status: active
-quality_percentile: 78
+quality_percentile: 76
 selection_reason: quality_percentile
 first_seen: 2026-11-23
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: milind-soni/OpenMausBot
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 31120
-  last_commit: 2026-12-07T11:10:44Z
-  stars_delta_7d: 1901
-  stars_growth_pct: 6.5
-  trending_score: 2024.68
+  stars: 32326
+  last_commit: 2026-12-14T16:57:44Z
+  stars_delta_7d: 1206
+  stars_growth_pct: 3.9
+  trending_score: 1252.74
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 23784
     - 27013
     - 29219
     - 31120
+    - 32326
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: milind-soni/OpenMausBot
   path: skills/openmausbot-docs/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:13:56.912Z
+  fetched_at: 2026-12-14T17:04:34.651Z
   truncated: false
 type: agent_skill
 skill:
@@ -56,7 +56,7 @@ skill:
   folder_path: skills/openmausbot-docs
   extra_files:
     - manifest.json
-  pack_total_skills: 11
+  pack_total_skills: 12
   is_pack_primary: false
   clients:
     - claude-code
@@ -126,6 +126,7 @@ a hand edit races the next save.
 | Letting an app or a script message one bot, or a bot on another server | `bot-api.md` |
 | Letting a script drive the whole server | `headless-cli.md` |
 | Which model picks between bots, and whose key decides | `decision-model.md` |
+| A thread's own model, and how to switch all of a bot's threads to one model | `thread-models.md` |
 | How a bot chooses a tool | `tool-selection.md` |
 | Work one bot hands to another, and what wakes it | `runtime-contract.md` |
 | Teams, shared departments, incidents | `team-sharing.md`, `team-cloud.md`, `team-incidents.md` |

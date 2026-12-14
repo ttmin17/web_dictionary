@@ -1,8 +1,8 @@
 ---
 slug: garrytan-gstack-deslop-shared-libs
 name: deslop-shared-libs
-tagline: "Find worthwhile shared-code extractions in recent work. Use for: find
-  code worth sharing. (gstack)"
+tagline: "Find duplicated utilities and deduplicate shared code in recent work
+  (report-only). Use for: find code worth sharing. (gstack)"
 summary: Find up to five new opportunities to share code, then recommend the
   best three. Favor areas people are actively changing and changes that delete
   more code than they add. Fewer findings, including none, are valid; neve...
@@ -14,10 +14,10 @@ tags:
   - claude-code
   - code-review
 status: active
-quality_percentile: 82
+quality_percentile: 81
 selection_reason: quality_percentile
 first_seen: 2026-12-07
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: garrytan/gstack
@@ -25,14 +25,15 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 142771
-  last_commit: 2026-12-07T11:00:52Z
-  stars_delta_7d: 3693
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 144003
+  last_commit: 2026-12-14T16:57:06Z
+  stars_delta_7d: 1232
+  stars_growth_pct: 0.9
+  trending_score: 1242.63
+  velocity_source: snapshot_delta
   sparkline_4w:
     - 142771
+    - 144003
 language: en
 needs_keys: false
 prerequisites: []
@@ -40,13 +41,13 @@ readme_source:
   repo: garrytan/gstack
   path: deslop-shared-libs/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:13:50.325Z
+  fetched_at: 2026-12-14T17:04:21.089Z
   truncated: false
 type: agent_skill
 skill:
   skill_name: deslop-shared-libs
-  description: "Find worthwhile shared-code extractions in recent work. Use for:
-    find code worth sharing. (gstack)"
+  description: "Find duplicated utilities and deduplicate shared code in recent
+    work (report-only). Use for: find code worth sharing. (gstack)"
   folder_path: deslop-shared-libs
   extra_files:
     - SKILL.md.tmpl
@@ -67,7 +68,9 @@ skill:
 Find up to five new opportunities to share code, then recommend the best three.
 Favor areas people are actively changing and changes that delete more code than
 they add. Fewer findings, including none, are valid; never invent callers to fill
-a quota.
+a quota. When the target repository or module is already lean and well-factored,
+bail out cleanly with zero recommendations rather than proposing high-churn
+extractions for negligible structural gain.
 
 ## Scope and read-only boundary
 

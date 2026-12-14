@@ -13,29 +13,29 @@ tags:
   - ai-assistant
   - anthropic
 status: active
-quality_percentile: 52
+quality_percentile: 51
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: gptme/gptme
   official_vendor: false
   license: MIT
 signals:
-  stars: 4506
-  last_commit: 2026-12-07T11:00:30Z
-  stars_delta_7d: 8
-  stars_growth_pct: 0.2
-  trending_score: 8.01
-  rank_current: 112
-  rank_delta: 14
+  stars: 4510
+  last_commit: 2026-12-14T16:49:53Z
+  stars_delta_7d: 4
+  stars_growth_pct: 0.1
+  trending_score: 4
+  rank_current: 126
+  rank_delta: -14
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 4482
     - 4492
     - 4498
     - 4506
+    - 4510
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: gptme/gptme
   path: README.md
   branch: master
-  fetched_at: 2026-12-07T11:14:44.750Z
+  fetched_at: 2026-12-14T17:05:17.536Z
   truncated: false
 type: agent_tool
 tool:
@@ -490,7 +490,8 @@ This stack is simple and composable: selectors improve work choice, lessons stee
   - Fastest no-credit-card path: start `gptme`, choose **OpenRouter** in the
     startup provider setup (browser OAuth), then run
     `gptme "hello" -m openrouter/openrouter/free`. On an existing setup, use
-    `/account setup openrouter` inside a session. See
+    `/account setup openrouter` inside a session. Sign-in saves a paid
+    default model, so keep the `-m` flag (or set `[models].default`). See
     [Getting Started][docs-getting-started].
   - Subscriptions work too: sign in with your ChatGPT Plus/Pro or SuperGrok plan
     via `gptme-auth openai-subscription` or `gptme-auth grok-subscription`,

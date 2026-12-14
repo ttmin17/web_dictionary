@@ -14,10 +14,10 @@ tags:
   - skills
   - discord
 status: active
-quality_percentile: 99
+quality_percentile: 98
 selection_reason: official_vendor
 first_seen: 2025-11-20T18:36:20
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: anthropics/claude-plugins-official
@@ -25,19 +25,19 @@ source:
   official_vendor: true
   license: Apache-2.0
 signals:
-  stars: 49344
-  last_commit: 2026-12-07T07:33:26Z
-  stars_delta_7d: 615
-  stars_growth_pct: 1.3
-  trending_score: 622.76
-  rank_current: 36
-  rank_delta: 2
+  stars: 49864
+  last_commit: 2026-12-13T01:58:58Z
+  stars_delta_7d: 520
+  stars_growth_pct: 1.1
+  trending_score: 525.48
+  rank_current: 38
+  rank_delta: -2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 47414
     - 48017
     - 48729
     - 49344
+    - 49864
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: anthropics/claude-plugins-official
   path: external_plugins/discord/skills/access/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:13:55.502Z
+  fetched_at: 2026-12-14T17:04:29.081Z
   truncated: false
 type: agent_skill
 skill:

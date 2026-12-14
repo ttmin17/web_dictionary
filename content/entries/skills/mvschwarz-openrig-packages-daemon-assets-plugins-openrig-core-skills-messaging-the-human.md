@@ -19,7 +19,7 @@ status: active
 quality_percentile: 58
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: mvschwarz/openrig
@@ -27,17 +27,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 9050
-  last_commit: 2026-12-07T11:07:27Z
-  stars_delta_7d: 36
-  stars_growth_pct: 0.4
-  trending_score: 36.14
+  stars: 9093
+  last_commit: 2026-12-14T16:55:48Z
+  stars_delta_7d: 43
+  stars_growth_pct: 0.5
+  trending_score: 43.2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 8867
     - 8953
     - 9014
     - 9050
+    - 9093
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: mvschwarz/openrig
   path: packages/daemon/assets/plugins/openrig-core/skills/messaging-the-human/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:20.546Z
+  fetched_at: 2026-12-14T17:04:54.856Z
   truncated: false
 type: agent_skill
 skill:
@@ -118,7 +118,8 @@ or reconfigure a connector merely to make the check pass.
 Author for the person reading on a phone: a short subject in `--summary`, then
 one complete brief in `--body-file`. State why it matters, your recommendation
 and material tradeoff, the bounded action if approved, and the choice requested.
-For an update, state the user-visible outcome and “No action needed.” Aim for
+For an update, state the user-visible outcome and “No action needed.” Title
+finished work by what it produced, in the person's words, never by its ids. Aim for
 roughly 100–150 words; this is guidance, not a semantic validator. Keep technical
 continuation, exact candidate/revision and evidence on the owning agent row and
 in the durable artifact behind `--evidence-ref`. A local path is not a phone link

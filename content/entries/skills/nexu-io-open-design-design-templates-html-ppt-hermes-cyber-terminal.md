@@ -15,10 +15,10 @@ tags:
   - byok
   - claude-code-for-design
 status: active
-quality_percentile: 72
+quality_percentile: 71
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: nexu-io/open-design
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 111372
-  last_commit: 2026-12-07T09:25:38Z
-  stars_delta_7d: 1068
-  stars_growth_pct: 1
-  trending_score: 1078.34
+  stars: 112222
+  last_commit: 2026-12-14T07:24:16Z
+  stars_delta_7d: 850
+  stars_growth_pct: 0.8
+  trending_score: 856.49
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 107831
     - 109072
     - 110304
     - 111372
+    - 112222
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: nexu-io/open-design
   path: design-templates/html-ppt-hermes-cyber-terminal/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:16.795Z
+  fetched_at: 2026-12-14T17:04:51.735Z
   truncated: false
 type: agent_skill
 skill:

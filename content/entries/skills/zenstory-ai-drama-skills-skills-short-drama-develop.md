@@ -11,10 +11,10 @@ tags:
   - ai-video
   - aigc
 status: active
-quality_percentile: 72
+quality_percentile: 70
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: zenstory-ai/drama-skills
@@ -22,17 +22,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 5470
-  last_commit: 2026-12-01T10:17:22Z
-  stars_delta_7d: 233
-  stars_growth_pct: 4.4
-  trending_score: 243.37
+  stars: 5777
+  last_commit: 2026-12-09T07:38:45Z
+  stars_delta_7d: 307
+  stars_growth_pct: 5.6
+  trending_score: 324.23
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 4327
     - 4816
     - 5237
     - 5470
+    - 5777
 language: zh
 needs_keys: false
 prerequisites: []
@@ -40,7 +40,7 @@ readme_source:
   repo: zenstory-ai/drama-skills
   path: skills/short-drama-develop/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:25.663Z
+  fetched_at: 2026-12-14T17:05:00.300Z
   truncated: false
 type: agent_skill
 skill:
@@ -111,7 +111,7 @@ skill:
 
 ### 3. 按需编制分集大纲 (`episode-map.jsonl`)
 
-`episode-map.jsonl` 定位为**多集连载长剧的按需轻量分集状态账**。需要排多集连载时，读 [分集架构与节奏设计](https://github.com/zenstory-ai/drama-skills/blob/main/skills/short-drama-develop/references/episode-architecture.md) 并复制 [episode-map.jsonl](https://github.com/zenstory-ai/drama-skills/blob/main/skills/short-drama-develop/assets/episode-map.jsonl)（12 个精简扁平核心键：`episode_id`、`title`、`goal`、`hook`、`conflict`、`turn`、`climax`、`ending_hook`、`handoff_state`、`setup_payoff`、`locations`、`characters`），只记本集核心推进与单向交接，不重复抄写上一集状态。
+`episode-map.jsonl` 定位为**多集连载长剧的按需轻量分集状态账**。需要排多集连载时，读 [分集架构与节奏设计](https://github.com/zenstory-ai/drama-skills/blob/main/skills/short-drama-develop/references/episode-architecture.md) 并复制 [episode-map.jsonl](https://github.com/zenstory-ai/drama-skills/blob/main/skills/short-drama-develop/assets/episode-map.jsonl)（12 个精简扁平核心键：`episode_id`、`title`、`goal`、`hook`、`conflict`、`turn`、`climax`、`ending_hook`、`handoff_state`、`setup_payoff`、`locations`、`characters`），只记本集核心推进与单向交接，不重复抄写上一集状态。改编项目另加 `source_chapters`（如 `"1-5"`）写明本集取自原著哪几章，供 `check-map --novel-index` 核对章节区间。
 
 - 常规连载集在抛出集尾悬念前宜先落定一个本集阶段结果；单元温情剧也可在情绪落点舒缓收束。
 - 按制作形态提出节奏参考起点，经创作者确认后由 `short-drama` 技能写入 `creator_authority.rhythm_profile`。写单集剧本时若发现原分集切分或节奏排布存在结构卡点，路由回 `short-drama-develop` 技能更新 `episode-map.jsonl` / `adaptation-map.jsonl`，不由下游技能直接改写。

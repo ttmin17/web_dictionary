@@ -18,24 +18,25 @@ status: active
 quality_percentile: 91
 selection_reason: quality_percentile
 first_seen: 2026-11-30
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: qybaihe/bla
   official_vendor: false
   license: MIT
 signals:
-  stars: 8425
-  last_commit: 2026-12-06T16:56:16Z
-  stars_delta_7d: 1113
-  stars_growth_pct: 15.2
-  trending_score: 1282.42
-  rank_current: 8
-  rank_delta: null
+  stars: 8840
+  last_commit: 2026-12-14T14:17:49Z
+  stars_delta_7d: 415
+  stars_growth_pct: 4.9
+  trending_score: 435.44
+  rank_current: 19
+  rank_delta: -11
   velocity_source: snapshot_delta
   sparkline_4w:
     - 7312
     - 8425
+    - 8840
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +45,7 @@ readme_source:
   repo: qybaihe/bla
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:25.495Z
+  fetched_at: 2026-12-14T17:03:53.559Z
   truncated: false
 type: agent_tool
 tool:
@@ -77,7 +78,7 @@ tool:
 
 **The open-source Counter-REA Blue Defense MCP & CLI that protects your own software releases against AI reverse-engineering agents (`morluto/rea`, autonomous decompilers, and LLM recon pipelines) — benchmarked across 16 showcase benchmark targets.**
 
-[![npm version](https://img.shields.io/badge/npm-bla--agents_v3.8.1-2563eb?style=for-the-badge&logo=npm&logoColor=white)](https://www.npmjs.com/package/bla-agents) [![GitHub Trending](https://img.shields.io/badge/GitHub_Trending-%235_Daily-7c3aed?style=for-the-badge&logo=github&logoColor=white)](https://trendshift.io/repositories/323569) [![MCP Server](https://img.shields.io/badge/MCP-31_Defense_Tools-0ea5e9?style=for-the-badge)](https://raw.githubusercontent.com/qybaihe/bla/main/docs/cli-and-mcp.md) [![Formats](https://img.shields.io/badge/Formats-26_Artifacts-0284c7?style=for-the-badge)](#format-coverage) [![Counter-REA](https://img.shields.io/badge/Counter--REA-Empirically_Verified-1d4ed8?style=for-the-badge)](#empirical-results-vs-real-rea) [![MIT License](https://img.shields.io/badge/License-MIT-38bdf8?style=for-the-badge)](https://raw.githubusercontent.com/qybaihe/bla/main/LICENSE)
+[![npm version](https://img.shields.io/badge/npm-bla--agents_v3.10.9-2563eb?style=for-the-badge&logo=npm&logoColor=white)](https://www.npmjs.com/package/bla-agents) [![GitHub Trending](https://img.shields.io/badge/GitHub_Trending-%235_Daily-7c3aed?style=for-the-badge&logo=github&logoColor=white)](https://trendshift.io/repositories/323569) [![MCP Server](https://img.shields.io/badge/MCP-31_Defense_Tools-0ea5e9?style=for-the-badge)](https://raw.githubusercontent.com/qybaihe/bla/main/docs/cli-and-mcp.md) [![Formats](https://img.shields.io/badge/Formats-26_Artifacts-0284c7?style=for-the-badge)](#format-coverage) [![Counter-REA](https://img.shields.io/badge/Counter--REA-Empirically_Verified-1d4ed8?style=for-the-badge)](#empirical-results-vs-real-rea) [![MIT License](https://img.shields.io/badge/License-MIT-38bdf8?style=for-the-badge)](https://raw.githubusercontent.com/qybaihe/bla/main/LICENSE)
 
 <p align="center">
   <a href="https://trendshift.io/repositories/323569" target="_blank" rel="noopener noreferrer">
@@ -139,16 +140,16 @@ Point BLA at any project or release directory. It auto-discovers build outputs (
 
 ```bash
 # 1. Preview the files BLA would process (writes nothing)
-npx -y bla-agents@3.8.1 harden . --dry-run
+npx -y bla-agents@3.10.9 harden . --dry-run
 
 # 2. Write hardened files to a partial mirror in .bla-hardened/ — nothing ships yet
-npx -y bla-agents@3.8.1 harden .
+npx -y bla-agents@3.10.9 harden .
 
 # 3. Ship it: replace recognized build output with the hardened files
-npx -y bla-agents@3.8.1 harden . --apply
+npx -y bla-agents@3.10.9 harden . --apply
 
 # Undo: put the original build output back
-npx -y bla-agents@3.8.1 harden . --restore
+npx -y bla-agents@3.10.9 harden . --restore
 ```
 
 The default profile is `bankrupt`. `harden` targets what your build produced and leaves the toolchain alone. `--apply` only overwrites recognized build-output files (never source) and keeps the originals outside the project. Review `overallSuccess`, failed artifacts, `outputSize`, exclusions, plaintext survivors, integrity coverage, and `nextSteps`, then run your project's own tests against the promoted build before releasing.
@@ -157,8 +158,8 @@ The default profile is `bankrupt`. `harden` targets what your build produced and
 Register BLA once with your coding agent, then verify the MCP handshake:
 
 ```bash
-npx -y bla-agents@3.8.1 setup
-npx -y bla-agents@3.8.1 doctor --verify-handshake
+npx -y bla-agents@3.10.9 setup
+npx -y bla-agents@3.10.9 doctor --verify-handshake
 ```
 
 Then simply prompt your coding agent:
@@ -383,7 +384,7 @@ npx bla-agents benchmark
 | **Native ELF64 (Rust/Go/Fuse/Dart)** | 81 → 2 | 8 → 56 | 35,222 → 3,718,600 | **105.6×** | ✅ Pass |
 | **SQLite entitlement DB (`.sqlite`)** | 81 → 9 | 2 → 36 | 10,568 → 1,611,335 | **152.5×** | ✅ Pass |
 | **Edge AI Safetensors (`.safetensors`)** | 81 → 6 | 2 → 38 | 4,800 → 1,808,590 | **376.8×** | ✅ Pass |
-| **Android Dalvik bytecode (`.dex`)** | 81 → 7 | 10 → 144 | 8,900 → 13,443,668 | **1,510.5×** | ✅ Pass |
+| **Android Dalvik bytecode (`.dex`)** | 81 → 7 | 10 → 144 | 8,900 → 13,443,663 | **1,510.5×** | ✅ Pass |
 | **Apple binary plist (`.plist`)** | 81 → 8 | 4 → 40 | 6,440 → 1,680,749 | **261.0×** | ✅ Pass |
 | **.NET managed assembly (`.dll`)** | 81 → 6 | 12 → 44 | 8,900 → 2,014,652 | **226.4×** | ✅ Pass |
 | **Erlang BEAM module (`.beam`)** | 81 → 5 | 6 → 72 | 8,900 → 3,855,400 | **433.2×** | ✅ Pass |

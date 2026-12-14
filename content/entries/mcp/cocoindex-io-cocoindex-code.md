@@ -11,31 +11,31 @@ tags:
   - agents
   - ast
   - claude-code
-  - cocoindex
+  - claude-code-plugin
 status: active
-quality_percentile: 57
+quality_percentile: 56
 selection_reason: quality_percentile
 first_seen: 2026-11-09
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: cocoindex-io/cocoindex-code
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 3008
-  last_commit: 2026-12-07T06:38:41Z
-  stars_delta_7d: 6
-  stars_growth_pct: 0.2
-  trending_score: 6.01
-  rank_current: 98
+  stars: 3009
+  last_commit: 2026-12-10T23:24:04Z
+  stars_delta_7d: 1
+  stars_growth_pct: 0
+  trending_score: 1
+  rank_current: 115
   rank_delta: -17
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 2983
     - 2989
     - 3002
     - 3008
+    - 3009
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: cocoindex-io/cocoindex-code
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:14:38.660Z
+  fetched_at: 2026-12-14T17:05:13.972Z
   truncated: false
 type: mcp_server
 launch:
@@ -69,8 +69,6 @@ launch:
 
 CocoIndex Code provides AST-based semantic search for your codebase, built on the [CocoIndex](https://github.com/cocoindex-io/cocoindex) Rust data transformation engine. Use it from the CLI or connect Claude, Codex, Cursor, and other coding agents through a [Skill](#skill-recommended) or [MCP](#mcp-server).
 
-- 70% token savings.
-- 1 min setup with default settings.
 
 <div align="center">
 
@@ -78,6 +76,7 @@ CocoIndex Code provides AST-based semantic search for your codebase, built on th
 [![GitHub](https://img.shields.io/github/stars/cocoindex-io/cocoindex?color=5B5BD6)](https://github.com/cocoindex-io/cocoindex)
 [![Documentation](https://img.shields.io/badge/Documentation-394e79?logo=readthedocs&logoColor=00B9FF)](https://cocoindex.io/docs/getting_started/quickstart)
 [![License](https://img.shields.io/badge/license-Apache%202.0-5B5BD6?logoColor=white)](https://opensource.org/licenses/Apache-2.0)
+[![cocoindex-code MCP server](https://glama.ai/mcp/servers/cocoindex-io/cocoindex-code/badge)](https://glama.ai/mcp/servers/cocoindex-io/cocoindex-code)
 <!--[![PyPI - Downloads](https://img.shields.io/pypi/dm/cocoindex)](https://pypistats.org/packages/cocoindex) -->
 [![PyPI Downloads](https://static.pepy.tech/badge/cocoindex/month)](https://pepy.tech/projects/cocoindex)
 [![CI](https://github.com/cocoindex-io/cocoindex/actions/workflows/CI.yml/badge.svg?event=push&color=5B5BD6)](https://github.com/cocoindex-io/cocoindex/actions/workflows/CI.yml)
@@ -149,7 +148,11 @@ For Claude Code users, this repository is also a [plugin marketplace](https://co
 /plugin install cocoindex-code@cocoindex-code
 ```
 
-This bundles the same `ccc` skill, with version pinning and `/plugin marketplace update` for updates. The repository also ships `hooks/hooks.json` and `.mcp.json` for Grok (and Claude Code plugin installs that load those files); Claude users who want skill-only search can rely on the skill alone and add MCP manually in the [MCP Server](#mcp-server) section below instead of using the bundled `.mcp.json`.
+This bundles the same `ccc` skill, with version pinning and `/plugin marketplace update` for updates.
+
+A skill-only copy of the plugin, with no hooks and no MCP server, lives in [`plugins/cocoindex-code/`](https://raw.githubusercontent.com/cocoindex-io/cocoindex-code/main/plugins/cocoindex-code/) for the Claude plugin directory: the same `ccc` skill, an icon and a short README, nothing else.
+
+The repository also ships `hooks/hooks.json` and `.mcp.json` for Grok (and Claude Code plugin installs that load those files); Claude users who want skill-only search can rely on the skill alone and add MCP manually in the [MCP Server](#mcp-server) section below instead of using the bundled `.mcp.json`.
 
 #### Grok plugin
 
@@ -219,6 +222,20 @@ Then restart the session (`/reload-plugins` does not reload extensions). Require
 OMP does **not** execute Claude `hooks/hooks.json` command hooks. The TypeScript extension is the OMP equivalent of the Claude/Grok SessionStart + PostToolUse pair.
 
 Skill-only (no MCP, no auto-index): install the skill via `npx skills add cocoindex-io/cocoindex-code`, or run `ccc search` / `ccc index` from the shell.
+
+#### Gemini CLI extension
+
+[Gemini CLI](https://github.com/google-gemini/gemini-cli) installs the repository as an extension (`gemini-extension.json`): the `ccc mcp` server, plus `GEMINI.md`, the `ccc` skill's instructions as the extension's context file.
+
+```bash
+gemini extensions install https://github.com/cocoindex-io/cocoindex-code
+```
+
+Requires `ccc` on `PATH` (`uv tool install --upgrade 'cocoindex-code[full]'`). Update with `gemini extensions update cocoindex-code`.
+
+#### Agent Plugins manifests
+
+The repository root also carries `plugin.json` and `mcp.json` in the [Agent Plugins](https://agent-plugins.org/) format, for Codex and other clients that read that standard: the `ccc` skill under `skills/` and the same `ccc mcp` server that the Codex line in the [MCP Server](#mcp-server) section registers by hand.
 
 ### MCP Server
 
@@ -466,7 +483,7 @@ docker compose -f <(curl -L https://raw.githubusercontent.com/cocoindex-io/cocoi
 PUID=$(id -u) PGID=$(id -g) docker compose -f <(curl -L https://raw.githubusercontent.com/cocoindex-io/cocoindex-code/refs/heads/main/docker/docker-compose.yml) up -d
 ```
 
-Or grab [`docker/docker-compose.yml`](https://raw.githubusercontent.com/cocoindex-io/cocoindex-code/main/docker/docker-compose.yml) and run `docker compose up -d` next to it (works on any shell, including Windows cmd / PowerShell).
+Or grab [`docker/docker-compose.yml`](https://github.com/cocoindex-io/cocoindex-code/blob/main/docker/docker-compose.yml) and run `docker compose up -d` next to it (works on any shell, including Windows cmd / PowerShell).
 
 By default your home directory is mounted into the container (set
 `COCOINDEX_HOST_WORKSPACE` to narrow this to a specific code folder). Index

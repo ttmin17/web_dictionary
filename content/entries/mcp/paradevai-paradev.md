@@ -15,26 +15,26 @@ status: active
 quality_percentile: 66
 selection_reason: quality_percentile
 first_seen: 2026-11-05
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: ParadevAI/Paradev
   official_vendor: false
   license: MIT
 signals:
-  stars: 17227
-  last_commit: 2026-12-07T11:08:40Z
-  stars_delta_7d: 247
-  stars_growth_pct: 1.5
-  trending_score: 250.59
-  rank_current: 17
-  rank_delta: -10
+  stars: 17421
+  last_commit: 2026-12-14T16:56:11Z
+  stars_delta_7d: 194
+  stars_growth_pct: 1.1
+  trending_score: 196.18
+  rank_current: 22
+  rank_delta: -5
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 16323
     - 16501
     - 16980
     - 17227
+    - 17421
 language: en
 needs_keys: false
 prerequisites:
@@ -43,7 +43,7 @@ readme_source:
   repo: ParadevAI/Paradev
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:14:01.957Z
+  fetched_at: 2026-12-14T17:04:37.624Z
   truncated: false
 type: mcp_server
 launch:
@@ -99,8 +99,10 @@ The `paradev` CLI comes with the desktop app. You can also install it on its own
 ```bash
 curl -fsSL https://paradev.com/cli/install.sh | sh
 # or
-brew install paradevai/tap/superset
+brew install paradevai/tap/paradev
 ```
+
+Installed earlier with `brew install paradevai/tap/superset`? It keeps upgrading as before; see [Homebrew](https://docs.paradev.com/cli/getting-started#homebrew) to switch to the new name.
 
 The command is `paradev`. Paradev was previously named Superset, so `superset` still works as an alias. It is unrelated to Apache Superset, the business intelligence tool.
 

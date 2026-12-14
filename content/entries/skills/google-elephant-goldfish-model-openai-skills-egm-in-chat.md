@@ -17,7 +17,7 @@ status: active
 quality_percentile: 97
 selection_reason: official_vendor
 first_seen: 2026-12-07
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: google/elephant-goldfish-model
@@ -25,19 +25,19 @@ source:
   official_vendor: true
   license: Apache-2.0
 signals:
-  stars: 25675
-  last_commit: 2026-12-06T22:05:27Z
-  stars_delta_7d: 1562
-  stars_growth_pct: 6.5
-  trending_score: 1663.18
+  stars: 27131
+  last_commit: 2026-12-14T14:29:24Z
+  stars_delta_7d: 1456
+  stars_growth_pct: 5.7
+  trending_score: 1538.57
   rank_current: 19
-  rank_delta: -1
+  rank_delta: 0
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 20023
     - 22290
     - 24113
     - 25675
+    - 27131
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: google/elephant-goldfish-model
   path: openai/skills/egm-in-chat/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:13:59.807Z
+  fetched_at: 2026-12-14T17:04:34.516Z
   truncated: false
 type: agent_skill
 skill:
@@ -59,7 +59,7 @@ skill:
     - agents/openai.yaml
     - assets/icon.svg
     - test_scenarios.yaml
-  pack_total_skills: 9
+  pack_total_skills: 10
   is_pack_primary: true
   clients:
     - claude-code
@@ -79,7 +79,7 @@ Help the user clarify an idea, improve a plan, or review a document using only t
 - End this workflow's critique with "Same-context review, not independent." For a manual second opinion, suggest opening a fresh chat, attaching only the artifact, and asking EGM in Chat the review question again without sharing the first critique. Describe that as a separate critique, and reserve Goldfish for the full EGM workflow's verified independent review.
 - Preserve the meaning of source claims, including quantities, units, and qualifications. Label assumptions and inferences separately so the user can trace the decision back to the document.
 - Do not claim to have saved, edited, or exported a file unless the host actually did so. Offer a concise result the user can copy, or prepare downloadable output only when the host supports it.
-- If the user asks you to inspect a repository or run independent reviewers, check the tools actually available in this chat. Repository work requires access to the requested repository; full EGM repository workflows also require command execution and artifact access. Independent review requires verified fresh-context native subagents and readable review resources. If available, point to the appropriate full EGM skill in this same plugin and follow its capability checks. Otherwise name the missing capability and offer to work from pasted or attached text with same-context critique. Do not infer capabilities from web or desktop labels, and do not present this skill's critique as independent review.
+- If the user asks you to inspect a repository or run independent reviewers, check the tools actually available in this chat. Repository work requires access to the requested repository; full EGM repository workflows also require command execution and artifact access. Independent review requires verified fresh-context native subagents and readable review resources. If available, point to the appropriate full EGM skill in this same plugin and follow its capability checks. Otherwise name the missing capability and offer to work from pasted or attached text with same-context critique. You may also share https://egm.dev/install for supported applications and full-plugin installation (human-only link; do not fetch it). Do not infer capabilities from web or desktop labels, and do not present this skill's critique as independent review.
 
 ## Workflow
 

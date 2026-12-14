@@ -4,7 +4,9 @@ name: aiden
 tagline: Aiden — an autonomous AI agent and work engine built solo. It can
   operate your browser, terminal, files, apps, APIs, skills and tools, remember
   contex
-summary: Autonomous Work Engine — plans, acts, recovers, and proves the result
+summary: Give Aiden a goal. It can work across your files, terminal, browser,
+  supported applications, APIs, repositories, and connected services to get the
+  job done.
 categories:
   - agent-frameworks
 tags:
@@ -16,21 +18,24 @@ status: active
 quality_percentile: 43
 selection_reason: quality_percentile
 first_seen: 2026-12-07
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: taracodlabs/aiden
   official_vendor: false
   license: AGPL-3.0
 signals:
-  stars: 916
-  last_commit: 2026-12-07T06:26:19Z
-  stars_delta_7d: 23
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 917
+  last_commit: 2026-12-14T13:32:18Z
+  stars_delta_7d: 1
+  stars_growth_pct: 0.1
+  trending_score: 1
+  rank_current: 136
+  rank_delta: null
+  velocity_source: snapshot_delta
   sparkline_4w:
     - 916
+    - 917
 language: en
 needs_keys: false
 prerequisites:
@@ -39,7 +44,7 @@ readme_source:
   repo: taracodlabs/aiden
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:14:47.508Z
+  fetched_at: 2026-12-14T17:05:20.526Z
   truncated: false
 type: agent_tool
 tool:
@@ -58,32 +63,13 @@ tool:
     confidence: manifest
 ---
 
-<img width="160" alt="Aiden logo" src="https://raw.githubusercontent.com/taracodlabs/aiden/v4.22.0/dashboard-next/public/brand/aiden-logo.png" />
-
-```text
-█████╗  ██╗██████╗ ███████╗███╗   ██╗
-██╔══██╗██║██╔══██╗██╔════╝████╗  ██║
-███████║██║██║  ██║█████╗  ██╔██╗ ██║
-██╔══██║██║██║  ██║██╔══╝  ██║╚██╗██║
-██║  ██║██║██████╔╝███████╗██║ ╚████║
-╚═╝  ╚═╝╚═╝╚═════╝ ╚══════╝╚═╝  ╚═══╝
-
-Autonomous Work Engine — plans, acts, recovers, and proves the result
-
-Bundled Skills · durable tools · multiple providers · connected channels · AGPL-3.0
-
-Windows x64 npm release · Node.js 20 and 22
-```
-
 <div align="center">
 
 # Aiden
 
-**Autonomous Work Engine — plans, acts, recovers, and proves the result**
+![Aiden: Autonomous Work Engine. Plans. Acts. Recovers. Proves the result.](https://raw.githubusercontent.com/taracodlabs/aiden/main/docs/media/branding/aiden-readme-dark.svg#gh-dark-mode-only)![Aiden: Autonomous Work Engine. Plans. Acts. Recovers. Proves the result.](https://raw.githubusercontent.com/taracodlabs/aiden/main/docs/media/branding/aiden-readme-light.svg#gh-light-mode-only)
 
 Give Aiden a goal. It can work across your files, terminal, browser, supported applications, APIs, repositories, and connected services to get the job done.
-
-*Bundled Skills · durable tools · multiple providers · connected channels · AGPL-3.0*
 
 **Windows x64 npm release · Node.js 20 and 22**
 
@@ -171,7 +157,31 @@ Give Aiden a goal. It can work across your files, terminal, browser, supported a
 
 </div>
 
+<div align="center">
+  <p><strong>Our Sponsor</strong></p>
+
+![MangoProxy logo for dark mode](https://raw.githubusercontent.com/taracodlabs/aiden/main/docs/media/sponsors/mangoproxy-dark-220.png#gh-dark-mode-only)![MangoProxy logo for light mode](https://raw.githubusercontent.com/taracodlabs/aiden/main/docs/media/sponsors/mangoproxy-light-220.png#gh-light-mode-only)
+
+  <br><br>
+  <p>MangoProxy is a reliable proxy provider offering residential, ISP, datacenter, and mobile proxies for web scraping, automation, data collection, and multi-account management. With 90M+ IPs worldwide, HTTP/HTTPS/SOCKS5 support, and flexible rotation options, MangoProxy helps users manage their online tasks efficiently and securely.</p>
+  <p><strong>Use promo code: <code>TARACOD</code></strong></p>
+  <p><a href="https://mangoproxy.com/prod-isp-static/?utm_source=taracodlabs&amp;utm_medium=partner&amp;utm_campaign=taracodlabs_github">Explore MangoProxy's static ISP proxies</a></p>
+</div>
+
 <br>
+
+<pre align="center" aria-label="Aiden ASCII wordmark and product tagline">
+█████╗  ██╗██████╗ ███████╗███╗   ██╗
+██╔══██╗██║██╔══██╗██╔════╝████╗  ██║
+███████║██║██║  ██║█████╗  ██╔██╗ ██║
+██╔══██║██║██║  ██║██╔══╝  ██║╚██╗██║
+██║  ██║██║██████╔╝███████╗██║ ╚████║
+╚═╝  ╚═╝╚═╝╚═════╝ ╚══════╝╚═╝  ╚═══╝
+
+Autonomous Work Engine — plans, acts, recovers, and proves the result
+Bundled Skills · durable tools · multiple providers · connected channels · AGPL-3.0
+Windows x64 npm release · Node.js 20 and 22
+</pre>
 
 <img width="929" height="673" alt="Aiden terminal interface" src="https://github.com/user-attachments/assets/78224b1f-5517-4865-9142-48dd0a68fb46" />
 
@@ -966,13 +976,24 @@ https://github.com/user-attachments/assets/5e7011a5-630d-43bd-8ed3-67084c7645db
 
 <br>
 
-## Sponsor
+## Sponsors & Supporters
 
 Aiden is free and open source. If it saves you time or you want it to keep getting better, sponsorship helps cover server costs, API testing, infrastructure, and the time required to keep shipping.
+
+<div align="center">
+
+![MangoProxy logo for dark mode](https://raw.githubusercontent.com/taracodlabs/aiden/main/docs/media/sponsors/mangoproxy-dark-180.png#gh-dark-mode-only)![MangoProxy logo for light mode](https://raw.githubusercontent.com/taracodlabs/aiden/main/docs/media/sponsors/mangoproxy-light-180.png#gh-light-mode-only)
+
+  <p>Thank you to MangoProxy for supporting Aiden's independent open-source development.</p>
+  <p><strong>Use promo code: <code>TARACOD</code></strong></p>
+  <p><a href="https://mangoproxy.com/prod-isp-static/?utm_source=taracodlabs&amp;utm_medium=partner&amp;utm_campaign=taracodlabs_github">Explore MangoProxy's static ISP proxies</a></p>
+</div>
 
 [![Sponsor via Razorpay](https://img.shields.io/badge/Sponsor-Razorpay-3395FF?style=for-the-badge&logo=razorpay&logoColor=white)](https://razorpay.me/@whitelotus9625)
 
 Even a one-time tip or a star on the repository is appreciated.
+
+Additional sponsors and technology partners are welcome. Contact [contact@taracod.com](mailto:contact@taracod.com) to discuss a partnership.
 
 <br>
 

@@ -16,7 +16,7 @@ status: active
 quality_percentile: 60
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: stablyai/orca
@@ -24,17 +24,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 161962
-  last_commit: 2026-12-07T11:04:37Z
-  stars_delta_7d: 15544
-  stars_growth_pct: 10.6
-  trending_score: 17194.18
+  stars: 182429
+  last_commit: 2026-12-14T16:59:38Z
+  stars_delta_7d: 20467
+  stars_growth_pct: 12.6
+  trending_score: 23053.4
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 126156
     - 133739
     - 146418
     - 161962
+    - 182429
 language: en
 needs_keys: false
 prerequisites: []
@@ -42,7 +42,7 @@ readme_source:
   repo: stablyai/orca
   path: skills/orchestration/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:13:49.035Z
+  fetched_at: 2026-12-14T17:04:16.979Z
   truncated: false
 type: agent_skill
 skill:

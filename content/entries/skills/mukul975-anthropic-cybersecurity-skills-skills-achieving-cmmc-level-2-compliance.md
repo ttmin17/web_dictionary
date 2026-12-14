@@ -15,10 +15,10 @@ tags:
   - cloud-security
   - cybersecurity
 status: active
-quality_percentile: 59
+quality_percentile: 90
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-10-26T07:46:02.721Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: mukul975/Anthropic-Cybersecurity-Skills
@@ -26,17 +26,14 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 35031
-  last_commit: 2026-08-31T04:32:44Z
-  stars_delta_7d: 353
-  stars_growth_pct: 1
-  trending_score: 356.59
-  velocity_source: snapshot_delta
+  stars: 37554
+  last_commit: 2026-12-10T04:50:04Z
+  stars_delta_7d: 854
+  stars_growth_pct: 0
+  trending_score: 0
+  velocity_source: age_velocity
   sparkline_4w:
-    - 33900
-    - 34367
-    - 34678
-    - 35031
+    - 37554
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +41,7 @@ readme_source:
   repo: mukul975/Anthropic-Cybersecurity-Skills
   path: skills/achieving-cmmc-level-2-compliance/SKILL.md
   branch: main
-  fetched_at: 2026-10-26T07:43:39.321Z
+  fetched_at: 2026-12-14T17:04:33.197Z
   truncated: false
 type: agent_skill
 skill:
@@ -68,7 +65,7 @@ skill:
     - assets/template.md
     - references/standards.md
     - scripts/process.py
-  pack_total_skills: 818
+  pack_total_skills: 25
   is_pack_primary: false
   clients:
     - claude-code

@@ -4,9 +4,9 @@ name: design-exploration
 tagline: Use Design for UI/UX exploration, side-by-side design directions,
   interactive prototype previews, user selection, iteration, and design-to-code
   handof
-summary: "- Use create-design first to create a project shell. Do not report the
-  design as ready until it has renderable HTML. - For open-ended UX exploration,
-  generate distinct, compact, complete HTML directions (2-5, three by..."
+summary: "- Inspect the brief, supplied references and existing design first.
+  For new inline work call start-design-task when available. Use task new for
+  one direction, reference for reproduction or variation for requested opti..."
 categories:
   - agent-frameworks
 tags:
@@ -18,7 +18,7 @@ status: active
 quality_percentile: 63
 selection_reason: quality_percentile
 first_seen: 2026-11-05
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: BuilderIO/agent-native
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 7857
-  last_commit: 2026-12-07T10:19:45Z
-  stars_delta_7d: 47
-  stars_growth_pct: 0.6
-  trending_score: 47.28
+  stars: 7877
+  last_commit: 2026-12-14T16:53:25Z
+  stars_delta_7d: 20
+  stars_growth_pct: 0.3
+  trending_score: 20.05
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 7711
     - 7738
     - 7810
     - 7857
+    - 7877
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: BuilderIO/agent-native
   path: skills/design-exploration/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:53.816Z
+  fetched_at: 2026-12-14T17:05:27.962Z
   truncated: false
 type: agent_skill
 skill:
@@ -69,9 +69,18 @@ iteration, or a human-in-the-loop choice among design directions.
 
 ## Choose The Path
 
-- Use `create-design` first to create a project shell. Do not report the
-  design as ready until it has renderable HTML.
-- For open-ended UX exploration, generate distinct, compact, complete HTML
+- Inspect the brief, supplied references and existing design first. For new
+  inline work call `start-design-task` when available. Use task `new` for
+  one direction, `reference` for reproduction or `variation` for requested
+  options. Send a direction, outline and guides. For new work and variations,
+  infer `visualIntent` from the user's task, tone and color requirements.
+  Pass `styleId` only for a named preset and `experiment: true` for Diverge.
+- Apply the returned style where the brief and brand leave choices open.
+  Use `get-design-style` only to inspect or refine the selected parameters.
+- Use `create-design` only when a project is needed. Save one complete,
+  editable HTML design via `generate-design` by default. For multiple
+  distinct pages, reserve them first via `generate-screens` when available.
+- For requested alternatives, generate distinct, compact, complete HTML
   directions (2-5, three by default) and call `present-design-variants`. Each
   direction should be one representative screen or directional snapshot, not a
   full app per variant. Design saves every option as a normal screen on the
@@ -95,7 +104,7 @@ iteration, or a human-in-the-loop choice among design directions.
 
 ## Exploration Defaults
 
-1. Default to three variants unless the user asks for a different count
+1. For explicitly requested alternatives, use three unless the user gives a count
    (`present-design-variants` accepts 2-5; three is the sweet spot).
 2. Make variants structurally and stylistically distinct, not just color swaps.
 3. Each variant must be a compact, complete standalone HTML document that
@@ -112,10 +121,7 @@ iteration, or a human-in-the-loop choice among design directions.
 
 ## Design Quality Bar
 
-Generic "AI slop" comes from letting one prompt set taste, explore, and emit code
-at once — so the model returns the training-average (Inter, an indigo/violet
-gradient, a centered hero, three rounded cards). The variant flow above exists to
-separate those jobs; use it, and hold this bar:
+Preserve explicit user choices and existing brand tokens first.
 
 - Before generating, name the concrete audience, the screen's primary job, and
   the visual thesis. If the brief is vague, make a reasonable choice and state
@@ -143,6 +149,10 @@ separate those jobs; use it, and hold this bar:
 - After broad generation or refinement, inspect the rendered Design surface or
   a screenshot-capable host before calling it ready. Fix obvious hierarchy,
   overflow, contrast, broken interaction, and placeholder-content issues first.
+  Pass each available verification target to `take-design-screenshot`.
+  For local repairs, use `targetNodeIds` from the live snapshot in
+  `edit-design`. Preserve unrelated changes and recheck at the same size.
+  Report any verification limits.
 
 ## Cross-App Use
 

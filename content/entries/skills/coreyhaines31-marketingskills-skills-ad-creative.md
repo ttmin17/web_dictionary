@@ -16,10 +16,10 @@ tags:
   - ai-seo
   - claude
 status: active
-quality_percentile: 82
+quality_percentile: 81
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: coreyhaines31/marketingskills
@@ -27,17 +27,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 64883
-  last_commit: 2026-12-06T21:58:19Z
-  stars_delta_7d: 1366
+  stars: 66279
+  last_commit: 2026-12-14T16:43:59Z
+  stars_delta_7d: 1396
   stars_growth_pct: 2.2
-  trending_score: 1395.38
+  trending_score: 1426.04
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 60667
     - 62140
     - 63517
     - 64883
+    - 66279
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: coreyhaines31/marketingskills
   path: skills/ad-creative/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:13:54.685Z
+  fetched_at: 2026-12-14T17:04:29.800Z
   truncated: false
 type: agent_skill
 skill:
@@ -167,6 +167,7 @@ outputs/         Dated batch folders (outputs/YYYY-MM-DD/)
 **Grounding rules:**
 - Every concept cites its source (which review, winning ad, or comment it traces to)
 - No invented claims, stats, or testimonials — ever
+- The visual direction and audience insight are claims too. A physical attribute, an included item, a dimension, or an audience preference ("the most common objection is price") comes from the product facts, reviews, or comments, or it is written as a hypothesis to test. Stage the product with what the sources say it has
 - If `inputs/winning-ads/` or `inputs/reviews/` is empty, stop and ask the user to populate it before generating. Do not generate ungrounded concepts as a fallback.
 - Inputs decay: refresh `inputs/winning-ads/` as new ads scale; refresh `inputs/reviews/` and `inputs/comments/` monthly
 
@@ -356,6 +357,9 @@ Track what was learned and what's being tested:
 - Shortened or nicknamed product names — use the exact product name the
   brief gives, in every field of every concept, unless a short form is
   explicitly approved
+- A reworded approved CTA — when the brief or brand supplies one, every
+  concept uses it character for character. Vary the message, visual, and
+  audience; vary the CTA only when the request asks for CTA variants
 
 ### Test Hypotheses That Can Lose
 

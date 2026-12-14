@@ -13,29 +13,29 @@ tags:
   - cli
   - glassdoor
 status: active
-quality_percentile: 74
+quality_percentile: 68
 selection_reason: quality_percentile
 first_seen: 2026-10-26
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: speedyapply/JobSpy
   official_vendor: false
   license: MIT
 signals:
-  stars: 4969
+  stars: 5045
   last_commit: 2026-11-20T18:30:36Z
-  stars_delta_7d: 83
-  stars_growth_pct: 1.7
-  trending_score: 84.41
-  rank_current: 35
-  rank_delta: 7
+  stars_delta_7d: 76
+  stars_growth_pct: 1.5
+  trending_score: 77.16
+  rank_current: 37
+  rank_delta: -2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 4741
     - 4818
     - 4886
     - 4969
+    - 5045
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: speedyapply/JobSpy
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:27.556Z
+  fetched_at: 2026-12-14T17:03:57.405Z
   truncated: false
 type: mcp_server
 launch:

@@ -1,0 +1,864 @@
+---
+slug: billy-enrizky-openbrowser-ai
+name: openbrowser-ai
+tagline: OpenBrowser is a SOTA harness for intelligent browser automation. It
+  combines direct CDP communication with a CodeAgent architecture, where the LLM
+  wr
+summary: AI browser automation, powered by code.
+categories:
+  - browser-web
+tags:
+  - agent-skills
+  - ai-agents
+  - ai-browser
+  - ai-browser-automation
+status: active
+quality_percentile: 20
+selection_reason: quality_percentile
+first_seen: 2026-12-14
+last_updated: 2026-12-14T17:05:36.877Z
+source:
+  kind: github_repo
+  repo: billy-enrizky/openbrowser-ai
+  official_vendor: false
+  license: MIT
+signals:
+  stars: 449
+  last_commit: 2026-12-14T16:31:11Z
+  stars_delta_7d: 9
+  stars_growth_pct: 0
+  trending_score: 0
+  velocity_source: age_velocity
+  sparkline_4w:
+    - 449
+language: en
+needs_keys: false
+prerequisites:
+  - Node.js >= 18
+readme_source:
+  repo: billy-enrizky/openbrowser-ai
+  path: README.md
+  branch: main
+  fetched_at: 2026-12-14T17:04:48.836Z
+  truncated: true
+type: mcp_server
+launch:
+  transport: stdio
+  command: npx
+  args:
+    - -y
+    - me.openbrowser/openbrowser-ai
+  env_vars: []
+  confidence: manifest
+---
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/billy-enrizky/openbrowser-ai/main/docs/logo/icon.svg" alt="OpenBrowser" width="120" height="120" />
+</p>
+
+<h1 align="center">OpenBrowser</h1>
+
+<p align="center"><strong>AI browser automation, powered by code.</strong></p>
+
+---
+
+**OpenBrowserAI Not a Robot 48-Level Speedrun:**
+
+https://github.com/user-attachments/assets/88be9986-b14e-4310-8912-9e7e1c284aca
+
+[Read the technical breakdown](https://docs.openbrowser.me/blog/not-a-robot-speedrun)
+
+
+**Cloud dashboard for saved cookies and scheduled tasks is available in the hosted version. Join the waitlist for early access: https://openbrowser.me** :
+
+https://github.com/user-attachments/assets/b17f97f3-f9f8-4707-8e39-abbbbe1a693b
+
+**Automating Walmart Product Scraping:**
+
+https://github.com/user-attachments/assets/c517c739-9199-47b0-bac7-c2c642a21094
+
+**OpenBrowserAI Automatic Flight Booking:**
+
+https://github.com/user-attachments/assets/632128f6-3d09-497f-9e7d-e29b9cb65e0f
+
+**OpenBrowserAI Automatic Form Filling:**
+
+https://github.com/user-attachments/assets/16f7ef1a-beb1-45e2-a733-9592536e0ef7
+
+
+[![PyPI version](https://badge.fury.io/py/openbrowser-ai.svg)](https://pypi.org/project/openbrowser-ai/)
+[![PyPI Downloads](https://static.pepy.tech/personalized-badge/openbrowser-ai?period=total&units=INTERNATIONAL_SYSTEM&left_color=BLACK&right_color=GREEN&left_text=downloads)](https://pepy.tech/projects/openbrowser-ai)
+[![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Tests](https://github.com/billy-enrizky/openbrowser-ai/actions/workflows/test.yml/badge.svg)](https://github.com/billy-enrizky/openbrowser-ai/actions)
+[![Coverage](https://codecov.io/gh/billy-enrizky/openbrowser-ai/branch/main/graph/badge.svg)](https://codecov.io/gh/billy-enrizky/openbrowser-ai)
+
+<!-- mcp-name: me.openbrowser/openbrowser-ai -->
+
+**AI-powered browser automation using CodeAgent and CDP (Chrome DevTools Protocol)**
+
+OpenBrowser is a framework for intelligent browser automation. The framework combines direct CDP communication with a CodeAgent architecture. In that architecture, the LLM writes Python code that runs in a persistent namespace. The code navigates, interacts with, and extracts information from web pages autonomously.
+
+<!-- toc:start -->
+## Contents
+
+- [1. Documentation](#1-documentation)
+- [2. Key Features](#2-key-features)
+- [3. Installation](#3-installation)
+  - [3.1. Quick install (macOS / Linux)](#31-quick-install-macos-linux)
+  - [3.2. Quick install (Windows PowerShell)](#32-quick-install-windows-powershell)
+  - [3.3. Homebrew (macOS / Linux)](#33-homebrew-macos-linux)
+  - [3.4. pip](#34-pip)
+  - [3.5. uv (recommended)](#35-uv-recommended)
+  - [3.6. uvx (zero install)](#36-uvx-zero-install)
+  - [3.7. pipx](#37-pipx)
+  - [3.8. From source](#38-from-source)
+  - [3.9. Optional Dependencies](#39-optional-dependencies)
+- [4. Quick Start](#4-quick-start)
+  - [4.1. Basic Usage](#41-basic-usage)
+  - [4.2. With Different LLM Providers](#42-with-different-llm-providers)
+  - [4.3. Using Browser Session Directly](#43-using-browser-session-directly)
+- [5. Configuration](#5-configuration)
+  - [5.1. Config file lifecycle](#51-config-file-lifecycle)
+  - [5.2. Environment Variables](#52-environment-variables)
+  - [5.3. BrowserProfile Options](#53-browserprofile-options)
+- [6. Supported LLM Providers](#6-supported-llm-providers)
+- [7. Claude Code Plugin](#7-claude-code-plugin)
+- [8. skills.sh](#8-skillssh)
+- [9. Codex](#9-codex)
+  - [9.1. Quick Install](#91-quick-install)
+  - [9.2. Manual Install](#92-manual-install)
+- [10. OpenCode](#10-opencode)
+  - [10.1. Quick Install](#101-quick-install)
+  - [10.2. Manual Install](#102-manual-install)
+- [11. OpenClaw](#11-openclaw)
+- [12. MCP Server](#12-mcp-server)
+  - [12.1. Quick Setup](#121-quick-setup)
+  - [12.2. Tools](#122-tools)
+  - [12.3. Configuration](#123-configuration)
+- [13. Benchmark: Native Local Lanes](#13-benchmark-native-local-lanes)
+  - [13.1. Native Local Benchmarks](#131-native-local-benchmarks)
+  - [13.2. What the measured paths do](#132-what-the-measured-paths-do)
+- [14. CLI Usage](#14-cli-usage)
+- [15. Project Structure](#15-project-structure)
+- [16. Testing](#16-testing)
+  - [16.1. Benchmarks](#161-benchmarks)
+- [17. Backend and Frontend Deployment](#17-backend-and-frontend-deployment)
+  - [17.1. Prerequisites](#171-prerequisites)
+  - [17.2. Local Development (Docker Compose)](#172-local-development-docker-compose)
+  - [17.3. Full Stack (Docker Compose)](#173-full-stack-docker-compose)
+  - [17.4. Backend](#174-backend)
+  - [17.5. Frontend](#175-frontend)
+  - [17.6. Environment Variables](#176-environment-variables)
+- [18. Research: Reinforcement Fine-Tuning for Browser Agents](#18-research-reinforcement-fine-tuning-for-browser-agents)
+  - [18.1. Study 1: Browser-in-the-Loop (Autoregressive RL)](#181-study-1-browser-in-the-loop-autoregressive-rl)
+  - [18.2. Study 2: Diffusion Language Models for Web Action Planning](#182-study-2-diffusion-language-models-for-web-action-planning)
+  - [18.3. Reproducing RL Experiments](#183-reproducing-rl-experiments)
+- [19. Contributing](#19-contributing)
+- [20. License](#20-license)
+- [21. Contact](#21-contact)
+
+<!-- toc:end -->
+
+## 1. Documentation
+
+**Full documentation**: [https://docs.openbrowser.me](https://docs.openbrowser.me)
+
+## 2. Key Features
+
+- **CodeAgent Architecture** - LLM writes Python code in a persistent Jupyter-like namespace for browser automation
+- **Raw CDP Communication** - Direct Chrome DevTools Protocol for maximum control and speed
+- **Native Web Search** - The package-native DDGS client in Python, the CLI, CodeAgent, and MCP. Search snippets are discovery previews.
+- **Vision Support** - Screenshot analysis for visual understanding of pages
+- **15 LLM Providers** - OpenAI, Anthropic, Google, Groq, AWS Bedrock, Azure, Ollama, DeepSeek, Cerebras, OpenRouter, OCI, and more
+- **MCP Server** - Model Context Protocol for Claude Desktop, Claude Code, Codex, OpenCode, and other AI assistants.
+  Modern clients use explicit contexts and isolated profiles. The server includes read-only status and reset tools.
+- **CAPTCHA handoff** - `detect_captcha()` classifies the challenge locally across the focused document, open shadow roots, and every reachable cross-origin frame, `wait_for_captcha()` waits for a human or provider, and explicit `solve_captcha()` uses an authorized 2Captcha or CapSolver key for Turnstile, reCAPTCHA v2, reCAPTCHA v3 score, hCaptcha, Friendly Captcha, Arkose FunCaptcha, MTCaptcha (CapSolver), Prosopo Procaptcha (2Captcha), GeeTest v3 or v4, and AWS WAF, or the `audio` provider for reCAPTCHA v2 audio challenges. Detection routing is verified on live hCaptcha, reCAPTCHA v2, reCAPTCHA v3, Turnstile, Friendly Captcha, and GeeTest demos. The local audio backend needs the `captcha-audio` extra; the remote backend uses the base dependencies and uses the extra for trimming when available. Its local default needs no API key and uses local Whisper transcription; model files may download on first use. Set `OPENBROWSER_CAPTCHA_ASR_PROVIDER=groq` and `GROQ_API_KEY` for the explicit remote Whisper backend, which sends the challenge audio and request metadata, never cookies or page data, and makes one bounded 429 retry per transcription. The local backend trims the challenge tone edges before recognition, and the remote backend trims when the decoder is available. The audio path compacts spaced digit runs and digit words in 17 supported languages into one digit string for numeric challenges, and preserves non-Latin word answers, opens the checkbox challenge when only the anchor is present, follows the challenge page language, clicks play and verify with trusted CDP input, types the answer with trusted CDP `Input.insertText`, follows the real parent frame chain, and binds to the selected sitekey, including enterprise and multi-widget frames, mutes playback on the `playing` event and restores it on `ended` or a 10 second fallback, waits with a frame-local MutationObserver with a bounded timeout, calls top-page `grecaptcha.reset` for the selected widget before a retry reload, retries an empty transcript in English by default, can navigate the selected challenge frame to `hl=en` with `OPENBROWSER_CAPTCHA_AUDIO_FORCE_ENGLISH=true`, reports local Whisper confidence, and the local backend escalates a non-English partial numeric transcript once to the base model when it yields more digits, escalates a low-confidence non-English word transcript once to base when base confidence is higher, and offers an opt-in low-confidence retry gate that also retries in English, and the solve is bounded to three rounds. A provider cookie or provider script alone is not a challenge; DataDome, PerimeterX, Akamai, and Kasada need a challenge frame or widget, and `solved` needs a solution form field. The opt-in humanized typing path supports checked typo recovery on selection-aware inputs and on email or number inputs that expose only a value. Solving is opt-in, with typed errors and bounded polling. The remote backend returns typed `captcha_audio_asr_*` errors and reports `asr.provider` and `asr.model` in the result.
+- **CLI Daemon** - Persistent browser daemon with `-c` flag for direct code execution from Bash. It provides explicit startup ownership, health and recovery status, saved login state, and 10-minute auto-shutdown.
+- **CLI frontends** - OpenBrowser 0.1.179 platform wheels send eligible warm `-c` calls through a native client. The native frontend also handles `daemon stop`, `daemon force-stop`, `daemon reset`, and `-c CODE --reset-before`. The native interpreter supports `Path(...).read_text()`, `Path(...).write_text(text)`, bounded `open(path, 'w').write(text)`, `open(path).read()`, `__import__('time').time()`, bounded `json.dumps(value)` with `indent`, `ensure_ascii`, and `sort_keys`, plain `import json` and the preloaded `json` name, standalone `await browser.take_screenshot(path=..., full_page=...)`, bounded current-session `browser._cdp_set_viewport(width, height, mobile=...)`, bounded `click_text(text, exact=..., timeout=..., role=...)` and `fill_by_label(label, text, exact=..., timeout=...)` for visible text targets and labeled form controls, zero-argument `page_title()` and `page_text()` for the current title and visible body text, bounded `send_keys(...)` for printable ASCII text, common special keys, and modifier combinations, and printable Unicode or multi-line string literals; unsupported keywords, modes, imports, JSON options, controls, format characters, screenshot value uses, viewport targets, custom scales, and key strings outside the native subset remain on the Python backend. The Python backend owns startup and the remaining CLI commands. Global options before `warm`, such as `--proxy-url`, `--headless`, and `--user-data-dir`, use the Python backend and apply to the daemon environment. See the [CLI frontend reference](https://docs.openbrowser.me/customize/integrations/native-cli). `scrape --no-browser` uses OpenBrowser no-browser mode: a light console entry that starts no Chrome, Blink, or V8 process and does not import the browser or configuration stack
+- **Batch scraping** - `scrape_pages` and the CLI batch scrape multiple URLs with bounded concurrency. An explicit `--no-browser` or `--engine http` batch starts no browser
+- **Explicit Lifecycle State** - Browser, CDP, navigation, focus, storage, downloads, agent runs, and CodeAgent runs report typed phases that replace log inspection
+- **Workflow Recording** - Record, replay, and export browser sessions to Jupyter notebooks or API crawler code
+- **Video Recording** - Record browser sessions as video files with ffmpeg
+- **Cloud Platform** - Full-stack web UI with real-time VNC streaming, saved logins (KMS-encrypted), scheduled workflows (EventBridge + SQS), and email notifications (SES)
+- **Plugin System** - Claude Code plugin and skills.sh pack with 8 guided skills. The skills are setup, deep research, web scraping, form filling, e2e testing, page analysis, accessibility audit, and file download.
+
+## 3. Installation
+
+### 3.1. Quick install (macOS / Linux)
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/billy-enrizky/openbrowser-ai/main/install.sh | sh
+```
+
+### 3.2. Quick install (Windows PowerShell)
+
+```powershell
+irm https://raw.githubusercontent.com/billy-enrizky/openbrowser-ai/main/install.ps1 | iex
+```
+
+The installers require Python 3.12 or newer. They use `uv`, then `pipx`, then `pip`.
+
+To request a pip user install with `--local`, run:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/billy-enrizky/openbrowser-ai/main/install.sh | sh -s -- --local
+```
+
+The installer still prefers `uv` or `pipx` when either is available. The flag changes the pip fallback to `pip install --user`.
+
+### 3.3. Homebrew (macOS / Linux)
+
+```bash
+brew tap billy-enrizky/openbrowser
+brew install openbrowser-ai
+```
+
+### 3.4. pip
+
+```bash
+pip install openbrowser-ai
+```
+
+### 3.5. uv (recommended)
+
+```bash
+uv tool install openbrowser-ai
+```
+
+### 3.6. uvx (zero install)
+
+Run without installing the CLI. `uvx` downloads and caches the package.
+
+OpenBrowser `0.1.179` provides the canonical `web-search` command. The examples below run the published package with `uvx`.
+
+```bash
+# MCP server mode
+uvx openbrowser-ai --mcp
+
+# CLI daemon mode
+uvx openbrowser-ai -c "await navigate('https://example.com')"
+
+# Native web search. This command does not start Chromium.
+uvx openbrowser-ai web-search "OpenBrowser MCP docs"
+uvx openbrowser-ai web-search "OpenBrowser MCP docs" --json --output web-search-results.json
+uvx openbrowser-ai web-search "OpenBrowser MCP docs" --urls-only --output web-search-urls.txt
+uvx openbrowser-ai scrape --urls-file web-search-urls.txt --no-browser --output scraped-pages.jsonl --output-format jsonl
+
+# OpenBrowser no-browser mode: no Chrome, Blink, or V8 process
+uvx openbrowser-ai scrape https://example.com --no-browser --format markdown
+uvx openbrowser-ai scrape https://example.com --format json --selector "article"
+uvx openbrowser-ai scrape https://example.com --render-mode no-render
+
+# One-shot task with lightweight rendering
+uvx openbrowser-ai --render-mode lightweight -p "Read the page title"
+
+# One-shot task without screenshots or visual-only actions
+uvx openbrowser-ai --no-render -p "Read the page title"
+
+# Batch scrape with bounded HTTP concurrency
+uvx openbrowser-ai scrape https://a.example https://b.example --jsonl --concurrency 8
+uvx openbrowser-ai scrape --urls-file urls.txt --output results.jsonl
+```
+
+`scrape` accepts multiple URLs or a file with one URL per line. Use `--output-format json` or `--output-format jsonl` to select batch output. A `.jsonl` output path selects JSONL by default. Each result records its URL, success state, engine, content or error, duration, and timing. One failed URL does not stop the batch.
+
+`--no-browser` is OpenBrowser no-browser mode. It starts no Chrome, Blink, or V8 process and stays on the HTTP path. JavaScript, screenshots, and browser cookies are unavailable on this path. The asset flags `--no-css`, `--no-images`, `--no-fonts`, `--no-media`, and `--render-mode` control the browser fallback and leave the no-browser HTTP path unchanged. Use the default `auto` engine or `--engine browser` when a page needs JavaScript.
+
+In CodeAgent and MCP execution, call `await scrape_pages(urls, concurrency=4)`. HTTP requests run concurrently up to the limit. Browser fallbacks run sequentially, and each URL returns its own result.
+
+`openbrowser-ai web-search` prints a compact table by default. Use `--json` for a JSON array or `--urls-only` to write one URL per line. Search snippets are discovery previews. Scrape and read each source page before you cite it. The package caps `max_results` at 20.
+
+The Python API exports synchronous `web_search` and asynchronous `aweb_search` from `openbrowser.web_search`. The `openbrowser-ai web-search` command calls this client directly in process. Both functions return typed `WebSearchResult` values with `title`, `url`, and `snippet` fields. Provider failures raise `WebSearchError`. The error recommends browser web search as a fallback. The legacy `openbrowser.search` module and its `search` and `asearch` names remain as compatibility aliases.
+
+```python
+from openbrowser.web_search import web_search
+
+results = web_search("OpenBrowser MCP", max_results=5)
+```
+
+Inside an async function, import and await `aweb_search`:
+
+```python
+from openbrowser.web_search import aweb_search
+
+results = await aweb_search("OpenBrowser MCP", max_results=5)
+```
+
+The render modes are `full`, `lightweight`, and `no-render`. Full mode uses normal browser rendering. Lightweight mode blocks images, web fonts, and media. No-render mode disables screenshots and visual-only actions.
+
+For one-shot prompt runs, pass `--render-mode` or use `--no-render` as a shortcut for `--render-mode no-render`. The `scrape` command accepts `--render-mode`. `--lightweight` selects lightweight rendering.
+
+### 3.7. pipx
+
+```bash
+pipx install openbrowser-ai
+```
+
+### 3.8. From source
+
+```bash
+git clone https://github.com/billy-enrizky/openbrowser-ai.git
+cd openbrowser-ai
+uv venv --python 3.12
+source .venv/bin/activate
+uv pip install -e ".[all]"
+```
+
+Source and editable installs use the Python frontend by default. Native wheel builds require a supported Rust target. See the [CLI frontend reference](https://docs.openbrowser.me/customize/integrations/native-cli) for build options and the output limit.
+
+### 3.9. Optional Dependencies
+
+```bash
+pip install openbrowser-ai             # CLI, lean MCP server, and browser runtime
+pip install openbrowser-ai[agent]      # Agent and CodeAgent with the LLM SDKs
+pip install openbrowser-ai[mcp]        # MCP SDK transport for OPENBROWSER_MCP_TRANSPORT=sdk
+pip install openbrowser-ai[telemetry]  # PostHog telemetry, off until you opt in
+pip install openbrowser-ai[captcha-audio] # reCAPTCHA v2 audio with local Whisper and optional remote ASR
+pip install openbrowser-ai[all]        # Every optional provider, extra, and the interactive CLI
+pip install openbrowser-ai[anthropic]  # Anthropic Claude
+pip install openbrowser-ai[groq]       # Groq
+pip install openbrowser-ai[ollama]     # Ollama (local models)
+pip install openbrowser-ai[aws]        # AWS Bedrock
+pip install openbrowser-ai[azure]      # Azure OpenAI
+pip install openbrowser-ai[video]      # Video recording support
+```
+
+> **No separate browser install needed.** OpenBrowser auto-detects any installed Chromium-based browser (Chrome, Edge, Brave, Chromium) and uses it directly. If none is found and `uvx` is available, Chromium is installed automatically on first run. To pre-install manually (requires `uvx`): `openbrowser-ai install`
+
+## 4. Quick Start
+
+The CodeAgent examples below need `openbrowser-ai[agent]` and a matching provider key. Local models need no hosted provider key. BrowserSession examples and `openbrowser-ai -c` need no separate OpenAI, OpenBrowser, or MCP API key.
+
+### 4.1. Basic Usage
+
+```python
+import asyncio
+from openbrowser import CodeAgent, ChatGoogle
+
+async def main():
+    agent = CodeAgent(
+        task="Go to google.com and search for 'Python tutorials'",
+        llm=ChatGoogle(model="gemini-3-flash-preview"),
+    )
+
+    session = await agent.run()
+    print(f"Result: {agent.status.result}")
+    print(f"Executed cells: {len(session.cells)}")
+
+asyncio.run(main())
+```
+
+By default, CodeAgent keeps generated files under a unique temporary agent
+directory. Pass `file_system=FileSystem(base_dir=...)` when a stable path is
+required. Constructing `FileSystem` clears `<base_dir>/openbrowser_agent_data`,
+so keep that subdirectory disposable or use a fresh base directory per run.
+
+### 4.2. With Different LLM Providers
+
+```python
+from openbrowser import CodeAgent, ChatOpenAI, ChatAnthropic, ChatGoogle
+
+# OpenAI
+agent = CodeAgent(task="...", llm=ChatOpenAI(model="gpt-5.2"))
+
+# Anthropic
+agent = CodeAgent(task="...", llm=ChatAnthropic(model="claude-sonnet-4-6"))
+
+# Google Gemini
+agent = CodeAgent(task="...", llm=ChatGoogle(model="gemini-3-flash-preview"))
+```
+
+### 4.3. Using Browser Session Directly
+
+```python
+import asyncio
+from openbrowser import BrowserSession, BrowserProfile
+
+async def main():
+    profile = BrowserProfile(
+        headless=True,
+        viewport={"width": 1920, "height": 1080},
+    )
+    
+    session = BrowserSession(browser_profile=profile)
+    await session.start()
+    
+    await session.navigate_to("https://example.com")
+    screenshot = await session.take_screenshot()
+    
+    await session.stop()
+
+asyncio.run(main())
+```
+
+`await session.navigate_to(url)` waits for the document's `load` milestone. Use keyword options such as `wait_until="domcontentloaded"` and `timeout_ms=10000` to choose another milestone and deadline. Supported milestones are `commit`, `domcontentloaded`, `load`, and Chromium's `networkIdle` lifecycle event through `wait_until="networkidle"`. They do not establish application hydration or business-task completion.
+
+Cancelling `navigate_to()` cancels that request without replaying navigation. An overlapping request raises `NavigationBusyError`. Wait for the active request to finish before trying again. A download handoff still returns `None` and is recorded as `download`. `session.lifecycle_snapshot()["navigation"]` reports the active or last operation, including its requested URL, observed URL, generation, phase, and error.
+
+When CodeAgent extracts an initial URL from its task, it awaits the registered `navigate` action without an additional fixed delay. The default action awaits the navigation contract above. If you replace `navigate` with a custom action, that action must await the readiness your task needs before returning. CodeAgent does not add a load or hydration check after a custom action returns, even if the action waits only for `commit`.
+
+## 5. Configuration
+
+### 5.1. Config file lifecycle
+
+OpenBrowser reads `config.json` from `OPENBROWSER_CONFIG_PATH`, then `OPENBROWSER_CONFIG_DIR/config.json`, then `XDG_CONFIG_HOME/openbrowser/config.json`. Run `uvx openbrowser-ai config status` to inspect the selected path and its state as JSON. If the selected file does not exist, the status check creates the default once.
+
+OpenBrowser creates a missing file once with defaults. It never rewrites a legacy, invalid, or unreadable file automatically. The product blocks browser startup with a stable `config_*` error code and a fix hint. If you can fix the file in place, do that and restart any running daemon or MCP server.
+
+If you want a fresh default, move the file to a unique backup name first. Moving it aside creates a new default on the next start and does not migrate the old settings. Keep the backup because it may contain proxy credentials or API keys.
+
+```bash
+uvx openbrowser-ai config status
+# Move the exact "path" value reported by the command. Do not assume the default path.
+mv <path-from-status> <path-from-status>.invalid.$(date +%Y%m%d%H%M%S)
+uvx openbrowser-ai config status
+```
+
+`daemon status` and MCP `get_status` include an additive `config` block with the startup snapshot, current snapshot, and `restart_required`. A long-lived daemon or MCP process does not hot reload config.
+
+When a profile is present, both status surfaces include `profile.resolution`. Daemon status resolves the profile before the first browser start. MCP `get_status` includes it after the context has resolved its profile. Each entry has a `source` key plus a `value`, or a `mode` and optional `count`.
+
+The source is `default`, `config`, `environment`, `managed`, or `cli`. Paths, booleans, channel, executable, download path, action delay, scale factor, and security mode report a value. Storage state, proxy, and browser arguments report only a mode and source, with an argument count for `args`. This keeps cookies, proxy credentials, and argument values out of status.
+
+When a browser session exists, status includes `browser.cdp`. The block reports the root connection phase, client presence, last probe time and latency, a closed error code, and any pending cleanup. `cdp.healthy` is the last accepted connect or probe observation while the lifecycle preserves an active health claim. An inactive snapshot can report `null` and keeps the history fields. Use `cdp.last_probe_at` to tell whether a probe ran and how recent it is.
+
+`cdp.phase` is one of `disconnected`, `resolving`, `connecting`, `connected`, `degraded`, or `failed`. `cdp.last_error_code` is `null` or one of `not_connected`, `timeout`, `connection_closed`, `session_not_found`, `probe_failed`, `connect_failed`, or `cancelled`. `session_not_found` can come from target attachment during connect setup as well as the root probe. `cdp_connected` is a legacy pointer-presence alias.
+
+Read `cdp.healthy` for the health result. Root CDP health covers the root connection. A target session, tab, or page can still fail. Daemon status reports the last observation without probing.
+
+MCP probes an existing session before execution when time remains, while `get_status` itself stays read-only and does not probe or start a browser.
+
+The same status surfaces add `browser.health` when a session exists. `health.phase` is `unknown`, `healthy`, `degraded`, `crashed`, `stopped`, or `failed`. The block records page-target crash history, the latest focus-recovery outcome, and a status-time local process check. `health.healthy=true` means setup or focus recovery was observed.
+
+A page read shows the current page state. Hydration and target readiness can differ. `process_present` is `null` when the published CDP root is not bound to the recorded local owner, or when process identity is inconclusive. That includes remote browsers, stopped sessions, and ambiguous PID reuse.
+
+`health` never performs a page probe or starts a browser. A status response without `health` means no browser session exists.
+
+### 5.2. Environment Variables
+
+Provider keys are for Agent and CodeAgent runs that use a hosted provider. Local models need no hosted provider key. MCP, `openbrowser-ai -c`, `scrape`, `web-search`, and the browser skills need no separate OpenAI, OpenBrowser, or MCP API key.
+
+```bash
+# Google (recommended)
+export GOOGLE_API_KEY="..."
+
+# OpenAI
+export OPENAI_API_KEY="sk-..."
+
+# Anthropic
+export ANTHROPIC_API_KEY="sk-ant-..."
+
+# Groq
+export GROQ_API_KEY="gsk_..."
+
+# AWS Bedrock
+export AWS_ACCESS_KEY_ID="..."
+export AWS_SECRET_ACCESS_KEY="..."
+export AWS_DEFAULT_REGION="us-west-2"
+
+# Azure OpenAI
+export AZURE_OPENAI_API_KEY="..."
+export AZURE_OPENAI_ENDPOINT="https://your-resource.openai.azure.com/"
+```
+
+### 5.3. BrowserProfile Options
+
+```python
+from openbrowser import BrowserProfile
+
+profile = BrowserProfile(
+    headless=True,
+    viewport={"width": 1280, "height": 720},
+    disable_security=False,
+    extra_chromium_args=["--disable-gpu"],
+    record_video_dir="./recordings",
+    proxy={
+        "server": "http://proxy.example.com:8080",
+        "username": "user",
+        "password": "pass",
+    },
+)
+```
+
+## 6. Supported LLM Providers
+
+| Provider | Class | Models |
+|----------|-------|--------|
+| **Google** | `ChatGoogle` | gemini-3-flash-preview, gemini-3-pro |
+| **OpenAI** | `ChatOpenAI` | gpt-5.2, o4-mini, o3 |
+| **Anthropic** | `ChatAnthropic` | claude-sonnet-4-6, claude-opus-4-6 |
+| **Groq** | `ChatGroq` | llama-4-scout, qwen3-32b |
+| **AWS Bedrock** | `ChatAWSBedrock` | anthropic.claude-sonnet-4-6, amazon.nova-pro |
+| **AWS Bedrock (Anthropic)** | `ChatAnthropicBedrock` | Claude models via Anthropic Bedrock SDK |
+| **Azure OpenAI** | `ChatAzureOpenAI` | Any Azure-deployed model |
+| **OpenRouter** | `ChatOpenRouter` | Any model on openrouter.ai |
+| **DeepSeek** | `ChatDeepSeek` | deepseek-chat, deepseek-r1 |
+| **Cerebras** | `ChatCerebras` | llama-4-scout, qwen-3-235b |
+| **Ollama** | `ChatOllama` | llama-4-scout, deepseek-r1 (local) |
+| **OCI** | `ChatOCIRaw` | Oracle Cloud GenAI models |
+| **Browser-Use** | `ChatBrowserUse` | External LLM service |
+
+## 7. Claude Code Plugin
+
+Install OpenBrowser as a Claude Code plugin:
+
+```bash
+# Add the marketplace (one-time)
+claude plugin marketplace add billy-enrizky/openbrowser-ai
+
+# Install the plugin
+claude plugin install openbrowser@openbrowser-ai
+```
+
+This installs the MCP server and 8 built-in skills:
+
+| Skill | Description |
+|-------|-------------|
+| `setup` | Install the CLI and browser, configure MCP and profiles, and check a real session |
+| `deep-research` | Conduct cited, multi-source web research and produce markdown and JSON reports |
+| `web-scraping` | Extract structured data, handle pagination |
+| `form-filling` | Fill forms, login flows, multi-step wizards |
+| `e2e-testing` | Test web apps by simulating user interactions |
+| `page-analysis` | Analyze page content, structure, metadata |
+| `accessibility-audit` | Audit pages for WCAG compliance |
+| `file-download` | Download files (PDFs, CSVs) using browser session |
+
+See [plugin/README.md](https://raw.githubusercontent.com/billy-enrizky/openbrowser-ai/main/plugin/README.md) for detailed tool parameter documentation.
+
+## 8. skills.sh
+
+Install the OpenBrowser skill pack with the [skills.sh](https://skills.sh) CLI:
+
+```bash
+npx skills add billy-enrizky/openbrowser-ai
+```
+
+Install only the first-time setup skill:
+
+```bash
+npx skills add billy-enrizky/openbrowser-ai --skill setup -a codex
+```
+
+The pack includes `setup`, `deep-research`, `web-scraping`, `form-filling`, `e2e-testing`, `page-analysis`, `accessibility-audit`, and `file-download`. These commands install skill definitions. They do not run the setup workflow. After installation, invoke the `setup` skill to install the CLI and Chromium, configure MCP and profiles, and check a real browser session. Skills are installed to the current project by default. Add `-g` for all projects.
+
+## 9. Codex
+
+OpenBrowser works with OpenAI Codex via native skill discovery.
+
+### 9.1. Quick Install
+
+Tell Codex:
+
+```
+Fetch and follow instructions from https://raw.githubusercontent.com/billy-enrizky/openbrowser-ai/refs/heads/main/.codex/INSTALL.md
+```
+
+### 9.2. Manual Install
+
+```bash
+# Clone the repository
+git clone https://github.com/billy-enrizky/openbrowser-ai.git ~/.codex/openbrowser
+
+# Symlink skills for native discovery
+mkdir -p ~/.agents/skills
+ln -s ~/.codex/openbrowser/plugin/skills ~/.agents/skills/openbrowser
+
+# Restart Codex
+```
+
+Then configure the MCP server in your project (see [MCP Server](#12-mcp-server) below).
+
+Detailed docs: [.codex/INSTALL.md](https://github.com/billy-enrizky/openbrowser-ai/blob/main/.codex/INSTALL.md)
+
+## 10. OpenCode
+
+OpenBrowser works with [OpenCode.ai](https://opencode.ai) via plugin and skill symlinks.
+
+### 10.1. Quick Install
+
+Tell OpenCode:
+
+```
+Fetch and follow instructions from https://raw.githubusercontent.com/billy-enrizky/openbrowser-ai/refs/heads/main/.opencode/INSTALL.md
+```
+
+### 10.2. Manual Install
+
+```bash
+# Clone the repository
+git clone https://github.com/billy-enrizky/openbrowser-ai.git ~/.config/opencode/openbrowser
+
+# Create directories
+mkdir -p ~/.config/opencode/plugins ~/.config/opencode/skills
+
+# Symlink plugin and skills
+ln -s ~/.config/opencode/openbrowser/.opencode/plugins/openbrowser.js ~/.config/opencode/plugins/openbrowser.js
+ln -s ~/.config/opencode/openbrowser/plugin/skills ~/.config/opencode/skills/openbrowser
+
+# Restart OpenCode
+```
+
+Then configure the MCP server in your project (see [MCP Server](#12-mcp-server) below).
+
+Detailed docs: [.opencode/INSTALL.md](https://github.com/billy-enrizky/openbrowser-ai/blob/main/.opencode/INSTALL.md)
+
+## 11. OpenClaw
+
+[OpenClaw](https://openclaw.ai) supports OpenBrowser via the CLI daemon. Install OpenBrowser,
+then use `openbrowser-ai -c` from the Bash tool:
+
+Before a sequence of calls, run `openbrowser-ai warm` once to start the daemon and browser.
+
+```bash
+openbrowser-ai warm
+openbrowser-ai -c "await navigate('https://example.com')"
+openbrowser-ai -c "print(await evaluate('document.title'))"
+```
+
+The daemon starts automatically on first use and persists variables across calls.
+
+For OpenClaw plugin documentation, see [docs.openclaw.ai/tools/plugin](https://docs.openclaw.ai/tools/plugin).
+
+## 12. MCP Server
+
+[![MCP Registry](https://img.shields.io/badge/MCP-Registry-blue)](https://registry.modelcontextprotocol.io/?q=openbrowser)
+
+OpenBrowser includes an MCP (Model Context Protocol) server that exposes browser automation as tools for AI assistants like Claude. Listed on the [MCP Registry](https://registry.modelcontextprotocol.io/?q=openbrowser) as `me.openbrowser/openbrowser-ai`. The default stdio transport is a lean JSON-RPC loop that answers discovery and the tool catalog before it imports the MCP SDK. It negotiates protocol version `2026-07-28` with modern clients.
+
+Set `OPENBROWSER_MCP_TRANSPORT=sdk` to use the MCP SDK 2.3 escape hatch. Invalid values exit with code 2. No separate OpenAI, OpenBrowser, or MCP API key is required. The MCP client provides the intelligence.
+
+By default, each modern MCP context uses an isolated managed profile under `~/.config/openbrowser/profiles/mcp-<owner-id>`. The legacy no-handle owner uses `mcp-<server-instance-id>`. The owner ID is internal. Read the resolved path from `get_status.profile.user_data_dir`.
+
+The `context_id` handle is separate. The profile's `storage_state.json` is seeded once from `~/.config/openbrowser/profiles/default/storage_state.json`, so existing logins are available without allowing concurrent contexts to kill or corrupt one another's browser. After a confirmed `close_context`, OpenBrowser merges the managed login state into `profiles/default/storage_state.json` and removes the managed profile. A failed close keeps the profile for retry. Set `OPENBROWSER_MCP_PROFILE_PERSISTENCE=true`, or configure an explicit `OPENBROWSER_USER_DATA_DIR` or `OPENBROWSER_STORAGE_STATE`, to keep it. `OPENBROWSER_PROFILES_DIR` changes the managed-profile root and does not disable the stale sweep. Use `OPENBROWSER_MCP_PROFILE_PERSISTENCE=true` to keep the current owner's profile. The sweep removes old orphan profiles without merging their stale login state. It removes orphan `mcp-*` profiles older than seven days, capped at 32 profiles and 512 MiB, and skips live leases, persistent profiles, recent entries, `default`, non-`mcp-*` entries, and symlinks. A new MCP server process cannot resume a context handle, and it creates a new isolated profile unless you configure an explicit shared profile.
+
+Configure `OPENBROWSER_USER_DATA_DIR` for a profile that survives restarts. `OPENBROWSER_STORAGE_STATE` is a one-time seed for managed profiles. Later changes are saved to the active profile copy. OpenBrowser also auto-cleans disposable Chromium caches in managed profiles, which keeps disk usage down without deleting cookies or login state.
+
+If you explicitly configure the same `OPENBROWSER_USER_DATA_DIR` for multiple contexts or servers, the profile lease rejects the second owner with a clear error.
+
+The native entry delegates `--mcp` to the Python server. Its stdio protocol and context lifecycle stay the same across CLI frontends. See the [CLI frontend reference](https://docs.openbrowser.me/customize/integrations/native-cli).
+
+### 12.1. Quick Setup
+
+**Claude Code**: add to your project's `.mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "openbrowser": {
+      "command": "uvx",
+      "args": ["openbrowser-ai", "--mcp"]
+    }
+  }
+}
+```
+
+**Claude Desktop**: add to `~/Library/Application Support/Claude/claude_desktop_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "openbrowser": {
+      "command": "uvx",
+      "args": ["openbrowser-ai", "--mcp"],
+      "env": {
+        "OPENBROWSER_HEADLESS": "true"
+      }
+    }
+  }
+}
+```
+
+**Run directly:**
+
+```bash
+uvx openbrowser-ai --mcp
+```
+
+Set `OPENBROWSER_RENDER_MODE` to `full`, `lightweight`, or `no-render` to choose the policy for new MCP contexts. The default is `full`.
+
+### 12.2. Tools
+
+The MCP server exposes seven tools to modern `2026-07-28` clients. The legacy handshakes are `2024-11-05`, `2025-03-26`, `2025-06-18`, and `2025-11-25`. Those clients see four tools.
+
+Both catalogs include stateless `web_search`. The modern catalog adds stateless `scrape_web`, which requests one HTTP(S) page in OpenBrowser no-browser mode. It starts no Chrome, Blink, or V8 process and stays on the HTTP path. JavaScript, screenshots, and browser cookies are unavailable on this path.
+
+- `create_context` creates an isolated context and returns a server-minted `context_id`. It does not start a browser until the first `execute_code` call.
+- `execute_code` runs Python code in the namespace for one context. Modern calls require `context_id`.
+- `execute_code` accepts `reset_before=true` to close a stuck browser and rerun the code on the same profile in one call. Scalar variables and login state are preserved, and a reset failure returns an error without running the code.
+- `get_status` returns server, context, browser, profile, tab, tools, downloads, storage-state, namespace-transfer, and config state as JSON. It includes `tools` availability and `downloads` (`count`, `pending`, `recent`, `pdf_detection`). It reads state and returns it without starting a browser.
+- `reset_browser` closes a stuck browser and preserves scalar and scalar-only container variables unless `clear_variables` is true. Inspect `namespace_transfer.dropped` for names that could not be carried. Cookies and localStorage survive because the profile is reused.
+- `close_context` closes one context and releases its browser and profile. The handle cannot be used after a successful close.
+- `web_search` searches the web with the package-native DDGS client and returns a JSON array. It needs no `context_id` and does not start a browser. Treat snippets as previews. Scrape and read source pages before citing them.
+- `scrape_web` requests one static HTTP(S) page without a browser or `context_id`. This is OpenBrowser no-browser mode: it starts no Chrome, Blink, or V8 process and stays on the HTTP path. JavaScript, screenshots, and browser cookies are unavailable on this path. Use `execute_code` for JavaScript pages.
+
+A context is process-local. It lives until `close_context` or server exit. A new MCP server process cannot resume it.
+
+The browser session closes after 10 minutes without an `execute_code` call. `get_status` does not refresh that timer. The context handle and scalar variables remain available. The next `execute_code` call starts a fresh browser.
+
+A successful `close_context` invalidates the handle. If cleanup fails, the result is `close_failed` with a retryable flag. Retry `close_context` to finish cleanup. The handle cannot run `execute_code`, `get_status`, or `reset_browser` after a failed close. New calls while closing fail with `context_closing`. Calls after failed close fail with `context_close_failed`.
+
+Clients that negotiate `2024-11-05`, `2025-03-26`, `2025-06-18`, or `2025-11-25` see four tools: `execute_code`, `get_status`, `reset_browser`, and `web_search`. The catalog includes stateless `web_search` and uses a legacy no-handle context. OpenBrowser rejects other protocol versions with MCP error `-32602`.
+
+`execute_code` runs Python in the MCP server process with the permissions of the user that starts the server. It can read and write files, read environment variables, and open network connections. The MCP client's Bash permission rules do not apply to this path, and the client's tool log sees only the outer tool call. Set `OPENBROWSER_MCP_DISABLE_EXECUTE_CODE=true` to remove the tool, and run the server under a least-privilege account when the client is not fully trusted.
+
+A modern stateful request without `context_id` fails before it affects a browser. `create_context` does not need a handle. The default limit is 16 open contexts, including the legacy context. Set `OPENBROWSER_MCP_MAX_CONTEXTS` to change the limit.
+
+If a browser connection fails, call `get_status` before retrying. Do not replay a page-changing action blindly because the first attempt may have partially run.
+
+Read `browser.health` after a crash or connection failure. `phase=crashed` means the local process bound to the current root is missing or no longer matches its recorded identity. `phase=degraded` records a page-target crash and reports recovery as `not_attempted`, `pending`, `succeeded`, or `failed`. Wait while recovery is pending.
+
+After a failed recovery, inspect `focus.last_error` and reset only when no usable target exists. Use `focus` and `tabs` for target-specific state. A missing `health` block means no context has a browser session.
+
+**Available functions** (use `await` unless noted):
+
+| Category | Functions |
+|----------|-----------|
+| **Navigation** | `navigate(url, new_tab)`, `go_back()`, `wait(seconds)` |
+| **Interaction** | `find_element(role, name, element_id, tag, *, timeout)`, `click_element(...)`, `fill_element(text, ...)`, `click(index)`, `input_text(index, text, clear)`, `scroll(down, pages, index)`, `send_keys(keys)`, `upload_file(index, path)` |
+| **Coordinate interaction** | `click_xy(x, y, button, click_count)`, `hover_xy(x, y)`, `scroll_xy(x, y, delta_x, delta_y)` for no-index canvas, PDF, embedded, and native-rendered targets |
+| **Dropdowns** | `select_dropdown(index, text)`, `dropdown_options(index)` |
+| **Tabs** | `get_tabs()` lists tabs without a DOM scan. `switch(tab_id)` and `close(tab_id)` accept the four-character suffix or the full CDP target ID |
+| **Page context** | `page_title()` returns `document.title`. `page_text()` returns the visible body text |
+| **JavaScript** | `evaluate(code)`: run JS in page context, returns Python objects |
+| **Downloads** | `download_file(url, filename)` downloads a file with browser cookies. `wait_for_download(timeout, url, lookback, download_ref)` waits for a terminal phase. `download_outcomes()`, `download_failures()`, and `list_downloads()` show synchronous history and directory views |
+| **State** | `browser.get_browser_state_summary()` returns page metadata and interactive elements. Helpers use a screenshotless read |
+| **CSS** | `get_selector_from_index(index)`: get CSS selector for an element |
+| **Completion** | `done(text, success, files_to_display)`: signal task completion |
+
+Prefer indexed actions whenever an element index exists. Coordinate actions use CSS viewport pixels. If a screenshot uses a `devicePixelRatio` other than 1, divide its coordinates by `window.devicePixelRatio` before calling an `*_xy` function.
+
+**Bundled libraries**: `json`, `csv`, `re`, `datetime`, `asyncio`, `Path`, `requests`, `numpy`, `pandas`. **Only if installed**: `matplotlib`, `BeautifulSoup`, `pypdf` (`openbrowser-ai[pdf]`), `tabulate`.
+
+### 12.3. Configuration
+
+| Environment Variable | Description | Default |
+|---------------------|-------------|---------|
+| `OPENBROWSER_MCP_TRANSPORT` | Stdio implementation: `lean` or `sdk`. Invalid values exit with code 2 | `lean` |
+| `OPENBROWSER_HEADLESS` | Run browser without GUI | `true` |
+| `OPENBROWSER_ALLOWED_DOMAINS` | Comma-separated domain whitelist | (none) |
+| `OPENBROWSER_ALLOW_PRIVATE_SCRAPE` | Set to `true` to let `scrape_web` fetch loopback, private, link-local, multicast, or reserved addresses. Off by default | `false` |
+| `OPENBROWSER_BLOCK_PRIVATE_NETWORKS` | Set to `true` to resolve navigation hostnames and block private, loopback, link-local, metadata, reserved, multicast, and unspecified destinations before any browser connection. Rechecked on redirects and new tabs. Off by default for local automation | `false` |
+| `OPENBROWSER_BLOCK_PRIVATE_NETWORK_REQUESTS` | Set to `true` to intercept every document and subresource request and block private, loopback, link-local, metadata, reserved, multicast, and unspecified destinations before the network. Requires `OPENBROWSER_BLOCK_PRIVATE_NETWORKS=true`. Measured at 38 ms and 15.4 percent p50 on a 20-image synthetic page, so it is off by default | `false` |
+| `OPENBROWSER_USER_DATA_DIR` | Optional explicit Chrome profile directory. Omit it for one managed profile per context. The lease rejects concurrent owners | (auto: `~/.config/openbrowser/profiles/mcp-<owner-id>`) |
+| `OPENBROWSER_STORAGE_STATE` | Optional JSON file used as a one-time seed for cookies plus localStorage in managed MCP profiles | (auto: per-context copy, seeded from `profiles/default`) |
+| `OPENBROWSER_COMPACT_DESCRIPTION` | Set to `0` to keep the full tool descriptions. Compact descriptions are the default | (compact) |
+| `OPENBROWSER_FULL_DESCRIPTION` | Set to `true` for the full tool descriptions. Takes precedence when both description flags are set | `false` |
+| `OPENBROWSER_MCP_DISABLE_EXECUTE_CODE` | Set to `true` to remove `execute_code` from both catalogs and reject direct calls | `false` |
+| `OPENBROWSER_MCP_PROFILE_PERSISTENCE` | Set to `true` to keep managed profiles after a confirmed close | `false` |
+| `OPENBROWSER_ALLOW_NO_SANDBOX` | Set to `true` to start Chromium without its sandbox in a detected container. `IN_DOCKER=true` is a legacy alias, and `chromium_sandbox=False` is the profile-level opt-in | `false` |
+| `OPENBROWSER_MAX_OUTPUT` | Max output characters per execution | `10000` |
+| `OPENBROWSER_MCP_START_TIMEOUT` | Browser startup bound in seconds for one attempt. A timed-out startup is retried once after verified cleanup | `30` |
+| `OPENBROWSER_MCP_EXEC_TIMEOUT` | Seconds before a tool call returns a timeout result | `110` |
+| `OPENBROWSER_MCP_MAX_CONTEXTS` | Maximum open contexts total, including the legacy no-handle context | `16` |
+| `OPENBROWSER_MCP_WORKSPACE_DIR` | Base directory for per-context workspaces | `~/Downloads/openbrowser-mcp/workspace` |
+| `OPENBROWSER_SHUTDOWN_TIMEOUT` | Browser and context cleanup bound in seconds | `20` |
+| `MCP_TELEMETRY` | Set to `true` to enable MCP usage events. Events also require `ANONYMIZED_TELEMETRY=true` | `false` |
+| `ANONYMIZED_TELEMETRY` | Global telemetry switch. Set to `true` to opt in. The default sends no events | `false` |
+
+## 13. Benchmark: Native Local Lanes
+
+Section 13.1 reports the current native local baseline on OpenBrowser `0.1.154`.
+
+### 13.1. Native Local Benchmarks
+
+Last updated: December 13, 2026.
+
+The benchmark reports OpenBrowser `0.1.154`, the cohort release. The published native wheel and the source tree used for the scraping latency lane share one application digest. The interactive lanes and the scraping resource lane run the published `0.1.154` native wheel. The scraping latency lane runs the byte-identical source package. Raw artifacts preserve the measured version strings and the pinned release commit `3e46ee7e`.
+
+The interactive lanes use OpenBrowser `0.1.154`. Comparator versions are agent-browser CLI `0.45.0`, browser-use CLI `1.0.12`, Chrome DevTools MCP `1.16.0`, Playwright CLI `0.1.26`, and Playwright MCP `0.0.87`. Every Chromium arm uses Chrome for Testing `159.0.8154.59`, revision 1739869.
+
+The scraping lanes use OpenBrowser `0.1.154` from the same content. The latency lane runs the Python source package. The resource lane runs the native wheel built from that source. Scraping comparators are Firecrawl Local `0.1.1`, Lightpanda `1.0.8`, Playwright CLI `0.1.26`, and Playwright MCP `0.0.87`. The render path uses QuickJS `0.15.0`.
+
+All lanes use local deterministic fixtures with exact oracles. The full method, raw artifacts, and caveats are in [benchmarks/scraping/README.md](https://raw.githubusercontent.com/billy-enrizky/openbrowser-ai/main/benchmarks/scraping/README.md), [benchmarks/interactive/README.md](https://github.com/billy-enrizky/openbrowser-ai/blob/main/benchmarks/interactive/README.md), and [the comparison page](https://docs.openbrowser.me/comparison).
+
+**Interactive cold.** N=11 collected, ten scored. All 385 rows passed. Both OpenBrowser surfaces win 50 of 50 median groups and 50 of 50 p95 groups. CLI wins 248 of 250 sample pairs against the five other interfaces; MCP wins 249 of 250. The losses are against Playwright MCP. OpenBrowser MCP holds the lowest cold p50 on all five tasks and the lowest cold p95 on `modal`, `download`, `tabs`, and `auth`. OpenBrowser CLI holds the lowest cold p95 on `wizard`. MCP wins the 50-pair OpenBrowser head-to-head 37 to 13.
+
+**Warm-session readiness.** N=6 collected, five scored. All 168 rows passed. MCP has the lowest warm p50 and p95 on all four tasks. Both surfaces win 40 of 40 warm p50 and p95 groups. MCP wins 20 of 20 pairs against each of the five other interfaces and 20 of 20 head-to-head pairs. CLI wins 20 of 20 pairs against each of the five other interfaces and 0 of 20 head-to-head pairs.
+
+**Warm resources.** The valid lane covers 140 of 140 observations. Both surfaces win 40 of 40 median groups and 40 of 40 maximum groups for RSS, footprint, and CPU. They win all 600 of 600 pairs across the three metrics. OpenBrowser uses `526.6` to `531.1 MiB` RSS task medians, `320.0` to `331.7 MiB` footprint task medians, and `0.053` to `0.103 s` CPU task medians. Playwright MCP uses `768.8` to `780.4 MiB` RSS and `452.5` to `468.7 MiB` footprint.
+
+**Cold resources.** Not published for this release. Two independent full-lane attempts produced a harness-level resource verification failure in a comparator cleanup, even when every task oracle passed. No cold memory value is used in a public claim.
+
+**Scraping latency.** N=10 after two warmups, interleaved. All 350 rows passed. OpenBrowser wins 60 of 60 p50 groups and 60 of 60 p95 groups. It wins 597 of 600 paired samples. The three pair losses are `openbrowser-no-render` against Playwright MCP on `js_list`.
+
+The `asset_heavy` oracle checks 20 JavaScript-rendered headlines. The render modes load different subresources. The task measures configured render policy. It makes no claim of equal asset transfer.
+
+**Scraping resources.** N=5 after one warmup. OpenBrowser wins 180 of 180 published cells and 180 of 180 strict cells, with zero losses, zero unknowns, and zero validation errors. OpenBrowser service-tree RSS spans a `2.781 MiB` task median to a `5.938 MiB` sample maximum. Lightpanda 1.0.8 strict child RSS has a `25.156` to `27.484 MiB` median range and a `27.562 MiB` sample maximum. Playwright MCP and CLI service-tree RSS spans a `772.516 MiB` task median to a `993.938 MiB` sample maximum.
+
+**Startup modes.** Interactive CLI and MCP sessions use full Chrome by default. The Playwright headless shell is an explicit opt-in for scraping, headless text work, and memory-constrained runs. On 2026-12-12, full Chrome (Chrome for Testing 159.0.8154.59) used `639.4` to `645.3 MiB` warm process-tree RSS and `372.0` to `381.9 MiB` child footprint on the four interactive tasks, while the shell used `356.3` to `359.8 MiB` RSS and `109.3` to `113.2 MiB` footprint. The shell was `123` to `372 ms` faster on cold starts, but failed five of six public anti-bot detectors; full Chrome passed six of six, including the system Chrome default. A separate 2026-12-13 external sweep passed all six original detector pages on the 0.1.154 native wheel at 390x844, 768x1024, and 1280x800 with Chrome for Testing. The 0.1.171 native wheel passed the same seven detector pages on attempt 1 and passed the DeviceAndBrowserInfo behavioral login three consecutive times with all 26 signals false. The 0.1.179 published wheel passed all eight pages, including BrowserLeaks, on attempt 1 at 390x844, 768x1024, and 1280x800 on 2026-12-14. An earlier 0.1.152 sweep also passed at 1280x800 with the system Chrome default. This is dated detector evidence scoped to these pages. Set `OPENBROWSER_USE_HEADLESS_SHELL=1` to opt into the shell, or `0` to force full Chrome. The opt-in single-process low-memory mode remains available for memory-constrained scripted work.
+
+**Deep research.** Retained checks record the low-memory fallback at `164.0 MiB` at rest, `194.4 MiB` after three tabs, and `43.9 MiB` scrape peak. The fast search chain has a `2.02 s` median and zero zero-result runs in the controlled A/B. The legacy route has a `17.81 s` median and two zero-result runs.
+
+**Typing budget.** A paired interleaved N=10 A/B on the Python CLI to daemon `send_keys` path, against a 23-character email and an exact value oracle, measured baseline p50/p95/p99 `527.98` / `540.91` / `571.35 ms` and candidate `53.39` / `54.13` / `54.37 ms`. Candidate won 10 of 10 pairs; median paired saving `475.22 ms` with bootstrap 95% CI `470.85` to `482.30 ms`. All 20 values matched exactly.
+
+Charts, full tables, and per-sample evidence are on [the comparison page](https://docs.openbrowser.me/comparison).
+
+### 13.2. What the measured paths do
+
+The measured paths use four areas of work. These are candidate explanations. The page assigns no causal share to one mechanism without an ablation.
+
+Every interactive claim refers to the measured native fast-path arms. The default full Python surface is outside these lanes.
+
+1. **Request grouping and lean runtime.** The interactive MCP and CLI arms group several browser actions into one Python request for most tasks. The `auth` task uses a login program and an account program around the browser restart.
+
+   The native fast path starts Chrome over a CDP pipe. The Python daemon surface uses a stdlib loopback CDP WebSocket client. Watchdog, event-schema, `.env`, and optional namespace imports stay lazy until first use.
+
+   The native CLI frontend sends warm `-c` requests directly over the local socket. Daemon stop occurs outside the task timer.
+
+2. **Lean MCP entry.** The measured MCP rows accept `server/discover` and the four stateful tools without loading the full Python tool registry. The generated-catalog `tools/list` path and stateless tools remain outside these rows.
+
+3. **Strict HTTP.** `--no-browser` and `engine="http"` request and parse static pages without a browser. CLI and namespace batches reuse one pooled HTTP client with bounded concurrency. The stateless MCP `scrape_web` call creates a one-shot client per call.
+
+4. **Targeted browser work.** Task scripts use selector and CDP helpers for known targets. This avoids a full DOM scan for those operations. Navigation and download paths remove duplicate lifecycle events. Download waits wake on completion events.
+
+   Lightweight and no-render policies block selected asset types. The browser still loads Chromium, Blink, and V8.
+
+On 2026-12-03, OpenBrowser `0.1.62` produced one sample per command:
+
+- `openbrowser-ai --version`: `22.84 MiB` peak RSS and `0.03 s` user CPU.
+- `web-search --json`: `50.20 MiB` peak RSS, `0.18 s` user CPU, and `3.70 s` wall.
+- `scrape --no-browser`: `53.20 MiB` peak RSS, `0.11 s` user CPU, and `0.22 s` wall.
+
+No browser process ran during those three commands. The raw measurements are in [results-cli-profile-20261203.json](https://github.com/billy-enrizky/openbrowser-ai/blob/main/benchmarks/interactive/results/results-cli-profile-20261203.json).
+
+The deep-research fallback starts no Chrome on its no-browser path. The first browser fallback starts the dedicated daemon and Chrome lazily. Retained checks record the low-memory fallback at `164.0 MiB` at rest, `194.4 MiB` after three tabs, and `43.9 MiB` scrape peak.
+
+The warm lane reaches `60.8 ms` p50 on `wizard` with one long-lived MCP context. The cold lane has the lowest p50 on all five tasks with MCP.
+
+These lanes do not ablate session reuse, request granularity, or batching. Model-driven Agent and CodeAgent lanes, matched request-granularity lanes, and matched HTTP-only and browser-only lanes remain open.
+
+## 14. CLI Usage
+
+OpenBrowser 0.1.179 compatible wheels provide a native frontend for the exact form `openbrowser-ai -c CODE` against a warm daemon. Source and editable installs use Python. Use `openbrowser-ai-py` to select the Python client explicitly. The [CLI frontend reference](https://docs.openbrowser.me/customize/integrations/native-cli) covers platform tags, the JSON response limit, and recovery after a send or response failure.
+
+```bash
+# Run a browser automation task with an LLM agent
+uvx openbrowser-ai -p "Search for Python tutorials on Google"
+
+# Execute code directly via persistent daemon
+uvx openbrowser-ai -c "await navigate('https://example.com')"
+uvx openbrowser-ai -c "print(await evaluate('document.title'))"
+
+# Daemon management
+uvx openbrowser-ai warm             # Start the daemon and browser before the first timed call
+uvx openbrowser-ai daemon ensure    # Start or restart a daemon that matches the requested headless and profile settings
+uvx openbrowser-ai daemon start     # Start, or restart a daemon whose profile or headless mode differs (auto-starts on first -c call)
+uvx openbrowser-ai daemon stop      # Request shutdown; poll status or use force-stop to verify
+uvx openbrowser-ai daemon force-stop # Force-stop the current endpoint after verifying the owner
+uvx openbrowser-ai daemon status    # Show lifecycle, profile, browser, and tab state
+uvx openbrowser-ai daemon reset     # Close the browser but keep the daemon process
+uvx openbrowser-ai daemon doctor    # Diagnose socket, PID, profile, and log state
+uvx openbrowser-ai daemon list      # List sockets and this user's daemon processes
+uvx openbrowser-ai daemon reap      # Stop verified daemons and reap orphaned daemon processes
+uvx openbrowser-ai daemon restart   # Restart daemon
+
+# OpenBrowser no-browser mode: no Chrome, Blink, or V8 process
+uvx openbrowser-ai scrape https://example.com --no-browser --only-main-content
+uvx openbrowser-ai map https://docs.example.com --max-urls 50
+uvx openbrowser-ai crawl https://docs.example.com --max-pages 20 --max-depth 2
+
+# Install browser
+uvx openbrowser-ai install
+
+*(README truncated for display. [Read the full README on GitHub](https://github.com/billy-enrizky/openbrowser-ai)).*

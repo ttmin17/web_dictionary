@@ -15,29 +15,29 @@ tags:
   - code-analysis
   - code-understanding
 status: active
-quality_percentile: 87
+quality_percentile: 86
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: vitali87/code-graph-rag
   official_vendor: false
   license: MIT
 signals:
-  stars: 5470
-  last_commit: 2026-12-07T10:02:03Z
-  stars_delta_7d: 14
-  stars_growth_pct: 0.3
-  trending_score: 14.04
-  rank_current: 104
-  rank_delta: -29
+  stars: 5481
+  last_commit: 2026-12-14T01:38:25Z
+  stars_delta_7d: 11
+  stars_growth_pct: 0.2
+  trending_score: 11.02
+  rank_current: 108
+  rank_delta: -4
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 5355
     - 5399
     - 5456
     - 5470
+    - 5481
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: vitali87/code-graph-rag
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:27.609Z
+  fetched_at: 2026-12-14T17:03:57.250Z
   truncated: false
 type: agent_tool
 tool:
@@ -127,9 +127,10 @@ Code-Graph-RAG parses a multi-language codebase with Tree-sitter, sharpened by c
 ## Latest News 🔥
 
 <!-- SECTION:latest_news -->
-- **Handoff Enhancements**: Go index sections, engine comparison, and a preview flag have been added to the handoff feature. Imports are now listed after incremental runs on a new updater, and deleted module imports are dropped from reused updaters.
-- **Go Type Checker Fixes**: Several fixes address issues with the Go type checker, including handling bad input as failed runs, ensuring bare calls name the package function, and managing GOFLAGS -modfile in various scenarios.
-- **Lean 4 Support**: Lean 4 is now officially supported.
+- **Code Editor Enhancements**: The code editor now includes support for TypeScript, TSX, Go, and Rust dialects for change signatures, along with improvements to handling rename operations, project recording on edits, and resolving various code constructs.
+- **MCP Improvements**: The code analysis tool (MCP) has gained new features such as file lifecycle management, transactional undo, and enhanced scoping of graph statistics.
+- **Security Hardening**: Several security measures have been implemented, including hardening edit history paths, restricting tool access in CI workflows, and tightening authentication scopes.
+- **Delta Improvements**: The delta processing component now reports newly introduced unresolved references and uses more efficient lookup methods.
 <!-- /SECTION:latest_news -->
 
 See [NEWS.md](https://github.com/vitali87/code-graph-rag/blob/main/NEWS.md) for the full history.

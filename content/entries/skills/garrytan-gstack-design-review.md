@@ -1,10 +1,10 @@
 ---
 slug: garrytan-gstack-design-review
 name: design-review
-tagline: "Designer's eye QA: finds and fixes visual, spacing, hierarchy issues;
-  --build checks UI while you build it. Use for: visual design audit, design qa.
-  ("
-summary: This skill follows gstack shared preamble 61e2cb24e415 (Claims Need
+tagline: "Designer's eye QA: fixes live visual/spacing issues; --build checks UI
+  while you build it (for plans, use /plan-design-review; not 1-line tweaks).
+  (gs"
+summary: This skill follows gstack shared preamble e9d45b034bd7 (Claims Need
   Evidence, ground rules, state root, completion status and AskUserQuestion
   pointer). A section or subsection here with a shared heading replaces the s...
 categories:
@@ -15,10 +15,10 @@ tags:
   - claude-code
   - code-review
 status: active
-quality_percentile: 82
+quality_percentile: 81
 selection_reason: quality_percentile
 first_seen: 2026-12-07
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: garrytan/gstack
@@ -26,14 +26,15 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 142771
-  last_commit: 2026-12-07T11:00:52Z
-  stars_delta_7d: 3693
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 144003
+  last_commit: 2026-12-14T16:57:06Z
+  stars_delta_7d: 1232
+  stars_growth_pct: 0.9
+  trending_score: 1242.63
+  velocity_source: snapshot_delta
   sparkline_4w:
     - 142771
+    - 144003
 language: en
 needs_keys: false
 prerequisites: []
@@ -41,14 +42,14 @@ readme_source:
   repo: garrytan/gstack
   path: design-review/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:13:50.324Z
+  fetched_at: 2026-12-14T17:04:21.088Z
   truncated: true
 type: agent_skill
 skill:
   skill_name: design-review
-  description: "Designer's eye QA: finds and fixes visual, spacing, hierarchy
-    issues; --build checks UI while you build it. Use for: visual design audit,
-    design qa. (gstack)"
+  description: "Designer's eye QA: fixes live visual/spacing issues; --build
+    checks UI while you build it (for plans, use /plan-design-review; not 1-line
+    tweaks). (gstack)"
   folder_path: design-review
   extra_files:
     - SKILL.md.tmpl
@@ -75,7 +76,7 @@ skill:
 
 ## Shared preamble (load first)
 
-This skill follows gstack shared preamble `61e2cb24e415` (Claims Need Evidence, ground rules, state root, completion status and AskUserQuestion pointer). A section or subsection here with a shared heading replaces the shared one. Unless the next line loaded that file: if your Read of that file, headed by this id, is still in context, do not read it again; otherwise Read `~/.claude/skills/gstack/design-review/sections/preamble.md` in full before the command below.
+This skill follows gstack shared preamble `e9d45b034bd7` (Claims Need Evidence, ground rules, state root, completion status and AskUserQuestion pointer). A section or subsection here with a shared heading replaces the shared one. Unless the next line loaded that file: if your Read of that file, headed by this id, is still in context, do not read it again; otherwise Read `~/.claude/skills/gstack/design-review/sections/preamble.md` in full before the command below.
 
 !`~/.claude/skills/gstack/bin/gstack-skill-load preamble ~/.claude/skills/gstack/design-review/sections/preamble.md`
 
@@ -223,7 +224,7 @@ If `NEEDS_SETUP`: tell the user "gstack's own browser needs a one-time build (~1
 
 ### Translate the Aside scripts step by step
 
-Every `aside repl` script in this skill maps onto `$B` commands. State persists between calls, so a flow is a command sequence, not one script; navigation invalidates `snapshot` refs (re-snapshot before clicking by ref); start every pass with `$B goto`.
+Every `aside repl` script in this skill maps onto `$B` commands. State persists between calls, so a flow is a command sequence, not one script; navigation invalidates `snapshot` refs (re-snapshot before clicking by ref); start each pass once with `$B console --clear` (active tab only, starting a fresh console/pageerror run boundary — not between same-pass navigations; or `$B newtab <url>` if an outgoing page has unload timers) then `$B goto`.
 
 | Aside script step | `$B` equivalent |
 |---|---|
@@ -231,8 +232,8 @@ Every `aside repl` script in this skill maps onto `$B` commands. State persists 
 | `snapshot(pg, { interactive: true })` → `s.tree` | `$B snapshot -i` |
 | `pg.locator("e12").click()` | `$B click @e12` |
 | `pg.fill(sel, text)` | `$B fill @eN "text"` |
-| `DIFF_START`/`DIFF_END` (`s.diff`) | `$B snapshot -D` |
-| `CONSOLE_ERRORS=` (the console hook) | `$B console --errors` |
+| `DIFF_START`/`DIFF_END` (`s.diff`) | `$B snapshot -i -D` (matches `$B snapshot -i`; pair `$B snapshot` with `$B snapshot -D` when non-interactive text changes matter) |
+| `CONSOLE_ERRORS=` (the console hook) | `$B console --errors` (active tab + uncaught pageerrors since pass-start `$B console --clear`) |
 | `pg.screenshot()` + `saveArtifact` | `$B screenshot <path>` (already on disk) |
 | `annotatedScreenshot(pg)` | `$B snapshot -i -a -o <path>` |
 | the responsive loop (`Emulation.setDeviceMetricsOverride`) | `$B responsive <prefix>` |
@@ -372,8 +373,8 @@ DOM mode never scans source (Rule 4): Phase 3 dumps each page's rendered DOM int
 Search for relevant learnings from previous sessions:
 
 ```bash
-_CROSS_PROJ=$(~/.claude/skills/gstack/bin/gstack-config get cross_project_learnings 2>/dev/null || echo "unset")
-echo "CROSS_PROJECT: $_CROSS_PROJ"
+_CROSS_PROJ=$(~/.claude/skills/gstack/bin/gstack-config get cross_project_learnings 2>/dev/null || :)
+echo "CROSS_PROJECT: ${_CROSS_PROJ:-unset}"
 if [ "$_CROSS_PROJ" = "true" ]; then
   { _LE=$(~/.claude/skills/gstack/bin/gstack-learnings-search --limit 10 --cross-project 2>&1 >&3 3>&-); _LR=$?; } 3>&1
 else

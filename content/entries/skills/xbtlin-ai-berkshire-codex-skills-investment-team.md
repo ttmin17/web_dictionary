@@ -12,10 +12,10 @@ tags:
   - berkshire-hathaway
   - charlie-munger
 status: active
-quality_percentile: 95
+quality_percentile: 92
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: xbtlin/ai-berkshire
@@ -23,17 +23,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 17379
-  last_commit: 2026-12-06T16:46:04Z
-  stars_delta_7d: 85
-  stars_growth_pct: 0.5
-  trending_score: 85.42
+  stars: 17456
+  last_commit: 2026-12-12T18:49:34Z
+  stars_delta_7d: 77
+  stars_growth_pct: 0.4
+  trending_score: 77.34
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 17150
     - 17222
     - 17294
     - 17379
+    - 17456
 language: zh
 needs_keys: false
 prerequisites: []
@@ -41,7 +41,7 @@ readme_source:
   repo: xbtlin/ai-berkshire
   path: codex-skills/investment-team/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:07.086Z
+  fetched_at: 2026-12-14T17:04:41.188Z
   truncated: false
 type: agent_skill
 skill:
@@ -49,7 +49,7 @@ skill:
   description: "AI Berkshire skill: 投研团队：四角色并行分析框架. Source: skills/investment-team.md."
   folder_path: codex-skills/investment-team
   extra_files: []
-  pack_total_skills: 23
+  pack_total_skills: 24
   is_pack_primary: false
   clients:
     - codex
@@ -62,6 +62,7 @@ This skill is generated from `skills/investment-team.md` so Claude Code and Code
 
 - Treat `$ARGUMENTS` as the user's request in the current Codex thread.
 - When the source mentions Claude-only surfaces such as Task, Agent, WebSearch, Bash, Read, or Write, use the closest Codex capability available in this session: subagents when available, web search when needed, shell commands for local tools, and normal file edits for workspace files.
+- If the source uses Claude Code team orchestration (TeamCreate, TaskCreate, TaskUpdate, SendMessage, TeamDelete) and this client has no equivalent, run each role as an independent parallel subagent (or sequentially if subagents are unavailable), collect each role's full report directly, and skip team creation, messaging, shutdown and cleanup steps. Keep every role's research requirements unchanged.
 - Use shared project tools from `tools/` in this repository. Prefer running commands from the repository root with paths like `python3 tools/financial_rigor.py ...`; if the current thread starts outside the repo, locate the actual checkout path first instead of assuming a fixed home-directory path.
 - Before starting research, run the `date` command to confirm today's date; treat it as the baseline for "latest" data and state the data cutoff date in the report header. Never assume the current date from training data.
 - Preserve the research quality rules from `AGENTS.md`: cross-check financial data, use exact arithmetic tools for valuation/math, and clearly label uncertainty and source gaps.
@@ -142,20 +143,21 @@ This skill is generated from `skills/investment-team.md` so Claude Code and Code
   2. 盈利能力指标：ROE、ROA、毛利率、经营利润率
   3. 现金流分析：经营性现金流、自由现金流、资本开支
   4. 资产负债表健康度：现金储备、负债率、流动性
-  5. 估值分析：PE/PS/PB/EV等，与历史及同业对比
-  6. 安全边际评估：内在价值 vs 当前股价
-  7. **金融严谨性验证（必须使用Bash调用工具，禁止心算）**：
+  5. 分行业关键经营与财务指标（按所属行业补充）：制造业看存货周转、产能利用率、在建工程/扩产节奏与 ROIC；金融看净息差、不良率、拨备覆盖率与资本充足率；消费看渠道库存、动销与提价权；互联网/软件看用户留存、获客成本与单位经济效益
+  6. 估值分析：PE/PS/PB/EV等，与历史及同业对比
+  7. 安全边际评估：内在价值 vs 当前股价
+  8. **金融严谨性验证（必须使用Bash调用工具，禁止心算）**：
      - 市值验算：`python3 tools/financial_rigor.py verify-market-cap --price {价格} --shares {股本} --reported {报告市值} --currency {币种}`
      - 估值验算：`python3 tools/financial_rigor.py verify-valuation --price {价格} --eps {EPS} --bvps {每股净资产}`
      - 关键数据交叉验证：`python3 tools/financial_rigor.py cross-validate --field {字段} --values '{JSON}' --unit {单位}`
-     - 三情景估值：`python3 tools/financial_rigor.py three-scenario --price {价格} --eps {EPS} --shares {股本亿} --growth {乐观} {中性} {悲观} --pe {乐观PE} {中性PE} {悲观PE}`
+     - 三情景估值：`python3 tools/financial_rigor.py three-scenario --price {价格} --eps {EPS} --shares {股本亿} --growth {乐观} {中性} {悲观} --pe {乐观PE} {中性PE} {悲观PE}`（悲观须锚定绝对基本面与同口径历史大底倍数、不随现价漂移；乐观 3 年后隐含收入须核验不超过行业环节 TAM × 合理份额上限的 80%）
      - 将工具输出结果直接嵌入报告中作为验证记录
 
 #### 任务3：行业与竞争分析
 - subject: `分析{行业}行业格局与{公司名}竞争态势`
 - description 包含：
   1. 行业规模与增长：市场规模、增速、渗透率
-  2. 竞争格局：主要对手市场份额、竞争策略对比
+  2. 竞争格局：对多产品线公司按核心产品与细分品类列出主要竞品及市场份额对比表，分析竞争策略对比
   3. 核心竞争者威胁评估：逐个分析主要竞争对手
   4. 各细分赛道格局
   5. 行业趋势：技术变革、政策影响、新进入者

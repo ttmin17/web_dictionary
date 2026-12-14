@@ -18,7 +18,7 @@ status: active
 quality_percentile: 58
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: mvschwarz/openrig
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 9050
-  last_commit: 2026-12-07T11:07:27Z
-  stars_delta_7d: 36
-  stars_growth_pct: 0.4
-  trending_score: 36.14
+  stars: 9093
+  last_commit: 2026-12-14T16:55:48Z
+  stars_delta_7d: 43
+  stars_growth_pct: 0.5
+  trending_score: 43.2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 8867
     - 8953
     - 9014
     - 9050
+    - 9093
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: mvschwarz/openrig
   path: packages/daemon/assets/plugins/openrig-core/skills/openrig-skills/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:20.547Z
+  fetched_at: 2026-12-14T17:04:54.857Z
   truncated: false
 type: agent_skill
 skill:
@@ -122,6 +122,7 @@ These are auto-delivered to every rig; their name+description are already in you
 - **orienting-to-an-inherited-seat** — you just inherited an existing seat through a planned handover and need to verify its identity, state, and testimony.
 - **retiring-and-inheriting-a-seat** — you're planning a seat transition and need to retire the current occupant into a fresh successor without losing continuity.
 - **mission-slice-sop** — you're working a mission/slice (the SDLC: intent → mini-requirements + proof contract → build → QA → proof). The operating manual.
+- **running-a-service** — a person asks for standing or recurring work (a daily digest, a weekly report), or a row belongs to a service: a project's ongoing counterpart to a mission.
 - **messaging-the-human** — composing a message to the human. Plain language, no insider jargon.
 - **agent-operated-workflows** — a bounded real-world procedure needs an agent to interpret state and operate exact tools, or you are deciding whether ordinary code should own the loop.
 - **agent-operated-software** — you are designing or operating an ongoing application whose live backend includes OpenRig agents.

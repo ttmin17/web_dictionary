@@ -14,29 +14,29 @@ tags:
   - compression
   - context-engineering
 status: active
-quality_percentile: 85
+quality_percentile: 84
 selection_reason: quality_percentile
 first_seen: 2026-01-07T19:58:51
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: headroomlabs-ai/headroom
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 81661
-  last_commit: 2026-12-07T05:45:29Z
-  stars_delta_7d: 477
-  stars_growth_pct: 0.6
-  trending_score: 479.8
-  rank_current: 18
-  rank_delta: -2
+  stars: 82066
+  last_commit: 2026-12-14T15:29:55Z
+  stars_delta_7d: 405
+  stars_growth_pct: 0.5
+  trending_score: 407.01
+  rank_current: 21
+  rank_delta: -3
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 79779
     - 80599
     - 81184
     - 81661
+    - 82066
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: headroomlabs-ai/headroom
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:50.715Z
+  fetched_at: 2026-12-14T17:04:24.285Z
   truncated: false
 type: agent_tool
 tool:

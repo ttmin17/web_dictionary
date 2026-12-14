@@ -14,26 +14,26 @@ status: active
 quality_percentile: 89
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: ThinkInAIXYZ/deepchat
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 6433
-  last_commit: 2026-12-07T10:11:24Z
-  stars_delta_7d: 18
-  stars_growth_pct: 0.3
-  trending_score: 18.05
-  rank_current: 99
-  rank_delta: 31
+  stars: 6441
+  last_commit: 2026-12-14T09:53:25Z
+  stars_delta_7d: 8
+  stars_growth_pct: 0.1
+  trending_score: 8.01
+  rank_current: 114
+  rank_delta: -15
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 6397
     - 6410
     - 6415
     - 6433
+    - 6441
 language: en
 needs_keys: false
 prerequisites:
@@ -42,7 +42,7 @@ readme_source:
   repo: ThinkInAIXYZ/deepchat
   path: README.md
   branch: dev
-  fetched_at: 2026-12-07T11:14:20.735Z
+  fetched_at: 2026-12-14T17:04:55.601Z
   truncated: false
 type: agent_tool
 tool:
@@ -615,8 +615,44 @@ Common commands include `/start`, `/help`, `/pair`, `/new`, `/sessions`, `/use`,
       <a href="https://apistore.cloud/">API Store</a>
     </td>
     <td>
+      <img src="https://raw.githubusercontent.com/ThinkInAIXYZ/deepchat/dev/src/renderer/src/assets/llm-icons/impact-relay.svg" width="50" height="50" alt="Impact Relay Icon"><br/>
+      <a href="https://impact-relay.com">Impact Relay</a>
+    </td>
+    <td>
       <img src="https://raw.githubusercontent.com/ThinkInAIXYZ/deepchat/dev/src/renderer/src/assets/llm-icons/brocoding.svg" width="50" height="50" alt="Brocoding Icon"><br/>
       <a href="https://brocod.ing">Brocoding</a>
+    </td>
+    <td>
+      <img src="https://raw.githubusercontent.com/ThinkInAIXYZ/deepchat/dev/src/renderer/src/assets/llm-icons/ruapi.png" width="50" height="50" alt="RuAPI Icon"><br/>
+      <a href="https://www.ruapi.ai/?lng=en&amp;utm_source=deepchat">RuAPI</a>
+    </td>
+    <td>
+      <img src="https://raw.githubusercontent.com/ThinkInAIXYZ/deepchat/dev/src/renderer/src/assets/llm-icons/airub.svg" width="50" height="50" alt="airub Icon"><br/>
+      <a href="https://airub.ru">airub</a>
+    </td>
+    <td>
+      <img src="https://raw.githubusercontent.com/ThinkInAIXYZ/deepchat/dev/src/renderer/src/assets/llm-icons/xiuai.svg" width="50" height="50" alt="XiuAI Icon"><br/>
+      <a href="https://xiu.ai">XiuAI</a>
+    </td>
+    <td>
+      <img src="https://raw.githubusercontent.com/ThinkInAIXYZ/deepchat/dev/src/renderer/src/assets/llm-icons/amuxai.svg" width="50" height="50" alt="Amux AI Icon"><br/>
+      <a href="https://amux.ai">Amux AI</a>
+    </td>
+    <td>
+      <img src="https://raw.githubusercontent.com/ThinkInAIXYZ/deepchat/dev/src/renderer/src/assets/llm-icons/topxai.svg" width="50" height="50" alt="TopxAI Icon"><br/>
+      <a href="https://api.topxai.xyz">TopxAI</a>
+    </td>
+    <td>
+      <img src="https://raw.githubusercontent.com/ThinkInAIXYZ/deepchat/dev/src/renderer/src/assets/llm-icons/lunomi.svg" width="50" height="50" alt="Lunomi Icon"><br/>
+      <a href="https://lunomi.io">Lunomi</a>
+    </td>
+    <td>
+      <img src="https://raw.githubusercontent.com/ThinkInAIXYZ/deepchat/dev/src/renderer/src/assets/llm-icons/inferencenet.svg" width="50" height="50" alt="Inference.net Icon"><br/>
+      <a href="https://inference.net">Inference.net</a>
+    </td>
+    <td>
+      <img src="https://raw.githubusercontent.com/ThinkInAIXYZ/deepchat/dev/src/renderer/src/assets/llm-icons/bf16.svg" width="50" height="50" alt="bf16.ai Icon"><br/>
+      <a href="https://bf16.ai">bf16.ai</a>
     </td>
   </tr>
 
@@ -660,11 +696,10 @@ $ pip install setuptools
 $ pnpm run dev
 ```
 
-Development requires Rust 1.98.1 (via rustup; Windows also needs the Visual Studio C++ Build Tools).
-`pnpm dev` prepares the pinned Node/dim release, plugin runtime and native host before starting
-Electron. The first run needs network access and builds the host; subsequent runs reuse verified
-local assets until runtime sources or locks change. See the [setup guide](https://github.com/ThinkInAIXYZ/deepchat/blob/dev/docs/guides/getting-started.md).
-Packaged applications include these runtimes; end users do not need Rust.
+Development requires the pinned Rust toolchain (Windows also needs the Visual Studio C++ Build Tools).
+`pnpm dev` prepares the pinned runtime and native host before starting Electron. The first run needs
+network access and builds the host; subsequent runs reuse verified local assets until runtime sources
+or locks change. Packaged applications include these runtimes; end users do not need Rust.
 
 ### Build
 
@@ -687,7 +722,7 @@ $ pnpm run build:linux:x64
 $ pnpm run build:linux:arm64
 ```
 
-For a more detailed guide on development, project structure, and architecture, please see the [Developer Guide](https://github.com/ThinkInAIXYZ/deepchat/blob/dev/docs/guides/getting-started.md) and the maintained [documentation index](https://github.com/ThinkInAIXYZ/deepchat/blob/dev/docs/README.md).
+For contributor setup and validation, see the [Contribution Guidelines](https://github.com/ThinkInAIXYZ/deepchat/blob/dev/CONTRIBUTING.md).
 
 ## 👥 Community & Contribution
 

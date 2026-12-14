@@ -1050,8 +1050,8 @@
   "nexu-io-open-design-plugins-_official-video-templates-vfx-text-cursor": "nexu-io-open-design-plugins-_official-examples-vfx-text-cursor",
   "nexu-io-open-design-skills-vfx-text-cursor": "nexu-io-open-design-plugins-_official-examples-vfx-text-cursor",
   "nexu-io-open-design-skills-video-hyperframes": "nexu-io-open-design-plugins-_official-examples-video-hyperframes",
-  "alibaba-open-code-review-skills-open-code-review-delegate": "alibaba-open-code-review-plugins-open-code-review-skills-open-code-review-delegate",
-  "alibaba-open-code-review-skills-open-code-review": "alibaba-open-code-review-plugins-open-code-review-skills-open-code-review",
+  "alibaba-open-code-review-skills-open-code-review-delegate": "alibaba-open-code-review-plugins-open-code-review-codex-skills-open-code-review-delegate",
+  "alibaba-open-code-review-skills-open-code-review": "alibaba-open-code-review-plugins-open-code-review-codex-skills-open-code-review",
   "krillinai-opencreator-packages-writing-templates-templates-community-research-paper-writing-skill": "krillinai-opencreator-packages-writing-templates-templates-community-khazix-writer-skill",
   "krillinai-opencreator-packages-writing-templates-templates-community-sun-style-writing-skill": "krillinai-opencreator-packages-writing-templates-templates-community-khazix-writer-skill",
   "krillinai-opencreator-packages-writing-templates-templates-official-insight-skill": "krillinai-opencreator-packages-writing-templates-templates-community-khazix-writer-skill",
@@ -1232,5 +1232,10 @@
   "orchestratorinc-agent-orchestrator-integrations-grok-bot-skills-ao-setup": "orchestratorinc-agent-orchestrator-integrations-grok-bot-published-ao-setup",
   "orchestratorinc-agent-orchestrator-integrations-grok-bot-skills-ao-status": "orchestratorinc-agent-orchestrator-integrations-grok-bot-published-ao-status",
   "orchestratorinc-agent-orchestrator-integrations-grok-bot-skills-ao-update": "orchestratorinc-agent-orchestrator-integrations-grok-bot-published-ao-update",
-  "langchain4j-langchain4j-langchain4j-skills-src-test-resources-skills-greeting-user": "langchain4j-langchain4j-experimental-langchain4j-experimental-skills-shell-src-test-resources-skills-greeting-user"
+  "langchain4j-langchain4j-langchain4j-skills-src-test-resources-skills-greeting-user": "langchain4j-langchain4j-experimental-langchain4j-experimental-skills-shell-src-test-resources-skills-greeting-user",
+  "yikart-aitoearn-skills-claude-plugin-aitoearn-skills-aitoearn": "yikart-aitoearn-skills-aitoearn",
+  "blader-humanizer-skills-humanizer": "blader-humanizer",
+  "alibaba-open-code-review-plugins-open-code-review-skills-open-code-review-delegate": "alibaba-open-code-review-plugins-open-code-review-codex-skills-open-code-review-delegate",
+  "alibaba-open-code-review-plugins-open-code-review-skills-open-code-review": "alibaba-open-code-review-plugins-open-code-review-codex-skills-open-code-review",
+  "epoko77-ai-im-not-ai-webapp-skills-humanize-korean": "epoko77-ai-im-not-ai-codex-skills-humanize-korean"
 }

@@ -13,29 +13,29 @@ tags:
   - demo-video
   - model-context-protocol
 status: active
-quality_percentile: 50
+quality_percentile: 49
 selection_reason: quality_percentile
 first_seen: 2026-11-16
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: Remocn/remocn
   official_vendor: false
   license: MIT
 signals:
-  stars: 2117
-  last_commit: 2026-12-06T17:56:17Z
-  stars_delta_7d: 81
-  stars_growth_pct: 4
-  trending_score: 84.22
-  rank_current: 36
-  rank_delta: -21
+  stars: 2191
+  last_commit: 2026-12-14T07:47:45Z
+  stars_delta_7d: 74
+  stars_growth_pct: 3.5
+  trending_score: 76.59
+  rank_current: 38
+  rank_delta: -2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1758
     - 1842
     - 2036
     - 2117
+    - 2191
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: Remocn/remocn
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:36.453Z
+  fetched_at: 2026-12-14T17:04:06.793Z
   truncated: false
 type: mcp_server
 launch:

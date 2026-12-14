@@ -12,27 +12,28 @@ tags:
   - csv
   - dataclass
 status: active
-quality_percentile: 53
+quality_percentile: 52
 selection_reason: quality_percentile
 first_seen: 2026-11-30
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: datamodel-code-generator/datamodel-code-generator
   official_vendor: false
   license: MIT
 signals:
-  stars: 4072
-  last_commit: 2026-12-07T10:45:47Z
-  stars_delta_7d: 5
+  stars: 4078
+  last_commit: 2026-12-14T16:54:05Z
+  stars_delta_7d: 6
   stars_growth_pct: 0.1
-  trending_score: 5.01
-  rank_current: 121
-  rank_delta: null
+  trending_score: 6.01
+  rank_current: 123
+  rank_delta: -2
   velocity_source: snapshot_delta
   sparkline_4w:
     - 4067
     - 4072
+    - 4078
 language: en
 needs_keys: false
 prerequisites:
@@ -41,7 +42,7 @@ readme_source:
   repo: datamodel-code-generator/datamodel-code-generator
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:14:24.025Z
+  fetched_at: 2026-12-14T17:04:58.894Z
   truncated: false
 type: agent_tool
 tool:
@@ -194,11 +195,11 @@ datamodel-codegen \
   --input schema.json \
   --input-file-type jsonschema \
   --output-model-type pydantic_v2.BaseModel \
-  --preset standard-py312-20261206 \
+  --preset standard-py312-20261208 \
   --output model.py
 ```
 
-This quick start uses `standard-py312-20261206` as the modern Python 3.12 baseline.
+This quick start uses `standard-py312-20261208` as the modern Python 3.12 baseline.
 Preset names include the target Python version: `py312` means Python 3.12.
 
 See [CLI Reference](https://datamodel-code-generator.koxudaxi.dev/cli-reference/) for all options. See [Presets](https://datamodel-code-generator.koxudaxi.dev/presets/),
@@ -206,7 +207,7 @@ See [CLI Reference](https://datamodel-code-generator.koxudaxi.dev/cli-reference/
 [`--output-model-type`](https://datamodel-code-generator.koxudaxi.dev/cli-reference/model-customization/#output-model-type) for this command.
 
 For more schema-aware output that preserves schema-authored names, reuses models, and embeds generated
-documentation, use [`practical-py312-20261206`](https://datamodel-code-generator.koxudaxi.dev/presets/#practical-py312-20261206).
+documentation, use [`practical-py312-20261208`](https://datamodel-code-generator.koxudaxi.dev/presets/#practical-py312-20261208).
 
 **Not sure which options fit your schema?** Add `--recommend-options` to the command above (experimental). It
 analyses the schema and prints the options to add on top of the latest preset with the reason for each, and a ready
@@ -434,7 +435,7 @@ datamodel-codegen \
   --input-file-type openapi \
   --openapi-scopes schemas api \
   --output-model-type pydantic_v2.BaseModel \
-  --preset standard-py312-20261206 \
+  --preset standard-py312-20261208 \
   --output app/models.py \
   --generate-server fastapi \
   --server-output app/server \
@@ -447,7 +448,7 @@ datamodel-codegen \
   --input-file-type openapi \
   --openapi-scopes schemas api \
   --output-model-type pydantic_v2.BaseModel \
-  --preset standard-py312-20261206 \
+  --preset standard-py312-20261208 \
   --output app/models.py \
   --generate-client httpx2 \
   --client-output app/client \
@@ -762,6 +763,8 @@ These public examples are grouped by how each project uses datamodel-code-genera
 ### Code generation and runtime integration
 
 - [openai/codex](https://github.com/openai/codex) - *[Generate public Python SDK types from protocol schemas](https://github.com/openai/codex/blob/205d37a20f742b0bf8e191622bd07c43f567ea49/sdk/python/scripts/update_sdk_artifacts.py#L558-L590)*
+- [pydantic/pydantic-ai](https://github.com/pydantic/pydantic-ai) - *[Compile agent-authored JSON Schemas into Pydantic output models at runtime](https://github.com/pydantic/pydantic-ai/blob/82802747e680a6faadf6cacecd64e658efd5efca/src/pydantic_ai_harness/pydantic_ai_harness/dynamic_output/_codegen.py#L580-L627)*
+- [kirodotdev/KiroCrew](https://github.com/kirodotdev/KiroCrew) (by AWS) - *[Generate the Crew API Python client models from the OpenAPI spec](https://github.com/kirodotdev/KiroCrew/blob/7715d9af5042b888169026f731f84ccecc665d5b/packages/crew-sdk/tools/regenerate.sh#L64-L70)*
 - [modelcontextprotocol/python-sdk](https://github.com/modelcontextprotocol/python-sdk) - *[Generate MCP protocol models from vendored JSON Schemas](https://github.com/modelcontextprotocol/python-sdk/blob/main/scripts/gen_surface_types.py)*
 - [typesafe-ai/typesafe-sdk-python](https://github.com/typesafe-ai/typesafe-sdk-python) - *[Generate official Jev Python SDK models from the TypeSafe OpenAPI schema](https://github.com/typesafe-ai/typesafe-sdk-python/blob/0ffd094c72ed9445223060b24ffd7a56aa781fb4/src/typesafe_sdk/_schemas/models.py#L1-L2)*
 - [modular/modular](https://github.com/modular/modular) - *[Generate MAX Serve KServe schemas from OpenAPI with datamodel-codegen](https://github.com/modular/modular/blob/0735fa29762a5c53d65a0456d0b53eac1472180f/max/python/max/serve/schemas/README.md#L20-L33)*

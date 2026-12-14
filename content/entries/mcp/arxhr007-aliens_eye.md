@@ -12,27 +12,28 @@ tags:
   - information-gathering
   - machine-learning
 status: active
-quality_percentile: 56
+quality_percentile: 62
 selection_reason: quality_percentile
 first_seen: 2026-11-30
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: arxhr007/Aliens_eye
   official_vendor: false
   license: MIT
 signals:
-  stars: 5126
-  last_commit: 2026-11-26T21:04:17Z
-  stars_delta_7d: 159
-  stars_growth_pct: 3.2
-  trending_score: 164.09
-  rank_current: 24
-  rank_delta: null
+  stars: 5190
+  last_commit: 2026-12-14T16:22:39Z
+  stars_delta_7d: 64
+  stars_growth_pct: 1.2
+  trending_score: 64.8
+  rank_current: 47
+  rank_delta: -23
   velocity_source: snapshot_delta
   sparkline_4w:
     - 4967
     - 5126
+    - 5190
 language: en
 needs_keys: false
 prerequisites:
@@ -42,7 +43,7 @@ readme_source:
   repo: arxhr007/Aliens_eye
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:27.592Z
+  fetched_at: 2026-12-14T17:03:57.208Z
   truncated: false
 type: mcp_server
 launch:
@@ -158,8 +159,17 @@ From source:
 ```bash
 git clone https://github.com/arxhr007/Aliens_eye.git
 cd Aliens_eye
-pip install -e .
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -e ".[dev,train]"
+python -m pytest -q
 ```
+
+`.[dev,train]` installs the development and training dependencies needed for
+the full test suite. For runtime use only, install with `python -m pip install -e .`.
+
+On Windows, activate the environment with `.venv\Scripts\activate` instead of `source .venv/bin/activate`.
 
 ## Usage
 

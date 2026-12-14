@@ -3,20 +3,21 @@ slug: jackwener-opencli-skills-smart-search
 name: smart-search
 tagline: 基于 opencli 命令的智能搜索路由器。当用户想要使用 OpenCLI、CLI 或 API
   搜索、查询、查找或研究信息时，尤其是涉及指定网站、社交媒体、技术资料、新闻、购物、旅游、求职、金融或中文内容时，务必使用此 skill
-summary: "- 运行 opencli list -f yaml - 用 live registry 确认候选站点是否存在，并检查
-  strategy、browser、domain"
+summary: "- 用 opencli list [query] -f json 查命令。若有 data.nextOffset，用同一查询和
+  --offset 继续翻页，不能从首屏断定站点不存在。 - 用 opencli list --site --catalog -f json 核对候选命令的
+  strategy、browser、domain。"
 categories:
   - browser-web
 tags:
+  - agent-browser
   - ai-agent
   - ai-agents
   - ai-tools
-  - browser-automation
 status: active
-quality_percentile: 71
+quality_percentile: 84
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: jackwener/OpenCLI
@@ -24,15 +25,15 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 31944
-  last_commit: 2026-12-07T08:15:51Z
-  stars_delta_7d: 835
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 33444
+  last_commit: 2026-12-14T01:22:58Z
+  stars_delta_7d: 1500
+  stars_growth_pct: 4.7
+  trending_score: 1570.44
+  velocity_source: snapshot_delta
   sparkline_4w:
-    - 31108
     - 31944
+    - 33444
 language: zh
 needs_keys: false
 prerequisites: []
@@ -40,7 +41,7 @@ readme_source:
   repo: jackwener/OpenCLI
   path: skills/smart-search/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:31.252Z
+  fetched_at: 2026-12-14T17:04:30.514Z
   truncated: false
 type: agent_skill
 skill:
@@ -73,8 +74,8 @@ skill:
 
 每次使用前，必须先做下面两步：
 
-- 运行 `opencli list -f yaml`
-- 用 live registry 确认候选站点是否存在，并检查 `strategy`、`browser`、`domain`
+- 用 `opencli list [query] -f json` 查命令。若有 `data.nextOffset`，用同一查询和 `--offset <nextOffset>` 继续翻页，不能从首屏断定站点不存在。
+- 用 `opencli list --site <site> --catalog -f json` 核对候选命令的 `strategy`、`browser`、`domain`。
 
 选定站点后，必须再做下面两步：
 
@@ -104,7 +105,7 @@ skill:
 
 计数规则：
 
-- `opencli list -f yaml`、`opencli <site> -h`、`opencli <site> <command> -h` 属于预检与帮助，不计入搜索次数
+- `opencli list -f json`、`opencli <site> -h`、`opencli <site> <command> -h` 属于预检与帮助，不计入搜索次数
 - 一次真正的 `opencli <site> ...` 搜索/查询执行，计为该站点 1 次调用
 - 同站点因为报错、超时、验证码、反爬、登录态异常而失败，也算 1 次调用，不要无限重试
 
@@ -198,7 +199,7 @@ skill:
 - 不要因为单个源失败而中止整个搜索
 - 记录：「已跳过：<site> 不可用」
 - 回退到同类其他站点，或回退到一个 AI 源
-- 始终以 `opencli list -f yaml` 与 `opencli <site> -h` 的实际结果为准
+- 始终以 `opencli list -f json` 与 `opencli <site> -h` 的实际结果为准
 
 不要假设任何站点“绝对可用”。即使是公开站点，也以当前环境中的 live help 和执行结果为准。
 

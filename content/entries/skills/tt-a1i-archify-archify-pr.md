@@ -18,7 +18,7 @@ status: active
 quality_percentile: 60
 selection_reason: quality_percentile
 first_seen: 2026-11-23
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: tt-a1i/archify
@@ -26,19 +26,19 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 104822
-  last_commit: 2026-12-07T05:21:32Z
-  stars_delta_7d: 3197
-  stars_growth_pct: 3.1
-  trending_score: 3297.57
-  rank_current: 11
-  rank_delta: 2
+  stars: 110155
+  last_commit: 2026-12-14T13:57:55Z
+  stars_delta_7d: 5333
+  stars_growth_pct: 5.1
+  trending_score: 5604.33
+  rank_current: 4
+  rank_delta: 7
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 96974
     - 98935
     - 101625
     - 104822
+    - 110155
 language: en
 needs_keys: false
 prerequisites: []
@@ -46,7 +46,7 @@ readme_source:
   repo: tt-a1i/archify
   path: archify-pr/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:13:50.925Z
+  fetched_at: 2026-12-14T17:04:18.476Z
   truncated: false
 type: agent_skill
 skill:
@@ -73,7 +73,7 @@ skill:
 ---
 
 # Archify PR
-> **Prerequisite:** This Skill requires the core `archify` Skill (`archify/bin/archify.mjs`). Install both together with `npx -y skills add tt-a1i/archify`.
+> **Prerequisite:** This Skill requires the core `archify` Skill (`archify/bin/archify.mjs`). Install both together for your target agent with `npx -y skills@latest add https://archify.si --skill archify --skill archify-pr --agent <agent> --global --copy --yes` (omit `--global` for a project-only install; on native Windows, install Devin without `--global`).
 
 Turn a branch change or pull request into diagrams that show what changed, where it propagates, and with what neighbours. Read the code as the authority; report evidence, never a risk verdict.
 

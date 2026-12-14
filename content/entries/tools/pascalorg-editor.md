@@ -18,26 +18,26 @@ status: active
 quality_percentile: 94
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: pascalorg/editor
   official_vendor: false
   license: MIT
 signals:
-  stars: 26047
-  last_commit: 2026-12-07T06:49:09Z
-  stars_delta_7d: 149
-  stars_growth_pct: 0.6
-  trending_score: 149.86
-  rank_current: 39
-  rank_delta: -8
+  stars: 26226
+  last_commit: 2026-12-14T10:39:12Z
+  stars_delta_7d: 179
+  stars_growth_pct: 0.7
+  trending_score: 180.23
+  rank_current: 37
+  rank_delta: 2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 25536
     - 25689
     - 25898
     - 26047
+    - 26226
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: pascalorg/editor
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:16.179Z
+  fetched_at: 2026-12-14T17:03:43.377Z
   truncated: false
 type: agent_tool
 tool:
@@ -232,13 +232,12 @@ The plugins above include Pascal's public agent workflows. To install only the s
 ```bash
 npx skills add pascalorg/editor \
   --skill pascal-3d \
-  --skill furniture-fit
+  --skill architect
 ```
 
 [`pascal-3d`](https://raw.githubusercontent.com/pascalorg/editor/main/skills/pascal-3d/SKILL.md) covers safe local or hosted MCP setup and verified scene
-work. [`furniture-fit`](https://github.com/pascalorg/editor/blob/main/skills/furniture-fit/SKILL.md) produces a bounded, evidence-based
-footprint assessment. OpenClaw installation becomes available after the skills are published
-under Pascal's ClawHub publisher.
+work. [`architect`](https://github.com/pascalorg/editor/blob/main/skills/architect/SKILL.md) drives Pascal's AI building designer for generative
+floor plans and spatial designs. OpenClaw installation becomes available after the skills are published under Pascal's ClawHub publisher.
 
 ### More on agents
 
@@ -359,8 +358,11 @@ runs in the browser, locally through its CLI, or self-hosted, and exposes the sa
 agents over MCP.
 
 **Is it free and open source?**
-Yes. The editor, packages, CLI, and MCP server in this repository are MIT-licensed. Hosted
-services at editor.pascal.app are separate from the open-source release and have their own
+Yes. The source code for the editor, packages, CLI, and MCP server in this repository is
+[MIT-licensed](https://github.com/pascalorg/editor/blob/main/LICENSE). Bundled 3D models, PBR textures, icons, fonts, HDRI, and sound effects
+under `apps/editor/public` are **not** covered by the code's MIT licence unless noted otherwise;
+see [ASSETS.md](https://github.com/pascalorg/editor/blob/main/ASSETS.md) for the licence, source, and commercial-use status of each asset group.
+Hosted services at editor.pascal.app are separate from the open-source release and have their own
 account terms.
 
 **Does it work offline?**

@@ -14,10 +14,10 @@ tags:
   - ai-coding
   - ai-coding-assistant
 status: active
-quality_percentile: 96
+quality_percentile: 94
 selection_reason: official_vendor
 first_seen: 2026-11-16
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: microsoft/TokenEconomizer
@@ -25,17 +25,17 @@ source:
   official_vendor: true
   license: MIT
 signals:
-  stars: 8443
+  stars: 9128
   last_commit: 2026-12-01T06:30:32Z
-  stars_delta_7d: 188
-  stars_growth_pct: 2.3
-  trending_score: 192.28
+  stars_delta_7d: 685
+  stars_growth_pct: 8.1
+  trending_score: 740.58
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 6819
     - 7990
     - 8255
     - 8443
+    - 9128
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: microsoft/TokenEconomizer
   path: plugin/codex-skills/status/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:37.069Z
+  fetched_at: 2026-12-14T17:05:12.909Z
   truncated: false
 type: agent_skill
 skill:

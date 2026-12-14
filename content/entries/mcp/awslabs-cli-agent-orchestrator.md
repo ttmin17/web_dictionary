@@ -14,29 +14,29 @@ tags:
   - ai-coding-assistant
   - antigravity
 status: active
-quality_percentile: 86
+quality_percentile: 85
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: awslabs/cli-agent-orchestrator
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 1906
-  last_commit: 2026-12-07T10:29:44Z
-  stars_delta_7d: 137
-  stars_growth_pct: 7.7
-  trending_score: 147.61
-  rank_current: 27
-  rank_delta: -5
+  stars: 1965
+  last_commit: 2026-12-14T15:00:35Z
+  stars_delta_7d: 59
+  stars_growth_pct: 3.1
+  trending_score: 60.83
+  rank_current: 49
+  rank_delta: -22
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1563
     - 1641
     - 1769
     - 1906
+    - 1965
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: awslabs/cli-agent-orchestrator
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:39.836Z
+  fetched_at: 2026-12-14T17:04:09.950Z
   truncated: false
 type: mcp_server
 launch:
@@ -196,28 +196,31 @@ provider override while keeping the same sequence.
   multi-step pipelines.
 - [Launch decisions](https://github.com/awslabs/cli-agent-orchestrator/blob/main/docs/decisions.md): local routing settings and content-free records.
 - [Skills](https://github.com/awslabs/cli-agent-orchestrator/blob/main/docs/skills.md): install, scope, and author reusable agent guidance.
-- [Skills lifecycle example](https://github.com/awslabs/cli-agent-orchestrator/blob/main/examples/skills/README.md): install, discover,
-  load, apply, update, and remove a reusable skill in an isolated home.
 - [Memory](https://github.com/awslabs/cli-agent-orchestrator/blob/main/docs/memory.md) and [self-learning](https://github.com/awslabs/cli-agent-orchestrator/blob/main/docs/self-learning.md):
   persistent cross-session memory, and the opt-in loop that turns workflow
   outcomes into lessons and promoted instructions.
-- [AI-DLC portfolio example](https://github.com/awslabs/cli-agent-orchestrator/blob/main/examples/aidlc-portfolio/README.md): coordinate
-  parallel AI-DLC intents across repositories and isolated worktrees.
-- [Cross-zone robot transport](https://github.com/awslabs/cli-agent-orchestrator/blob/main/examples/robotics/cross-zone-transport/README.md):
-  coordinate simulated transport, measured custody handoffs, and independent checks.
-- [Hierarchical robot factory](https://github.com/awslabs/cli-agent-orchestrator/blob/main/examples/robotics/hierarchical-factory/README.md):
-  a supervisor and three team-manager agents run nine Open Duck Mini robots on a
-  simulated make, assemble, and ship line, and balance its bottleneck.
-- [Self-hosted decision model](https://github.com/awslabs/cli-agent-orchestrator/blob/main/examples/decision-model-host/README.md): run the open
-  JevK5-4B decision model locally or on AWS (CDK), behind a loopback-only `/v1/systemone` API.
 - [Tool restrictions](https://github.com/awslabs/cli-agent-orchestrator/blob/main/docs/tool-restrictions.md): roles, allowlists, and
   provider enforcement.
-- [Kubernetes deployment](https://github.com/awslabs/cli-agent-orchestrator/blob/main/examples/cao-clusters/kubernetes/eks/README.md): run a supervisor and worker fleet on
-  Amazon EKS, with shared workspace, per-pod state, and credential delivery.
 - [Updating CAO](https://github.com/awslabs/cli-agent-orchestrator/blob/main/docs/updating.md): update an installed uv tool.
 - [Remote CLI reference](https://github.com/awslabs/cli-agent-orchestrator/blob/main/docs/remote-cli.md): local Remote CAO registration
   and read-only prerequisite checks.
 - [Remote CAO](https://github.com/awslabs/cli-agent-orchestrator/blob/main/docs/remote.md): run CAO on one always-on EC2 box and reach it from your laptop.
+
+### Examples
+
+[`examples/`](https://github.com/awslabs/cli-agent-orchestrator/blob/main/examples/README.md) has runnable examples in five groups, from
+small to large:
+
+- [Basics](https://github.com/awslabs/cli-agent-orchestrator/blob/main/examples/basics/README.md): one idea each, such as delegation,
+  cross-provider teams, tool limits, skills, workflows, and schedules. Start
+  with [`assign/`](https://github.com/awslabs/cli-agent-orchestrator/blob/main/examples/basics/assign/README.md).
+- [Integrations](https://github.com/awslabs/cli-agent-orchestrator/blob/main/examples/integrations/README.md): CAO with AWS, MCP servers,
+  outside services, and plugins.
+- [UI](https://github.com/awslabs/cli-agent-orchestrator/blob/main/examples/ui/README.md): AG-UI clients, MCP Apps, and the Herdr window.
+- [Deploy](https://github.com/awslabs/cli-agent-orchestrator/blob/main/examples/deploy/README.md): EC2, Kubernetes (EKS), a multi-node
+  fleet, and a self-hosted decision model.
+- [Showcases](https://github.com/awslabs/cli-agent-orchestrator/blob/main/examples/showcases/README.md): AI-DLC portfolios, robot
+  factories, PR health, and the super agent.
 
 ### Configure and integrate
 
@@ -225,6 +228,8 @@ provider override while keeping the same sequence.
   and launches, and their limits.
 - [Ephemeral agents setup runbook](https://github.com/awslabs/cli-agent-orchestrator/blob/main/docs/ephemeral-agents-agent-setup.md): step-by-step setup of
   ephemeral agents and a decider, written for an agent to follow.
+- [Setup guides](https://github.com/awslabs/cli-agent-orchestrator/blob/main/docs/setup/README.md): the index of setup runbooks an agent can follow, with
+  the planned ones, the template for new ones and the steps they share.
 - [Agent profiles](https://github.com/awslabs/cli-agent-orchestrator/blob/main/docs/agent-profile.md): profile schema, discovery, provider
   selection, and overrides.
 - [HTTP API and PTY WebSocket](https://github.com/awslabs/cli-agent-orchestrator/blob/main/docs/api.md): route-family overview and terminal

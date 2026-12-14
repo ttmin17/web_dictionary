@@ -15,10 +15,10 @@ tags:
   - codex-skills
   - douyin
 status: active
-quality_percentile: 88
+quality_percentile: 91
 selection_reason: quality_percentile
 first_seen: 2026-11-05
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: yikart/AiToEarn
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 29121
-  last_commit: 2026-12-04T08:54:19Z
-  stars_delta_7d: 224
-  stars_growth_pct: 0.8
-  trending_score: 225.74
+  stars: 29314
+  last_commit: 2026-12-14T09:12:44Z
+  stars_delta_7d: 193
+  stars_growth_pct: 0.7
+  trending_score: 194.28
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 28050
     - 28619
     - 28897
     - 29121
+    - 29314
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: yikart/AiToEarn
   path: skills/claude-plugin-aitoearn/skills/byted-audio-continuity/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:13:19.244Z
+  fetched_at: 2026-12-14T17:03:46.842Z
   truncated: false
 type: agent_skill
 skill:
@@ -60,7 +60,7 @@ skill:
   folder_path: skills/claude-plugin-aitoearn/skills/byted-audio-continuity
   extra_files:
     - references/cloud-editing.md
-  pack_total_skills: 25
+  pack_total_skills: 24
   is_pack_primary: false
   clients:
     - claude-code

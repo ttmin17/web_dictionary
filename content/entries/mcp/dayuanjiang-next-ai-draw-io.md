@@ -12,29 +12,29 @@ tags:
   - deepseek-harness
   - diagram-generator
 status: active
-quality_percentile: 92
+quality_percentile: 87
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: DayuanJiang/next-ai-draw-io
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 37407
-  last_commit: 2026-12-06T17:58:59Z
-  stars_delta_7d: 151
+  stars: 37559
+  last_commit: 2026-12-13T11:13:33Z
+  stars_delta_7d: 152
   stars_growth_pct: 0.4
-  trending_score: 151.61
+  trending_score: 152.62
   rank_current: 26
-  rank_delta: -3
+  rank_delta: 0
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 36990
     - 37140
     - 37256
     - 37407
+    - 37559
 language: en
 needs_keys: false
 prerequisites:
@@ -43,7 +43,7 @@ readme_source:
   repo: DayuanJiang/next-ai-draw-io
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:15.619Z
+  fetched_at: 2026-12-14T17:03:42.950Z
   truncated: false
 type: mcp_server
 launch:

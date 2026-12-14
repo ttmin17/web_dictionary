@@ -18,7 +18,7 @@ status: active
 quality_percentile: 65
 selection_reason: quality_percentile
 first_seen: 2026-12-07
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: NVIDIA/skills
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 4377
-  last_commit: 2026-12-07T10:10:19Z
-  stars_delta_7d: 149
-  stars_growth_pct: 3.5
-  trending_score: 154.25
+  stars: 4456
+  last_commit: 2026-12-14T16:55:03Z
+  stars_delta_7d: 79
+  stars_growth_pct: 1.8
+  trending_score: 80.43
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 4012
     - 4119
     - 4228
     - 4377
+    - 4456
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: NVIDIA/skills
   path: plugins/nvidia-bionemo/skills/drug-discovery-pipeline/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:27.002Z
+  fetched_at: 2026-12-14T17:05:01.891Z
   truncated: false
 type: agent_skill
 skill:

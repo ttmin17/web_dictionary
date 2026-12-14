@@ -16,26 +16,26 @@ status: active
 quality_percentile: 64
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: CloakHQ/CloakBrowser
   official_vendor: false
   license: MIT
 signals:
-  stars: 35596
-  last_commit: 2026-12-05T18:43:40Z
-  stars_delta_7d: 1003
-  stars_growth_pct: 2.9
-  trending_score: 1032.08
-  rank_current: 11
-  rank_delta: -5
+  stars: 35869
+  last_commit: 2026-12-14T07:23:55Z
+  stars_delta_7d: 273
+  stars_growth_pct: 0.8
+  trending_score: 275.09
+  rank_current: 26
+  rank_delta: -15
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 32918
     - 33038
     - 34593
     - 35596
+    - 35869
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: CloakHQ/CloakBrowser
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:14:30.729Z
+  fetched_at: 2026-12-14T17:05:05.383Z
   truncated: true
 type: agent_tool
 tool:
@@ -177,7 +177,7 @@ npm install cloakbrowser puppeteer-core
 dotnet add package CloakBrowser
 ```
 
-> Community-maintained .NET client built on Microsoft.Playwright. See [`dotnet/README.md`](https://github.com/CloakHQ/CloakBrowser/blob/main/dotnet/README.md) for the full API.
+> .NET 8 / C# client built on Microsoft.Playwright, mirroring the Python and JS wrappers. See [`dotnet/README.md`](https://github.com/CloakHQ/CloakBrowser/blob/main/dotnet/README.md) for the full API.
 
 ---
 
@@ -209,7 +209,7 @@ page.goto("https://example.com")
 
 ---
 
-## Latest: v0.8.0 — 108 source-level stealth patches (Chromium 158.0.8127.36.1)
+## Latest: v0.8.1 — 108 source-level stealth patches (Chromium 158.0.8127.36.1)
 
 - **CloakBrowser Pro Stable** — Chromium `158.0.8127.36.1` on every platform: Linux x64 and Linux ARM64, Windows x64, and macOS (Apple Silicon and Intel). Set a `license_key` (`licenseKey` in JS) or the `CLOAKBROWSER_LICENSE_KEY` env var and the wrapper fetches the latest Stable build for your platform automatically. See [CloakBrowser Pro](#cloakbrowser-pro)
 - **.NET 8 / C# client** — CloakBrowser now ships as a NuGet package (`CloakBrowser`), mirroring the Python and JS wrappers.
@@ -289,7 +289,7 @@ All tests verified against live detection services. Results below are for the la
 | `navigator.webdriver` | `true` | **`false`** | Source-level patch |
 | `navigator.plugins.length` | 0 | **5** | Real plugin list |
 | `window.chrome` | `undefined` | **`object`** | Present like real Chrome |
-| UA string | `HeadlessChrome` | **`Chrome/156.0.0.0`** | No headless leak |
+| UA string | `HeadlessChrome` | **`Chrome/158.0.0.0`** | No headless leak |
 | CDP detection | Detected | **Not detected** | `isAutomatedWithCDP: false` |
 | TLS fingerprint | Mismatch | **Identical to Chrome** | ja3n/ja4/akamai match |
 | | | **Tested against 50+ detection sites** | |

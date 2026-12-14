@@ -16,26 +16,26 @@ status: active
 quality_percentile: 87
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: triggerdotdev/trigger.dev
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 16910
-  last_commit: 2026-12-07T10:32:47Z
-  stars_delta_7d: 59
-  stars_growth_pct: 0.4
-  trending_score: 59.21
-  rank_current: 75
-  rank_delta: 8
+  stars: 16947
+  last_commit: 2026-12-14T16:41:25Z
+  stars_delta_7d: 37
+  stars_growth_pct: 0.2
+  trending_score: 37.08
+  rank_current: 88
+  rank_delta: -13
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 16771
     - 16805
     - 16851
     - 16910
+    - 16947
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: triggerdotdev/trigger.dev
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:19.390Z
+  fetched_at: 2026-12-14T17:03:46.964Z
   truncated: false
 type: agent_tool
 tool:

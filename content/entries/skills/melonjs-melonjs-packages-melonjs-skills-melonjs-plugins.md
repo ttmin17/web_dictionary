@@ -16,10 +16,10 @@ tags:
   - agent-skills
   - canvas
 status: active
-quality_percentile: 58
+quality_percentile: 57
 selection_reason: quality_percentile
 first_seen: 2026-10-26
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: melonjs/melonJS
@@ -27,17 +27,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 6545
-  last_commit: 2026-12-07T07:32:42Z
-  stars_delta_7d: 9
-  stars_growth_pct: 0.1
-  trending_score: 9.01
+  stars: 6562
+  last_commit: 2026-12-14T10:17:36Z
+  stars_delta_7d: 17
+  stars_growth_pct: 0.3
+  trending_score: 17.04
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 6506
     - 6517
     - 6536
     - 6545
+    - 6562
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: melonjs/melonJS
   path: packages/melonjs/skills/melonjs-plugins/SKILL.md
   branch: master
-  fetched_at: 2026-12-07T11:14:23.885Z
+  fetched_at: 2026-12-14T17:04:58.752Z
   truncated: false
 type: agent_skill
 skill:
@@ -57,11 +57,11 @@ skill:
     plugin.patch, and why physics adapters are not plugins. Triggers on: plugin,
     plugin.register, plugin.cache, plugin.get, plugin.patch, BasePlugin,
     debug-plugin, DebugPanelPlugin, SpinePlugin, TiledInflatePlugin,
-    GamepadPlugin, gamepad-plugin, touch controls, virtual joystick, floating
-    joystick, floating button, pathfinding, A*, astar, path finding, Grid,
-    findPath, isometric pathfinding, click to move, path following, subdivide,
-    enemy AI chase, CapacitorPlugin, adapter, custom plugin, plugin version
-    mismatch, already registered."
+    GLTFCompressionPlugin, Draco, meshopt, KTX2, GamepadPlugin, gamepad-plugin,
+    touch controls, virtual joystick, floating joystick, floating button,
+    pathfinding, A*, astar, path finding, Grid, findPath, isometric pathfinding,
+    click to move, path following, subdivide, enemy AI chase, CapacitorPlugin,
+    adapter, custom plugin, plugin version mismatch, already registered."
   folder_path: packages/melonjs/skills/melonjs-plugins
   extra_files: []
   pack_total_skills: 25
@@ -128,7 +128,8 @@ renderer and frame state that does not exist before init.
 ### `@melonjs/debug-plugin`
 
 An in-game panel — frame time, draw and object counts — plus toggles for
-hitbox/bounding-box overlays, velocity vectors and quadtree visualisation. The
+hitbox/bounding-box overlays, velocity vectors and the boxes of the world's
+broadphase. The
 first thing to reach for when something is slow or a collision is not landing
 where you expect.
 
@@ -148,6 +149,28 @@ load in melonJS is nearly always this.
 import { TiledInflatePlugin } from "@melonjs/tiled-inflate-plugin";
 plugin.register(TiledInflatePlugin);
 ```
+
+### `@melonjs/gltf-compression-plugin`
+
+**Required** for glTF models compressed with Draco or meshopt, and for KTX2
+textures in Basis Universal, in a model or loaded on their own as `.ktx2`
+images. It sets the loader's decoders (`GLTFUtils.setDecoder`). Without it, a
+model that requires the compression, a KTX2 texture with no PNG or JPEG copy
+and a `.ktx2` image fail to load, the error naming the plugin; a model that
+also carries an uncompressed copy loads the copy, with a warning.
+
+```js
+import { GLTFCompressionPlugin } from "@melonjs/gltf-compression-plugin";
+plugin.register(GLTFCompressionPlugin);   // before loading compressed models
+```
+
+Each decoder is WebAssembly embedded in a chunk of its own, downloaded the first
+time a model needs it (meshopt about 8 kB gzipped, Draco about 100 kB, Basis
+about 350 kB). Draco and Basis are let go a second after their last decode;
+meshopt, being that small, is kept. Nothing to host, no
+bundler setting. It sits beside an adapter that uses WebAssembly too, such as
+Rapier: each module has its own memory. See `melonjs-3d-assets` for which
+compression to pick and what each changes.
 
 ### `@melonjs/spine-plugin`
 
@@ -411,6 +434,7 @@ or a `Stage` is simpler and easier to test.
 | the panel reports another app's numbers | `app` defaulted to `game`, the last Application to finish `init()` |
 | `world.adapter.querySphere is not a function` | built-in and Rapier 3D adapters only; planck, matter and Rapier 2D are 2D-only |
 | a Tiled map opens in Tiled but not melonJS | compressed layers, tiled-inflate plugin missing |
+| a glTF model fails to load with `register @melonjs/gltf-compression-plugin to decode it` (or `them`) | the model or its textures are compressed (Draco, meshopt, KTX2): register the plugin before loading |
 | a path goes through walls | the grid does not know them: a floor layer needs `solid`, a changed tile needs `refreshCell`, `fromBodies` walls must be `WORLD_SHAPE` bodies (or pass `solid`) |
 | a path cuts across a wall corner | `diagonalMode` is `"always"` or `"atLeastOneWalkable"`: use `"onlyIfNoObstacles"` |
 | no path found (empty path, `found` false) | the goal is walled off, solid, or past `maxNodes`; `allowPartialPath: true` returns the way to the nearest point |
@@ -439,4 +463,5 @@ or a `Stage` is simpler and easier to test.
 - `melonjs-tilemaps` — where the inflate plugin becomes mandatory
 - `melonjs-performance` — using the debug panel to measure
 - `melonjs-platforms` — Capacitor and native packaging, and the other platforms
-- `melonjs-3d-assets` — why skeletal characters go through Spine
+- `melonjs-3d-assets` — why skeletal characters go through Spine, and which
+  glTF compression to pick

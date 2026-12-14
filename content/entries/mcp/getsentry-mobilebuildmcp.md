@@ -16,26 +16,26 @@ status: active
 quality_percentile: 69
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: getsentry/MobileBuildMCP
   official_vendor: false
   license: MIT
 signals:
-  stars: 6631
-  last_commit: 2026-12-07T06:32:06Z
-  stars_delta_7d: 18
+  stars: 6648
+  last_commit: 2026-12-12T03:39:18Z
+  stars_delta_7d: 17
   stars_growth_pct: 0.3
-  trending_score: 18.05
-  rank_current: 78
-  rank_delta: -3
+  trending_score: 17.04
+  rank_current: 85
+  rank_delta: -7
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 6577
     - 6597
     - 6613
     - 6631
+    - 6648
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: getsentry/MobileBuildMCP
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:25.854Z
+  fetched_at: 2026-12-14T17:03:57.011Z
   truncated: false
 type: mcp_server
 launch:

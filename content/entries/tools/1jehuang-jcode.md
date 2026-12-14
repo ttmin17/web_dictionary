@@ -16,26 +16,26 @@ status: active
 quality_percentile: 88
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: 1jehuang/jcode
   official_vendor: false
   license: MIT
 signals:
-  stars: 22365
-  last_commit: 2026-12-07T09:08:43Z
-  stars_delta_7d: 196
-  stars_growth_pct: 0.9
-  trending_score: 197.73
-  rank_current: 32
+  stars: 22600
+  last_commit: 2026-12-14T07:06:39Z
+  stars_delta_7d: 235
+  stars_growth_pct: 1.1
+  trending_score: 237.47
+  rank_current: 29
   rank_delta: 3
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 21807
     - 21996
     - 22169
     - 22365
+    - 22600
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: 1jehuang/jcode
   path: README.md
   branch: master
-  fetched_at: 2026-12-07T11:14:33.989Z
+  fetched_at: 2026-12-14T17:05:09.183Z
   truncated: false
 type: agent_tool
 tool:

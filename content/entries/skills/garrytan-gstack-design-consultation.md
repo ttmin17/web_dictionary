@@ -4,7 +4,7 @@ name: design-consultation
 tagline: "Design consultation: researches your space, proposes a complete design
   system, and previews fonts and colors. Use for: design system, create a brand.
   "
-summary: This skill follows gstack shared preamble 61e2cb24e415 (Claims Need
+summary: This skill follows gstack shared preamble e9d45b034bd7 (Claims Need
   Evidence, ground rules, state root, completion status and AskUserQuestion
   pointer). A section or subsection here with a shared heading replaces the s...
 categories:
@@ -15,10 +15,10 @@ tags:
   - claude-code
   - code-review
 status: active
-quality_percentile: 82
+quality_percentile: 81
 selection_reason: quality_percentile
 first_seen: 2026-12-07
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: garrytan/gstack
@@ -26,14 +26,15 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 142771
-  last_commit: 2026-12-07T11:00:52Z
-  stars_delta_7d: 3693
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 144003
+  last_commit: 2026-12-14T16:57:06Z
+  stars_delta_7d: 1232
+  stars_growth_pct: 0.9
+  trending_score: 1242.63
+  velocity_source: snapshot_delta
   sparkline_4w:
     - 142771
+    - 144003
 language: en
 needs_keys: false
 prerequisites: []
@@ -41,7 +42,7 @@ readme_source:
   repo: garrytan/gstack
   path: design-consultation/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:13:50.320Z
+  fetched_at: 2026-12-14T17:04:21.080Z
   truncated: false
 type: agent_skill
 skill:
@@ -70,7 +71,7 @@ skill:
 
 ## Shared preamble (load first)
 
-This skill follows gstack shared preamble `61e2cb24e415` (Claims Need Evidence, ground rules, state root, completion status and AskUserQuestion pointer). A section or subsection here with a shared heading replaces the shared one. Unless the next line loaded that file: if your Read of that file, headed by this id, is still in context, do not read it again; otherwise Read `~/.claude/skills/gstack/design-consultation/sections/preamble.md` in full before the command below.
+This skill follows gstack shared preamble `e9d45b034bd7` (Claims Need Evidence, ground rules, state root, completion status and AskUserQuestion pointer). A section or subsection here with a shared heading replaces the shared one. Unless the next line loaded that file: if your Read of that file, headed by this id, is still in context, do not read it again; otherwise Read `~/.claude/skills/gstack/design-consultation/sections/preamble.md` in full before the command below.
 
 !`~/.claude/skills/gstack/bin/gstack-skill-load preamble ~/.claude/skills/gstack/design-consultation/sections/preamble.md`
 
@@ -289,8 +290,8 @@ Phase 5: `DESIGN_READY` uses AI mockups on realistic product screens; `DESIGN_NO
 Search for relevant learnings from previous sessions:
 
 ```bash
-_CROSS_PROJ=$(~/.claude/skills/gstack/bin/gstack-config get cross_project_learnings 2>/dev/null || echo "unset")
-echo "CROSS_PROJECT: $_CROSS_PROJ"
+_CROSS_PROJ=$(~/.claude/skills/gstack/bin/gstack-config get cross_project_learnings 2>/dev/null || :)
+echo "CROSS_PROJECT: ${_CROSS_PROJ:-unset}"
 if [ "$_CROSS_PROJ" = "true" ]; then
   { _LE=$(~/.claude/skills/gstack/bin/gstack-learnings-search --limit 10 --cross-project 2>&1 >&3 3>&-); _LR=$?; } 3>&1
 else

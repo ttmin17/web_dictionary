@@ -15,26 +15,26 @@ status: active
 quality_percentile: 93
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: huangjunsen0406/py-xiaozhi
   official_vendor: false
   license: MIT
 signals:
-  stars: 3573
-  last_commit: 2026-12-01T03:12:39Z
-  stars_delta_7d: 3
-  stars_growth_pct: 0.1
-  trending_score: 3
-  rank_current: 128
-  rank_delta: -9
+  stars: 3580
+  last_commit: 2026-12-11T06:40:52Z
+  stars_delta_7d: 7
+  stars_growth_pct: 0.2
+  trending_score: 7.01
+  rank_current: 117
+  rank_delta: 11
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3552
     - 3560
     - 3570
     - 3573
+    - 3580
 language: en
 needs_keys: false
 prerequisites:
@@ -43,7 +43,7 @@ readme_source:
   repo: huangjunsen0406/py-xiaozhi
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:29.100Z
+  fetched_at: 2026-12-14T17:04:02.982Z
   truncated: false
 type: agent_tool
 tool:

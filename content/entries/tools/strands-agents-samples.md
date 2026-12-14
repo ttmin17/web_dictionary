@@ -14,26 +14,26 @@ status: active
 quality_percentile: 88
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: strands-agents/samples
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 958
-  last_commit: 2026-11-30T17:34:34Z
+  stars: 965
+  last_commit: 2026-12-10T16:58:07Z
   stars_delta_7d: 7
   stars_growth_pct: 0.7
   trending_score: 7.05
-  rank_current: 113
-  rank_delta: 11
+  rank_current: 115
+  rank_delta: -2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 940
     - 945
     - 951
     - 958
+    - 965
 language: en
 needs_keys: false
 prerequisites:
@@ -42,7 +42,7 @@ readme_source:
   repo: strands-agents/samples
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:14:47.471Z
+  fetched_at: 2026-12-14T17:05:20.521Z
   truncated: false
 type: agent_tool
 tool:
@@ -86,8 +86,8 @@ tool:
     ◆ <a href="https://github.com/strands-agents/harness-sdk/tree/main/strands-cli">CLI</a>
     ◆ <a href="https://github.com/strands-agents/harness-sdk/tree/main/strands-mcp">MCP Server</a>
     <br>
-    Harness (<a href="https://github.com/strands-agents/harness-sdk/tree/main/harness-py">Python</a>, <a href="https://github.com/strands-agents/harness-sdk/tree/main/harness-ts">TypeScript</a>)
-    ◆ SDK (<a href="https://github.com/strands-agents/harness-sdk/tree/main/strands-py">Python</a>, <a href="https://github.com/strands-agents/harness-sdk/tree/main/strands-ts">TypeScript</a>)
+    Harness (<a href="https://github.com/strands-agents/harness-sdk/tree/main/harness-py">Python</a>, <a href="https://github.com/strands-agents/harness-sdk/tree/main/harness-ts">TypeScript</a>, <a href="https://github.com/strands-agents/harness-sdk/tree/main/harness-rs">Rust</a>)
+    ◆ SDK (<a href="https://github.com/strands-agents/harness-sdk/tree/main/strands-py">Python</a>, <a href="https://github.com/strands-agents/harness-sdk/tree/main/strands-ts">TypeScript</a>, <a href="https://github.com/strands-agents/harness-sdk/tree/main/strands-rs">Rust</a>)
     ◆ <a href="https://github.com/strands-agents/box">Box</a>
     ◆ <a href="https://github.com/strands-agents/shell">Shell</a>
     ◆ <a href="https://github.com/strands-agents/evals">Evals</a>
@@ -186,7 +186,7 @@ print(response)
 ### <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" width="24" height="24" alt="TypeScript"/> TypeScript
 
 **Prerequisites:**
-- Node.js 18 or higher
+- Node.js 22 or higher
 - npm or yarn package manager
 
 **Install:**
@@ -216,9 +216,21 @@ main();
 </tr>
 </table>
 
+## Build a Support Agent, End to End
+
+Build the same support application in Python, TypeScript, or Rust across 25
+lessons: Learn, Integrate, Deploy, Operate, and Extend. Each path starts with
+Strands Harness and shows direct Strands Harness SDK construction where agent
+assembly differs.
+
+- [Start in Python](https://github.com/strands-agents/samples/blob/main/python/01-learn/21-agent-application/)
+- [Start in TypeScript](https://github.com/strands-agents/samples/blob/main/typescript/01-learn/08-agent-application/)
+- [Start in Rust](https://github.com/strands-agents/samples/blob/main/rust/01-learn/01-agent-application/)
+
 ### Model Provider Setup
 
-Follow the instructions [here](https://strandsagents.com/docs/user-guide/sdk/model-providers/) to configure your model provider and model access.
+Follow the [model provider guide](https://strandsagents.com/docs/user-guide/sdk/model-providers/)
+to configure credentials and model access.
 
 ## Explore the Repository
 
@@ -237,6 +249,10 @@ Follow the instructions [here](https://strandsagents.com/docs/user-guide/sdk/mod
 
 - **[01-learn](https://github.com/strands-agents/samples/blob/main/typescript/01-learn/)** - SDK tutorials for the TypeScript SDK
 - **[02-deploy](https://github.com/strands-agents/samples/blob/main/typescript/02-deploy/)** - Deployment patterns for AgentCore
+
+### Rust Samples
+
+- **[01-learn](https://github.com/strands-agents/samples/blob/main/rust/01-learn/)** - Rust SDK tutorials and the cross-language Build a Support Agent, End to End workshop
 
 ## Contributing ❤️
 

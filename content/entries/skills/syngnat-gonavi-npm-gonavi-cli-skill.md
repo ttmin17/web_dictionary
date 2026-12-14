@@ -18,7 +18,7 @@ status: active
 quality_percentile: 68
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: Syngnat/GoNavi
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 2116
-  last_commit: 2026-12-07T10:16:59Z
-  stars_delta_7d: 4
-  stars_growth_pct: 0.2
-  trending_score: 4.01
+  stars: 2117
+  last_commit: 2026-12-14T10:08:38Z
+  stars_delta_7d: 1
+  stars_growth_pct: 0
+  trending_score: 1
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 2098
     - 2106
     - 2112
     - 2116
+    - 2117
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: Syngnat/GoNavi
   path: npm/gonavi-cli/skill/SKILL.md
   branch: dev
-  fetched_at: 2026-12-07T11:13:36.562Z
+  fetched_at: 2026-12-14T17:04:10.143Z
   truncated: false
 type: agent_skill
 skill:

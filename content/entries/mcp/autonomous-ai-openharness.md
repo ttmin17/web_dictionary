@@ -14,29 +14,29 @@ tags:
   - agent-harness
   - ai-agents
 status: active
-quality_percentile: 35
+quality_percentile: 34
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: autonomous-ai/openharness
   official_vendor: false
   license: MIT
 signals:
-  stars: 1575
-  last_commit: 2026-12-07T10:54:03Z
-  stars_delta_7d: 25
-  stars_growth_pct: 1.6
-  trending_score: 25.4
-  rank_current: 65
-  rank_delta: 0
+  stars: 1592
+  last_commit: 2026-12-14T16:43:55Z
+  stars_delta_7d: 17
+  stars_growth_pct: 1.1
+  trending_score: 17.18
+  rank_current: 84
+  rank_delta: -19
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1496
     - 1528
     - 1550
     - 1575
+    - 1592
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: autonomous-ai/openharness
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:14:54.085Z
+  fetched_at: 2026-12-14T17:05:28.110Z
   truncated: false
 type: mcp_server
 launch:
@@ -136,7 +136,7 @@ for workloads, slow tails, connection failures and raw data.
 In the workspace, a **harness** is one running session of an agent such as Codex
 or Claude Code, with its own conversation and working context. A **tab** groups
 harnesses. Use **New Harness** to start one and **New Tab** to group work.
-Harnesses in the same tab can message each other with `harness send`: **Agent Messages**,
+Every harness of your account, in any tab and on any computer, can message the others with `harness send`: **Agent Messages**,
 an experiment of your account, off by default and turned on in Settings ▸ Experimental.
 
 The Store offers **harnesses** with instructions, tools, and optional viewers for
@@ -216,7 +216,7 @@ Where Harness Device already set up Claude Code, `openharness` is there: run onl
 <details>
 <summary><b>Build from source</b></summary>
 
-Needs Node.js 20+, tmux, Xcode and Flutter 3.47+ / Dart 3.13+:
+Needs Node.js 22.15 to 26 (`cli/package.json`'s `engines.node`), tmux, Xcode and Flutter 3.47+ / Dart 3.13+:
 
 ```bash
 git clone https://github.com/autonomous-ai/openharness.git

@@ -4,7 +4,7 @@ name: captain
 tagline: "Control a crew of coding agents (/crew): lanes send READY; controller
   merges trains, keeps the digest, and fixes flakes. Use for: captain, crew.
   (gsta"
-summary: This skill follows gstack shared preamble 61e2cb24e415 (Claims Need
+summary: This skill follows gstack shared preamble e9d45b034bd7 (Claims Need
   Evidence, ground rules, state root, completion status and AskUserQuestion
   pointer). A section or subsection here with a shared heading replaces the s...
 categories:
@@ -15,10 +15,10 @@ tags:
   - claude-code
   - code-review
 status: active
-quality_percentile: 82
+quality_percentile: 81
 selection_reason: quality_percentile
 first_seen: 2026-12-07
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: garrytan/gstack
@@ -26,14 +26,15 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 142771
-  last_commit: 2026-12-07T11:00:52Z
-  stars_delta_7d: 3693
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 144003
+  last_commit: 2026-12-14T16:57:06Z
+  stars_delta_7d: 1232
+  stars_growth_pct: 0.9
+  trending_score: 1242.63
+  velocity_source: snapshot_delta
   sparkline_4w:
     - 142771
+    - 144003
 language: en
 needs_keys: false
 prerequisites: []
@@ -41,7 +42,7 @@ readme_source:
   repo: garrytan/gstack
   path: captain/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:13:50.319Z
+  fetched_at: 2026-12-14T17:04:21.078Z
   truncated: false
 type: agent_skill
 skill:
@@ -75,7 +76,7 @@ skill:
 
 ## Shared preamble (load first)
 
-This skill follows gstack shared preamble `61e2cb24e415` (Claims Need Evidence, ground rules, state root, completion status and AskUserQuestion pointer). A section or subsection here with a shared heading replaces the shared one. Unless the next line loaded that file: if your Read of that file, headed by this id, is still in context, do not read it again; otherwise Read `~/.claude/skills/gstack/captain/sections/preamble.md` in full before the command below.
+This skill follows gstack shared preamble `e9d45b034bd7` (Claims Need Evidence, ground rules, state root, completion status and AskUserQuestion pointer). A section or subsection here with a shared heading replaces the shared one. Unless the next line loaded that file: if your Read of that file, headed by this id, is still in context, do not read it again; otherwise Read `~/.claude/skills/gstack/captain/sections/preamble.md` in full before the command below.
 
 !`~/.claude/skills/gstack/bin/gstack-skill-load preamble ~/.claude/skills/gstack/captain/sections/preamble.md`
 
@@ -346,9 +347,22 @@ longer than `FILL_HOURS`, is the controller's next action.
 ## Approvals: three shapes
 
 Standing approvals (the ones in the rules file, with date and words) are cited, never
-re-asked. A fresh ask is always needed for a product or behaviour decision, spend over a
-cap, anything published outside the repository, any change to a threshold, budget, trial
-count or case kind, closing the owner's own issue or PR, and anything destructive. Outside
+re-asked. A fresh owner ask is always needed for owner-only holds: a product, UX or
+behaviour decision, explicit owner-set caps or restrictions, external spend or purchases,
+raising the owner's account ceiling, required access or credentials, anything published
+outside the repository, any change to an eval/test pass threshold, eval/test gate budget, trial count or case kind, closing
+the owner's own issue or PR, and anything destructive or irreversible. Treat unnecessary
+owner prompts for routine in-scope engineering cost as a workflow defect. Keep one integration owner per unit of work (lane through READY, controller to base),
+overlap independent review, early-push CI, and host prep instead of serializing them, and
+bind every check, review, and receipt to exact commit/tree/head SHAs. Give lanes
+outcome-level authority within existing gates and size one total upfront budget per lane
+(build, review/verification, closeout and restart), audit existing receipts, prior findings
+(triaged notes included), CI and remaining work before stopping or asking, and handle
+routine internal adjustments within crew share yourself (routing crew share gaps to the
+workflow/org orchestrator, or the owner when no orchestrator exists), never an owner
+picker. Track four observational metrics in crew reporting and retros without adding any
+new mandatory gate or daemon: approval wait, repeat defects, time to first usable result,
+and owner interruptions. Outside
 issues and PRs need no ask: triage each on arrival, fix a valid bug, take a plainly correct
 small fix, close the rest politely, and ask only when in doubt. The lane-side details (record command, mirror, secret scan) are in
 `capy/skill/gstack/captain.md`; the controller enforces the shapes.
@@ -395,9 +409,11 @@ in two or three sentences, the Approvals table, and the evidence (checks at the 
 gate or train result, flaky cases). The controller's merge report links the PR and shows
 the key image. Template: `captain/templates/merge-ask.md`.
 
-The owner decides what needs the owner; the controller decides everything else that
-needs no access, credentials, spend over cap or a cited approval (a default flip, a
-one-way door, a trust posture change go to the owner).
+The owner decides owner-only holds (product/UX, explicit owner-set caps or external spend,
+access/credentials, default flips, one-way doors, trust posture changes); the controller
+handles routine in-scope engineering budgets within crew share (routing share gaps to the
+workflow/org orchestrator) and decides everything else needing no access, credentials,
+explicit owner-set cap/external spend or cited approval.
 
 ## The daily flaky-fix pass
 

@@ -19,26 +19,26 @@ status: active
 quality_percentile: 91
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: firecrawl/firecrawl-mcp-server
   official_vendor: false
   license: MIT
 signals:
-  stars: 8011
-  last_commit: 2026-12-07T10:21:23Z
-  stars_delta_7d: 56
-  stars_growth_pct: 0.7
-  trending_score: 56.39
-  rank_current: 50
-  rank_delta: -11
+  stars: 8063
+  last_commit: 2026-12-14T16:37:37Z
+  stars_delta_7d: 52
+  stars_growth_pct: 0.6
+  trending_score: 52.34
+  rank_current: 54
+  rank_delta: -4
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 7836
     - 7886
     - 7955
     - 8011
+    - 8063
 language: en
 needs_keys: false
 prerequisites:
@@ -47,7 +47,7 @@ readme_source:
   repo: firecrawl/firecrawl-mcp-server
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:25.538Z
+  fetched_at: 2026-12-14T17:03:57.059Z
   truncated: true
 type: mcp_server
 launch:
@@ -367,6 +367,7 @@ Optionally, you can add it to a file called `.vscode/mcp.json` in your workspace
 - `FIRECRAWL_API_URL` (Optional): Custom API endpoint for self-hosted instances
   - Example: `https://firecrawl.your-domain.com`
   - If not provided, the cloud API will be used (requires API key)
+  - A self-hosted API has no Alexandria. If it refuses the cloud-only search fields (an `alexandria` source the server adds, `toolDetail`, `domainTools`, `enrichment`), `firecrawl_search` sends the search again without them and leaves them out of later searches. A `firecrawl.dev` URL is treated as the cloud and never takes this path
   - Over stdio, Alexandria tools are sent to this endpoint even when no API key is set here, and it answers for the account. [Firecrawl Local](https://github.com/firecrawl/firecrawl/tree/main/apps/local) signs them with the login it holds
 - `FIRECRAWL_INTEGRATION` (Optional): Integration tag for apps that launch this server, such as an editor extension
   - Sent as the `integration` field of scrape, batch scrape, crawl, map, search, extract, agent, parse, interact and feedback requests
@@ -460,7 +461,7 @@ Use this guide to select the right tool for your task:
 | parse     | Files and hosted upload refs                   | markdown, JSON, or document output               |
 | search    | Web search for info                            | results[]                                        |
 | alexandria_library_search | Exploring the Alexandria library with shell commands | command output: file paths, READMEs, contracts |
-| alexandria_library_read | Running Alexandria capabilities, up to ten per call | typed, sourced records |
+| alexandria_library_read | Running Alexandria capabilities, up to twenty per call | typed, sourced records |
 | developer | Programming questions over developer sources   | results[] with passages                          |
 | gov       | US primary law and regulatory material         | results[] with snippets                          |
 | agent     | Multi-source research, unknown or many sites   | JSON (structured data)                           |

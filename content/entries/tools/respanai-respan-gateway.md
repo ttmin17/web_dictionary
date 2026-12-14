@@ -12,29 +12,29 @@ tags:
   - ai-proxy
   - anthropic
 status: active
-quality_percentile: 68
+quality_percentile: 72
 selection_reason: quality_percentile
 first_seen: 2026-11-16
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: respanai/respan-gateway
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 1290
-  last_commit: 2026-12-07T04:42:40Z
-  stars_delta_7d: 139
-  stars_growth_pct: 12.1
-  trending_score: 155.79
-  rank_current: 37
-  rank_delta: 0
+  stars: 1471
+  last_commit: 2026-12-14T06:56:50Z
+  stars_delta_7d: 181
+  stars_growth_pct: 14
+  trending_score: 206.4
+  rank_current: 34
+  rank_delta: 3
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 864
     - 1007
     - 1151
     - 1290
+    - 1471
 language: en
 needs_keys: false
 prerequisites:
@@ -43,7 +43,7 @@ readme_source:
   repo: respanai/respan-gateway
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:43.153Z
+  fetched_at: 2026-12-14T17:04:13.440Z
   truncated: false
 type: agent_tool
 tool:

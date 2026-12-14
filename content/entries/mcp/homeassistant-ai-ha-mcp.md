@@ -13,29 +13,29 @@ tags:
   - home-assistant
   - home-automation
 status: active
-quality_percentile: 73
+quality_percentile: 78
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: homeassistant-ai/ha-mcp
   official_vendor: false
   license: MIT
 signals:
-  stars: 8321
-  last_commit: 2026-12-07T09:33:46Z
-  stars_delta_7d: 132
-  stars_growth_pct: 1.6
-  trending_score: 134.13
+  stars: 8438
+  last_commit: 2026-12-14T16:21:29Z
+  stars_delta_7d: 117
+  stars_growth_pct: 1.4
+  trending_score: 118.65
   rank_current: 28
-  rank_delta: -4
+  rank_delta: 0
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 7895
     - 8079
     - 8189
     - 8321
+    - 8438
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: homeassistant-ai/ha-mcp
   path: README.md
   branch: master
-  fetched_at: 2026-12-07T11:13:32.835Z
+  fetched_at: 2026-12-14T17:04:03.139Z
   truncated: false
 type: mcp_server
 launch:
@@ -100,9 +100,9 @@ The recommended way to run ha-mcp is the **HA-MCP integration**. It installs int
 
 **Quick start:**
 
-> HA-MCP requires Home Assistant Core 2026.12 or newer, including December prereleases. Of the versions that meet it, the current stable release is supported, and the next beta while one is out.
+> HA-MCP requires Home Assistant Core 2026.12.1 or newer. Of the versions that meet it, the current stable release is supported, and the next beta while one is out.
 
-1. Install the **HA-MCP integration** (requires **Home Assistant 2026.12 or newer**; see [compatibility details](https://raw.githubusercontent.com/homeassistant-ai/ha-mcp/master/docs/in-process-server.md#requirements)).
+1. Install the **HA-MCP integration** (requires **Home Assistant 2026.12.1 or newer**; see [compatibility details](https://raw.githubusercontent.com/homeassistant-ai/ha-mcp/master/docs/in-process-server.md#requirements)).
    Open **Settings → Marketplace**, accept its first-run warning, and search for **HA-MCP**, then **Install**. HA-MCP is in the default catalog, so installing it and receiving its updates do not require connecting GitHub or adding a custom repository. The badge above also opens its catalog page.
    Already installed from the earlier `homeassistant-ai/ha-mcp-integration` repository? It keeps receiving the same releases. Keep GitHub connected in the Marketplace for its background checks on that custom repository.
    Older installed releases may still appear as **HA-MCP Custom Component**; searching for **HA-MCP** matches both names.
@@ -179,10 +179,6 @@ For other remote access methods (Cloudflare Tunnel, custom reverse proxy), see t
 [Webhook proxy documentation →](https://github.com/homeassistant-ai/ha-mcp/blob/master/homeassistant-addon-webhook-proxy/DOCS.md)
 
 </details>
-
-### Demo server (Windows / macOS / Linux)
-
-Try HA-MCP with the public demo Home Assistant before connecting your own. In the [Setup Wizard](https://homeassistant-ai.github.io/ha-mcp/setup/), choose **uvx (Python)** or **Docker**, enter `https://ha-mcp-demo-server.qc-h.net` as the Home Assistant URL and `demo` as the token, then follow the connection instructions for your client. Ask it to list the demo lights. [Demo details](https://homeassistant-ai.github.io/ha-mcp/faq/#demo)
 
 ### 🧙 Setup Wizard for 15+ clients
 
@@ -330,7 +326,7 @@ Install the **HA-MCP File & YAML Tools** entry from the same **HA-MCP integratio
 
 [![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=homeassistant-ai&repository=ha-mcp&category=integration)
 
-Requires **Home Assistant 2026.12 or newer**; see [compatibility details](https://raw.githubusercontent.com/homeassistant-ai/ha-mcp/master/docs/in-process-server.md#requirements) for manual installs. Open **Marketplace**, accept the first-run warning, search for **HA-MCP**, and **Install**. The main repository is in the default catalog. Or copy `custom_components/ha_mcp_tools/` from this repository into your HA `config/custom_components/` directory.
+Requires **Home Assistant 2026.12.1 or newer**; see [compatibility details](https://raw.githubusercontent.com/homeassistant-ai/ha-mcp/master/docs/in-process-server.md#requirements) for manual installs. Open **Marketplace**, accept the first-run warning, search for **HA-MCP**, and **Install**. The main repository is in the default catalog. Or copy `custom_components/ha_mcp_tools/` from this repository into your HA `config/custom_components/` directory.
 
 After installing, restart Home Assistant, then open **Settings** > **Devices & Services** > **Add Integration**, search for **HA-MCP**, and add the **HA-MCP File & YAML Tools** entry.
 

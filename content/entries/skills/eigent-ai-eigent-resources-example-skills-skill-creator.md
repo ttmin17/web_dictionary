@@ -16,10 +16,10 @@ tags:
   - agentic-ai
   - agentic-workflow
 status: active
-quality_percentile: 72
+quality_percentile: 71
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: eigent-ai/eigent
@@ -27,17 +27,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 15977
-  last_commit: 2026-12-07T09:09:48Z
-  stars_delta_7d: 41
-  stars_growth_pct: 0.3
-  trending_score: 41.11
+  stars: 16015
+  last_commit: 2026-12-14T14:21:38Z
+  stars_delta_7d: 38
+  stars_growth_pct: 0.2
+  trending_score: 38.09
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 15829
     - 15870
     - 15936
     - 15977
+    - 16015
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: eigent-ai/eigent
   path: resources/example-skills/skill-creator/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:18.286Z
+  fetched_at: 2026-12-14T17:04:52.638Z
   truncated: false
 type: agent_skill
 skill:

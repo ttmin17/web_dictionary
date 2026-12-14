@@ -19,7 +19,7 @@ status: active
 quality_percentile: 80
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: nimbalyst/nimbalyst
@@ -27,19 +27,19 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 2151
-  last_commit: 2026-12-07T03:21:33Z
-  stars_delta_7d: 19
-  stars_growth_pct: 0.9
-  trending_score: 19.17
-  rank_current: 112
-  rank_delta: -4
+  stars: 2185
+  last_commit: 2026-12-14T17:00:52Z
+  stars_delta_7d: 34
+  stars_growth_pct: 1.6
+  trending_score: 34.54
+  rank_current: 111
+  rank_delta: 1
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 2079
     - 2100
     - 2132
     - 2151
+    - 2185
 language: en
 needs_keys: false
 prerequisites: []
@@ -47,7 +47,7 @@ readme_source:
   repo: nimbalyst/nimbalyst
   path: packages/extensions/animation/claude-plugin/skills/animation/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:42.139Z
+  fetched_at: 2026-12-14T17:05:16.420Z
   truncated: false
 type: agent_skill
 skill:

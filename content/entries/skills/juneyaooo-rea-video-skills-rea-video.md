@@ -16,10 +16,10 @@ tags:
   - aigc-detection
   - claude-code
 status: active
-quality_percentile: 77
+quality_percentile: 76
 selection_reason: quality_percentile
 first_seen: 2026-11-30
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: JuneYaooo/rea-video
@@ -27,17 +27,18 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 16889
-  last_commit: 2026-12-07T10:31:23Z
-  stars_delta_7d: 2011
-  stars_growth_pct: 13.5
-  trending_score: 2282.82
-  rank_current: 13
-  rank_delta: null
+  stars: 19073
+  last_commit: 2026-12-14T06:09:36Z
+  stars_delta_7d: 2184
+  stars_growth_pct: 12.9
+  trending_score: 2466.42
+  rank_current: 10
+  rank_delta: 3
   velocity_source: snapshot_delta
   sparkline_4w:
     - 14878
     - 16889
+    - 19073
 language: zh
 needs_keys: false
 prerequisites: []
@@ -45,7 +46,7 @@ readme_source:
   repo: JuneYaooo/rea-video
   path: skills/rea-video/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:01.998Z
+  fetched_at: 2026-12-14T17:04:37.592Z
   truncated: false
 type: agent_skill
 skill:

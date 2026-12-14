@@ -13,29 +13,29 @@ tags:
   - control-plane
   - data-engineering
 status: active
-quality_percentile: 71
+quality_percentile: 70
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: kestra-io/kestra
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 30472
-  last_commit: 2026-12-07T11:01:58Z
-  stars_delta_7d: 74
-  stars_growth_pct: 0.2
-  trending_score: 74.18
-  rank_current: 65
-  rank_delta: -5
+  stars: 30514
+  last_commit: 2026-12-14T16:43:04Z
+  stars_delta_7d: 42
+  stars_growth_pct: 0.1
+  trending_score: 42.06
+  rank_current: 83
+  rank_delta: -18
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 30240
     - 30321
     - 30398
     - 30472
+    - 30514
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: kestra-io/kestra
   path: README.md
   branch: develop
-  fetched_at: 2026-12-07T11:14:30.691Z
+  fetched_at: 2026-12-14T17:05:07.026Z
   truncated: false
 type: agent_tool
 tool:

@@ -17,21 +17,24 @@ status: active
 quality_percentile: 99
 selection_reason: quality_percentile
 first_seen: 2026-12-07
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: spree/spree
   official_vendor: false
   license: BSD-3-Clause
 signals:
-  stars: 15881
-  last_commit: 2026-12-07T11:09:49Z
-  stars_delta_7d: 16
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 15889
+  last_commit: 2026-12-14T09:16:03Z
+  stars_delta_7d: 8
+  stars_growth_pct: 0.1
+  trending_score: 8
+  rank_current: 101
+  rank_delta: null
+  velocity_source: snapshot_delta
   sparkline_4w:
     - 15881
+    - 15889
 language: en
 needs_keys: false
 prerequisites:
@@ -40,7 +43,7 @@ readme_source:
   repo: spree/spree
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:19.402Z
+  fetched_at: 2026-12-14T17:03:47.000Z
   truncated: false
 type: mcp_server
 launch:
@@ -117,9 +120,9 @@ The [Next.js storefront](https://github.com/spree/storefront) is one such surfac
 
 <img alt="Spree Commerce - Cross-border eCommerce" src="https://raw.githubusercontent.com/spree/spree/main/docs/images/readme/cross-border-multi-region.webp" width="600" >
 
-### [Multi-tenant SaaS](https://spreecommerce.org/docs/developer/multi-tenant/quickstart) <sup>Enterprise</sup>
+### [Multi-tenant SaaS](https://spreecommerce.org/docs/developer/how-to/build-a-multi-tenant-saas-platform) <sup>Enterprise</sup>
 
-Run a SaaS platform where each tenant gets its own isolated store — catalog, orders, customers, payment methods and branding — with staff able to manage several tenants. Requires the [Enterprise Edition](https://spreecommerce.org/pricing).
+Launch a commerce SaaS on one deployment: merchants sign up, create a store ready to trade in about a second through the Platform API, and run it in complete isolation — catalog, orders, customers, payment methods and branding — with staff able to work across several stores. Requires [Spree Enterprise](https://spreecommerce.org/enterprise/).
 
 ## Getting Started
 
@@ -181,7 +184,7 @@ Spree is an open-source project, and we love contributions in any form — pull 
 
 Spree is built and maintained by a funded team behind the open-source project. Beyond the open-source core, we offer a paid [Enterprise Edition](https://spreecommerce.org/enterprise/) for organizations that need additional modules and SLA-backed support.
 
-Enterprise adds **B2B approval workflows** with role-based approval chains and ERP connectors, **marketplace automations** such as Shopify and WooCommerce seller sync and advanced reporting, **[multi-tenant SaaS](https://spreecommerce.org/docs/developer/multi-tenant/quickstart)** — running many isolated tenant stores from one deployment, with a super-admin, tenant provisioning and white-label billing — **audit logging and encryption at-rest**, and **SLA support** with a dedicated success manager, LTS releases and 24/7 monitoring.
+Enterprise adds **B2B approval workflows** with role-based approval chains and ERP connectors, **marketplace automations** such as Shopify and WooCommerce seller sync and advanced reporting, **[multi-tenant SaaS](https://spreecommerce.org/docs/developer/how-to/build-a-multi-tenant-saas-platform)** — many isolated merchant stores on one deployment, with self-service store creation through the Platform API — **audit logging and encryption at-rest**, and **SLA support** with a dedicated success manager, LTS releases and 24/7 monitoring.
 
 Everything else — the APIs, the SDKs, the dashboard, marketplace, B2B and cross-border — is in this repository. Enterprise Edition builds on the same BSD 3-Clause core, so your team keeps full ownership of the code, the data, and the infrastructure. Zero platform fees. Zero transaction fees.
 

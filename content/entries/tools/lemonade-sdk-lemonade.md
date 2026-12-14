@@ -18,26 +18,26 @@ status: active
 quality_percentile: 79
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: lemonade-sdk/lemonade
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 6368
-  last_commit: 2026-12-07T09:02:24Z
-  stars_delta_7d: 66
-  stars_growth_pct: 1
-  trending_score: 66.69
-  rank_current: 71
-  rank_delta: 22
+  stars: 6447
+  last_commit: 2026-12-14T16:51:05Z
+  stars_delta_7d: 79
+  stars_growth_pct: 1.2
+  trending_score: 79.98
+  rank_current: 61
+  rank_delta: 10
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 6222
     - 6267
     - 6302
     - 6368
+    - 6447
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: lemonade-sdk/lemonade
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:25.861Z
+  fetched_at: 2026-12-14T17:03:56.990Z
   truncated: false
 type: agent_tool
 tool:
@@ -206,7 +206,7 @@ Lemonade supports multiple inference engines for LLM, speech, TTS, and image gen
   </thead>
   <tbody>
     <tr>
-      <td rowspan="17"><strong>Text generation</strong></td>
+      <td rowspan="23"><strong>Text generation</strong></td>
       <td rowspan="8"><code>llamacpp</code></td>
       <td><code>system</code></td>
       <td><code>x86_64</code>/ARM64 CPU, GPU</td>
@@ -254,10 +254,41 @@ Lemonade supports multiple inference engines for LLM, speech, TTS, and image gen
       <td>Linux</td>
     </tr>
     <tr>
-      <td rowspan="1"><code>loom</code></td>
+      <td rowspan="2"><code>loom</code></td>
+      <td><code>system</code>†</td>
+      <td>AMD Strix Halo (gfx1151), Radeon gfx1201 32 GB (AI PRO R9700), Radeon gfx1201 16 GB (RX 9070 XT, RX 9070)</td>
+      <td>Linux</td>
+    </tr>
+    <tr>
       <td><code>hrx</code>†</td>
       <td>AMD Strix Halo (gfx1151), Radeon gfx1201 32 GB (AI PRO R9700), Radeon gfx1201 16 GB (RX 9070 XT, RX 9070)</td>
       <td>Windows, Linux</td>
+    </tr>
+    <tr>
+      <td rowspan="5"><code>strata</code></td>
+      <td><code>cuda</code>†</td>
+      <td>NVIDIA Turing and newer</td>
+      <td>Windows, Linux</td>
+    </tr>
+    <tr>
+      <td><code>rocm</code>†</td>
+      <td>AMD RX 6000/7000/9000, AI PRO R9700, Strix Halo</td>
+      <td>Windows, Linux</td>
+    </tr>
+    <tr>
+      <td><code>sycl</code>†</td>
+      <td>Intel Arc A/B</td>
+      <td>Linux</td>
+    </tr>
+    <tr>
+      <td><code>cuda</code>†</td>
+      <td>NVIDIA GB10</td>
+      <td>Linux</td>
+    </tr>
+    <tr>
+      <td><code>metal</code>†</td>
+      <td>Apple Silicon</td>
+      <td>macOS</td>
     </tr>
     <tr>
       <td rowspan="1"><code>flm</code></td>
@@ -426,7 +457,7 @@ Lemonade supports multiple inference engines for LLM, speech, TTS, and image gen
     <tr>
       <td><code>cuda</code>†</td>
       <td>NVIDIA GPUs</td>
-      <td>Linux</td>
+      <td>Windows, Linux</td>
     </tr>
     <tr>
       <td rowspan="4"><strong>3D generation</strong></td>

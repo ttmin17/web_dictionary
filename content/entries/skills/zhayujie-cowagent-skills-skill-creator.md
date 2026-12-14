@@ -18,7 +18,7 @@ status: active
 quality_percentile: 98
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: zhayujie/CowAgent
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 48272
-  last_commit: 2026-12-07T09:42:58Z
-  stars_delta_7d: 129
-  stars_growth_pct: 0.3
-  trending_score: 129.35
+  stars: 48341
+  last_commit: 2026-12-14T14:27:05Z
+  stars_delta_7d: 69
+  stars_growth_pct: 0.1
+  trending_score: 69.1
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 47948
     - 48046
     - 48143
     - 48272
+    - 48341
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: zhayujie/CowAgent
   path: skills/skill-creator/SKILL.md
   branch: master
-  fetched_at: 2026-12-07T11:13:52.138Z
+  fetched_at: 2026-12-14T17:04:26.390Z
   truncated: false
 type: agent_skill
 skill:

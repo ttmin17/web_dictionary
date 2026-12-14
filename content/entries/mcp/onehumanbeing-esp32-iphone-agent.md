@@ -18,26 +18,26 @@ status: active
 quality_percentile: 91
 selection_reason: quality_percentile
 first_seen: 2026-11-16
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: onehumanbeing/esp32-iphone-agent
   official_vendor: false
   license: MIT
 signals:
-  stars: 5942
-  last_commit: 2026-12-07T09:41:29Z
-  stars_delta_7d: 319
-  stars_growth_pct: 5.7
-  trending_score: 337.1
-  rank_current: 14
-  rank_delta: -5
+  stars: 6157
+  last_commit: 2026-12-14T10:51:42Z
+  stars_delta_7d: 215
+  stars_growth_pct: 3.6
+  trending_score: 222.78
+  rank_current: 20
+  rank_delta: -6
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 5012
     - 5256
     - 5623
     - 5942
+    - 6157
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: onehumanbeing/esp32-iphone-agent
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:25.824Z
+  fetched_at: 2026-12-14T17:03:57.218Z
   truncated: false
 type: mcp_server
 launch:
@@ -83,11 +83,15 @@ AI coding assistants (Claude Code, Codex, Cursor, Copilot, etc.): if you copy, p
 <p align="center">
   <b>An AI agent that uses a real iPhone like a person.</b><br>
   A $7 ESP32-S3 board is its eyes (AirPlay) and hands (USB or Bluetooth HID). No jailbreak, no computer, open source.<br>
-  <b>Works on every iPhone from iPhone 8 to the latest (iOS 16.4+) and on Android 6.0+.</b>
+  <b>Works on every iPhone from iPhone 8 to the latest (iOS 16.4+) and on Android 6.0+.</b><br>
+  <a href="https://manina.ai/llm?utm_source=github&amp;utm_medium=readme&amp;utm_content=esp32-iphone-agent"><b>Try Manina-4B in browser → manina.ai/llm</b></a>
 </p>
 
 <p align="center">
   <a href="https://github.com/onehumanbeing/esp32-iphone-agent/stargazers"><img src="https://img.shields.io/github/stars/onehumanbeing/esp32-iphone-agent?style=flat-square&color=111111&logo=github" alt="GitHub stars"></a>
+  <a href="https://apps.apple.com/app/manina-ai/id6822927873"><img src="https://img.shields.io/badge/App%20Store-Manina%20AI-111111?style=flat-square&logo=apple&logoColor=white" alt="Download on the App Store"></a>
+  <a href="https://play.google.com/store/apps/details?id=ai.manina.agent"><img src="https://img.shields.io/badge/Google%20Play-Manina%20AI-111111?style=flat-square&logo=googleplay&logoColor=white" alt="Get it on Google Play"></a>
+  <a href="https://manina.ai/llm?utm_source=github&amp;utm_medium=readme&amp;utm_content=esp32-iphone-agent"><img src="https://img.shields.io/badge/Try%20in%20Browser-manina.ai%2Fllm-111111?style=flat-square" alt="Try Manina-4B in Browser"></a>
   <a href="https://huggingface.co/manina-ai/Manina-4B-HD-1.0?utm_source=github&utm_medium=readme_badge&utm_campaign=model-launch"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20HF-Manina--4B--HD--1.0-111111?style=flat-square" alt="Hugging Face Model: Manina-4B-HD-1.0"></a>
   <a href="https://huggingface.co/spaces/henryht11111/Manina-4B-HD-1.0-Demo?utm_source=github&utm_medium=readme_badge&utm_campaign=model-launch"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Space-Live%20Demo-111111?style=flat-square" alt="Hugging Face Demo Space"></a>
   <a href="https://arxiv.org/abs/2612.00985"><img src="https://img.shields.io/badge/arXiv-2612.00985-111111?style=flat-square" alt="arXiv: 2612.00985"></a>
@@ -109,22 +113,37 @@ AI coding assistants (Claude Code, Codex, Cursor, Copilot, etc.): if you copy, p
 
 | 1. Get the board | 2. Flash in one click | 3. Install the app |
 |---|---|---|
-| A standard Seeed Studio XIAO ESP32S3 with external antenna (~$7, not Sense); flashes in one click. Plus also works, flashed [locally](#build-from-source).<br>**[Which board to buy →](https://manina.ai/where-to-buy-esp32?from=github)** | Plug into Chrome or Edge and flash over USB. Nothing to install.<br>**[Flash the board →](https://manina.ai/install?from=github)** | Install **ESP32 Agent** and follow its four guided steps.<br>**[Get it on TestFlight →](https://testflight.apple.com/join/1xQHgJcA)** |
+| A standard Seeed Studio XIAO ESP32S3 with external antenna (~$7, not Sense); flashes in one click. Plus also works, flashed [locally](#build-from-source).<br>**[Which board to buy →](https://manina.ai/where-to-buy-esp32?from=github)** | Plug into Chrome or Edge and flash over USB. Nothing to install.<br>**[Flash the board →](https://manina.ai/install?from=github)** | Install **Manina AI** and follow its guided steps.<br>**[App Store →](https://apps.apple.com/app/manina-ai/id6822927873)** · **[Google Play →](https://play.google.com/store/apps/details?id=ai.manina.agent)** · [TestFlight (beta)](https://testflight.apple.com/join/1xQHgJcA) |
 
 <p align="center">
   <sub>Prefer plug-and-play? <a href="https://manina.ai/hardware?from=github">Manina AI hardware waitlist</a> · <a href="https://manina.ai/esp32-iphone-agent-setup?ref=github">Setup guide</a> · <a href="https://manina.ai/docs?ref=github">Docs</a> · <a href="https://manina.ai/docs/changelog?ref=github">Changelog</a> · <a href="https://manina.ai/troubleshooting?ref=github">Troubleshooting</a></sub><br>
-  <sub><b>Featured on</b> <a href="https://hackaday.com/2026/10/14/ai-controls-iphone-via-esp32/">Hackaday</a> · <a href="https://www.digitaltrends.com/phones/a-7-board-lets-an-ai-control-an-iphone-without-jailbreaking-it/">Digital Trends</a> · <a href="https://github.com/ruanyf/weekly/blob/master/docs/issue-415.md">Ruanyf Weekly #415</a> · <a href="https://x.com/seeedstudio/status/2112166890818986187">Seeed Studio</a> &nbsp;|&nbsp; <a href="https://x.com/iamhenryyuan">X @iamhenryyuan</a> · <a href="https://www.xiaohongshu.com/user/profile/5eb444030000000001000194">Xiaohongshu</a> · <a href="https://manina.ai/?ref=github?ref=github">manina.ai</a></sub><br>
+  <sub>From the terminal: <a href="https://github.com/Manina-AI/manina">Manina CLI</a> lets Manina's model drive an iPhone from a Mac (AirPlay + Bluetooth) or an Android over adb · <code>npm i -g manina</code></sub><br>
+  <sub><b>Featured on</b> <a href="https://hackaday.com/2026/10/14/ai-controls-iphone-via-esp32/">Hackaday</a> · <a href="https://www.digitaltrends.com/phones/a-7-board-lets-an-ai-control-an-iphone-without-jailbreaking-it/">Digital Trends</a> · <a href="https://github.com/ruanyf/weekly/blob/master/docs/issue-415.md">Ruanyf Weekly #415</a> · <a href="https://x.com/seeedstudio/status/2112166890818986187">Seeed Studio</a> &nbsp;|&nbsp; <a href="https://x.com/iamhenryyuan">X @iamhenryyuan</a> · <a href="https://www.xiaohongshu.com/user/profile/5eb444030000000001000194">Xiaohongshu</a> · <a href="https://manina.ai/?ref=github">manina.ai</a></sub><br>
   <sub><b>Guides:</b> <a href="https://manina.ai/ai-control-iphone?ref=github">Let an AI control an iPhone</a> · <a href="https://manina.ai/iphone-mcp?ref=github">iPhone MCP server</a> · <a href="https://manina.ai/claude-code-iphone?ref=github">Claude Code on iPhone</a> · <a href="https://manina.ai/iphone-automation-without-jailbreak?ref=github">iPhone automation without jailbreak</a></sub>
 </p>
+
+## Quickstart: locate an element in 5 lines
+
+Get an API key at [manina.ai/llm](https://manina.ai/llm?utm_source=github&utm_medium=readme&utm_content=esp32-iphone-agent), then send a screenshot and a plain-language target to `POST /v1/locate`:
+
+```python
+import base64, requests
+img = base64.b64encode(open("screenshot.png", "rb").read()).decode()
+r = requests.post("https://llm.manina.ai/v1/locate", json={"image": img, "text": "blue Login button"},
+                  headers={"Authorization": "Bearer hsk_live_..."}).json()
+print(r["point"] if r["on_screen"] else "not on screen")  # {'x': 1203, 'y': 330}
+```
+
+`point` is the tap point in the pixels of the screenshot you sent; don't tap when `on_screen` is `false`. $0.0003 per answered call, errors free, $0.10 signup credit. Full reference: [Locate API](https://manina.ai/docs/api-locate).
 
 ## Phone-Use Models & Recent Highlights
 
 | Model | Role & Highlights | Links |
 |---|---|---|
 | **Manina&#8209;4B&#8209;HD&#8209;1.0** | **Open-weight 4B grounding** ([`Qwen/Qwen3.5-4B`](https://huggingface.co/Qwen/Qwen3.5-4B), zero user data). Single pass (`<= 1,280` visual tokens, no zoom): **485 / 501 (96.81%)** on `ScreenSpot-v2 mobile` (**93.36%** on unlabeled icons; only two 72B models on the public leaderboard score higher) and **1,198 / 1,272 (94.18%)** (`support_kl`) / **1,200 / 1,272 (94.34%)** (`support_kl_iou`) overall. | [🤗&nbsp;Weights](https://huggingface.co/manina-ai/Manina-4B-HD-1.0?utm_source=github&utm_medium=readme&utm_campaign=model-launch)<br>[🤗&nbsp;Demo](https://huggingface.co/spaces/henryht11111/Manina-4B-HD-1.0-Demo?utm_source=github&utm_medium=readme&utm_campaign=model-launch)<br>[📄&nbsp;arXiv](https://arxiv.org/abs/2612.00985) |
-| **Manina&#8209;4B&#8209;Lite&#8209;1.0** | **Live Locate & Act engine** (640 tokens): **`84 ms /v1/locate · 113 ms /v1/act`** (server P50, A100), handling 50%+ of live steps across 2,250+ TestFlight users. Drive Android over USB in the Web Playground or iPhone via ESP32-S3 (`npm i -g esp32agent`; **Manina CLI — OpenCode for Phone-Use** coming soon). | [⚡&nbsp;Playground](https://manina.ai/?utm_source=github&utm_medium=readme&utm_campaign=model-launch)<br>[📖&nbsp;API&nbsp;Docs](https://manina.ai/docs?ref=github) |
+| **Manina&#8209;4B&#8209;Lite&#8209;1.0** | **Live Locate & Act engine** (640 tokens): **`84 ms /v1/locate · 113 ms /v1/act`** (server P50, A100), handling 50%+ of live steps across 2,250+ TestFlight users. Drive Android over USB in the Web Playground or iPhone via ESP32-S3 (`npm i -g esp32agent`; from the terminal: [**Manina CLI**](https://github.com/Manina-AI/manina), `npm i -g manina`). | [⚡&nbsp;Playground](https://manina.ai/?utm_source=github&utm_medium=readme&utm_campaign=model-launch)<br>[📖&nbsp;API&nbsp;Docs](https://manina.ai/docs?ref=github) |
 
-- **Android app ([`android/`](https://github.com/onehumanbeing/esp32-iphone-agent/blob/main/android/)).** Same agent on Android 6.0+ (Android 7.0+ on Google Play with built-in free AI, no account needed): the board pairs over Bluetooth while the app captures the screen natively.
+- **Android app ([`android/`](https://github.com/onehumanbeing/esp32-iphone-agent/blob/main/android/)).** Same agent on Android 6.0+ (Android 7.0+ on [Google Play](https://play.google.com/store/apps/details?id=ai.manina.agent) with built-in free AI, no account needed): the board pairs over Bluetooth while the app captures the screen natively.
 - **USB or Bluetooth HID (App 1.0.8+, fw v0.2.7+).** Switch between wired USB and cable-free Bluetooth in the app—Lightning iPhones work without a camera adapter when the board is powered externally (built on [@cy41](https://github.com/cy41)'s work in [#94](https://github.com/onehumanbeing/esp32-iphone-agent/pull/94)).
 - **Audio & long runs.** On-device AirPlay audio transcription for listening/voice prompts ([how it works](https://manina.ai/docs/listen?ref=github)), built-in free AI line (or bring any OpenAI-compatible vision key), unlimited steps with pause/resume, and step-by-step replay ([export traces](https://github.com/onehumanbeing/esp32-iphone-agent/blob/main/docs/run-data-export.md)).
 
@@ -135,7 +154,7 @@ Most iPhone agents tether your phone to a Mac running Xcode, Developer Mode, and
 | | **ESP32 iPhone Agent** | Computer-tethered agents<br><sub>WebDriverAgent, CoreDevice, idevice</sub> |
 |---|---|---|
 | **What you need** | **An iPhone and a $7 board** | A Mac, Xcode, developer tools |
-| **Setup** | **Browser flash + TestFlight + 4 guided steps** | Clone, build, install dependencies, sign helper app |
+| **Setup** | **Browser flash + App Store / Google Play + guided setup** | Clone, build, install dependencies, sign helper app |
 | **iPhone changes** | **AssistiveTouch on (guided in-app)** | Developer Mode, USB trust and pairing |
 | **While it runs** | **Just the phone—take it anywhere** | Computer stays awake and connected |
 | **Apps & audio** | **Every app on screen + AirPlay audio** | Limited to debug/accessibility interfaces |
@@ -173,13 +192,14 @@ iPhone ──Screen Mirroring (Wi-Fi)──▶ ESP32-S3 (AirPlay, H.264 TCP :720
 |---|---|
 | **ESP32-S3 board** | Recommended: standard [Seeed Studio XIAO ESP32S3](https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/) with external antenna (8 MB PSRAM; **not** Sense), one-click web flash, ~$7 ([Seeed Studio](https://www.seeedstudio.com/XIAO-ESP32S3-p-5627.html?sensecap_affiliate=MYRJTXl&referring_service=link)\*; in China: [Taobao](https://s.click.taobao.com/t?e=m%3D2%26s%3D5GNQUbBw0b9w4vFB6t2Z2ueEDrYVVa647vlx7%2B4h29HRnNAdhLhtk7V42TnPCm2teEE6pIlNigjjdxLr1K0AimO31T8ypyDEYm2mHQYTzQQwMl7hyk9h08yus5Zh%2FD8E8kftjCRdkjxgDdna%2Bd4UzOubit7e5I6oQnPvXdJbe0BoYRlKZTeZhAR%2FZ83zIfaBwrhMSItsiOuwnXkFs%2BymU52Pvj%2B8HiGW1DSrQ7rHBAf3WZV7yuN%2BuQTVKADrMFDIIYULNg46oBA%3D)\*, pick the ESP32S3 standard version · [where to buy](https://manina.ai/docs/hardware?ref=github)). **Plus** also works, but the web flasher doesn't support it yet: [flash it locally](#build-from-source). |
 | **USB-C cable** | Short USB-C data cable, e.g. [Anker 60W 1 ft](https://amzn.to/4yvNyvi)\* (or external USB power in Bluetooth mode). |
-| **iPhone** | iOS 18+ (App Store) or iOS 16.4+ on [TestFlight](https://testflight.apple.com/join/1xQHgJcA) (incl. iPhone 8 / X). USB-C plugs in directly; Lightning uses Bluetooth mode or a Camera Adapter. |
+| **iPhone** | iOS 16.4+ ([App Store](https://apps.apple.com/app/manina-ai/id6822927873), incl. iPhone 8 / X; [TestFlight](https://testflight.apple.com/join/1xQHgJcA) for early beta builds). USB-C plugs in directly; Lightning uses Bluetooth mode or a Camera Adapter. |
 | **Vision model** | Built-in free line, [Manina API](https://manina.ai/?ref=github), or any OpenAI-compatible vision endpoint. |
+| **3D-printed case (optional)** | Screwless snap-fit black & white case for XIAO ESP32S3 / Plus (0 supports, Bambu AMS `.3mf`): [`hardware/case/manina-xiao-esp32s3-case.3mf`](https://github.com/onehumanbeing/esp32-iphone-agent/blob/main/hardware/case/manina-xiao-esp32s3-case.3mf) · [MakerWorld](https://makerworld.com/en/models/3780514-manina-ai-case-for-xiao-esp32s3-plus). |
 
 <sub>\* Affiliate links (Seeed Studio, Taobao, Amazon Associate): we may earn a commission at no extra cost to you. Full hardware & adapter notes: <a href="https://manina.ai/docs/hardware?ref=github">hardware guide</a> · <a href="https://manina.ai/esp32-iphone-agent-setup?ref=github">setup guide</a>.</sub>
 
 1. **Flash the board** in Chrome/Edge at **[manina.ai/install](https://manina.ai/install?ref=github)** over USB (~30 seconds).
-2. **Install ESP32 Agent** from **[TestFlight](https://testflight.apple.com/join/1xQHgJcA)**.
+2. **Install Manina AI** from the **[App Store](https://apps.apple.com/app/manina-ai/id6822927873)** (iOS) or **[Google Play](https://play.google.com/store/apps/details?id=ai.manina.agent)** (Android) — or join **[TestFlight](https://testflight.apple.com/join/1xQHgJcA)** for beta builds.
 3. **Complete the 4 guided steps in-app:** pair BLE → Screen Mirroring to *ESP32 Agent* → enable AssistiveTouch (auto-calibrated) → pick the free AI line or add an API key.
 4. **Run a task:** type a goal (*"Open Settings and go to Wi-Fi"*) and tap **Start** (also triggerable via Siri, Shortcuts, widgets, or Control Center).
 
@@ -207,6 +227,8 @@ iPhone ──Screen Mirroring (Wi-Fi)──▶ ESP32-S3 (AirPlay, H.264 TCP :720
 ## Use from a Coding Agent (MCP & CLI)
 
 Drive a real iPhone from your computer over Bluetooth or Wi-Fi (`esp32agent net join`) via [`esp32agent`](https://manina.ai/docs/cli?ref=github) (board fw v0.2.2+, MCP Registry `io.github.onehumanbeing/esp32agent`, no iOS app required). Guides: [iPhone MCP server](https://manina.ai/iphone-mcp?ref=github) · [Claude Code walkthrough](https://manina.ai/claude-code-iphone?ref=github) · [CLI docs](https://github.com/onehumanbeing/esp32-iphone-agent/blob/main/cli/README.md) · [Agent skill](https://github.com/onehumanbeing/esp32-iphone-agent/blob/main/skills/manina/SKILL.md) · [llms.txt](https://manina.ai/llms.txt) ([full](https://manina.ai/llms-full.txt)) · <a href="https://glama.ai/mcp/servers/onehumanbeing/esp32-iphone-agent"><img src="https://glama.ai/mcp/servers/onehumanbeing/esp32-iphone-agent/badges/score.svg" alt="esp32-iphone-agent MCP server on Glama" height="18" align="absmiddle"></a>
+
+Also from us: [Manina CLI](https://github.com/Manina-AI/manina) drives an iPhone (AirPlay + Bluetooth from a Mac) or an Android (adb) from your terminal with Manina's own model; `manina skill install` adds it to Claude Code and Codex.
 
 ```bash
 # Claude Code plugin (MCP server + skill)

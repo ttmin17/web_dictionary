@@ -1,7 +1,8 @@
 ---
 slug: hkuds-deeptutor
 name: DeepTutor
-tagline: "DeepTutor: Lifelong Personalized Tutoring. https://deeptutor.info/."
+tagline: "DeepTutor: Lifelong Personalized Tutoring. Open-Source Docs:
+  https://deeptutor.info"
 summary: "DeepTutor: Lifelong Personalized Tutoring"
 categories:
   - agent-frameworks
@@ -11,29 +12,29 @@ tags:
   - clawbot
   - cli-tool
 status: active
-quality_percentile: 71
+quality_percentile: 70
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: HKUDS/DeepTutor
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 66085
-  last_commit: 2026-12-06T16:27:46Z
-  stars_delta_7d: 1640
-  stars_growth_pct: 2.5
-  trending_score: 1681.73
-  rank_current: 5
+  stars: 67417
+  last_commit: 2026-12-14T16:56:25Z
+  stars_delta_7d: 1332
+  stars_growth_pct: 2
+  trending_score: 1358.85
+  rank_current: 7
   rank_delta: -2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 59616
     - 61772
     - 64445
     - 66085
+    - 67417
 language: en
 needs_keys: false
 prerequisites:
@@ -42,7 +43,7 @@ readme_source:
   repo: HKUDS/DeepTutor
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:14:27.494Z
+  fetched_at: 2026-12-14T17:05:02.066Z
   truncated: true
 type: agent_tool
 tool:
@@ -150,10 +151,14 @@ tool:
 
 ### 📦 Releases
 
-> **[2026.12.3]** [v1.7.5](https://github.com/HKUDS/DeepTutor/releases/tag/v1.7.5) — Linux x64 desktop builds, ModelGo & LiteLLM providers, quick model setup, provider failover, floating Settings card, Traditional Chinese UI, workspace file manager, and reliability upgrades.
+> **[2026.12.12]** [v1.7.7](https://github.com/HKUDS/DeepTutor/releases/tag/v1.7.7) — Queue follow-ups, preview cited PDFs, and import Markdown or PDF text into notebooks.
+
+> **[2026.12.10]** [v1.7.6](https://github.com/HKUDS/DeepTutor/releases/tag/v1.7.6) — View knowledge-base figures in chat, edit Mastery Path sources, contribute EduHub skills by pull request, and use new speech, media, search, and parsing providers.
 
 <details>
 <summary><b>Past releases (more than 1 week ago)</b></summary>
+
+> **[2026.12.3]** [v1.7.5](https://github.com/HKUDS/DeepTutor/releases/tag/v1.7.5) — Linux x64 desktop builds, ModelGo & LiteLLM providers, quick model setup, provider failover, floating Settings card, Traditional Chinese UI, workspace file manager, and reliability upgrades.
 
 > **[2026.11.20]** [v1.7.4](https://github.com/HKUDS/DeepTutor/releases/tag/v1.7.4) — Desktop security update for macOS and Windows. Install the new app to trust the replacement runtime signing key.
 
@@ -337,7 +342,7 @@ tool:
 
 </details>
 
-> ✨ **v1.7.5 is live.** `pip install -U "deeptutor[full]"` installs the full Web app and CLI; bare `deeptutor` installs core only. See the upgrade steps below for legacy CLI installations.
+> ✨ **v1.7.7 is live.** `pip install -U "deeptutor[full]"` installs the full Web app and CLI. Bare `deeptutor` installs core only. See the upgrade steps below for legacy CLI installations.
 
 ### 📰 News
 
@@ -466,5 +471,204 @@ Core includes Chat, Ask Questions, the CLI, and the SDK; other capabilities and 
 </details>
 
 **Workspaces and advanced setup:** see [Content Workspaces](https://github.com/HKUDS/DeepTutor/blob/main/docs-for-dev/workspaces.md), [Local Data Persistence](https://github.com/HKUDS/DeepTutor/blob/main/docs-for-dev/DATA_STORAGE.md), [Containerization and Sandbox Deployment](https://github.com/HKUDS/DeepTutor/blob/main/docs-for-dev/CONTAINERIZATION.md), [Configuration Reference](https://docs.deeptutor.info/get-started/pypi/#config-files-under-datausersettings), and [Troubleshooting](https://docs.deeptutor.info/get-started/troubleshooting/).
+
+## 📖 Explore DeepTutor
+
+Start with a **workspace** for each subject or project. Home, Learning, and Resources change with the active workspace; Partners and Personalization remain available across workspaces.
+
+| Area | Scope | What it contains |
+| --- | --- | --- |
+| **Home** | Workspace | Chat, Task Board, Calendar, and Learning notebook |
+| **Learning** | Workspace | Books, Mastery Path, Immersive Reading, and Practice |
+| **Resources** | Workspace | Chat History, Favorites, Learning journal, Question Bank, and Knowledge Center |
+| **Partners** | Account | Persistent companions, Partner Groups, resource access, and IM channels |
+| **Personalization** | Account | My Agents, Personas, Skills, MCP Services, CLI Apps, Memory, and Settings |
+
+<details>
+<summary><b>🏗️ System architecture</b></summary>
+
+<div align="center">
+<img src="https://raw.githubusercontent.com/HKUDS/DeepTutor/main/assets/figs/system/system-architecture.svg" alt="DeepTutor system architecture" width="900">
+</div>
+
+</details>
+
+<details>
+<summary><b>🏠 Home — Conversations, Tasks, Notes, and Calendar</b></summary>
+
+Home is where daily work begins: talk to the tutor, organize next actions, and develop your own notes in the current workspace. Calendar provides an account-wide view while retaining the source workspace for study events.
+
+<details>
+<summary><b>💬 Chat — The Agent Loop You Actually Use</b></summary>
+
+Chat is the default capability and where most work begins. A single thread can talk normally, call tools, ground itself in selected knowledge bases, read attachments, generate images, consult subagents, write notebook records, and continue with the same context across turns.
+
+<div align="center">
+<img src="https://raw.githubusercontent.com/HKUDS/DeepTutor/main/assets/figs/web-dev/chat.png" alt="DeepTutor chat workspace" width="900">
+</div>
+
+The tutor calls tools as needed and can pause to ask clarifying questions. **Customize page**, at the upper right, chooses the visible modes and Skills, MCP, Partners, Preferences, and voice-input controls. Under **Starting prompts**, add, edit, or remove the titles and prompts in Explain, Solve, Practice, Plan, and Research. Save applies your account preferences; Cancel discards edits, and Restore defaults brings back the original choices.
+
+<div align="center">
+<img src="https://raw.githubusercontent.com/HKUDS/DeepTutor/main/assets/figs/system/chat-agent-loop.svg" alt="DeepTutor chat agent loop" width="900">
+</div>
+
+User-toggleable tools are `brainstorm`, `web_search`, `paper_search`, `zotero_search`, `reason`, and `geogebra_analysis` — plus `imagegen` and `videogen` once you configure the matching generation model. Contextual tools such as `rag`, `kb_files`, `knowledge_frontier`, `read_source`, `read_memory`, `write_memory`, `read_skill`, `load_tools`, `exec`, `web_fetch`, `ask_user`, `list_favorites`, `save_favorite`, `write_note`, `search_notes`, `question_bank`, `github`, `consult_subagent`, `workspace_list`, `workspace_read`, `workspace_search`, `workspace_present`, and `workspace_export` mount automatically when the turn has the right context.
+
+Context comes in two kinds: **sticky session context** (capability, workspace or course, tools, knowledge bases, persona, model and supported reasoning effort, and Reading / Mastery state) persists across turns; **references** (files, chat history, books, reading sections, notebooks, selected question-bank entries, imported agents) come from the `+` menu for one turn by default, or every turn when pinned. The voice button only transcribes the current message.
+
+**Reasoning-only output limits.** The shared agent loop retries once when internal reasoning uses the output budget without an answer or tool action. The default `prompt` strategy keeps the same budget. To stop immediately, set `strategy: stop` under `capabilities.chat.reasoning_budget_recovery` in your runtime `settings/agents.yaml`. An explicit larger budget can help models that need more room, at the cost of potentially higher latency and usage:
+
+```yaml
+capabilities:
+  chat:
+    responding:
+      max_tokens: 8000
+    reasoning_budget_recovery:
+      strategy: increase_output_budget
+      max_tokens: 16000
+```
+
+The recovery limit must exceed the normal output limit and be at most 131072; choose a value supported by your model. It applies to one recovery call only, retains the existing round and request-timeout bounds, and leaves reasoning effort unchanged. The trace records the policy, old/new limits, effective per-call budgets, and accumulated usage. Visible answer truncation keeps its normal continuation. With the experimental `typescript-native` runtime, explicit `stop` or `increase_output_budget` policies select the shared Python effects host with the TypeScript scheduler before the turn begins; the result reports that compatibility reason.
+
+The Python history builder also enforces its history plan after condensation. If a complete retained exchange still exceeds that budget, the turn stops with `history_budget_exceeded` before answer generation. Stored messages and tool-call/result pairs remain intact; start a new conversation or shorten the oversized earlier exchange to continue. This history allowance is separate from the model's full context-window capacity.
+
+With the full profile, Home keeps **Chat**, **Ask Questions**, **Quiz**, **Visualize**, and **Video Lesson** one click away; **Research** for cited reports and **Solve** for worked reasoning sit under *More Capabilities*. Select text in an answer to open **Little Tutor**, a focused sidebar thread that stays nested under the source conversation. With at least three sent messages, the left gutter shows a tick for each question when space allows; hover to preview, click to jump back, or use **Alt/Option + ↑/↓** to move between questions.
+
+</details>
+
+<details>
+<summary><b>✅ Task Board & Calendar — Organize Daily Learning</b></summary>
+
+**Task Board** tracks study tasks in To do, In progress, and Done, with notes, drag-and-drop or keyboard-accessible move controls, and a restorable archive. Tasks stay in the current workspace and require no model configuration.
+
+**Calendar** keeps personal study sessions, repeating events, and reminders together, with `.ics` export for Apple Calendar, Google Calendar, Outlook, and Thunderbird. Workspace overlays such as task due dates and reviews remain connected to their source workspace.
+
+</details>
+
+<details>
+<summary><b>✍️ Learning Notebook — Pages, Sources, and Dito</b></summary>
+
+<div align="center">
+<img src="https://raw.githubusercontent.com/HKUDS/DeepTutor/main/assets/figs/web-dev/co-writer.png" alt="Learning notebook pages" width="900">
+</div>
+
+The Learning notebook, formerly Co-Writer, organizes your own writing into pages, subpages, and blocks within the active workspace. Import Word documents, Markdown files, or text from PDFs, arrange a page tree, and insert original records from Favorites as evidence. Pages keep their save status visible and export as Markdown or Word; interactive content becomes static in Word.
+
+**Export flashcards to Anki.** Notebook pages can include Flash Cards. On a page that has them, open the page menu and choose **Export flashcards (Anki)**. From the notebook review queue, choose **Export all for Anki**. In Anki, use **File → Import** and select the downloaded `.txt` file. Cards land in a deck named `DeepTutor::<note title>` with front/back fields, tags, and math preserved. Re-importing the same file updates existing cards instead of duplicating them. DeepTutor's own review schedule is not included.
+
+<div align="center">
+<img src="https://raw.githubusercontent.com/HKUDS/DeepTutor/main/assets/figs/web-dev/notebook-detail.png" alt="Learning notebook block editor and Dito" width="900">
+</div>
+
+Discuss a passage or block with **Dito**: ask for an explanation, example, rewrite, or practice question. Conversations remain attached to the relevant page and line. Review proposed changes before accepting them, or insert an answer below the line and keep working. Favorites preserve source records; the notebook is where you build your own understanding.
+
+</details>
+
+</details>
+
+<details>
+<summary><b>🎓 Learning — Books, Paths, Reading, and Practice</b></summary>
+
+Learning is the current workspace's study area. Create an activity from **Learning → New learning**, then reopen it from **All learning** with its progress, conversations, and source context intact.
+
+<div align="center">
+<img src="https://raw.githubusercontent.com/HKUDS/DeepTutor/main/assets/figs/web-dev/learning.png" alt="Learning activities in the current workspace" width="900">
+</div>
+
+| Activity | Use it for | What you keep |
+| --- | --- | --- |
+| **Book** | Build a structured, interactive book from selected sources | Editable chapters, typed blocks, reading progress, and Page Chat |
+| **Mastery Path** | Break a learning goal into topics and guided study | A knowledge-point map, topic conversations, and mastery evidence |
+| **Immersive Reading** | Work beside a document, web page, video, or audio source | Source-linked conversations, verified citations, highlights, notes, and progress |
+| **Practice** | Review collected or imported questions | Answers, mistakes, recall ratings, and the next review date |
+
+<details>
+<summary><b>📖 Book — Living Books from Your Materials</b></summary>
+
+<div align="center">
+<img src="https://raw.githubusercontent.com/HKUDS/DeepTutor/main/assets/figs/web-dev/books.png" alt="DeepTutor book library" width="900">
+</div>
+
+Book turns selected sources into an interactive **living book** — not a static PDF, but a reading environment built from typed blocks. A book can start from knowledge bases, Favorites, question banks, or chat history; the creation flow proposes a chapter outline before content is generated, so you review the shape instead of accepting a blind one-shot output.
+
+If you enter only a topic, Book uses the configured model’s general knowledge. To include current information from the web, first ask Chat to research the topic with Web Search, then select that conversation as a source when creating the book. Book does not automatically run Web Search or Web Fetch when you enter a topic.
+
+<p align="center">
+<img src="https://raw.githubusercontent.com/HKUDS/DeepTutor/main/assets/figs/web-dev/book-quiz.png" alt="Book quiz block" width="31%">
+&nbsp;
+<img src="https://raw.githubusercontent.com/HKUDS/DeepTutor/main/assets/figs/web-dev/book-detail.png" alt="Book outline and chapters" width="31%">
+&nbsp;
+<img src="https://raw.githubusercontent.com/HKUDS/DeepTutor/main/assets/figs/web-dev/book-widget.png" alt="Book interactive widget block" width="31%">
+</p>
+
+Each chapter compiles into editable typed blocks — text, callouts, quizzes, flash cards, timelines, code, figures, interactive HTML, animations, concept graphs, deep dives, and user notes — with its own Page Chat. Review and undo chapter or section edits; insert, move, regenerate, rewrite, or switch blocks; selected passages enter a learning-capture inbox. Progress, bookmarks, quiz attempts, captures, and Page Chat stay private per reader even when an admin book is shared read-only or for collaborative editing; shared deletion stays admin-only. Any book exports to Markdown, long compiles pause and resume, `deeptutor book health` flags source drift, and `deeptutor book refresh-fingerprints` refreshes the source baseline.
+
+</details>
+
+</details>
+
+<details>
+<summary><b>🗂️ Resources — Materials and Saved Learning Records</b></summary>
+
+Resources is the current workspace's reusable library. Keep original material, saved results, and learning records here so they can be attached to new conversations and activities without mixing projects.
+
+<details>
+<summary><b>📚 Knowledge Center — Multi-Engine RAG Libraries</b></summary>
+
+<div align="center">
+<img src="https://raw.githubusercontent.com/HKUDS/DeepTutor/main/assets/figs/web-dev/knowledge.png" alt="DeepTutor Knowledge Center" width="900">
+</div>
+
+Knowledge bases are the document collections behind RAG — they ground Chat turns, Learning notebook edits, Book generation, and Partner conversations. What's distinctive is a **choice of retrieval engines**: **LlamaIndex** (the default, hybrid vector + BM25 with optional cross-encoder reranking and exact-flat or HNSW FAISS indexes), **PageIndex** (reasoning retrieval with page-level citations, hosted or self-hosted OSS), **GraphRAG** and **LightRAG** (knowledge-graph retrieval), **LightRAG Server** (retrieval offloaded to an external LightRAG instance you connect over HTTP), **WeKnora** (retrieval from a knowledge base in your self-hosted deployment, without a local index or document copy), **Tencent IMA** (a library you curate in IMA — searched, browsed, and written back to over its OpenAPI), **MarginNote 4** (your MN4 study data — documents, excerpts, mind-map cards and the links between them — pushed in by the app's Add-on and navigated with dedicated tools), **Kiwix** (a searchable ZIM archive served over HTTP without local indexing), or a linked **Obsidian** vault the tutor reads and writes in place. Each KB is bound to one engine.
+
+To sync **MarginNote 4**, open the [maintained .mnaddon package](https://github.com/Constallan/deeptutor-mn4-sync/tree/main/dist) in MarginNote 4. The package is unsigned, so enable unsigned add-ons in MarginNote settings. In DeepTutor, open the connected library’s **Devices** tab and select **Pair**. Paste the one-time credential, server URL, and exact library name into **DeepTutor Sync → Configure**. [Add-on installation and pairing guide](https://github.com/Constallan/deeptutor-mn4-sync#readme).
+
+<div align="center">
+<img src="https://raw.githubusercontent.com/HKUDS/DeepTutor/main/assets/figs/web-dev/knowledge-create.png" alt="Create a knowledge base" width="900">
+</div>
+
+Migrating an existing Obsidian, Hermes, or Markdown library? See [Knowledge migration guide](https://github.com/HKUDS/DeepTutor/blob/main/docs-for-dev/KNOWLEDGE_MIGRATION.md) for connected-vault and indexed-copy paths.
+
+Creating a KB, you can **create new** (upload and index documents), **link existing** (reuse an index in place), or **connect Kiwix** (search one served ZIM archive on demand). Choose its storage workspace at creation; an existing KB can move between workspaces after a preview, keeping assignments and saved references. A KB can also track **GitHub repositories** (repo, branch, glob) or **documentation-site URLs** (bounded crawl depth and page count, re-synced every 24 h by default); sync hash-diffs added, changed, and removed content so followed documentation stays current without re-uploading, and **linked folders** pick up new or changed local files on sync. Re-indexing writes a new flat `version-N` directory and keeps prior ones, so a working index is never destroyed mid-rebuild. A single document can be removed even from an **error**-state base — dropping a file that failed to parse without a full delete-and-rebuild. Document parsing — Text-only, MinerU, Docling, Tika, markitdown, PyMuPDF4LLM, or LiteParse — and an optional image-description model are chosen in **Settings → Knowledge & documents**, with local model downloads off by default. Docling can also run in **remote** mode against a Docling Serve server (no local install or models needed), configured on that page (`mode=remote`, a server base URL, and an optional API key) or the `DOCLING_MODE` / `DOCLING_API_BASE_URL` / `DOCLING_API_TOKEN` environment variables. Tika is remote-only and points at the Apache Tika server configured on that page. The CLI mirrors the lifecycle with `list/info/create/connect-kiwix/add/search/eval/eval-diff/set-default/delete`, source add/remove commands, `list-sources`, and `sync`.
+
+The built-in LightRAG engine is installed with `pip install 'deeptutor[rag-lightrag]'`. That extra contains the supported LightRAG SDK but does not install MinerU. Choose MinerU independently in Document Parsing and either configure its cloud mode or install its current local CLI when structured parsing is wanted. MinerU accepts PDF, common raster images, DOCX, PPTX, and XLSX; the legacy `magic-pdf` command remains PDF-only. Text-only and the other parsing engines do not require MinerU.
+
+Native LightRAG queries and incremental indexing require the embedding configuration recorded by the published index, including the model, dimension, and endpoint identity. If it changes, restore the original configuration or rebuild with the current embedding; indexes without a recorded embedding identity require a rebuild. The knowledge-base detail and index-version views show recovery guidance, while files remain available for viewing and download.
+
+OpenAI-compatible HTTP embedding responses with explicit vector indices are restored to input order. DeepTutor infers a single omitted `index: 0` when all other indices appear exactly once. It rejects other gaps, duplicates, and invalid indices. Responses without indices retain their original order. If a gateway previously returned reordered indexed vectors, rebuild affected indexes to replace their old text/vector associations. Existing index files are preserved.
+
+**Scoring a knowledge base.** With several engines available, "which one retrieves best here?" is an empirical question — so `deeptutor kb eval` answers it. Write a QA set (one JSON object per line: a `query` plus the `gold` passages an ideal retrieval should return), then score the KB with `deeptutor kb eval <name> --dataset qa.jsonl --top-k 5 [--mode hybrid] [--save baseline.json]`. Each case is retrieved through the same path a chat turn uses, its ranked citations are matched against the gold passages using exact text or lexical overlap (thresholds are tunable with `--min-ratio`; semantic equivalence is not assessed), and the run reports **Recall@k / Precision@k / nDCG@k / MRR / MAP / Hit@k**. Metrics are pure functions over the ranking; no model judges the output. Compare saved reports with `deeptutor kb eval-diff baseline.json candidate.json` for per-metric and per-case changes. Use `--rewrite off` or `--rewrite standalone` on `kb eval` to compare original and rewritten queries; reports retain rewrite provenance. Cases whose search failed (a missing index, bad credentials) carry no score and are reported separately rather than dragging the means down. PageIndex uses reasoning as retrieval and returns no ranked chunks, so it is excluded.
+
+```jsonl
+{"query": "Why do transformers scale attention?", "gold": ["Scaling keeps the dot products from growing with the dimension."]}
+```
+
+</details>
+
+<details>
+<summary><b>🗃️ History, Favorites, Journal, and Question Bank</b></summary>
+
+<div align="center">
+<img src="https://raw.githubusercontent.com/HKUDS/DeepTutor/main/assets/figs/web-dev/resources.png" alt="Resources in the active workspace" width="900">
+</div>
+
+**Chat History** reopens conversations with their original learning context. **Favorites** preserves useful original conversations and results in movable collections with Markdown export, ready to insert into a Learning notebook. The **Learning journal** records the current mission, session handoff, and confirmed learning records. The **Question Bank** organizes questions, answers, explanations, and mistakes; select a set for **Learning → Practice** to review weak areas and schedule repetition.
+
+</details>
+
+</details>
+
+<details>
+<summary><b>🤝 Partners — Persistent Companions Across Workspaces</b></summary>
+
+Partners belong to the account rather than one subject workspace. Each companion keeps its own identity, instructions, model policy, relationships, and channels while using either a private library or an existing workspace's resources.
+
+<div align="center">
+<img src="https://raw.githubusercontent.com/HKUDS/DeepTutor/main/assets/figs/web-dev/partners.png" alt="DeepTutor partners workspace" width="900">
+</div>
+
+<details>
+<summary><b>Identity, Workspace Resources, Groups, and Channels</b></summary>
 
 *(README truncated for display. [Read the full README on GitHub](https://github.com/HKUDS/DeepTutor)).*

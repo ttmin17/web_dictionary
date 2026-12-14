@@ -4,7 +4,7 @@ name: zigzag
 tagline: Free, open-source embroidery software for Mac and Windows. Turn SVG
   artwork into machine embroidery, edit stitches visually, and create designs
   with A
-summary: Visit zigzag.diy · Download for Mac, Windows or Linux
+summary: Visit zigzag.diy · Download for Mac, Windows, Linux or iPad
 categories:
   - databases-memory
 tags:
@@ -13,27 +13,28 @@ tags:
   - embroidery-digitizing
   - embroidery-software
 status: active
-quality_percentile: 50
+quality_percentile: 49
 selection_reason: quality_percentile
 first_seen: 2026-11-30
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: simpsoka/zigzag
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 1388
-  last_commit: 2026-12-07T07:16:55Z
-  stars_delta_7d: 110
-  stars_growth_pct: 8.6
-  trending_score: 119.47
-  rank_current: 44
-  rank_delta: null
+  stars: 1450
+  last_commit: 2026-12-13T01:30:33Z
+  stars_delta_7d: 62
+  stars_growth_pct: 4.5
+  trending_score: 64.77
+  rank_current: 71
+  rank_delta: -27
   velocity_source: snapshot_delta
   sparkline_4w:
     - 1278
     - 1388
+    - 1450
 language: en
 needs_keys: false
 prerequisites:
@@ -42,7 +43,7 @@ readme_source:
   repo: simpsoka/zigzag
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:43.229Z
+  fetched_at: 2026-12-14T17:04:13.421Z
   truncated: true
 type: agent_tool
 tool:
@@ -59,8 +60,9 @@ tool:
 
 **[Visit zigzag.diy](https://zigzag.diy/)** · Download for
 [Mac](https://github.com/simpsoka/zigzag/releases/latest/download/ZigZag.dmg),
-[Windows](https://github.com/simpsoka/zigzag/releases/latest) or
-[Linux](https://github.com/simpsoka/zigzag/releases/latest)
+[Windows](https://github.com/simpsoka/zigzag/releases/latest),
+[Linux](https://github.com/simpsoka/zigzag/releases/latest) or
+[iPad](https://apps.apple.com/us/app/zigzag-embroidery/id6841150393)
 
 ZigZag is a visual embroidery editor built in Rust for performance, with
 built-in **MCP (Model Context Protocol)** support so AI agents can create and
@@ -169,6 +171,11 @@ cargo build --release --features gui,ble     # + the studio editor and Skitch up
 
 Linux needs the usual X11/Wayland and OpenGL dev libraries for `gui`. libdbus
 is vendored for `ble`.
+
+A copy built from source doesn't connect to zigzag.diy (sharing, signing in,
+Cloud Designs, the font catalogue, support messages) or look for updates:
+only ZigZag's own releases, built with `ZIGZAG_OFFICIAL_BUILD=1`, do.
+`ZIGZAG_SERVER` points any build at a server of your own.
 
 ## Development
 
@@ -287,7 +294,8 @@ Laid out like Illustrator, styled like a Mac app:
 - **Curves, the Illustrator way:** the Pen clicks corners and click-drags curves (Option while dragging breaks the handle for a sharp turn; Shift keeps points and handles at 45°; hold Space to move the point you're placing). Click the last point to make it a corner, or drag from it to start the next curve in a new direction. Click the first point to close a shape; Enter, Esc, ⌘-click or another tool ends a line and keeps it. With a path selected, the Pen continues it from an open end, adds a point on its outline, deletes a point you click, and Option-click turns a point corner ↔ smooth (Option-drag pulls out new handles). While drawing, click another open path's end to join the two into one. The cursor shows what a click will do. Direct Selection drags points and handles of any shape from your SVG (circles and rects become paths); dragging a curve bends it under the pointer (Option-drag bends a straight one; a plain drag moves it); Delete removes points, arrows nudge them. Shift-click another object to select it too (again to let go of it), and a drag on any of them moves them all together.
 - **Smart guides while drawing** (View › Smart Guides, ⌘U): Pen points, shape corners and dragged points land on other objects' anchors and centers, where two outlines cross, on an outline, on 45° rays from the last point (level and upright handles too), or in line with any of those, with a magenta label saying which ("anchor", "intersect", "path", "align"…). With Shift, a point keeps its 45° angle and slides into line with the nearest target.
 - **Direction lines and connections, told apart and out of the way:** a selected fill's direction line is yellow with an arrowhead, the connection the thread arrives by is green. With Direct Selection both step aside while points of the outline are picked. View › Editable Stitch Direction and View › Editable Connections turn off taking hold of them with the pointer (they're still drawn), for working on the shapes under them. In the Shapes view neither is drawn.
-- **Satin columns and their rungs:** the Satin Column tool (Shift+P, in the Pen's group) draws a satin as a ladder: click one edge of the column, then the other, and go on down it pair by pair. Each pair is a rung, the line one stitch lies along, and the stitches between turn from one rung to the next. On Windows and Linux the clicks are Wilcom's and Hatch's (click for a corner point, right-click or Alt-click for a curve point); on a Mac they're Embrilliance's (click for a curve point, Option-click or Control-click for a corner, and a right-click ends the column). Drag a point to move it, double-click it to turn it between corner and curve, Backspace takes back the last one, Enter ends the column. For a satin shape you already have (a letter, a bar, a ring), Object › Break into Columns makes it the two-rail columns it's sewn as, each an object of its own in one group. Either way, Direct Selection (A) then moves a rung's ends or a rail's points. The Fill Angle tool and `a=` are for fills and do nothing to a satin: its stitches lie along its rungs, or lean from square across with Lean in the Stitch panel (`lean=`).
+- **Satin columns and their rungs:** the Satin Column tool (Shift+P, in the Pen's group) draws a satin as a ladder: click one edge of the column, then the other, and go on down it pair by pair. Each pair is a rung, the line one stitch lies along, and the stitches between turn from one rung to the next. On Windows and Linux the clicks are Wilcom's and Hatch's (click for a corner point, right-click or Alt-click for a curve point); on a Mac they're Embrilliance's (click for a curve point, Option-click or Control-click for a corner, and a right-click ends the column). Drag a point to move it, double-click it to turn it between corner and curve, Backspace takes back the last one, Enter ends the column. For a satin shape you already have (a letter, a bar, a ring), Object › Break into Columns makes it the two-rail columns it's sewn as, each an object of its own in one group. Either way, Direct Selection (A) then moves a rung's ends or a rail's points. A column's stitches lie along its rungs, or lean from square across with Lean in the Stitch panel (`lean=`); `a=` is for fills.
+- **Satin stitch directions:** a selected satin shape shows yellow lines along the way it's sewn. Drag an end to turn the stitches there, or the middle to move the line, with the Fill Angle tool (G) or Direct Selection (A). Click the satin with Fill Angle to place another line or drag across it to draw one; Add Line in the Stitch panel's Direction row puts one in the widest gap, and Reset goes back to automatic. Virtual Divisions, in the bar above the canvas, part a shape where its stitches should turn sharply. For text, By Letter in the Lettering panel makes each letter a shape to turn. See [Satin Path](https://github.com/simpsoka/zigzag/blob/main/docs/satin-path.md).
 - **Round corners:** in Direct Selection a small circle sits inside each sharp corner; drag it in to round the corners (the selected points', or all of them), each only as far as its sides allow. Object › Path › Round Corners… does the same with a radius and Round, Inverted or Chamfer, previewed live.
 - **Brush** (B), after Illustrator's Paintbrush: paint a line freehand and it comes out smooth, sewn as a satin column at the width you set (or as a running stitch). Smoothness takes out the hand's wobble; sharp turns stay sharp; end where you began to close the line. The cursor is a circle as wide as the satin.
 - **Curvature** (Shift+`, in the Pen's group), after VectorCraft's and Illustrator's: click points and the curve runs smoothly through them, with no handles to pull. Option-click (or double-click a point) for a corner; drag a point and the whole curve follows; click the first point to close a shape, or Enter to end a line.
@@ -311,7 +319,7 @@ Laid out like Illustrator, styled like a Mac app:
 - **Tabs, one per document** (as in VectorCraft and Illustrator): Open, drop or New opens a file in a tab of its own over the canvas (the empty document you start with makes way for the first one); a file that's already open just comes forward. Each tab keeps its own undo history, selection, zoom and stitches. Click a tab to switch, ⌃Tab / ⌃⇧Tab (or Window › Next / Previous Document) to step through them, drag one to reorder, middle-click or its × (or File › Close, ⌘W) to close it; + opens a new document and » lists every tab when they don't all fit. A dot in place of the × marks unsaved changes, and closing such a tab asks whether to save it first. Right-click a tab for Close Other Tabs and Copy Path. Quitting with unsaved changes asks too (Save, or Save All for several; Don't Save; Cancel), as VectorCraft does, though not saving loses nothing: every tab comes back next time, each with its unsaved changes, and the files stay as they were until you save.
 - **Lock and hide:** every row of the Layers list has an eye and a lock (Illustrator's Layers columns; Option-click for every other object, and Object › Lock ⌘2, Unlock All, Hide ⌘3, Show All). A hidden object isn't shown or sewn; a locked one can't be selected or moved, so a background stays put while you work on what's over it. Drag the Selection tool over empty canvas for a selection box; two-finger scroll, Space-drag or the Hand tool moves the canvas.
 - **Share a design** (File › Share…): a page for it at zigzag.diy with its picture, a stitch player and its machine files, ready to download in any format. Choose who can see it (anyone, a link that expires, or only you), its license (CC BY 4.0 unless you change it) and whether others get the design itself to edit or only its picture and machine files. No account is needed; a share made without one can be changed only from the computer that made it.
-- **Account** (Settings › Account): sign in to zigzag.diy with your email and a code, no password. Your shares then belong to the account, and your machines, thread palettes, thread chart and last font follow you to your other computers.
+- **Account** (Settings › Account): sign in to zigzag.diy with your email and a code, no password. Your shares then belong to the account, and your machines, thread palettes, thread chart, the charts you use and last font follow you to your other computers.
 - **Updates itself:** ZigZag looks at its latest release on GitHub when it opens, and the toolbar shows an Update button when there's a newer one. On a Mac, Install and Relaunch downloads it, checks it against the release's checksum and Apple's code signature (it has to be signed by the same developer as the copy that's running), swaps it in and reopens with your documents as they were. ZigZag › Check for Updates… looks on demand; Settings › General turns the automatic look off. Windows and Linux are told and taken to the download.
 - **Travel stays out of sight:** the thread gets from one part of an object to the next under stitches still to come or under what's sewn on top; a fill's sections are sewn in the order that allows it. Where there's no such way the thread is cut, or (Document panel › Travel › Sew over fill) sewn over the fill already there, which saves cuts and shows. The checks say when the planner's own travel crosses stitches already sewn in sight (not the thread you chose to show with Sew over fill or Connect).
 - **Menu bar** (File, Edit, Object, Type, View, Window, Help) with the usual ⌘ shortcuts. Help › Report an Issue… opens a new issue on GitHub in your browser, started with which ZigZag you have and what it's running on. It's the real macOS menu bar on a Mac, drawn in the window elsewhere.
@@ -342,11 +350,13 @@ Laid out like Illustrator, styled like a Mac app:
 - **Machine** in the Document panel: choose the machine a design is for, by brand (the menu lists Brother, BERNINA, Janome, Husqvarna Viking, PFAFF, Singer, Melco, ZSK, commercial machines that read DST, and your own, each with its own menu of models) and its hoops lead the Hoop menu, Export offers the file it reads first, and new documents start set up for it. What the machine asks of the stitches (a shortest stitch, its own locks) shows under the row. The gear beside it, and Machine Settings… in the menu, open Settings. A machine is a name for ordinary settings, saved into the design, so a file opens the same anywhere.
 - **Settings** (ZigZag › Settings…, ⌘, ; at the foot of Edit on Windows and Linux): what's set once for this computer. **Machines:** ZigZag's and yours; + makes one from the document's hoop, Duplicate copies one (ZigZag's own can't be changed, but a copy can); each has its name, hoops (and the one new documents start in), the file it reads, a shortest stitch for machines that drop short ones, and its lock stitches (back and forth, a triangle or none, with their length and number). With a shortest stitch, nothing in the plan or the file is shorter: fill rows closer together than that are sewn every second row and then the rows between (the same needle points, longer turns), other short stitches are merged into their neighbours, and locks are never shorter than it. **General:** units, light or dark, whether stitches are drawn on the GPU, and whether ZigZag has its AI features (off, the Agent panel and everything else for agents is hidden, agents stop, and none can connect, with `--mcp-port` or `--mcp-stdio` too). **Agent:** which agent the Agent panel runs, whether chats are kept, and the server other agents connect to (on or off, and its port; from the next launch). **Account:** signing in to zigzag.diy (see Account above).
 - **Advanced settings:** the Stitch and Document panels show every setting. Turn off Show advanced settings in Settings › General and they show the few most designs need, leaving the rest to the fabric; a setting that's been changed still shows, marked with a dot, and each panel says how many more there are.
-- **Narrow satin** in the Document panel: satins narrower than this (1 mm unless you say) get the too-narrow warning. Set it to what sews cleanly on your fabric.
+- **Narrowest satin** in Settings › Checks: satins narrower than this (1 mm unless you say) get the too-narrow warning. Set it to what sews cleanly on your fabric.
 - **Fabric preset, hoop, Remove overlaps and Cap order** in the Document panel. The hoop menu has the standard sizes from 1×2.5 in (20 × 60 mm) to 9.5×14 in (240 × 360 mm), the Skitch's two and Janome's A and B; Custom takes any width and height, for magnetic and other frames. Preview on your hat's color.
 - **Issues list** (status bar): problems link to the object. Satins show their rails on the canvas. Besides sizes and satin widths it checks the stitches themselves, as a shop's pre-flight check does before a file goes on the machine: stitches shorter than the document's shortest (a machine drops them), stitches over 12.1 mm, pieces between cuts too short for a trimmer to catch, and (as notes) needle points piled in one spot and thread piled too thick.
 - **Sewing order:** Earlier/Later. **Stitch player** (Space). Undo/redo everything.
-- **Save** (Ctrl/⌘ S) writes settings into the SVG; **Export** PES/DST/EXP/JEF/VP3/PEC/PEN or a **worksheet** (HTML: picture, size, time, and every color stop with a picture of what it sews, its thread from the chosen chart, stitches, trims and time); **Export All Formats…** writes every machine file at once (PES, DST, EXP with its INF, JEF, VP3, PEC), named after the design, into a folder or a `.zip` (keep `.zip` on the name in the save panel, or take it off for a folder), with a `README.txt` saying which machines read which file and the thread colors in order, the worksheet and a preview PNG: what a seller of embroidery files puts in every listing. It's written in the background (the status line says when it's done), and it's on the toolbar's Export list too; **Print Worksheet** (⌘ P) opens it in the browser to print or save as a PDF, with speed and change/trim times set on the page and an optional client proof page; **Send to Skitch**.
+- **Save** (Ctrl/⌘ S) writes settings into the SVG; **Export** PES/DST/EXP/JEF/VP3/PEC/PEN or a **worksheet** (HTML: picture, size, time, and every color stop with a picture of what it sews, its thread from the chosen chart, stitches, trims and time); **Export All Formats…** writes all compatible machine files at once (PES, DST, EXP with its INF, JEF, VP3, PEC), named after the design, into a folder or a `.zip` (keep `.zip` on the name in the save panel, or take it off for a folder), with a `README.txt` saying which machines read which file and the thread colors in order, the worksheet and a preview PNG: what a seller of embroidery files puts in every listing. It's written in the background (the status line says when it's done), and it's on the toolbar's Export list too; **Print Worksheet** (⌘ P) opens it in the browser to print or save as a PDF, with speed and change/trim times set on the page and an optional client proof page; **Send to Skitch**.
+  - PES and PEC support up to 256 color blocks and VP3 supports up to 255. Stops count as blocks. If a design exceeds 65,535 jump and stitch sections in PES, try PEC.
+  - The exported `README.txt` explains any skipped formats. If a skipped format already has a file with the same name in the destination, choose a new folder or a ZIP file to keep the two versions separate.
 - **Export Names…** (File menu) makes personalised copies for custom orders, such as an Etsy listing with a name on each: paste the names, one a line, or open a CSV (Etsy's sold-order-items export works: the personalisation is read from its own column or from Variations), choose the text they go in when the design has more than one, the format, a worksheet for each or not, and a folder. Each name is set in that text's font, height and settings, centered across where the text was (on its baseline), and written to its own file named after it with letters, numbers, `-` and `_` only (Brother machines don't list other names: Zoë → `Zoe.pes`). Every name is set and checked as the list is typed, before anything's written: the design wider or taller than the hoop, letters under 5 mm tall, characters the font hasn't got, letters left off the end of a path too short for the name are marked in the list (and written all the same). The widest name is previewed stitched. Setting, checking and writing run on worker threads, a name to a core, and only the rows in view are drawn, so a long list doesn't hold the window up.
 - **Measuring and units.** Measure (I) works like VectorCraft's: drag between two points to read the distance, angle, width and height. The ends snap to points, edges and the hoop (or to the grid when it's on), Shift keeps the line to 45°, and the reading stays until the next drag (Escape clears it). View › Units, or the unit menu in the status bar, shows sizes, positions, distances and the grid in millimeters, centimeters, inches, points or pixels (SVG pixels, 1/96 in, as files are read); it's remembered between launches. Any length field also takes a typed unit or a sum (`1/4 in`, `25.4mm`, `10+5`). The grid (⌘') follows the unit, inches in halves down to 1/32, and labels its major lines along the canvas's top and left edges from the hoop's center. Stitch settings (spacing, density, pull compensation) stay in millimeters.
 - **Picks up where you left off.** Quit (or crash) and reopen: the same files come back, every tab with any unsaved changes, the zoom and the selection, and the same tab in front. Changes are kept as you work (`session.json` and one recovery file per tab, `recovery.svg`, `recovery-2.svg`…, in ZigZag's settings folder (`~/Library/Application Support/ZigZag` on a Mac, `%APPDATA%\ZigZag` on Windows, `~/.config/zigzag` on Linux), each written whole or not at all), never written into your file until you save. Opening the app with a file (from the command line, or with Open With on Windows and Linux) opens it in a tab on top of the ones that come back, or brings its tab forward if it was open already. With ZigZag running already, the file opens in a tab of the window that's there, which comes to the front, rather than in a second window that would bring the same session back and write over the first one's (`instance.lock` and `instance.json` in the same folder say which window is running and where it takes files). For a second window on purpose (a development build next to the installed app, say), start it with `--new-window` or with `ZIGZAG_NEW_WINDOW=1` set; it keeps its session in the same folder, so the window that writes last decides what comes back. If the app went down while bringing a document back, the next launch keeps it aside as `recovery-crashed.svg` instead of trying again (and an unreadable one as `recovery-unreadable.svg`), and says so in the status bar. A job on the Skitch comes back too: the design last sent is kept (`sent.json`), the Skitch window reopens if it was open and reconnects, and once the machine reports that design its progress shows on it again (the machine keeps the design and where the needle is; Stop ends the job on both).

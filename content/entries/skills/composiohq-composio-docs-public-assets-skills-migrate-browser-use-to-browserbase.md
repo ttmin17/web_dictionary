@@ -17,7 +17,7 @@ status: active
 quality_percentile: 94
 selection_reason: quality_percentile
 first_seen: 2026-12-07
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: ComposioHQ/composio
@@ -25,19 +25,19 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 31479
-  last_commit: 2026-12-07T10:59:03Z
-  stars_delta_7d: 99
-  stars_growth_pct: 0.3
-  trending_score: 99.31
-  rank_current: 85
-  rank_delta: -7
+  stars: 31598
+  last_commit: 2026-12-14T15:59:03Z
+  stars_delta_7d: 119
+  stars_growth_pct: 0.4
+  trending_score: 119.45
+  rank_current: 79
+  rank_delta: 6
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 31094
     - 31251
     - 31380
     - 31479
+    - 31598
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: ComposioHQ/composio
   path: docs/public/assets/skills/migrate-browser-use-to-browserbase/SKILL.md
   branch: next
-  fetched_at: 2026-12-07T11:14:31.009Z
+  fetched_at: 2026-12-14T17:05:05.568Z
   truncated: false
 type: agent_skill
 skill:

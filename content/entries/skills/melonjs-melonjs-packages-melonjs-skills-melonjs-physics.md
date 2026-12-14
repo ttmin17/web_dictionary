@@ -16,10 +16,10 @@ tags:
   - agent-skills
   - canvas
 status: active
-quality_percentile: 58
+quality_percentile: 57
 selection_reason: quality_percentile
 first_seen: 2026-10-26
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: melonjs/melonJS
@@ -27,17 +27,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 6545
-  last_commit: 2026-12-07T07:32:42Z
-  stars_delta_7d: 9
-  stars_growth_pct: 0.1
-  trending_score: 9.01
+  stars: 6562
+  last_commit: 2026-12-14T10:17:36Z
+  stars_delta_7d: 17
+  stars_growth_pct: 0.3
+  trending_score: 17.04
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 6506
     - 6517
     - 6536
     - 6545
+    - 6562
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: melonjs/melonJS
   path: packages/melonjs/skills/melonjs-physics/SKILL.md
   branch: master
-  fetched_at: 2026-12-07T11:14:23.884Z
+  fetched_at: 2026-12-14T17:04:58.751Z
   truncated: true
 type: agent_skill
 skill:
@@ -1115,7 +1115,7 @@ const inArea = app.world.adapter.queryAABB(new Rect(x, y, w, h));
 
 `querySphere(centre, radius)` (or `querySphere(sphere)`) and `raycast3d` are
 on the built-in and the Rapier 3D adapter, which tests the exact shapes where
-the built-in tests bounding volumes. On the built-in they are only active under a 3D broadphase — i.e. `world.sortOn === "depth"`, which
+the built-in tests bounding volumes. On the built-in they are only active when the world is drawn in depth — i.e. `world.sortOn === "depth"`, which
 `Camera3d` sets. So is `raycast3d`. `world.adapter.capabilities.raycasts3d`
 says whether the adapter has them at all, and it stays `true` on the built-in
 under a 2D camera, where `raycast3d` returns `null` and `querySphere` returns
@@ -1150,8 +1150,10 @@ than errors:
 
 - **`isKinematic` must be `false`** for a renderable to be in the broadphase at
   all (a `Body` sets this for you).
-- On the **built-in** adapter, the broadphase is cleared and rebuilt inside
-  `world.update()`, so querying before the first update returns nothing.
+- On the **built-in** adapter, the broadphase is brought up to date inside
+  `world.update()` (what came into the world is filed, what moved is moved,
+  what left is taken out), so a body added this frame is not found before
+  the next update.
   Rapier behaves the same: it indexes bodies for queries when its world
   steps, so a body added this frame is found from the next one on.
 

@@ -14,7 +14,7 @@ status: active
 quality_percentile: 76
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: zenstory-ai/oh-story-claudecode
@@ -22,17 +22,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 9217
-  last_commit: 2026-12-06T05:53:29Z
-  stars_delta_7d: 196
+  stars: 9422
+  last_commit: 2026-12-14T02:22:24Z
+  stars_delta_7d: 205
   stars_growth_pct: 2.2
-  trending_score: 200.26
+  trending_score: 209.56
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 8649
     - 8845
     - 9021
     - 9217
+    - 9422
 language: zh
 needs_keys: false
 prerequisites: []
@@ -40,7 +40,7 @@ readme_source:
   repo: zenstory-ai/oh-story-claudecode
   path: skills/story-long-write/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:19.287Z
+  fetched_at: 2026-12-14T17:04:53.621Z
   truncated: false
 type: agent_skill
 skill:
@@ -56,8 +56,8 @@ skill:
     - references/flow-outline.md
     - references/flow-revision.md
     - references/genre-styles/传统玄幻仙侠.md
+    - references/genre-styles/刑侦探案悬疑.md
     - references/genre-styles/动漫男频衍生.md
-    - references/genre-styles/历史架空权谋.md
   pack_total_skills: 14
   is_pack_primary: false
   clients:
@@ -82,7 +82,7 @@ skill:
 | 大修、回炉 | `references/flow-revision.md` + `references/flow-drafting.md`「正文笔法与竖屏网感」+ 流派包 | 子代理：`references/agent-calls.md`；追踪报错：`references/tracking-protocol.md` |
 | 管理作者习惯 | `references/author-memory.md`（完成即停，不建书不写正文） | — |
 
-- **22 份流派包（按书只读命中 1 份）**：男频 `references/genre-styles/都市脑洞系统.md`、`references/genre-styles/都市日常神豪.md`、`references/genre-styles/都市高武异能.md`、`references/genre-styles/传统玄幻仙侠.md`、`references/genre-styles/玄幻脑洞反套路.md`、`references/genre-styles/历史架空权谋.md`、`references/genre-styles/末世规则科幻.md`、`references/genre-styles/悬疑灵异.md`、`references/genre-styles/西幻游戏同人.md`、`references/genre-styles/动漫男频衍生.md`、`references/genre-styles/官场商战职场.md`、`references/genre-styles/男频年代乡村.md`；女频与双男主 `references/genre-styles/现言脑洞快穿.md`、`references/genre-styles/豪门虐恋追妻.md`、`references/genre-styles/古言宅斗重生.md`、`references/genre-styles/幻想言情仙侠.md`、`references/genre-styles/女频年代军婚.md`、`references/genre-styles/年代种田经商.md`、`references/genre-styles/女频末世天灾囤货.md`、`references/genre-styles/青春甜宠文娱.md`、`references/genre-styles/双男主.md`；兜底 `references/genre-styles/通用长篇.md`。
+- **38 份流派包（`references/genre-styles/`，按书只读命中 1 份）**：男频 都市脑洞系统、都市日常神豪、都市高手修真、都市高武异能、御兽全民转职、男频重生青春、男频文娱华娱、爱国科研黑科技、传统玄幻仙侠、玄幻脑洞反套路、家族宗门修仙、历史架空权谋、历史脑洞天幕、抗战谍战军事、末世规则科幻、西幻游戏同人、游戏电竞体育、动漫男频衍生、官场商战职场、男频年代乡村；双频 悬疑灵异、刑侦探案悬疑、美食日常经营、诸天万界穿梭、快穿无限流；女频与双男主 现言脑洞快穿、豪门虐恋追妻、职场婚恋现实、古言宅斗重生、古言脑洞穿书、幻想言情仙侠、女频年代军婚、年代种田经商、女频末世天灾囤货、青春甜宠文娱、女频马甲星光、双男主；兜底 通用长篇。
 - 派 `story-architect` 时主会话读对应流程手册与 `agent-calls.md`；派 `narrative-writer` 时由它按自身读取表读，不得用临时 prompt 替代。写正文/改稿前读本书 `设定/文风.md`。
 - **记下本轮约束**：重读请求、细纲与卷纲，原样记下字数范围、必发生、禁发生、时间锚与停笔点；参考文件不覆盖既定事实，作者字数范围写入细纲「字数范围」。
 

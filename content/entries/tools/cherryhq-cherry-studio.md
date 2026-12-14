@@ -16,26 +16,26 @@ status: active
 quality_percentile: 89
 selection_reason: quality_percentile
 first_seen: 2026-11-09
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: CherryHQ/cherry-studio
   official_vendor: false
   license: AGPL-3.0
 signals:
-  stars: 54202
-  last_commit: 2026-12-07T11:09:21Z
-  stars_delta_7d: 212
+  stars: 54423
+  last_commit: 2026-12-14T16:55:32Z
+  stars_delta_7d: 221
   stars_growth_pct: 0.4
-  trending_score: 212.83
-  rank_current: 28
-  rank_delta: 2
+  trending_score: 221.9
+  rank_current: 32
+  rank_delta: -4
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 53555
     - 53779
     - 53990
     - 54202
+    - 54423
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: CherryHQ/cherry-studio
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:14:14.166Z
+  fetched_at: 2026-12-14T17:04:48.851Z
   truncated: false
 type: agent_tool
 tool:

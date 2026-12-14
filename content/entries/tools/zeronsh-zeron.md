@@ -14,29 +14,29 @@ tags:
   - coding-agent
   - cursor
 status: active
-quality_percentile: 53
+quality_percentile: 47
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: zeronsh/zeron
   official_vendor: false
   license: MIT
 signals:
-  stars: 3883
-  last_commit: 2026-12-07T07:12:06Z
-  stars_delta_7d: 90
-  stars_growth_pct: 2.4
-  trending_score: 92.14
-  rank_current: 57
-  rank_delta: 17
+  stars: 3949
+  last_commit: 2026-12-14T06:51:19Z
+  stars_delta_7d: 66
+  stars_growth_pct: 1.7
+  trending_score: 67.12
+  rank_current: 67
+  rank_delta: -10
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3689
     - 3736
     - 3793
     - 3883
+    - 3949
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: zeronsh/zeron
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:14:36.576Z
+  fetched_at: 2026-12-14T17:05:13.961Z
   truncated: false
 type: agent_tool
 tool:
@@ -57,7 +57,7 @@ tool:
 ---
 
 # Zeron
-Control your coding agents (Claude Code, Codex, Cursor, OpenCode, Devin, Grok, Hermes, Pi, Antigravity, Muse Code, fx) locally by default, with optional multi-device sync.
+Control your coding agents (Claude Code, Codex, Cursor, OpenCode, Devin, Grok, Hermes, Pi, Oh My Pi, Antigravity, Muse Code, fx) locally by default, with optional multi-device sync.
 
 *English | [简体中文](https://github.com/zeronsh/zeron/blob/main/README.zh-CN.md) | [한국어](https://github.com/zeronsh/zeron/blob/main/README.ko.md) | [日本語](https://github.com/zeronsh/zeron/blob/main/README.ja.md) | [Español](https://github.com/zeronsh/zeron/blob/main/README.es.md)*
 

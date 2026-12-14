@@ -17,26 +17,26 @@ status: active
 quality_percentile: 69
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: Zipstack/unstract
   official_vendor: false
   license: AGPL-3.0
 signals:
-  stars: 7504
-  last_commit: 2026-12-07T10:36:43Z
-  stars_delta_7d: 16
-  stars_growth_pct: 0.2
-  trending_score: 16.03
-  rank_current: 100
-  rank_delta: 3
+  stars: 7513
+  last_commit: 2026-12-14T16:55:49Z
+  stars_delta_7d: 9
+  stars_growth_pct: 0.1
+  trending_score: 9.01
+  rank_current: 111
+  rank_delta: -11
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 7455
     - 7465
     - 7488
     - 7504
+    - 7513
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: Zipstack/unstract
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:25.835Z
+  fetched_at: 2026-12-14T17:03:57.025Z
   truncated: false
 type: agent_tool
 tool:
@@ -202,14 +202,12 @@ Copy the value of `ENCRYPTION_KEY` from `backend/.env` or `platform-service/.env
 ┌────────────────────────────────────────────────────────────┐
 │                  Unstract Document Studio                  │
 ├─────────────┬─────────────┬─────────────┬──────────────────┤
-│  Frontend   │   Backend   │   Worker    │ Platform Service │
-│  (React)    │  (Django)   │  (Celery)   │   (FastAPI)      │
+│  Frontend   │   Backend   │   Workers   │ Platform Service │
+│  (React)    │  (Django)   │ (PG Queue)  │    (Flask)       │
 ├─────────────┴─────────────┴─────────────┴──────────────────┤
-│                      Cache (Redis)                         │
+│              Cache & Log Streaming (Redis)                 │
 ├────────────────────────────────────────────────────────────┤
-│                  Message Queue (RabbitMQ)                  │
-├────────────────────────────────────────────────────────────┤
-│                   Database (PostgreSQL)                    │
+│        Database & Task Queue (PostgreSQL, pg_queue)        │
 ├────────────────────────────────────────────────────────────┤
 │  LLM Adapters    │  Vector DBs    │  Text Extractors       │
 │  (OpenAI, etc.)  │ (Qdrant, etc.) │  (LLMWhisperer)        │

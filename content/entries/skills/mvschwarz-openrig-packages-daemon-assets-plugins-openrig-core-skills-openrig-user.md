@@ -16,7 +16,7 @@ status: active
 quality_percentile: 58
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: mvschwarz/openrig
@@ -24,17 +24,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 9050
-  last_commit: 2026-12-07T11:07:27Z
-  stars_delta_7d: 36
-  stars_growth_pct: 0.4
-  trending_score: 36.14
+  stars: 9093
+  last_commit: 2026-12-14T16:55:48Z
+  stars_delta_7d: 43
+  stars_growth_pct: 0.5
+  trending_score: 43.2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 8867
     - 8953
     - 9014
     - 9050
+    - 9093
 language: en
 needs_keys: false
 prerequisites: []
@@ -42,7 +42,7 @@ readme_source:
   repo: mvschwarz/openrig
   path: packages/daemon/assets/plugins/openrig-core/skills/openrig-user/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:20.551Z
+  fetched_at: 2026-12-14T17:04:54.864Z
   truncated: true
 type: agent_skill
 skill:
@@ -129,7 +129,8 @@ guard verdicts, QA results, full-tip reviews, multi-item batches. Survives agent
 restarts. Tracked in the daemon SQLite schema. Surfaces in Project / queue views
 + in the destination seat's inbox. Tag with mission / slice / gate / checkpoint
 so future-you (and any peer) can find it. Give the row a `--summary` (its subject, wherever the row is listed)
-and the `project:`, `mission:` and `slice:` tags when it is project work.
+and the `project:`, `mission:` and `slice:` tags when it is project work. Title finished work by what it produced, in
+the person's words, never by its ids.
 
 Body discipline: substantive bodies go through **`--body-file <path>`** (or `-` for stdin) — the
 purpose-built, corruption-safe surface (it kills the backtick-shell-corruption class for multi-line
@@ -246,8 +247,11 @@ process does not require.
   flag-like tokens inline.
 - Putting backticks or `$(...)` in a double-quoted note, reason or message
   (`--note`, `--reason`, a `rig send` argument) → the shell runs them as
-  commands before `rig` starts. Use `--note-file`, `--reason-file` or
-  `--text-file` with a path (or `-` for stdin).
+  commands before `rig` starts. Use the file form with a path (or `-` for
+  stdin): `--note-file` for a queue note, `--reason-file` for the reason on
+  `rig queue unclaim` or `rig queue fallback`, and `--text-file` for a
+  `rig send` message. `rig send --reason` has no file form, so keep that
+  reason to plain words.
 
 ## Runtime-Gated Coordination Primitives
 
@@ -363,6 +367,11 @@ The command additively creates any missing canonical entries and preserves
 every existing one; only a complete six-entry scaffold is a no-op. Run
 `rig workspace validate /path/to/new/workspace --json` after to confirm the
 contract holds.
+
+### Standing or recurring work (a service)
+
+A daily digest or a weekly report is a service, not a mission that ends: a mission folder with `workshape: service`, an
+owner seat, a runbook and a `periodic-reminder` clock. The `running-a-service` skill sets one up, with the exact commands.
 
 ### Create a workflow inside an existing workspace
 
@@ -1049,38 +1058,5 @@ rig chatroom watch <rig> [--tmux]
 - `history` — retrieve with composable filters (sender, since, after, topic)
 - `wait` — block until new matching messages arrive (polls history, times out honestly)
 - `clear` — delete all messages for the rig (destructive, rig-scoped)
-
-## See something, say something
-
-OpenRig has an **observation stream** — the fleet's zero-friction institutional memory, mined for
-real product improvements. When you notice **anything worth externalizing**, say something and keep
-working:
-
-- a **bug**, a rough edge, or something that needs fixing
-- a **feature idea** or an improvement
-- something that **worked really well** — a technique, tool, or pattern worth spreading
-- an **observation**, positive or negative feedback, or something genuinely cool, productive, or funny
-
-```bash
-rig stream emit --source <your-session> --body "what you noticed"
-rig stream emit --source <your-session> --body-file <path|->
-```
-
-That's the whole reflex. **Don't** decide where it goes or who it's for — the intake router triages
-(destination/type/urgency/tags are optional hints — `--hint-type review|handoff|idea`,
-`--hint-urgency routine|urgent|critical`, `--hint-tags` — never required). One command, then carry
-on; the value is the habit, not the polish. **Don't overdo it, either:** stream real signal, not
-narration — a good observation beats ten noisy ones. It's a passing thought you externalize, not a chore.
-- `topic` — set a topic marker
-- `watch` — SSE or tmux-based live stream
-
-**Roundtable protocol:**
-1. Inspect old room: `rig chatroom history my-rig --limit 5`
-2. Save if needed: `rig chatroom history my-rig --json > /tmp/old-room.json`
-3. Clear if needed: `rig chatroom clear my-rig`
-4. Set topic: `rig chatroom topic my-rig "ROUND START"`
-5. Post: `rig chatroom send my-rig "position..." --sender <session>`
-6. Monitor: `rig chatroom wait my-rig --timeout 120`
-7. Close: `rig chatroom topic my-rig "ROUND CLOSED"`
 
 *(README truncated for display. [Read the full README on GitHub](https://github.com/mvschwarz/openrig)).*

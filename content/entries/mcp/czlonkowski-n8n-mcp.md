@@ -16,26 +16,26 @@ status: active
 quality_percentile: 95
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: czlonkowski/n8n-mcp
   official_vendor: false
   license: MIT
 signals:
-  stars: 23353
-  last_commit: 2026-12-07T09:40:34Z
-  stars_delta_7d: 23
-  stars_growth_pct: 0.1
-  trending_score: 23.02
-  rank_current: 70
-  rank_delta: -12
+  stars: 23390
+  last_commit: 2026-12-14T09:47:59Z
+  stars_delta_7d: 37
+  stars_growth_pct: 0.2
+  trending_score: 37.06
+  rank_current: 62
+  rank_delta: 8
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 23262
     - 23295
     - 23330
     - 23353
+    - 23390
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: czlonkowski/n8n-mcp
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:16.146Z
+  fetched_at: 2026-12-14T17:03:43.421Z
   truncated: false
 type: mcp_server
 launch:
@@ -67,7 +67,7 @@ n8n-MCP is an open-source MCP server that lets Claude, ChatGPT, Cursor, and othe
 - **Validate and fix before going live** - `validate_node`, `validate_workflow`, and `n8n_validate_workflow` report unknown nodes, invalid node versions, missing required fields, and broken connections or expressions. `n8n_autofix_workflow` repairs the common ones.
 - **Test** - `n8n_test_workflow` runs a workflow through its webhook, form, or chat trigger, or, through n8n's built-in MCP server, with pinned data when it has no such trigger.
 - **Manage the instance** - create, update, and delete credentials, work with data tables, folders and variables, and run a security audit (`n8n_audit_instance`).
-- **Build new workflows** - bundled knowledge of 3,870 nodes and 2,352 templates, so the assistant configures real nodes instead of guessing.
+- **Build new workflows** - bundled knowledge of 4,104 nodes and 2,352 templates, so the assistant configures real nodes instead of guessing.
 - **Work across several n8n instances** - on the [hosted service](https://www.n8n-mcp.com/docs/multi-instance), register production, staging, and client instances once and name the target on each call. Self-hosted HTTP mode can serve several instances with [per-request instance headers](https://github.com/czlonkowski/n8n-mcp/blob/main/docs/HTTP_DEPLOYMENT.md#per-request-instance-headers-multi-tenant).
 
 ## n8n-MCP and n8n's Built-In MCP Server
@@ -94,7 +94,7 @@ n8n ships its own instance-level MCP server, and it covers a lot: building and e
 
 The documentation and validation tools work without an n8n connection, against a bundled database:
 
-- **3,870 n8n nodes** - 809 core nodes + 3,061 community nodes (2,587 verified)
+- **4,104 n8n nodes** - 810 core nodes + 3,294 community nodes (2,808 verified)
 - **Node properties** - 99% coverage with detailed schemas
 - **Node operations** - 66.5% coverage of available actions
 - **Documentation** - 86% coverage from official n8n docs (including AI nodes)

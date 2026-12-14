@@ -13,29 +13,29 @@ tags:
   - mcp-clients
   - mcp-host
 status: active
-quality_percentile: 93
+quality_percentile: 91
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: awslabs/mcp
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 10002
-  last_commit: 2026-12-06T22:49:09Z
-  stars_delta_7d: 28
-  stars_growth_pct: 0.3
-  trending_score: 28.08
-  rank_current: 63
-  rank_delta: -2
+  stars: 10027
+  last_commit: 2026-12-12T20:00:25Z
+  stars_delta_7d: 25
+  stars_growth_pct: 0.2
+  trending_score: 25.06
+  rank_current: 74
+  rank_delta: -11
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 9928
     - 9943
     - 9974
     - 10002
+    - 10027
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: awslabs/mcp
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:25.485Z
+  fetched_at: 2026-12-14T17:03:53.670Z
   truncated: true
 type: mcp_server
 launch:

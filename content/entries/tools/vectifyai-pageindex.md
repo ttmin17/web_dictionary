@@ -15,26 +15,26 @@ status: active
 quality_percentile: 64
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: VectifyAI/PageIndex
   official_vendor: false
   license: MIT
 signals:
-  stars: 40896
-  last_commit: 2026-12-07T09:11:50Z
-  stars_delta_7d: 46
-  stars_growth_pct: 0.1
-  trending_score: 46.05
-  rank_current: 79
-  rank_delta: -23
+  stars: 41293
+  last_commit: 2026-12-14T04:22:57Z
+  stars_delta_7d: 397
+  stars_growth_pct: 1
+  trending_score: 400.85
+  rank_current: 22
+  rank_delta: 57
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 40449
     - 40760
     - 40850
     - 40896
+    - 41293
 language: en
 needs_keys: false
 prerequisites:
@@ -43,7 +43,7 @@ readme_source:
   repo: VectifyAI/PageIndex
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:14:30.689Z
+  fetched_at: 2026-12-14T17:05:05.385Z
   truncated: false
 type: agent_tool
 tool:
@@ -93,9 +93,7 @@ tool:
 <details open>
 <summary><h2>Updates</h2></summary>
 
-- [Nov '26] [**Page Split API**](https://pageindex.ai/split): cut a PDF that bundles several documents, such as a scanned stack or a tax return with its schedules, into those documents, each with its pages and type. *#1 on PoliTax-Split*.
-- [Nov '26] [**Page Outline API**](https://pageindex.ai/outline): every heading of a document with the page it starts on, as a flat list or nested by level.
-- [Nov '26] [**Page Classify API**](https://pageindex.ai/classify): the type of a document, or of each of its pages, among the types you name. Scans included.
+- [Dec '26] [**Page Split API**](https://pageindex.ai/split) splits a bundled PDF into separate documents (*#1 on PoliTax-Split*); [**Page Outline API**](https://pageindex.ai/outline) builds a document's outline; and [**Page Classify API**](https://pageindex.ai/classify) classifies a document or each of its pages.
 - [Nov '26] 🔥 [**PageIndex Agent**](https://pageindex.ai/blog/pageindex-agent): vectorless, OCR-free, multimodal RAG for complex documents, with line-level citations for every answer.
 - [Nov '26] 🔥 [**Page Extract API**](https://pageindex.ai/blog/page-extract-api): describe the fields you want in a JSON Schema and get them back from any PDF. *#1 on ExtractBench*, and its standard tier beats every other method at $0.03 a page.
 - [Nov '26] [**Do We Still Need OCR?**](https://pageindex.ai/blog/do-we-need-ocr): we removed OCR from every PageIndex product. Reading the original pages raised accuracy and lowered cost.
@@ -197,10 +195,10 @@ print(client.chat("What was the 2023 operating margin?", doc_id=doc_id))
 
 ### Citations you can see
 
-On Cloud, `citations="cite_with_boxes"` cites each claim with its page and a box around the evidence on that page, so you can show the reader exactly where the answer came from. On AMD's 2025 Form 10-K:
+On Cloud, `citations=True` cites each claim with its page and a box around the evidence on that page, so you can show the reader exactly where the answer came from. On AMD's 2025 Form 10-K:
 
 ```python
-answer = client.chat("What was total net revenue in fiscal 2025?", doc_id=doc_id, citations="cite_with_boxes")
+answer = client.chat("What was total net revenue in fiscal 2025?", doc_id=doc_id, citations=True)
 print(answer)
 ```
 
@@ -383,7 +381,7 @@ cited = client.chat("Summarize this document.", doc_id=doc_id, citations=True)
 # Revenue increased during the reporting period. <cite doc="report.pdf" page="12"/>
 ```
 
-`citations="markdown"` writes `[report.pdf, p. 12]` instead. To show the citations, `resolve_citations()` turns the tags into numbered links and lists the sources:
+On Cloud, each tag also names the box around the evidence on the page; `citations="page"` leaves it out. `citations="markdown"` writes `[report.pdf, p. 12]` instead. To show the citations, `resolve_citations()` turns the tags into numbered links and lists the sources:
 
 ```python
 resolved = client.resolve_citations(cited)
@@ -544,7 +542,7 @@ These are plain Python functions for LangChain, PydanticAI, or any other framewo
 <summary>Citations:</summary>
 <br>
 
-Add the citation prompt to the instructions, and the agent cites each claim's page in the same tags as `chat(citations=True)`. Read them with `resolve_citations()`, as in Citations under With your LLM:
+Add the citation prompt to the instructions, and the agent cites each claim's page in the same tags as `chat(citations="page")`. Read them with `resolve_citations()`, as in Citations under With your LLM:
 
 ```python
 instructions = client.agent_instructions() + "\n\n" + client.citation_prompt()

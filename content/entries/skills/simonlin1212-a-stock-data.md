@@ -1,9 +1,9 @@
 ---
 slug: simonlin1212-a-stock-data
 name: a-stock-data
-tagline: 当任务需要写代码实际获取A股及相关市场数据时使用——行情/K线/逐笔(腾讯日周月前后复权+分钟线+当日逐笔、通达信官网全市场盘后包、百度)、研报(东财+新浪+同花顺+iwencai)、信号(热点/北向/龙虎榜/解禁/行业/板块资金流)、资金面(融资融券/大宗/股东户数/分红/资金流/ETF份额)、新
-summary: 十五层数据架构，87 个能力端点（82 主端点 + 5 备胎）、34 个来源。V3.10 新增的 2 个入口于 2026-09-22
-  实测，V3.9 新增的 25 个入口于 2026-09-20
+tagline: 当任务需要写代码实际获取A股及相关市场数据时使用——行情/K线/逐笔(腾讯日周月前后复权+分钟线+当日逐笔、通达信官网全市场盘后包、百度、全市场实时快照、同花顺K线含北交所)、研报(东财+新浪+同花顺+iwencai)、信号(热点/北向/龙虎榜/解禁/行业/板块资金流)、资金面(融资融券/大宗/股东
+summary: 十六层数据架构，106 个能力端点（94 主端点 + 12 备胎）、37 个来源。V3.11 新增的 19 个入口于 2026-12-14
+  实测，V3.10 新增的 2 个入口于 2026-09-22 实测，V3.9 新增的 25 个入口于 2026-09-20
   实测；旧端点的验证日期见各章节。覆盖主板/创业板/科创板/ST，北交所覆盖依端点而异；已有备胎的数据可按「备用源速查」降级。
 categories:
   - domain-research
@@ -13,10 +13,10 @@ tags:
   - ai-skill
   - china-stocks
 status: active
-quality_percentile: 82
+quality_percentile: 84
 selection_reason: quality_percentile
 first_seen: 2026-05-11T01:08:15
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: simonlin1212/a-stock-data
@@ -24,19 +24,19 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 12305
-  last_commit: 2026-11-28T15:13:45Z
-  stars_delta_7d: 177
+  stars: 12492
+  last_commit: 2026-12-14T14:20:51Z
+  stars_delta_7d: 187
   stars_growth_pct: 1.5
-  trending_score: 179.58
-  rank_current: 70
-  rank_delta: 7
+  trending_score: 189.84
+  rank_current: 66
+  rank_delta: 4
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 11852
     - 11987
     - 12128
     - 12305
+    - 12492
 language: zh
 needs_keys: false
 prerequisites: []
@@ -44,12 +44,12 @@ readme_source:
   repo: simonlin1212/a-stock-data
   path: SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:07.317Z
+  fetched_at: 2026-12-14T17:04:41.382Z
   truncated: true
 type: agent_skill
 skill:
   skill_name: a-stock-data
-  description: 当任务需要写代码实际获取A股及相关市场数据时使用——行情/K线/逐笔(腾讯日周月前后复权+分钟线+当日逐笔、通达信官网全市场盘后包、百度)、研报(东财+新浪+同花顺+iwencai)、信号(热点/北向/龙虎榜/解禁/行业/板块资金流)、资金面(融资融券/大宗/股东户数/分红/资金流/ETF份额)、新闻(财联社/东财/华尔街见闻/新闻联播)、财务三表/F10/估值历史/ST名单、公告(巨潮)、打板(涨停池/连板/炸板率/监控池/异动)、ETF期权、舆情互动(互动易/上证e互动/热榜)、筹码分布、复权因子、申万行业变迁、宏观与利率(社融/PMI/中债收益率曲线/回购定盘利率/LPR/全球宏观日历)、指数成分/权重/估值/交易日历、期货与大宗商品(五家期货交易所日行情/商品与股指期权/持仓排名/期货日K含大商所/实时期货/A50/上海金)、事件驱动(业绩预告/机构调研/增减持/回购/股权质押/新股申购)、可转债等真实数据。十五层·87端点(含5备胎)·34个来源·内嵌全部可运行代码，自包含零外部文件；优先用腾讯/交易所官方等不封IP源，东财接口已内置限流防封，主源被封可查「备用源速查」降级。仅在需要调用数据接口取数时使用：A股概念解释、投资观点讨论、策略问答等无需取数的话题不要加载本skill。
+  description: 当任务需要写代码实际获取A股及相关市场数据时使用——行情/K线/逐笔(腾讯日周月前后复权+分钟线+当日逐笔、通达信官网全市场盘后包、百度、全市场实时快照、同花顺K线含北交所)、研报(东财+新浪+同花顺+iwencai)、信号(热点/北向/龙虎榜/解禁/行业/板块资金流)、资金面(融资融券/大宗/股东户数/分红/资金流/ETF份额/ETF申赎清单)、新闻(财联社/东财/华尔街见闻/新闻联播)、财务三表/F10/估值历史/ST名单/停复牌、公告(巨潮)、打板(涨停池/连板/炸板率/监控池/异动)、ETF期权、舆情互动(互动易/上证e互动/热榜)、筹码分布、复权因子、申万行业变迁、宏观与利率(社融/PMI/中债收益率曲线/回购定盘利率/LPR/全球宏观日历/CPI·PPI·GDP·M2等统计局数据/人民币中间价/Shibor)、指数成分/权重/估值/官方日线/交易日历、期货与大宗商品(五家期货交易所日行情/商品与股指期权/持仓排名/期货日K含大商所/实时期货/A50/上海金)、事件驱动(业绩预告/机构调研/增减持/回购/股权质押/新股申购)、可转债、公募基金(净值/重仓股/排行)等真实数据。十六层·106端点(含12备胎)·37个来源·内嵌全部可运行代码，自包含零外部文件；优先用腾讯/交易所官方等不封IP源，东财接口已内置限流防封，主源被封可查「备用源速查」降级。仅在需要调用数据接口取数时使用：A股概念解释、投资观点讨论、策略问答等无需取数的话题不要加载本skill。
   folder_path: .
   extra_files:
     - .gitignore
@@ -60,8 +60,8 @@ skill:
     - assets/.gitkeep
     - assets/bmc-qr.png
     - assets/bmc-sponsor.png
+    - docs/source-integration-v3.11.0.md
     - docs/source-integration-v3.8.0.md
-    - docs/source-integration-v3.9.0.md
   pack_total_skills: 1
   is_pack_primary: true
   clients:
@@ -75,9 +75,22 @@ skill:
 > 
 > 作者：Simon 林 · X [@linsizhen](https://x.com/linsizhen) · 邮箱：simonlin0423@gmail.com
 
-# A股全栈数据工具包 V3.10.5
+# A股全栈数据工具包 V3.11.1
 
-十五层数据架构，87 个能力端点（82 主端点 + 5 备胎）、34 个来源。V3.10 新增的 2 个入口于 2026-09-22 实测，V3.9 新增的 25 个入口于 2026-09-20 实测；旧端点的验证日期见各章节。覆盖主板/创业板/科创板/ST，北交所覆盖依端点而异；已有备胎的数据可按「备用源速查」降级。
+十六层数据架构，106 个能力端点（94 主端点 + 12 备胎）、37 个来源。V3.11 新增的 19 个入口于 2026-12-14 实测，V3.10 新增的 2 个入口于 2026-09-22 实测，V3.9 新增的 25 个入口于 2026-09-20 实测；旧端点的验证日期见各章节。覆盖主板/创业板/科创板/ST，北交所覆盖依端点而异；已有备胎的数据可按「备用源速查」降级。
+
+> **V3.11.1（2026-12-14）：** 修 §1.2 `tencent_kline()` 后复权**最近一个交易日**的价格出错：腾讯旧接口会把缓存的历史和当天实时价拼在一起，
+> 宁德时代 12-14 后复权收盘应为 414.04、旧接口给 207.84，算收益率等于凭空跌一半。日 / 周 / 月线改走腾讯新接口，并多返回 `amount`（成交额）和 `turnover_rate_pct`（换手率）。
+>
+> **V3.11.0（全市场快照 / 北交所 K 线 / 统计局宏观 / 公募基金 / 七个备胎，2026-12-14）：** 87→106 个能力入口（94 主 + 12 备胎），
+> 15→16 层，34→37 个来源（新增同花顺行情站、天天基金、通达信数据中心）。全部零鉴权，无新增依赖。
+> - **行情**：§1.8 `market_snapshot()` 沪深北 5,580 只一次取齐；§1.9 `ths_kline()` 补北交所、成交额和更长的分钟线。
+> - **资金面 / 基础**：§4.8 `etf_pcf()` ETF 申赎清单；§6.9 `suspension_list()` 停复牌。
+> - **宏观与指数**：§11.7 `nbs_data()` 统计局 CPI / PPI / GDP / M2 等；§11.8 人民币中间价与 Shibor；§12.5 `index_daily()` 中证（带滚动市盈率历史）/ 国证官方日线。
+> - **Layer 16 公募基金**：代码表、净值、重仓股、排行。
+> - **备胎 +7**：资金流、板块、所属板块、涨停池、大宗、龙虎榜、日 K 各多一条不同域名的路，见「备用源速查」。
+> - **修复**：`em_get()` 多线程同时调用时限流失效（加锁，整个请求串行）；龙虎榜、公告两个备胎取深交所时恢复证书校验（#63）；
+>   `margin_trading_backup()` 取沪市报「分页不完整」（上交所一页最多给 2,000 条，现在会翻页）。
 
 > **V3.10.5（逐笔不再重发、缺笔，2026-11-28 · #66）：** 入口数、来源数不变。§1.4 `tencent_ticks()` 换用腾讯成交明细接口 `getMingxiV2`：
 > 腾讯后台的当日明细不止一份、分笔略有不同，原来 70 笔一页的接口各页混着取，页与页之间会重发几笔、又缺几笔；
@@ -207,6 +220,8 @@ skill:
 ├── 腾讯 K 线      → 沪深日/周/月前后复权 + 1~60 分钟，三入口轮换 (V3.9 新增)
 ├── 通达信盘后包   → 某交易日沪深北全市场日线含成交额 (tdx.com.cn HTTP，V3.9 新增)
 ├── 腾讯逐笔       → 最近一个交易日的分笔成交明细，沪深个股 + ETF (HTTP，V3.10 新增)
+├── 腾讯全市场快照 → 沪深北全部 A 股的价/估值/市值/换手/主力净流入 (HTTP，V3.11 新增)
+├── 同花顺 K 线    → 含北交所/指数/ETF/可转债，带成交额，日周月全历史 + 分钟 (HTTP，V3.11 新增)
 ├── 百度股市通     → K线带MA5/10/20 (V3.0 新增，HTTP)
 ├── 新浪复权因子   → qfq/hfq 因子序列 + 套用到不复权K线 (V3.7 新增)
 └── mootdx        → K线 + 五档盘口 + 逐笔成交 (TCP 7709；⚠️ 2026-09 起行情命令返回空，#52，留档)
@@ -235,7 +250,8 @@ skill:
 ├── 分红送转       → 历史每股派息/送股/转增 (datacenter-web)
 ├── 个股资金流120日 → 主力/大单/中单/小单 日级净流入 (push2his)
 ├── 筹码分布 CYQ   → 获利比例/平均成本/90-70成本区间/筹码峰 (本地计算，V3.7 新增)
-└── ETF 份额       → 上交所按日归档 / 深交所当前快照，万份 (V3.9 新增)
+├── ETF 份额       → 上交所按日归档 / 深交所当前快照，万份 (V3.9 新增)
+└── ETF 申赎清单   → 一篮子成分/数量/现金替代 (交易所官方，V3.11 新增)
 
 新闻层
 ├── 东财个股新闻   → 个股相关新闻 (search-api-web JSONP)
@@ -252,7 +268,8 @@ skill:
 ├── baostock 估值历史 → 日频 PE/PB/PS/PCF + 换手率 + 停牌 + ST (不支持北交所，V3.7 新增)
 ├── baostock 标的信息 → 上市日/退市日/状态 (V3.7 新增)
 ├── 申万行业分类   → 行业归属变迁史，消除前视偏差 (仅代码无中文名，V3.7 新增)
-└── ST 名单        → 沪深京 ST / *ST 当日快照 (东财，baostock 兜底，V3.9 新增)
+├── ST 名单        → 沪深京 ST / *ST 当日快照 (东财，baostock 兜底，V3.9 新增)
+└── 停复牌         → 某天停牌的股票 + 原因 + 预计复牌日，可查历史 (东财，V3.11 新增)
 
 公告层
 ├── 巨潮 cninfo    → 公告全文检索+下载 (cninfo.com.cn)
@@ -277,18 +294,21 @@ ETF期权层 (V3.3 新增)
 ├── 东财人气榜     → 排名+排名变化+名称价格 (emappdata)
 └── 东财概念命中   → 个股被归到哪些概念在炒+热度 (emappdata)
 
-宏观与利率层 (V3.7 新增，V3.9 扩展)
+宏观与利率层 (V3.7 新增，V3.9 / V3.11 扩展)
 ├── 人民银行社融   → 社会融资规模增量 月度12列 (pbc.gov.cn，三级跳取 xls 附件)
 ├── 国家统计局PMI  → 制造业/非制造业/综合 + 大中小型企业分档 (stats.gov.cn)
 ├── 中债收益率曲线 → 国债 / 商业银行 AAA / 中短票 AAA，3月~30年 (V3.9 新增)
 ├── 回购定盘利率   → FR001/007/014 + FDR (中国货币网，V3.9 新增)
 ├── LPR            → 1 年 / 5 年全历史 (东财，V3.9 新增)
-└── 全球宏观日历   → 公布值/预期/前值 + 重要事件 (华尔街见闻，V3.9 新增)
+├── 全球宏观日历   → 公布值/预期/前值 + 重要事件 (华尔街见闻，V3.9 新增)
+├── 统计局数据库   → CPI/PPI/工业/社零/投资/失业率/M2/进出口/GDP + 任意指标 (V3.11 新增)
+└── 中间价 / Shibor → 25 个货币对中间价；隔夜~1年 8 档 (外汇交易中心官方，V3.11 新增)
 
 指数与交易日历层 (V3.8 新增)
 ├── 中证指数       → 当前成分 / 月末权重 / 近期 PE 与股息率
 ├── 国证指数       → 最近公布的成分与权重（月末快照）
-└── 深交所日历     → 官方整月交易标志（完整性校验）
+├── 深交所日历     → 官方整月交易标志（完整性校验）
+└── 指数官方日线   → 中证（带滚动市盈率历史）/ 国证 (V3.11 新增)
 
 期货与大宗商品层 (V3.9 新增，#49)
 ├── 期货日行情     → 上期所/上期能源/郑商所/中金所/广期所 官方收盘数据
@@ -306,9 +326,18 @@ ETF期权层 (V3.3 新增)
 可转债层 (V3.9 新增)
 └── 可转债全表     → 条款 + 转股价 / 债价 / 转股价值 / 溢价率 (东财)
 
+公募基金层 (V3.11 新增)
+└── 天天基金       → 代码表 / 历史净值 / 季度重仓股 / 业绩排行
+
 官方备胎扩展 (V3.8 新增)
 ├── 上交所/深交所  → 两融明细（分交易所调用，金额元、余量股/份）
 └── 北交所         → 当前行情与五档快照（必须核对交易日）
+
+第二来源备胎 (V3.11 新增)
+├── 腾讯           → 个股资金流 / 板块涨跌与资金流 / 个股所属板块
+├── 财联社         → 涨停·连板·炸板·跌停池 + 涨停原因
+├── 通达信数据中心 → 全市场大宗交易 / 个股龙虎榜席位
+└── 上交所行情站   → 沪深日 K（官方、不复权、全历史）
 ```
 
 ## 端点路由速查（按需定位，不必通读全文）
@@ -326,6 +355,8 @@ ETF期权层 (V3.3 新增)
 | 1.5 | `baidu_kline_with_ma(code)` | 日K线带 MA5/10/20 | 百度 |
 | 1.6 | `sina_adjust_factor(code, kind)` / `apply_adjust(bars, factors)` | 复权因子 qfq/hfq + 套用到不复权K线 | 新浪 |
 | 1.7 | `tdx_client()` → `.bars()` / `.quotes()` / `.transaction()` | K线(多周期,不复权) / 五档盘口 / 逐笔成交（⚠️ 2026-09 起返回空，#52，留档） | 通达信 |
+| 1.8 | `market_snapshot(board)` | 全市场实时快照：价/涨跌幅/PE/PB/市值/换手/主力净流入（沪深北，约 7~10 秒） | 腾讯 |
+| 1.9 | `ths_kline(code, period, adjust, start, end)` | K 线带成交额：**含北交所**、指数、ETF、可转债；日周月全历史 + 1~60 分钟 | 同花顺 |
 | 2.1 | `eastmoney_reports(code)` / `download_pdf(rec)` | 个股研报+评级+三年EPS / 研报PDF | 东财 |
 | 2.1 | `eastmoney_industry_reports(industry_code)` | 行业研报 | 东财 |
 | 2.2 | `ths_eps_forecast(code)` | 机构一致预期 EPS | 同花顺 |
@@ -347,6 +378,7 @@ ETF期权层 (V3.3 新增)
 | 4.5 | `stock_fund_flow_120d(code)` | 个股资金流（120日，日级） | 东财 |
 | 4.6 | `chip_distribution(df)` | 筹码分布（获利比例/平均成本/90-70成本区间/筹码峰） | 本地计算 |
 | 4.7 | `etf_shares(date, exchange)` | ETF 份额（万份）：上交所历史日期 / 深交所当前快照 | 上交所/深交所 |
+| 4.8 | `etf_pcf(code, date)` | ETF 申购赎回清单（一篮子成分/现金替代/净值） | 上交所/深交所 |
 | 5.1 | `eastmoney_stock_news(code)` | 个股新闻 | 东财 |
 | 5.2 | `cls_telegraph()` | 财联社电报（7×24，本地签名零key） | 财联社 |
 | 5.3 | `eastmoney_global_news()` | 全球资讯（7×24） | 东财 |
@@ -360,6 +392,7 @@ ETF期权层 (V3.3 新增)
 | 6.6 | `baostock_stock_basic(code)` | 上市日 / **退市日** / 状态 | baostock |
 | 6.7 | `sw_industry_history()` / `sw_industry_as_of(df, code, d)` | 申万行业**变迁史**（消除前视偏差，仅代码无中文名） | 申万 |
 | 6.8 | `st_stock_list()` | 沪深京 ST / *ST 当日名单 | 东财（baostock 兜底） |
+| 6.9 | `suspension_list(date)` | 某天停牌的股票、原因、预计复牌日（可查历史） | 东财 |
 | 7.1 | `cninfo_announcements(code)` | 公告检索+PDF 下载 | 巨潮 |
 | 7.2 | `tdx_client(check='finance').F10(symbol, name='最新提示')` | 最新公告摘要 | 通达信 |
 | 8.1 | `em_zt_pool` / `em_zb_pool` / `em_dt_pool` / `em_yzt_pool` | 涨停/炸板/跌停/昨涨停四池 | 东财 |
@@ -377,10 +410,14 @@ ETF期权层 (V3.3 新增)
 | 11.4 | `repo_fixing_rates(kind)` | 回购定盘利率 FR / FDR 001·007·014 | 中国货币网 |
 | 11.5 | `lpr_history()` | LPR 1 年 / 5 年全历史 | 东财 |
 | 11.6 | `macro_calendar(start, end, country, min_importance)` | 全球宏观日历（公布值/预期/前值） | 华尔街见闻 |
+| 11.7 | `nbs_data(indicator, start, end, freq)` / `nbs_catalog(path, freq)` | CPI/PPI/工业/社零/投资/失业率/M2/进出口/GDP + 统计局目录里任意指标 | 国家统计局 |
+| 11.8 | `cny_central_parity(start, end, pairs)` | 人民币汇率中间价（25 个货币对） | 中国货币网 |
+| 11.8 | `shibor_rates(start, end)` | Shibor 隔夜~1 年 8 档 | 中国货币网 |
 | 12.1 | `index_constituents(index_code, provider)` | 最近公布的沪深北指数成分；csi/cni 显式选源 | 中证/国证 |
 | 12.2 | `index_weights(index_code, provider)` | 最近公布的指数权重（百分数），保留真实日期 | 中证/国证 |
 | 12.3 | `index_valuation(index_code)` | 两种口径 PE、股息率；不含 PB | 中证 |
 | 12.4 | `trading_calendar(year, month)` | 官方整月交易日历 | 深交所 |
+| 12.5 | `index_daily(index_code, start, end, provider)` | 指数官方日线；中证另带滚动市盈率逐日历史 | 中证/国证 |
 | 13.1 | `futures_daily(date, exchange)` | 期货日行情（SHFE/INE/CZCE/CFFEX/GFEX） | 五家期货交易所 |
 | 13.2 | `options_daily(date, exchange)` | 商品期权 / 股指期权日行情 + Delta / IV（中金所不公布这两项） | 五家期货交易所 |
 | 13.3 | `futures_position_rank(date, exchange, symbol)` | 会员成交 / 持买 / 持卖前 20 名 | 上期所/能源/郑商所/中金所 |
@@ -395,9 +432,12 @@ ETF期权层 (V3.3 新增)
 | 14.5 | `equity_pledge(code, date, limit)` | 股权质押比例（中国结算周度，仅沪深） | 东财 |
 | 14.6 | `ipo_calendar(limit)` | 新股申购日历 | 东财 |
 | 15.1 | `convertible_bonds(include_delisted=False)` | 可转债条款 + 转股价值 / 溢价率 | 东财 |
+| 16 | `fund_list()` / `fund_nav(code, start, end, limit)` / `fund_holdings(code, year)` / `fund_rank(kind, sort, limit)` | 公募基金代码表 / 历史净值 / 季度重仓股 / 业绩排行 | 天天基金 |
 | 官方备胎扩展 | `margin_trading_backup(date, exchange, code=None)` | 单所两融明细（先执行 §12 helper） | 上交所/深交所 |
 | 官方备胎扩展 | `bse_quote_backup(date, code=None)` | 北交所全板/单票当前快照（先执行 §12 helper） | 北交所 |
 | 备用源速查 | `dragon_tiger_backup` / `fund_flow_backup` / `announcements_backup` | 龙虎榜/资金流/公告官方备胎（主源被封时降级） | 交易所官方+新浪+东财(沪市公告) |
+| 备用源速查 | `fund_flow_tencent` / `board_rank_tencent` / `stock_boards_tencent` | 资金流 / 板块涨跌与资金流 / 所属板块备胎（东财被封时） | 腾讯 |
+| 备用源速查 | `limit_pool_cls` / `block_trade_tdx` / `dragon_tiger_tdx` / `sse_daily_kline` | 涨停四池 / 全市场大宗 / 龙虎榜席位 / 官方日 K 备胎 | 财联社/通达信/上交所 |
 | 估值公式 | `forward_pe` / `pe_digestion` / `calc_peg` / `full_valuation(code)` | 前向PE / PE消化时间 / PEG / 单票估值全景 | 本地计算 |
 
 ## 数据源优先级 & 东财防封（重要，先读）
@@ -406,7 +446,7 @@ ETF期权层 (V3.3 新增)
 
 | 优先级 | 数据源 | 协议 | 封 IP 风险 | 覆盖 |
 |--------|--------|------|-----------|------|
-| **1（首选）** | **腾讯财经** | HTTP | **不封 IP**（K 线单入口约 600 次后限流，§1.2 三入口轮换） | 实时价、PE/PB/市值/换手率/涨跌停、指数、ETF、日周月/分钟 K 线、当日逐笔 |
+| **1（首选）** | **腾讯财经** | HTTP | **不封 IP**（K 线单入口约 600 次后限流，§1.2 三入口轮换） | 实时价、PE/PB/市值/换手率/涨跌停、指数、ETF、日周月/分钟 K 线、当日逐笔、全市场快照 |
 | **2** | **交易所 / 官方机构** | HTTP | 极低（避免高频） | 通达信盘后包、沪深北交易所、五家期货交易所、上金所、中债、货币网、中证/国证 |
 | **3** | 新浪 / 巨潮 / 同花顺 / 华尔街见闻 | HTTP | 低 | 财报三表、复权因子、公告、一致预期/热点、研报列表、快讯 |
 | **4** | **mootdx（通达信）** | TCP 7709 二进制 | 不封 IP | 财务快照、F10 正常；**K 线 / 盘口 / 逐笔 2026-09 起返回空（#52）** |
@@ -449,7 +489,7 @@ ETF期权层 (V3.3 新增)
 | 被封端点 | 替代方案 | 差异 |
 |---|---|---|
 | `push2/clist/get`（股票列表） | `datacenter-web` + 腾讯行情批量 | 行业字段来自 datacenter 的 `BOARD_NAME` |
-| `push2his/kline/get`（K线） | 腾讯 `fqkline/get`（前复权）→ 新浪 `getKLineData`（不复权） | 腾讯有前复权，新浪没有；量的单位新浪是股，腾讯科创板是股、其余是手（见 §1.2） |
+| `push2his/kline/get`（K线） | 腾讯 `newfqkline/get`（前复权）→ 新浪 `getKLineData`（不复权） | 腾讯有前复权，新浪没有；量的单位新浪是股，腾讯科创板是股、其余是手（见 §1.2） |
 | `push2/stock/get`（个股） | 腾讯 `qt.gtimg.cn` | 腾讯无行业/概念字段 |
 
 ### 防封铁律（调用东财时必须遵守）
@@ -471,6 +511,7 @@ ETF期权层 (V3.3 新增)
 ## When to Activate
 
 - 用户需要**指数成分、指数权重、指数 PE / 股息率、官方交易日历、沪深官方两融或北交所行情备份**（V3.8）。
+- 用户要**全市场选股 / 涨跌家数 / 北交所 K 线 / 停复牌 / ETF 申赎清单 / CPI·PPI·GDP·M2 / 人民币中间价 / Shibor / 指数市盈率历史 / 公募基金净值与重仓股**（V3.11）。
 - 用户要看**商品期货 / 期权 / 持仓排名 / A50 / 黄金现货**，或**业绩预告 / 机构调研 / 增减持 / 回购 / 股权质押 / 新股申购 / 可转债**，
   或**国债收益率曲线 / 回购利率 / LPR / 全球宏观日历**、**ETF 份额**、**ST 名单**、**新闻联播**、**沪市互动问答**、**全市场当日日线**（V3.9）。
 - 用户要把代码转成**聚宽格式**（`600519.XSHG`）或问**能否回测**（V3.9，见 FAQ）。
@@ -822,6 +863,7 @@ def to_joinquant(code: str) -> str:
 龙虎榜/解禁/融资融券/大宗交易/股东户数/分红 共用同一 base URL：
 
 ```python
+import threading
 import time
 import random
 import requests
@@ -852,18 +894,21 @@ from typing import Optional     # 3.9 兼容：不能写 `dict | None`（那是 
 
 EM_MIN_INTERVAL = 1.0          # 两次东财请求最小间隔(秒)；批量筛选建议调大到 1.5~2
 _em_last_call = [0.0]          # 模块级上次请求时间戳
+_em_lock = threading.Lock()    # 多线程共用：等待、请求、记时间要连着做完，才真的是一次一个
 
 def em_get(url: str, params: Optional[dict] = None, headers: Optional[dict] = None,
            timeout: int = 15, **kwargs):
     """东财统一请求入口：自动节流 + 复用 session + 默认 UA。
-    所有 eastmoney.com 接口都应通过它请求，避免高频被封 IP。"""
-    wait = EM_MIN_INTERVAL - (time.time() - _em_last_call[0])
-    if wait > 0:
-        time.sleep(wait + random.uniform(0.1, 0.5))
-    try:
-        return EM_SESSION.get(url, params=params, headers=headers, timeout=timeout, **kwargs)
-    finally:
-        _em_last_call[0] = time.time()
+    所有 eastmoney.com 接口都应通过它请求，避免高频被封 IP。
+    整个请求期间占着锁：不要传 stream=True，也不要在 hooks 回调里再调 em_get（会卡死）。"""
+    with _em_lock:
+        wait = EM_MIN_INTERVAL - (time.time() - _em_last_call[0])
+        if wait > 0:
+            time.sleep(wait + random.uniform(0.1, 0.5))
+        try:
+            return EM_SESSION.get(url, params=params, headers=headers, timeout=timeout, **kwargs)
+        finally:
+            _em_last_call[0] = time.time()
 
 def eastmoney_datacenter(report_name: str, columns: str = "ALL",
                           filter_str: str = "", page_size: int = 50,
@@ -1265,47 +1310,5 @@ etf_quotes = tencent_quote(["510050", "510300"])
 > 参考：东财 push2 的 `f116`=总市值 / `f117`=流通市值 方向与腾讯相反，实测确认无误，勿混用。
 
 ### 1.2 腾讯 K 线 — 日/周/月前后复权 + 1~60 分钟（V3.9.0 新增 · #52）
-
-§1.7 mootdx K 线失效（#52）后的主力 K 线源。三个入口是同一后端、限流各自独立：某入口返回空或异常时冷却 120 秒、换下一个，
-三个都不可用才抛错（#52 实测单入口约 600 次后返回空 JSON）。**只支持沪深**：腾讯对北交所只返回最新 1 根日线、
-区间和分钟线都是空的（2026-09-20 实测 920021 / 920982 / 920185），函数遇北交所代码直接抛 `ValueError`，北交所日线用 §1.3。
-
-| 参数 | 说明 |
-|---|---|
-| `period` | `day` / `week` / `month`：默认前复权，可 `adjust='hfq'` 或 `adjust=''`（不复权）；`m1` / `m5` / `m15` / `m30` / `m60`：只有不复权、只能取最近 ≤320 根 |
-| `start` / `end` | 仅日周月可用，自动按段翻页（单段 <640 根）；不给 `start` 时取最近 `count` 根（≤640） |
-| 返回列 | `code` / `adjust`（仅日周月）/ `date` / `open` / `high` / `low` / `close` / `volume`；分钟线另有 `turnover_rate_pct`，日期列名为 `datetime` |
-| `volume` 单位 | **科创板（688 / 689）是股**，其余是手：沪深主板、创业板、B 股、ETF（含科创板 ETF 588）、LOF、REITs 1 手 = 100 股 / 份，可转债 1 手 = 10 张，指数也是手；日周月线、分钟线、复权与否都是这个规则 |
-
-> ⚠️ **腾讯前复权是等差口径**（逐次减去每股分红）：茅台 2020-01-02 原始价 1130.00、腾讯 qfq 870.741，差额正是此后累计分红；
-> 高分红老股早年会被减成负数（茅台 2015 年约 -117.6）。本函数遇到 ≤0 价格直接抛错。**个股长区间回测请取 `adjust=''`，
-> 再用 §1.6 的比例因子复权；基金（ETF/LOF）长区间请用 §1.6 的 `hfq`（基金为等差+折算口径）**。本接口**没有成交额**，需要成交额用 §1.3。
-
-> ⚠️ **成交量按股对账前先看这几条**（#57，2026-10-05 对照通达信盘后包与 Baostock 实测）：
-> - **整手取整**：科创板以外，日线的量是当日总股数取整到手——2020-03-11 起基本是四舍五入（实测差 −52～+50 股），更早是舍去零头（差 −99～0 股），
->   日线不会回填，周 / 月线是日线相加。分钟线**最近一个交易日**也是逐根整手，要到下一个交易日才回填成精确股数（会出现 34967.59 这样的小数手），
->   回填后当日各根合计与盘后包逐股一致；确切的回填时点没测出来。科创板的分钟量当天就是精确股数。
->   ⇒ **最近一个交易日的分钟量别拿来按股精确对账**。本函数 m1 最多 320 根（约 1.3 天），要拿整天已回填的数据用 m5 / m60（320 根约 6 / 80 个交易日）。
-> - **1 分钟线**每天 241 根：09:30 那根只有开盘集合竞价（竞价没成交就没有这根），m5 及以上把竞价并进第一根。
->   13:01 那根的开盘价是上午收盘价、不是午后第一笔，用 m1 自己合成 5 分钟线时 13:05 的开盘价会和腾讯原生 m5 / Baostock 对不上。
-> - **深市分钟边界**：整分那一刻（hh:mm:00）的成交，腾讯算进下一根（m1、原生 m5 都是；11:30:00 那一刻例外，留在 11:30 那根），Baostock 算进上一根，所以深市逐根量价对不上
->   （改按开始时刻分桶也拼不回来）、全天合计一致；沪市已回填的日子腾讯原生 m5 与 Baostock 5 分钟逐根一致。
-> - **没有成交的分钟**：当天第一笔成交以前沪深都没有行（集合竞价没成交时连 09:30 那根也没有；09-30 抽 54 只沪深 B 股，第一笔晚于 09:30 的 43 只都从第一笔那分钟才有行）。
->   第一笔以后，沪市没有成交的分钟给一根量为 0、四个价基本都等于上一根收盘的行，不缺行；深市大多也这样，但会整根缺失
->   （09-30 抽 51 只低成交深市股，25 只共缺 64 分钟，抽查的缺失分钟逐笔里都没有成交）。按分钟格点对齐时要自己处理缺行。
-
-<!-- v39-tencent-kline:start -->
-```python
-import time
-from datetime import date, datetime, timedelta
-
-# 三个入口是同一后端，但限流各自独立（#52 实测单域名约 600 次后返回空 JSON）。
-TENCENT_KLINE_HOSTS = ["https://web.ifzq.gtimg.cn",
-                       "https://proxy.finance.qq.com/ifzqgtimg",
-                       "https://ifzq.gtimg.cn"]
-_TENCENT_HOST_COOLDOWN = 120          # 某入口失败后暂停使用的秒数
-_tencent_host_down_until = {}
-_TENCENT_MINUTES = ("m1", "m5", "m15", "m30", "m60")
-_TENCENT_SPAN_DAYS = {"day": 700, "week": 3650, "month": 18250}   # 每段 < 640 根
 
 *(README truncated for display. [Read the full README on GitHub](https://github.com/simonlin1212/a-stock-data)).*

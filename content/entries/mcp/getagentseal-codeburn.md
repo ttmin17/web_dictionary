@@ -16,26 +16,26 @@ status: active
 quality_percentile: 59
 selection_reason: quality_percentile
 first_seen: 2026-04-13T22:11:53
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: getagentseal/codeburn
   official_vendor: false
   license: MIT
 signals:
-  stars: 12026
-  last_commit: 2026-12-05T02:04:58Z
-  stars_delta_7d: 81
+  stars: 12105
+  last_commit: 2026-12-14T16:34:47Z
+  stars_delta_7d: 79
   stars_growth_pct: 0.7
-  trending_score: 81.55
-  rank_current: 38
-  rank_delta: 9
+  trending_score: 79.52
+  rank_current: 36
+  rank_delta: 2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 11825
     - 11891
     - 11945
     - 12026
+    - 12105
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: getagentseal/codeburn
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:14:07.287Z
+  fetched_at: 2026-12-14T17:04:41.390Z
   truncated: false
 type: mcp_server
 launch:

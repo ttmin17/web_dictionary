@@ -15,29 +15,29 @@ tags:
   - automation
   - copilot
 status: active
-quality_percentile: 96
+quality_percentile: 94
 selection_reason: official_vendor
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: microsoft/skill-recorder
   official_vendor: true
   license: MIT
 signals:
-  stars: 5986
+  stars: 6021
   last_commit: 2026-11-25T11:44:37Z
-  stars_delta_7d: 45
-  stars_growth_pct: 0.8
-  trending_score: 45.34
-  rank_current: 80
-  rank_delta: 6
+  stars_delta_7d: 35
+  stars_growth_pct: 0.6
+  trending_score: 35.2
+  rank_current: 89
+  rank_delta: -9
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 5829
     - 5899
     - 5941
     - 5986
+    - 6021
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: microsoft/skill-recorder
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:14:20.692Z
+  fetched_at: 2026-12-14T17:04:55.613Z
   truncated: false
 type: agent_tool
 tool:

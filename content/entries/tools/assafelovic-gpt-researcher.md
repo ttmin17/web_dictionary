@@ -13,29 +13,29 @@ tags:
   - llms
   - python
 status: active
-quality_percentile: 91
+quality_percentile: 87
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: assafelovic/gpt-researcher
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 31087
+  stars: 31179
   last_commit: 2026-11-28T18:34:39Z
-  stars_delta_7d: 86
+  stars_delta_7d: 92
   stars_growth_pct: 0.3
-  trending_score: 86.24
-  rank_current: 59
-  rank_delta: -14
+  trending_score: 92.27
+  rank_current: 57
+  rank_delta: 2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 30718
     - 30873
     - 31001
     - 31087
+    - 31179
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: assafelovic/gpt-researcher
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:16.123Z
+  fetched_at: 2026-12-14T17:03:43.414Z
   truncated: false
 type: agent_tool
 tool:

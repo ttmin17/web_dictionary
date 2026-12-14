@@ -18,7 +18,7 @@ status: active
 quality_percentile: 97
 selection_reason: official_vendor
 first_seen: 2026-11-16
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: google/elephant-goldfish-model
@@ -26,17 +26,17 @@ source:
   official_vendor: true
   license: Apache-2.0
 signals:
-  stars: 25675
-  last_commit: 2026-12-06T22:05:27Z
-  stars_delta_7d: 1562
-  stars_growth_pct: 6.5
-  trending_score: 1663.18
+  stars: 27131
+  last_commit: 2026-12-14T14:29:24Z
+  stars_delta_7d: 1456
+  stars_growth_pct: 5.7
+  trending_score: 1538.57
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 20023
     - 22290
     - 24113
     - 25675
+    - 27131
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: google/elephant-goldfish-model
   path: skills/egm-drift-report/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:13:59.808Z
+  fetched_at: 2026-12-14T17:04:34.517Z
   truncated: false
 type: agent_skill
 skill:
@@ -59,7 +59,7 @@ skill:
     - agents/openai.yaml
     - assets/icon.svg
     - test_scenarios.yaml
-  pack_total_skills: 9
+  pack_total_skills: 10
   is_pack_primary: false
   clients:
     - claude-code
@@ -100,19 +100,46 @@ implement the specifications described by those designs or READMEs.
     *   **Filter**: Report ONLY the differences. Do not describe what is working
         or what matches. If the code matches the design perfectly, output "No
         drift detected."
+    *   **Cite Evidence**: For each difference, record the design requirement
+        (doc path and line) and the code evidence (file and line, or the
+        searches that found nothing). Do not report a difference without both.
+    *   **Classify**: Mark each difference as one of:
+        *   `Missing implementation`: the design asks for it and the code has
+            no trace of it.
+        *   `Intentional deviation`: the code differs on purpose. Cite the
+            commit, issue, code comment or later design that records the
+            choice.
+        *   `Unexplained deviation`: the code differs and nothing records why.
+    *   **Prioritize**: Rate each difference `High`, `Medium` or `Low` and give
+        the reason in one sentence. Rate higher when a reader who trusts the
+        design would build something broken, and lower when only wording or
+        naming differs.
+    *   **Propose**: Recommend one action: `Code change` (implement the
+        design), `Design correction` (update the doc to match the code), or
+        `Accept deviation` (a maintainer records why the code differs). An
+        intentional deviation never gets a code change.
 
 4.  **Report**: Produce a single report listing all discrepancies found.
 
     *   Append the analysis for each file to `{YYYY-MM-DD}_DRIFT_REPORT.md`
         using your file-writing tool.
+    *   List findings in priority order, `High` first.
     *   Strict Format:
 
         ```markdown
         ## <DESIGN_DOC_NAME>
 
-        <Bulleted list of specific divergences found>
+        *   **[<Priority>] <Classification>**: <divergence>
+            *   Design: <doc path:line and the requirement>
+            *   Code: <file:line, or the searches that found nothing>
+            *   Record: <for an Intentional deviation, the commit, issue, code comment or later design that records the choice; omit otherwise>
+            *   Priority: <one-sentence reason>
+            *   Proposed action: <Code change | Design correction | Accept deviation>
         <Or "No drift detected">
         ```
+
+    *   Do not edit code or design documents. The report proposes changes and
+        a human approves them.
 
 5.  **Guidance**
 

@@ -13,25 +13,28 @@ tags:
   - ai-agent
   - ai-gateway
 status: active
-quality_percentile: 44
+quality_percentile: 39
 selection_reason: quality_percentile
 first_seen: 2026-11-02
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: apache/casbin-gateway
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 655
-  last_commit: 2026-12-06T13:37:45Z
-  stars_delta_7d: 1
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 657
+  last_commit: 2026-12-13T02:06:06Z
+  stars_delta_7d: 2
+  stars_growth_pct: 0.3
+  trending_score: 2.01
+  rank_current: 132
+  rank_delta: null
+  velocity_source: snapshot_delta
   sparkline_4w:
     - 651
     - 655
+    - 657
 language: en
 needs_keys: false
 prerequisites:
@@ -40,7 +43,7 @@ readme_source:
   repo: apache/casbin-gateway
   path: README.md
   branch: master
-  fetched_at: 2026-12-07T11:14:42.630Z
+  fetched_at: 2026-12-14T17:05:17.364Z
   truncated: true
 type: agent_tool
 tool:
@@ -355,7 +358,7 @@ Codex is the exception: its ChatGPT sign-in talks to an endpoint no provider sta
 
 ### When a provider cannot answer: fallbacks and model routing
 
-Administrators can use the arrows on a provider card to move it earlier or later in the list, including onto the next or previous page. The desktop tray uses the same order.
+Administrators can drag a provider card by its handle onto another card on the same page to move it to that position. The arrows also move it earlier or later, including onto the next or previous page. The desktop tray uses the same order.
 
 The search box above the cards finds providers across all pages by name, endpoint, notes or model; every word typed has to match. The status menu shows only enabled or disabled providers. The arrows are hidden while either is set.
 
@@ -397,6 +400,8 @@ Whatever the strategy, a conversation stays on the provider that answered it unt
 ### Import from a link
 
 Vendors put an "add this to my agent manager" button on their own pages, which opens a `ccswitch://` link rather than a page. Gateway reads that format instead of inventing a second one nobody would be given a button for, and one link carries any of four things: a provider with its base URL, key and model list; an MCP server, as the JSON block a server is written in; a set of instructions for an agent to read before every session; or a repository to install skills from.
+
+For provider links, `apiFormat` selects the upstream API: `anthropic`, `openai_chat`, or `openai_responses`. An unsupported format is reported before the form opens; links without this parameter keep their app-based defaults.
 
 The Gateway desktop app can open these links on Windows, Linux and macOS, so clicking such a button opens Gateway on the **Import** page with everything the link held laid out — the arguments an MCP server would be run with, the instructions in full, the repository a skill would come from. **Nothing is written until the button under it is pressed**: the link came from a website, so its values are read first. A provider goes on to the Providers form, where it is reviewed and probed against the upstream before it is stored; the other three are written through the same endpoints that add one by hand, into the agents you tick. A link names apps rather than the agents on this machine, and the ones Gateway does not manage are named back to you rather than quietly dropped.
 

@@ -17,26 +17,26 @@ status: active
 quality_percentile: 61
 selection_reason: quality_percentile
 first_seen: 2026-03-20T08:41:59
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: can4hou6joeng4/boss-agent-cli
   official_vendor: false
   license: MIT
 signals:
-  stars: 2343
-  last_commit: 2026-12-07T10:45:37Z
-  stars_delta_7d: 33
-  stars_growth_pct: 1.4
-  trending_score: 33.47
-  rank_current: 87
-  rank_delta: 17
+  stars: 2363
+  last_commit: 2026-12-14T05:41:39Z
+  stars_delta_7d: 20
+  stars_growth_pct: 0.9
+  trending_score: 20.17
+  rank_current: 96
+  rank_delta: -9
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 2225
     - 2291
     - 2310
     - 2343
+    - 2363
 language: zh
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: can4hou6joeng4/boss-agent-cli
   path: README.md
   branch: master
-  fetched_at: 2026-12-07T11:13:36.464Z
+  fetched_at: 2026-12-14T17:04:06.744Z
   truncated: false
 type: agent_tool
 tool:
@@ -190,7 +190,7 @@ with BossClient(AuthManager(...)) as client:
 
 ## 📚 命令
 
-`boss schema` 暴露 39 个顶层命令 + 15 个一级招聘者子命令，按工作流分组：
+`boss schema` 暴露 39 个顶层命令 + 16 个一级招聘者子命令，按工作流分组：
 
 - **认证**：`login` · `logout` · `status` · `doctor`
 - **职位发现**：`search` · `recommend` · `detail` · `show` · `cities` · `history`

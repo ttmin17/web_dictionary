@@ -17,26 +17,26 @@ status: active
 quality_percentile: 93
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: stickerdaniel/linkedin-mcp-server
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 4414
-  last_commit: 2026-12-07T10:31:59Z
-  stars_delta_7d: 69
-  stars_growth_pct: 1.6
-  trending_score: 70.1
-  rank_current: 43
-  rank_delta: 0
+  stars: 4488
+  last_commit: 2026-12-14T06:54:24Z
+  stars_delta_7d: 74
+  stars_growth_pct: 1.7
+  trending_score: 75.24
+  rank_current: 39
+  rank_delta: 4
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 4226
     - 4285
     - 4345
     - 4414
+    - 4488
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: stickerdaniel/linkedin-mcp-server
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:27.792Z
+  fetched_at: 2026-12-14T17:03:57.382Z
   truncated: true
 type: mcp_server
 launch:
@@ -146,6 +146,8 @@ Give your AI agents access to LinkedIn through your own browser session. Read pr
 | `search_jobs` | Find job postings by keyword and location, with job IDs for reading details. |
 | `get_saved_jobs` | List your saved job postings, with job IDs for looking up their details. |
 | `save_job` | Save a job posting to your saved jobs. Leaves an already saved job alone. |
+| `unsave_job` | Remove a job from your saved jobs, closed postings included. |
+| `archive_job` | Move a job to the job tracker's archived tab. |
 | `dismiss_job` | Dismiss a job from job search so later searches no longer show it. Irreversible. |
 | `search_people` | Find people by keyword, location, degree, company, and mutual connections. |
 | `get_job_details` | Read a job posting's description, requirements, and company details. |
@@ -1032,14 +1034,5 @@ Any other `--host` needs a token: set `LINKEDIN_MCP_HTTP_TOKEN` or pass `--http-
 
 <details>
 <summary>Custom Chrome path</summary>
-
-- If Chrome is installed in a non-standard location, use `--chrome-path /path/to/chrome`
-- Can also set via environment variable: `CHROME_PATH=/path/to/chrome`
-- On macOS and Linux the browser must be at least as new as the one that last opened your profile, and the server refuses the launch otherwise. (Not on Windows: a browser there cannot be asked its version without starting one, so the check is off.) An older browser can silently drop stores a newer one wrote, the saved session among them, and the failure then looks exactly like an expired login. The message names both versions. Going back to the bundled Chromium after running a newer Chrome once is the usual way to meet this; either run the newer browser again, whichever one that was, or run `--login`, which moves the stored session aside and signs in fresh with the browser you have. `--logout` also clears it but discards the old session instead of keeping it recoverable, and it asks for confirmation on the terminal, so it is not usable from a server an MCP client started.
-- Only Chrome, Chromium and Chrome for Testing are compared this way. Forks number themselves differently (Vivaldi is on 7.x, Edge's build number sits far below Chrome's under the same major), so pointing `CHROME_PATH` at one turns the check off rather than producing a refusal nothing could satisfy.
-
-</details>
-
-</details>
 
 *(README truncated for display. [Read the full README on GitHub](https://github.com/stickerdaniel/linkedin-mcp-server)).*

@@ -14,26 +14,26 @@ status: active
 quality_percentile: 61
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: wzyn20051216/solidworks-automation-skill
   official_vendor: false
   license: MIT
 signals:
-  stars: 3058
-  last_commit: 2026-12-04T13:20:03Z
-  stars_delta_7d: 203
-  stars_growth_pct: 7.1
-  trending_score: 217.43
-  rank_current: 27
-  rank_delta: -12
+  stars: 3242
+  last_commit: 2026-12-13T15:24:31Z
+  stars_delta_7d: 184
+  stars_growth_pct: 6
+  trending_score: 195.07
+  rank_current: 35
+  rank_delta: -8
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 2120
     - 2294
     - 2855
     - 3058
+    - 3242
 language: zh
 needs_keys: false
 prerequisites:
@@ -42,7 +42,7 @@ readme_source:
   repo: wzyn20051216/solidworks-automation-skill
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:33.015Z
+  fetched_at: 2026-12-14T17:04:03.511Z
   truncated: false
 type: agent_tool
 tool:
@@ -71,6 +71,8 @@ tool:
 工具调用成功，不代表任务真的完成；需要 Review 的任务会经过结果验证后再交付。
 
 当前发布版本为 **v2.2.0**。本版交付 SolidWorks 实时执行预览、AutoCAD 中文字体与 DXF 制图检查报告，以及 Codex 只读权限、筋特征、可选实例附着回退和孔失败诊断改进。工程阶段复核继续保留。技能 ZIP、MCPB、CAD Studio 安装版与便携版使用同版运行时。下载和升级见 [v2.2.0 发布说明](https://github.com/wzyn20051216/solidworks-automation-skill/blob/main/docs/releases/v2.2.0.md)。
+
+> **主线新增（尚未发版）**：实体身份预览（面 PID + 逐面 GLB，应用内点面/剖切/局部放大）、变更快照与实体级影响分析、结构/PDF Diff、受影响项重生成复核闭环。命令与契约见 [references/drawing.md](https://github.com/wzyn20051216/solidworks-automation-skill/blob/main/references/drawing.md)。
 
 CAD Studio 会对各生产执行器统一检查交付文件是否为本轮新增或内容已变化；旧文件拒绝交付，证据不足转为待复核。扫描范围、兼容性与验证方法见[本轮交付门禁](https://github.com/wzyn20051216/solidworks-automation-skill/blob/main/references/delivery-freshness.md)。
 

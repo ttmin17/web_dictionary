@@ -17,7 +17,7 @@ status: active
 quality_percentile: 69
 selection_reason: official_vendor
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: microsoft/Sico
@@ -25,19 +25,19 @@ source:
   official_vendor: true
   license: MIT
 signals:
-  stars: 299
-  last_commit: 2026-12-07T09:51:40Z
-  stars_delta_7d: 15
-  stars_growth_pct: 5.3
-  trending_score: 15.79
-  rank_current: 115
-  rank_delta: 27
+  stars: 328
+  last_commit: 2026-12-12T17:13:35Z
+  stars_delta_7d: 29
+  stars_growth_pct: 9.7
+  trending_score: 31.81
+  rank_current: 112
+  rank_delta: 3
   velocity_source: snapshot_delta
   sparkline_4w:
     - 284
     - 284
-    - 284
     - 299
+    - 328
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: microsoft/Sico
   path: backend/internal/embeddata/skills/android-tester/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:55.288Z
+  fetched_at: 2026-12-14T17:05:31.852Z
   truncated: false
 type: agent_skill
 skill:

@@ -19,7 +19,7 @@ status: active
 quality_percentile: 96
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: aden-hive/hive
@@ -27,19 +27,19 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 11209
-  last_commit: 2026-12-04T01:20:09Z
-  stars_delta_7d: 15
+  stars: 11216
+  last_commit: 2026-12-11T20:06:10Z
+  stars_delta_7d: 7
   stars_growth_pct: 0.1
-  trending_score: 15.02
-  rank_current: 117
-  rank_delta: -6
+  trending_score: 7
+  rank_current: 132
+  rank_delta: -15
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 11162
     - 11167
     - 11194
     - 11209
+    - 11216
 language: en
 needs_keys: false
 prerequisites: []
@@ -47,7 +47,7 @@ readme_source:
   repo: aden-hive/hive
   path: core/framework/skills/_default_skills/browser-automation/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:19.866Z
+  fetched_at: 2026-12-14T17:04:54.176Z
   truncated: false
 type: agent_skill
 skill:

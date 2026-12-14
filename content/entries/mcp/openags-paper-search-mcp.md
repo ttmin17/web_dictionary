@@ -14,29 +14,29 @@ tags:
   - arxiv-papers
   - paper-search
 status: active
-quality_percentile: 17
+quality_percentile: 15
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: openags/paper-search-mcp
   official_vendor: false
   license: MIT
 signals:
-  stars: 3274
+  stars: 3316
   last_commit: 2026-10-02T06:16:38Z
-  stars_delta_7d: 47
-  stars_growth_pct: 1.5
-  trending_score: 47.68
-  rank_current: 54
-  rank_delta: -20
+  stars_delta_7d: 42
+  stars_growth_pct: 1.3
+  trending_score: 42.54
+  rank_current: 58
+  rank_delta: -4
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3106
     - 3148
     - 3227
     - 3274
+    - 3316
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: openags/paper-search-mcp
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:32.548Z
+  fetched_at: 2026-12-14T17:04:02.986Z
   truncated: false
 type: mcp_server
 launch:

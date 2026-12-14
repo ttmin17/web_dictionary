@@ -14,10 +14,10 @@ tags:
   - content-generation
   - openclaw
 status: active
-quality_percentile: 92
+quality_percentile: 89
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: ZJU-REAL/Easel
@@ -25,19 +25,19 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 5237
+  stars: 5398
   last_commit: 2026-12-07T04:15:05Z
-  stars_delta_7d: 216
-  stars_growth_pct: 4.3
-  trending_score: 225.29
-  rank_current: 61
-  rank_delta: 11
+  stars_delta_7d: 161
+  stars_growth_pct: 3.1
+  trending_score: 165.95
+  rank_current: 72
+  rank_delta: -11
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 4719
     - 4857
     - 5021
     - 5237
+    - 5398
 language: zh
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: ZJU-REAL/Easel
   path: skills/builtin/ai-image-gen/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:14.032Z
+  fetched_at: 2026-12-14T17:04:48.702Z
   truncated: false
 type: agent_skill
 skill:

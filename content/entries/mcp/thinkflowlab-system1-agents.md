@@ -14,29 +14,29 @@ tags:
   - browser-automation
   - claude-code-plugin
 status: active
-quality_percentile: 17
+quality_percentile: 18
 selection_reason: quality_percentile
 first_seen: 2026-10-26
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: ThinkFlowLab/system1-agents
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 191
-  last_commit: 2026-12-04T11:35:57Z
-  stars_delta_7d: 2
-  stars_growth_pct: 1.1
-  trending_score: 2.02
-  rank_current: 108
-  rank_delta: -6
+  stars: 192
+  last_commit: 2026-12-14T11:44:20Z
+  stars_delta_7d: 1
+  stars_growth_pct: 0.5
+  trending_score: 1
+  rank_current: 118
+  rank_delta: -10
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 184
     - 187
     - 189
     - 191
+    - 192
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: ThinkFlowLab/system1-agents
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:14:55.085Z
+  fetched_at: 2026-12-14T17:05:35.114Z
   truncated: false
 type: mcp_server
 launch:

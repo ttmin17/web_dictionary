@@ -13,27 +13,28 @@ tags:
   - agent-verification
   - ai-agents
 status: active
-quality_percentile: 83
+quality_percentile: 81
 selection_reason: quality_percentile
 first_seen: 2026-11-30
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: reticlehq/reticle
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 1351
-  last_commit: 2026-12-07T11:06:21Z
-  stars_delta_7d: 13
-  stars_growth_pct: 1
-  trending_score: 13.13
-  rank_current: 82
-  rank_delta: null
+  stars: 1366
+  last_commit: 2026-12-14T15:15:57Z
+  stars_delta_7d: 15
+  stars_growth_pct: 1.1
+  trending_score: 15.17
+  rank_current: 88
+  rank_delta: -6
   velocity_source: snapshot_delta
   sparkline_4w:
     - 1338
     - 1351
+    - 1366
 language: en
 needs_keys: false
 prerequisites:
@@ -42,7 +43,7 @@ readme_source:
   repo: reticlehq/reticle
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:43.151Z
+  fetched_at: 2026-12-14T17:04:13.727Z
   truncated: false
 type: mcp_server
 launch:

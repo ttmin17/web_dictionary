@@ -8,17 +8,17 @@ summary: AI가 쓴 한글 텍스트를 자연스럽게 윤문하는 진입 명�
   route_hint 가 정한 경로(light 1콜 · standard 2콜 · heavy 3+콜)로 실행하고 `--strict`면 heavy
   고정. 트리거 — "/humanize".
 categories:
-  - other
+  - coding-agents
 tags:
   - agent-skills
   - ai-detection
   - claude
   - claude-code
 status: active
-quality_percentile: 65
+quality_percentile: 58
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: epoko77-ai/im-not-ai
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 6950
-  last_commit: 2026-12-05T05:35:58Z
-  stars_delta_7d: 100
-  stars_growth_pct: 1.5
-  trending_score: 101.46
+  stars: 7063
+  last_commit: 2026-12-09T13:50:11Z
+  stars_delta_7d: 113
+  stars_growth_pct: 1.6
+  trending_score: 114.84
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 6592
     - 6731
     - 6850
     - 6950
+    - 7063
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: epoko77-ai/im-not-ai
   path: skills/humanize/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:21.430Z
+  fetched_at: 2026-12-14T17:04:56.474Z
   truncated: false
 type: agent_skill
 skill:

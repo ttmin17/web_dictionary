@@ -11,29 +11,29 @@ tags:
   - database
   - rust
 status: active
-quality_percentile: 48
+quality_percentile: 47
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: chroma-core/chroma
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 29840
-  last_commit: 2026-12-04T21:09:34Z
-  stars_delta_7d: 34
+  stars: 29882
+  last_commit: 2026-12-11T21:11:13Z
+  stars_delta_7d: 42
   stars_growth_pct: 0.1
-  trending_score: 34.04
-  rank_current: 86
-  rank_delta: -22
+  trending_score: 42.06
+  rank_current: 84
+  rank_delta: 2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 29694
     - 29731
     - 29806
     - 29840
+    - 29882
 language: en
 needs_keys: false
 prerequisites:
@@ -42,7 +42,7 @@ readme_source:
   repo: chroma-core/chroma
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:14:32.382Z
+  fetched_at: 2026-12-14T17:05:06.888Z
   truncated: false
 type: agent_tool
 tool:

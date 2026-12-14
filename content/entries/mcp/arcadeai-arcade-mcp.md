@@ -12,29 +12,29 @@ tags:
   - claude
   - claude-code
 status: active
-quality_percentile: 55
+quality_percentile: 48
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: ArcadeAI/arcade-mcp
   official_vendor: false
   license: MIT
 signals:
-  stars: 1116
-  last_commit: 2026-12-05T23:17:25Z
-  stars_delta_7d: 5
-  stars_growth_pct: 0.5
-  trending_score: 5.02
-  rank_current: 100
-  rank_delta: -4
+  stars: 1118
+  last_commit: 2026-12-11T23:01:31Z
+  stars_delta_7d: 2
+  stars_growth_pct: 0.2
+  trending_score: 2
+  rank_current: 114
+  rank_delta: -14
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1100
     - 1104
     - 1111
     - 1116
+    - 1118
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: ArcadeAI/arcade-mcp
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:43.737Z
+  fetched_at: 2026-12-14T17:04:13.671Z
   truncated: false
 type: mcp_server
 launch:

@@ -16,7 +16,7 @@ status: active
 quality_percentile: 58
 selection_reason: quality_percentile
 first_seen: 2026-11-16
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: alchaincyf/darwin-skill
@@ -24,16 +24,18 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 7206
-  last_commit: 2026-12-05T08:59:30Z
-  stars_delta_7d: 207
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 7295
+  last_commit: 2026-12-11T09:08:38Z
+  stars_delta_7d: 89
+  stars_growth_pct: 1.2
+  trending_score: 90.1
+  rank_current: 86
+  rank_delta: null
+  velocity_source: snapshot_delta
   sparkline_4w:
-    - 6937
     - 7035
     - 7206
+    - 7295
 language: zh
 needs_keys: false
 prerequisites: []
@@ -41,7 +43,7 @@ readme_source:
   repo: alchaincyf/darwin-skill
   path: SKILL.md
   branch: master
-  fetched_at: 2026-12-07T11:14:20.662Z
+  fetched_at: 2026-12-14T17:04:55.563Z
   truncated: false
 type: agent_skill
 skill:

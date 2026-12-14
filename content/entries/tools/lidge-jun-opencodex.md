@@ -18,26 +18,26 @@ status: active
 quality_percentile: 66
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: lidge-jun/opencodex
   official_vendor: false
   license: MIT
 signals:
-  stars: 18901
-  last_commit: 2026-12-07T10:42:03Z
-  stars_delta_7d: 98
-  stars_growth_pct: 0.5
-  trending_score: 98.51
-  rank_current: 52
-  rank_delta: 6
+  stars: 19052
+  last_commit: 2026-12-14T09:48:06Z
+  stars_delta_7d: 151
+  stars_growth_pct: 0.8
+  trending_score: 152.21
+  rank_current: 42
+  rank_delta: 10
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 18588
     - 18721
     - 18803
     - 18901
+    - 19052
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: lidge-jun/opencodex
   path: README.md
   branch: dev
-  fetched_at: 2026-12-07T11:14:01.961Z
+  fetched_at: 2026-12-14T17:04:37.655Z
   truncated: false
 type: agent_tool
 tool:

@@ -14,10 +14,10 @@ tags:
   - claude-code-commands
   - claude-skills
 status: active
-quality_percentile: 95
+quality_percentile: 97
 selection_reason: quality_percentile
 first_seen: 2025-07-25T02:26:45
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: davepoon/buildwithclaude
@@ -25,19 +25,19 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 3841
-  last_commit: 2026-12-05T13:52:07Z
-  stars_delta_7d: 28
-  stars_growth_pct: 0.7
-  trending_score: 28.21
-  rank_current: 109
-  rank_delta: 7
+  stars: 3864
+  last_commit: 2026-12-13T23:45:55Z
+  stars_delta_7d: 23
+  stars_growth_pct: 0.6
+  trending_score: 23.14
+  rank_current: 117
+  rank_delta: -8
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3752
     - 3790
     - 3813
     - 3841
+    - 3864
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: davepoon/buildwithclaude
   path: plugins/agent-triforce/skills/code-health/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:13:32.395Z
+  fetched_at: 2026-12-14T17:04:02.851Z
   truncated: false
 type: agent_skill
 skill:

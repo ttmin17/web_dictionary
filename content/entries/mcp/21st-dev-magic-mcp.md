@@ -4,7 +4,9 @@ name: magic-mcp
 tagline: "It's like v0, but in your Cursor / Claude Code / Windsurf: search
   10,000+ React/Tailwind components, generate new UI with AI, and publish your
   own — r"
-summary: Get an API key at 21st.dev/mcp.
+summary: 'The client opens a 21st.dev sign-in page on first use (OAuth). If your
+  client has no OAuth support, add "headers": { "x-api-key": "YOUR21STAPIKEY" }
+  to the entry instead.'
 categories:
   - browser-web
 tags:
@@ -13,29 +15,29 @@ tags:
   - cursor
   - model-context-protocol
 status: active
-quality_percentile: 25
+quality_percentile: 78
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: 21st-dev/magic-mcp
   official_vendor: false
   license: ISC
 signals:
-  stars: 6880
-  last_commit: 2026-09-09T20:38:22Z
-  stars_delta_7d: 181
-  stars_growth_pct: 2.7
-  trending_score: 185.89
-  rank_current: 21
-  rank_delta: 25
+  stars: 7030
+  last_commit: 2026-12-09T21:09:03Z
+  stars_delta_7d: 150
+  stars_growth_pct: 2.2
+  trending_score: 153.27
+  rank_current: 25
+  rank_delta: -4
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 6566
     - 6645
     - 6699
     - 6880
+    - 7030
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +46,7 @@ readme_source:
   repo: 21st-dev/magic-mcp
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:33.045Z
+  fetched_at: 2026-12-14T17:04:03.531Z
   truncated: false
 type: mcp_server
 launch:
@@ -70,12 +72,13 @@ Or add it manually — it is a plain HTTP MCP server:
 {
   "mcpServers": {
     "21st": {
-      "url": "https://21st.dev/api/mcp",
-      "headers": { "x-api-key": "YOUR_21ST_API_KEY" }
+      "url": "https://21st.dev/api/mcp"
     }
   }
 }
 ```
+
+The client opens a 21st.dev sign-in page on first use (OAuth). If your client has no OAuth support, add `"headers": { "x-api-key": "YOUR_21ST_API_KEY" }` to the entry instead.
 
 Get an API key at [21st.dev/mcp](https://21st.dev/mcp).
 
@@ -118,11 +121,11 @@ The current server exposes much more than the old four tools: catalog search acr
 
 ## Install as a plugin
 
-This repository is also packaged as an agent plugin (MCP server + a UI skill). You don't need to wait for any store — this repo IS a marketplace, add it directly:
+This repository is also packaged as an agent plugin: the 21st MCP server plus nine 21st.dev skills (build, explore, review and reference UI, find and install components, publish, design sync, 21st AI, video). You don't need to wait for any store, because this repo is a marketplace. Add it directly:
 
 ```bash
 # Claude Code
-claude plugin marketplace add 21st-dev/magic-mcp   # then: /plugin install 21st
+/plugin install 21st --marketplace 21st-dev/magic-mcp
 
 # Grok Build
 grok plugin marketplace add 21st-dev/magic-mcp && grok plugin install 21st --trust
@@ -131,15 +134,15 @@ grok plugin marketplace add 21st-dev/magic-mcp && grok plugin install 21st --tru
 codex plugin marketplace add 21st-dev/magic-mcp    # then install "21st" from /plugins
 ```
 
-Set your API key in the `API_KEY_21ST` variable (free key at [21st.dev/mcp](https://21st.dev/mcp)).
+No API key to paste: on first use the client opens a 21st.dev sign-in page, you approve it, and it connects.
 
 Store listings:
 
-- **Cursor / Grok Bot** — install "21st" from the [Cursor Marketplace](https://cursor.com/marketplace), then set your `API_KEY_21ST` under **Plugins → Configure**. Get a key at [21st.dev/mcp](https://21st.dev/mcp).
-- **Grok Build** — `grok plugin install 21st --trust` (from the official [xAI marketplace](https://github.com/xai-org/plugin-marketplace)), then export `API_KEY_21ST`.
-- **Claude Code** — the repo carries a `.claude-plugin/` manifest: `/plugin install` it from any marketplace that lists this repo, or load locally with `claude --plugin-dir .` and export `API_KEY_21ST`.
+- **Cursor / Grok Bot**: install "21st" from the [Cursor Marketplace](https://cursor.com/marketplace) and sign in when Cursor asks.
+- **Grok Build**: `grok plugin install 21st --trust` (from the official [xAI marketplace](https://github.com/xai-org/plugin-marketplace)).
+- **Claude Code**: the repo carries a `.claude-plugin/` manifest: `/plugin install` it from any marketplace that lists this repo, or load locally with `claude --plugin-dir .`.
 
-The plugin config expects the API key in the `API_KEY_21ST` variable in every client.
+A client without OAuth support can still connect by adding the server by hand with an `x-api-key` header (free key at [21st.dev/mcp](https://21st.dev/mcp)).
 
 ## Links
 

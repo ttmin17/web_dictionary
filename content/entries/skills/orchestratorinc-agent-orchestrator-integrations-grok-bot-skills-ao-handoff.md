@@ -14,10 +14,10 @@ tags:
   - agent-orchestration
   - agent-swarm
 status: active
-quality_percentile: 77
+quality_percentile: 76
 selection_reason: quality_percentile
 first_seen: 2026-12-07
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: OrchestratorInc/agent-orchestrator
@@ -25,17 +25,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 15548
-  last_commit: 2026-12-07T11:10:17Z
-  stars_delta_7d: 235
-  stars_growth_pct: 1.5
-  trending_score: 238.61
+  stars: 15836
+  last_commit: 2026-12-14T16:58:13Z
+  stars_delta_7d: 288
+  stars_growth_pct: 1.9
+  trending_score: 293.33
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 14784
     - 15040
     - 15313
     - 15548
+    - 15836
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: OrchestratorInc/agent-orchestrator
   path: integrations/grok-bot/skills/ao-handoff/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:10.363Z
+  fetched_at: 2026-12-14T17:04:44.758Z
   truncated: false
 type: agent_skill
 skill:

@@ -18,7 +18,7 @@ status: active
 quality_percentile: 97
 selection_reason: official_vendor
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: google/agents-cli
@@ -26,17 +26,17 @@ source:
   official_vendor: true
   license: Apache-2.0
 signals:
-  stars: 6528
-  last_commit: 2026-12-02T14:12:06Z
-  stars_delta_7d: 64
-  stars_growth_pct: 1
-  trending_score: 64.63
+  stars: 6582
+  last_commit: 2026-12-09T17:01:01Z
+  stars_delta_7d: 54
+  stars_growth_pct: 0.8
+  trending_score: 54.45
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 6359
     - 6395
     - 6464
     - 6528
+    - 6582
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: google/agents-cli
   path: skills/google-agents-cli-eval/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:38.317Z
+  fetched_at: 2026-12-14T17:05:13.821Z
   truncated: false
 type: agent_skill
 skill:
@@ -115,7 +115,7 @@ Scores average only the cases that graded: when grading warns that cases errored
 
 Past about 10 cases, hold back a few in a separate dataset file to catch fixes fitted to the iterated cases, and grade them only when you think you're done (a climb grades them each round).
 
-Keep the bar: when a case fails, change the agent, not the bar or the expected output. For a flaky case, lower the agent's temperature, raise `judge_model_sampling_count` on a `prompt_template` judge, or switch to a rubric metric, and keep the case.
+Keep the bar: when a case fails, change the agent, not the bar or the expected output. For a flaky case, lower the agent's temperature (on models that support custom sampling; Gemini 4 ignores it), raise `judge_model_sampling_count` on a `prompt_template` judge, or switch to a rubric metric, and keep the case.
 
 The loop is done when every case, held-back ones included, meets the bar on a run after your last edit.
 

@@ -19,7 +19,7 @@ status: active
 quality_percentile: 64
 selection_reason: quality_percentile
 first_seen: 2026-11-05
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: vercel-labs/agent-desktop
@@ -27,19 +27,19 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 28364
-  last_commit: 2026-12-07T10:54:04Z
-  stars_delta_7d: 885
-  stars_growth_pct: 3.2
-  trending_score: 913.5
-  rank_current: 30
-  rank_delta: 0
+  stars: 28996
+  last_commit: 2026-12-13T10:53:05Z
+  stars_delta_7d: 632
+  stars_growth_pct: 2.2
+  trending_score: 646.08
+  rank_current: 35
+  rank_delta: -5
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 24396
     - 26243
     - 27479
     - 28364
+    - 28996
 language: en
 needs_keys: false
 prerequisites: []
@@ -47,7 +47,7 @@ readme_source:
   repo: vercel-labs/agent-desktop
   path: skills/agent-desktop-ffi/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:32.936Z
+  fetched_at: 2026-12-14T17:05:07.626Z
   truncated: false
 type: agent_skill
 skill:
@@ -66,7 +66,7 @@ skill:
     - references/error-handling.md
     - references/ownership.md
     - references/threading.md
-  pack_total_skills: 6
+  pack_total_skills: 5
   is_pack_primary: true
   clients:
     - claude-code

@@ -15,24 +15,25 @@ status: active
 quality_percentile: 99
 selection_reason: quality_percentile
 first_seen: 2026-11-30
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: microfeed/microfeed
   official_vendor: false
   license: AGPL-3.0
 signals:
-  stars: 4150
+  stars: 4155
   last_commit: 2026-12-05T02:49:17Z
-  stars_delta_7d: 7
-  stars_growth_pct: 0.2
-  trending_score: 7.01
-  rank_current: 115
-  rank_delta: null
+  stars_delta_7d: 5
+  stars_growth_pct: 0.1
+  trending_score: 5.01
+  rank_current: 125
+  rank_delta: -10
   velocity_source: snapshot_delta
   sparkline_4w:
     - 4143
     - 4150
+    - 4155
 language: en
 needs_keys: false
 prerequisites:
@@ -41,7 +42,7 @@ readme_source:
   repo: microfeed/microfeed
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:29.152Z
+  fetched_at: 2026-12-14T17:03:58.907Z
   truncated: false
 type: agent_tool
 tool:

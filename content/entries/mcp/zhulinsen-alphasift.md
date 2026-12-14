@@ -15,25 +15,26 @@ status: active
 quality_percentile: 96
 selection_reason: quality_percentile
 first_seen: 2026-11-30
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: ZhuLinsen/alphasift
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 698
-  last_commit: 2026-12-07T10:41:50Z
-  stars_delta_7d: 65
-  stars_growth_pct: 10.3
-  trending_score: 71.67
-  rank_current: 42
-  rank_delta: -15
+  stars: 758
+  last_commit: 2026-12-14T10:43:48Z
+  stars_delta_7d: 60
+  stars_growth_pct: 8.6
+  trending_score: 65.16
+  rank_current: 46
+  rank_delta: -4
   velocity_source: snapshot_delta
   sparkline_4w:
     - 546
     - 633
     - 698
+    - 758
 language: zh
 needs_keys: false
 prerequisites:
@@ -43,7 +44,7 @@ readme_source:
   repo: ZhuLinsen/alphasift
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:14:10.589Z
+  fetched_at: 2026-12-14T17:04:44.904Z
   truncated: false
 type: mcp_server
 launch:
@@ -175,7 +176,7 @@ launch:
 
 ### 2. 本机命令行、交互式 Web 工作台 & Docker
 
-可直接从 [PyPI (`alphasift`)](https://pypi.org/project/alphasift/) 一键安装（或从 [`v0.4.0` Release](https://github.com/ZhuLinsen/alphasift/releases/tag/v0.4.0) / 源码可编辑安装）：
+可直接从 [PyPI (`alphasift`)](https://pypi.org/project/alphasift/) 一键安装（或从 [`v0.5.0` Release](https://github.com/ZhuLinsen/alphasift/releases/tag/v0.5.0) / 源码可编辑安装）：
 
 ```bash
 # 方式 A：从 PyPI 安装（推荐，支持 pip / uvx）

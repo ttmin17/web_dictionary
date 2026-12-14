@@ -14,29 +14,29 @@ tags:
   - claude
   - cursor
 status: active
-quality_percentile: 42
+quality_percentile: 38
 selection_reason: quality_percentile
 first_seen: 2026-04-06T04:41:14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: irinabuht12-oss/google-ads-meta-ads-mcp
   official_vendor: false
   license: MIT
 signals:
-  stars: 9016
+  stars: 9042
   last_commit: 2026-10-27T08:57:57Z
-  stars_delta_7d: 643
-  stars_growth_pct: 7.7
-  trending_score: 692.38
-  rank_current: 7
-  rank_delta: 38
+  stars_delta_7d: 26
+  stars_growth_pct: 0.3
+  trending_score: 26.07
+  rank_current: 72
+  rank_delta: -65
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 7949
     - 8318
     - 8373
     - 9016
+    - 9042
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: irinabuht12-oss/google-ads-meta-ads-mcp
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:25.621Z
+  fetched_at: 2026-12-14T17:03:53.623Z
   truncated: false
 type: mcp_server
 launch:

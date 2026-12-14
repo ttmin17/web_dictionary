@@ -13,29 +13,29 @@ tags:
   - deno
   - embeddings
 status: active
-quality_percentile: 63
+quality_percentile: 56
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: InsForge/InsForge
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 13383
-  last_commit: 2026-12-06T12:49:35Z
-  stars_delta_7d: 5
-  stars_growth_pct: 0
-  trending_score: 5
-  rank_current: 124
-  rank_delta: -24
+  stars: 13390
+  last_commit: 2026-12-09T23:31:03Z
+  stars_delta_7d: 7
+  stars_growth_pct: 0.1
+  trending_score: 7
+  rank_current: 118
+  rank_delta: 6
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 13341
     - 13351
     - 13378
     - 13383
+    - 13390
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: InsForge/InsForge
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:14:34.023Z
+  fetched_at: 2026-12-14T17:05:09.188Z
   truncated: false
 type: agent_tool
 tool:

@@ -2,8 +2,7 @@
 slug: mims-harvard-tooluniverse
 name: ToolUniverse
 tagline: Democratizing AI scientists with ToolUniverse
-summary: The agent will walk you through MCP configuration, API keys, skill
-  installation, and validation.
+summary: Published in Nature Methods · December 7, 2026
 categories:
   - agent-frameworks
 tags:
@@ -15,26 +14,26 @@ status: active
 quality_percentile: 39
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: mims-harvard/ToolUniverse
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 1822
-  last_commit: 2026-12-07T10:43:45Z
-  stars_delta_7d: 9
-  stars_growth_pct: 0.5
-  trending_score: 9.04
-  rank_current: 89
-  rank_delta: -9
+  stars: 1873
+  last_commit: 2026-12-14T15:15:53Z
+  stars_delta_7d: 51
+  stars_growth_pct: 2.8
+  trending_score: 52.43
+  rank_current: 53
+  rank_delta: 36
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1791
     - 1800
     - 1813
     - 1822
+    - 1873
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +43,7 @@ readme_source:
   repo: mims-harvard/ToolUniverse
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:14:44.800Z
+  fetched_at: 2026-12-14T17:05:20.482Z
   truncated: false
 type: mcp_server
 launch:
@@ -58,6 +57,10 @@ launch:
 
 # <img src="https://raw.githubusercontent.com/mims-harvard/ToolUniverse/main/docs/_static/logo.png" alt="ToolUniverse Logo" height="28" style="vertical-align: middle; margin-right: 8px;" /> ToolUniverse: Democratizing AI scientists
 [//]: # (mcp-name: io.github.mims-harvard/tooluniverse)
+
+**Published in Nature Methods** · December 7, 2026
+
+[ToolUniverse: an open platform for democratizing AI scientists](https://www.nature.com/articles/s41592-026-03412-3) · [Read via SharedIt](https://rdcu.be/MM3xHCtmb6Pa)
 
 ## Install
 
@@ -142,7 +145,7 @@ ToolUniverse is an ecosystem for creating AI scientist systems from any large la
 - [**Tool Composition**](https://zitniklab.hms.harvard.edu/ToolUniverse/guide/tool_composition.html): Chain tools for sequential or parallel execution in self-directed workflows
 - [**Compact Mode**](https://zitniklab.hms.harvard.edu/ToolUniverse/guide/building_ai_scientists/compact_mode.html): Reduces 2,700+ tools to 4-5 core discovery tools, saving ~99% context window
 - [**CLI (`tu`)**](https://zitniklab.hms.harvard.edu/ToolUniverse/guide/tu_cli.html): Discover, inspect, run, and test tools directly from the terminal — 15 subcommands for interactive and scripted workflows
-- [**Agent Skills**](https://zitniklab.hms.harvard.edu/ToolUniverse/guide/skills_showcase.html): 155 pre-built research skills for drug discovery, precision oncology, rare disease diagnosis, pharmacovigilance, and more, plus 63 that install a GPU-backed model locally
+- [**Agent Skills**](https://zitniklab.hms.harvard.edu/ToolUniverse/guide/skills_showcase.html): 156 pre-built research skills for drug discovery, precision oncology, rare disease diagnosis, pharmacovigilance, and more, plus 63 that install a GPU-backed model locally
 - [**Literature Search**](https://zitniklab.hms.harvard.edu/ToolUniverse/guide/literature_search_tools_tutorial.html): Unified search across PubMed, Semantic Scholar, ArXiv, BioRxiv, Europe PMC, and more
 - [**Two-Tier Result Caching**](https://zitniklab.hms.harvard.edu/ToolUniverse/guide/cache_system.html): In-memory LRU + SQLite persistence with per-tool fingerprinting for 10x speedup, offline support, and reproducibility
 - [**Continuous Expansion**](https://zitniklab.hms.harvard.edu/ToolUniverse/expand_tooluniverse/index.html): Register new tools locally or remotely without additional configuration
@@ -201,14 +204,28 @@ https://github.com/mims-harvard/ToolUniverse/blob/main/PRIVACY.md
 
 ## Citation
 
-```
-@article{gao2025democratizingaiscientistsusing,
-      title={Democratizing AI scientists using ToolUniverse}, 
-      author={Shanghua Gao and Richard Zhu and Pengwei Sui and Zhenglun Kong and Sufian Aldogom and Yepeng Huang and Ayush Noori and Reza Shamji and Krishna Parvataneni and Theodoros Tsiligkaridis and Marinka Zitnik},
-      year={2025},
-      eprint={2509.23426},
-      archivePrefix={arXiv},
-      primaryClass={cs.AI},
-      url={https://arxiv.org/abs/2509.23426}, 
+If you use ToolUniverse in your research, please cite the published paper.
+
+Gao, S., Zhu, R., Sui, P. et al. ToolUniverse: an open platform for democratizing AI scientists. *Nature Methods* (2026). [doi:10.1038/s41592-026-03412-3](https://doi.org/10.1038/s41592-026-03412-3)
+
+```bibtex
+@article{gao2026tooluniverse,
+  title = {{ToolUniverse}: an open platform for democratizing {AI} scientists},
+  author = {Gao, Shanghua and
+            Zhu, Richard and
+            Sui, Pengwei and
+            Kong, Zhenglun and
+            Aldogom, Sufian and
+            Huang, Yepeng and
+            Noori, Ayush and
+            Shamji, Reza Munaf Abdulrasul Velji and
+            Parvataneni, Krishna and
+            Tsiligkaridis, Theodoros and
+            Zitnik, Marinka},
+  journal = {Nature Methods},
+  year = {2026},
+  month = dec,
+  doi = {10.1038/s41592-026-03412-3},
+  url = {https://doi.org/10.1038/s41592-026-03412-3}
 }
 ```

@@ -16,10 +16,10 @@ tags:
   - anthropic
   - chatbot
 status: active
-quality_percentile: 82
+quality_percentile: 81
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: asgeirtj/system_prompts_leaks
@@ -27,17 +27,17 @@ source:
   official_vendor: false
   license: CC0-1.0
 signals:
-  stars: 74224
-  last_commit: 2026-12-07T05:37:03Z
-  stars_delta_7d: 468
+  stars: 74653
+  last_commit: 2026-12-13T15:33:02Z
+  stars_delta_7d: 429
   stars_growth_pct: 0.6
-  trending_score: 470.97
+  trending_score: 431.48
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 71532
     - 72477
     - 73756
     - 74224
+    - 74653
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: asgeirtj/system_prompts_leaks
   path: Anthropic/claude-code/skills/claude-api/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:13:55.179Z
+  fetched_at: 2026-12-14T17:04:29.788Z
   truncated: true
 type: agent_skill
 skill:
@@ -149,6 +149,8 @@ If the User Request at the bottom of this prompt is a bare subcommand string (no
 | `latency-optimize` | Reduce how long existing Claude API code makes people wait, without giving up output quality. **Read `shared/latency-optimization.md` immediately.** Words after the subcommand are the user's request: start from them and from what the repository shows - answer a question, try the change they named, or find where the time goes and propose a few changes. The guide says when to open its reference files and `shared/latency-optimization/latency_probe.py`. No change counts as a win without the eval, nothing billed runs without the user's yes, and "no changes recommended" is a valid outcome. |
 | `build-eval` | Help the user build an eval set for their Claude-powered app. **Read `shared/evals/build-eval.md` immediately** and run its interview: Step 0 (what's being evaluated), Step 1 (source the prompts - existing eval / transcripts / synthesized), Step 2 (grading method), Step 3 (runnable script + measured cost). Get the user's explicit sign-off on the inputs, the grading method, and the cost before producing the eval. |
 | `preserved-thinking-migration` | Make an existing integration compatible with preserved thinking - the check that keeps a thinking block valid only in the conversation that produced it. **Read `shared/preserved-thinking-migration.md` immediately** and follow it in order: Step 0 (scope, traffic classes, platform and model, enforcement status, quality bar, baseline), Step 0.5 (prove the check is running with the three-request self-test), Step 1 (capture request bodies, diff consecutive pairs with `shared/preserved-thinking-migration/prefix_diff.py`, scan the code for the causes, name each edit and whether it is deliberate), Step 2 (replay a test slice with `prefix_mismatch_behavior: "drop_block"` under the `thinking-binding-controls-2026-08-01` header, count new dropped blocks per conversation, read the diagnosis header when present), Step 3 (one cause per diff in order of reasoning lost - proposed by default, applied when the user asks - then re-measure, keep or revert; the three-arm protocol when an eval exists), the model-switch section (in `shared/preserved-thinking-migration/causes.md`, with the cause table and the keep list) when the harness routes between models, Step 4 (the break profile and the changes). Two standing rules: every replay spends real money, so get the user's approval for the measurement budget first; and "no changes recommended" - the slice replayed thinking and nothing was dropped - is a valid outcome. Causes that have an append-only form only under a newer beta (keep-tail and background compaction: `compact-2026-09-04`; same-name tool changes: `inline-tools-2026-09-15`) are, where that beta is not available, measured and decided, not rewritten. For the *why* (the three-step check, the append-only edit table) it chains to `shared/model-migration.md` -> Breaking change 3; do not summarize the guide - execute it. |
+| `user-profiles` | Tag each call with its end customer. **Read `shared/user-profiles.md` now** and follow it, in place of Before You Start and Language Detection. |
+| `customer-zdr-eligibility` | Check which customers are eligible for zero data retention. **Read `shared/customer-zdr-eligibility.md` now** and follow it the same way; if you can't, say so and stop. |
 | `hillclimb` | Iteratively improve the user's app against an existing eval. **Read `shared/evals/eval-hillclimb.md` immediately** and follow it: Step 0 (confirm a runnable eval exists - if not, route to `build-eval`), Step 1 (what to change / what's off-limits), Step 2 (budget + stopping condition from measured per-run cost), get the plan approved, then the read->propose->apply->run->record loop with on-disk state and a train/validation/test split. |
 
 ---
@@ -414,9 +416,5 @@ client.messages.create(
 | cURL | `anthropic-beta: fast-mode-2026-02-01` header | `"speed": "fast"` in body |
 
 `response.usage.speed` reports which speed was used. Fast mode has its own rate limit separate from standard rate limits; on 429, either retry after the `retry-after` delay or drop `speed` and fall back to standard (note: switching speed invalidates prompt cache). Not available with Batch API or Priority Tier; platforms differ by model.
-
-**Priority Tier is not supported on every current model.** It is supported on Claude Fable 5, Opus 4.8, and the older current models, but Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5, Claude Sonnet 5.5, Claude Haiku 5.5, Fable 5.2 / 5.1, Mythos 5.2 / 5.1 / 5, and Mythos Preview are excluded - a Priority Tier request naming one of them fails validation.
-
----
 
 *(README truncated for display. [Read the full README on GitHub](https://github.com/asgeirtj/system_prompts_leaks)).*

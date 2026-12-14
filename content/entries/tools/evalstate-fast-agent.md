@@ -12,29 +12,29 @@ tags:
   - agent-framework
   - agent-skills
 status: active
-quality_percentile: 79
+quality_percentile: 78
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: evalstate/fast-agent
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 3985
-  last_commit: 2026-12-06T13:57:18Z
-  stars_delta_7d: 1
-  stars_growth_pct: 0
-  trending_score: 1
-  rank_current: 132
-  rank_delta: -9
+  stars: 3998
+  last_commit: 2026-12-13T20:52:20Z
+  stars_delta_7d: 13
+  stars_growth_pct: 0.3
+  trending_score: 13.04
+  rank_current: 105
+  rank_delta: 27
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3970
     - 3977
     - 3984
     - 3985
+    - 3998
 language: en
 needs_keys: false
 prerequisites:
@@ -43,7 +43,7 @@ readme_source:
   repo: evalstate/fast-agent
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:29.061Z
+  fetched_at: 2026-12-14T17:03:58.830Z
   truncated: false
 type: agent_tool
 tool:

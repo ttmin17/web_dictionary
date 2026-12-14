@@ -12,27 +12,28 @@ tags:
   - claude-code
   - codex
 status: active
-quality_percentile: 78
+quality_percentile: 77
 selection_reason: quality_percentile
 first_seen: 2026-11-30
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: atuinsh/atuin
   official_vendor: false
   license: MIT
 signals:
-  stars: 32928
-  last_commit: 2026-12-07T07:09:15Z
-  stars_delta_7d: 196
-  stars_growth_pct: 0.6
-  trending_score: 197.17
-  rank_current: 34
-  rank_delta: null
+  stars: 33040
+  last_commit: 2026-12-14T07:07:20Z
+  stars_delta_7d: 112
+  stars_growth_pct: 0.3
+  trending_score: 112.38
+  rank_current: 50
+  rank_delta: -16
   velocity_source: snapshot_delta
   sparkline_4w:
     - 32732
     - 32928
+    - 33040
 language: en
 needs_keys: false
 prerequisites:
@@ -41,7 +42,7 @@ readme_source:
   repo: atuinsh/atuin
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:55.622Z
+  fetched_at: 2026-12-14T17:04:29.945Z
   truncated: false
 type: agent_tool
 tool:

@@ -15,29 +15,29 @@ tags:
   - chinese
   - emotion-recognition
 status: active
-quality_percentile: 75
+quality_percentile: 74
 selection_reason: quality_percentile
 first_seen: 2022-11-24T02:28:11
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: modelscope/FunASR
   official_vendor: false
   license: MIT
 signals:
-  stars: 21235
-  last_commit: 2026-12-07T10:55:21Z
-  stars_delta_7d: 61
+  stars: 21309
+  last_commit: 2026-12-14T12:37:57Z
+  stars_delta_7d: 74
   stars_growth_pct: 0.3
-  trending_score: 61.18
-  rank_current: 47
-  rank_delta: -7
+  trending_score: 74.26
+  rank_current: 40
+  rank_delta: 7
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 21042
     - 21105
     - 21174
     - 21235
+    - 21309
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: modelscope/FunASR
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:16.226Z
+  fetched_at: 2026-12-14T17:03:43.410Z
   truncated: false
 type: mcp_server
 launch:

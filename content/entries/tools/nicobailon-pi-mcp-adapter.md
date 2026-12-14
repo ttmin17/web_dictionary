@@ -11,29 +11,29 @@ tags:
   - extension
   - llm
 status: active
-quality_percentile: 68
+quality_percentile: 61
 selection_reason: quality_percentile
 first_seen: 2026-10-26
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: nicobailon/pi-mcp-adapter
   official_vendor: false
   license: MIT
 signals:
-  stars: 1672
+  stars: 1674
   last_commit: 2026-11-21T08:16:20Z
   stars_delta_7d: 2
   stars_growth_pct: 0.1
   trending_score: 2
-  rank_current: 130
-  rank_delta: 2
+  rank_current: 133
+  rank_delta: -3
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1652
     - 1667
     - 1670
     - 1672
+    - 1674
 language: en
 needs_keys: false
 prerequisites:
@@ -42,7 +42,7 @@ readme_source:
   repo: nicobailon/pi-mcp-adapter
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:39.814Z
+  fetched_at: 2026-12-14T17:04:13.359Z
   truncated: false
 type: agent_tool
 tool:

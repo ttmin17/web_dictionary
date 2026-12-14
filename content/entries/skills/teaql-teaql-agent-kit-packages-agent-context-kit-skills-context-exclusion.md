@@ -14,10 +14,10 @@ tags:
   - ai-coding
   - ai-native
 status: active
-quality_percentile: 84
+quality_percentile: 96
 selection_reason: quality_percentile
 first_seen: 2026-10-26
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: teaql/teaql-agent-kit
@@ -25,19 +25,19 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 2824
-  last_commit: 2026-11-10T10:21:25Z
-  stars_delta_7d: 1
-  stars_growth_pct: 0
-  trending_score: 1
-  rank_current: 132
-  rank_delta: 4
+  stars: 2826
+  last_commit: 2026-12-12T07:26:30Z
+  stars_delta_7d: 2
+  stars_growth_pct: 0.1
+  trending_score: 2
+  rank_current: 138
+  rank_delta: -6
   velocity_source: snapshot_delta
   sparkline_4w:
     - 2822
-    - 2822
     - 2823
     - 2824
+    - 2826
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: teaql/teaql-agent-kit
   path: packages/agent-context-kit/skills/context-exclusion/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:38.695Z
+  fetched_at: 2026-12-14T17:05:14.226Z
   truncated: false
 type: agent_skill
 skill:

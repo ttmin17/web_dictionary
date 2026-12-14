@@ -13,29 +13,29 @@ tags:
   - ai-agents
   - coding-agent
 status: active
-quality_percentile: 70
+quality_percentile: 69
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: cuga-project/cuga-agent
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 1211
-  last_commit: 2026-12-06T21:30:38Z
+  stars: 1219
+  last_commit: 2026-12-14T14:57:03Z
   stars_delta_7d: 8
   stars_growth_pct: 0.7
   trending_score: 8.05
-  rank_current: 111
-  rank_delta: 10
+  rank_current: 113
+  rank_delta: -2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1187
     - 1195
     - 1203
     - 1211
+    - 1219
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: cuga-project/cuga-agent
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:14:42.274Z
+  fetched_at: 2026-12-14T17:05:17.192Z
   truncated: false
 type: agent_tool
 tool:

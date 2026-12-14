@@ -15,10 +15,10 @@ tags:
   - claude-code
   - claude-marketplace
 status: active
-quality_percentile: 72
+quality_percentile: 65
 selection_reason: quality_percentile
 first_seen: 2026-11-30
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: Jeffallan/claude-skills
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 12623
-  last_commit: 2026-12-07T08:12:38Z
-  stars_delta_7d: 63
-  stars_growth_pct: 0.5
-  trending_score: 63.32
+  stars: 12700
+  last_commit: 2026-12-11T21:31:49Z
+  stars_delta_7d: 77
+  stars_growth_pct: 0.6
+  trending_score: 77.47
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 12383
     - 12495
     - 12560
     - 12623
+    - 12700
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: Jeffallan/claude-skills
   path: plugin/skills/debugging-wizard/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:10.252Z
+  fetched_at: 2026-12-14T17:04:44.015Z
   truncated: false
 type: agent_skill
 skill:

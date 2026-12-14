@@ -17,26 +17,26 @@ status: active
 quality_percentile: 90
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: HKUDS/nanobot
   official_vendor: false
   license: MIT
 signals:
-  stars: 50604
-  last_commit: 2026-12-07T10:39:28Z
-  stars_delta_7d: 144
+  stars: 50759
+  last_commit: 2026-12-14T16:34:31Z
+  stars_delta_7d: 155
   stars_growth_pct: 0.3
-  trending_score: 144.41
+  trending_score: 155.47
   rank_current: 40
-  rank_delta: -6
+  rank_delta: 0
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 50115
     - 50279
     - 50460
     - 50604
+    - 50759
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: HKUDS/nanobot
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:32.889Z
+  fetched_at: 2026-12-14T17:04:03.213Z
   truncated: true
 type: agent_tool
 tool:
@@ -226,7 +226,7 @@ nanobot gateway status | logs | restart | stop
 ## Docs
 
 - **First time?** [Beginner Walkthrough](https://github.com/HKUDS/nanobot/blob/main/docs/start-without-technical-background.md) · [Install & Quick Start](https://github.com/HKUDS/nanobot/blob/main/docs/quick-start.md) · [Documentation Index](https://github.com/HKUDS/nanobot/blob/main/docs/README.md)
-- **Interfaces:** [WebUI Guide](https://github.com/HKUDS/nanobot/blob/main/docs/webui.md) · [CLI & TUI Reference](https://github.com/HKUDS/nanobot/blob/main/docs/cli-reference.md) · [15+ Chat Apps](https://github.com/HKUDS/nanobot/blob/main/docs/guides/chat-app-ai-agent.md) (Telegram, Discord, Slack, Feishu, WeChat, WhatsApp, Email, Mattermost, Linear)
+- **Interfaces:** [WebUI Guide](https://github.com/HKUDS/nanobot/blob/main/docs/webui.md) · [CLI & TUI Reference](https://github.com/HKUDS/nanobot/blob/main/docs/cli-reference.md) · [ACP Integration](https://github.com/HKUDS/nanobot/blob/main/docs/cli-reference.md#use-nanobot-with-an-acp-client) · [15+ Chat Apps](https://github.com/HKUDS/nanobot/blob/main/docs/guides/chat-app-ai-agent.md) (Telegram, Discord, Slack, Feishu, WeChat, WhatsApp, Email, Mattermost, Linear)
 - **Models & tools:** [Providers & Models](https://github.com/HKUDS/nanobot/blob/main/docs/providers.md) · [MCP Presets & Apps](https://github.com/HKUDS/nanobot/blob/main/docs/mcp-presets.md) · [Image Generation](https://github.com/HKUDS/nanobot/blob/main/docs/image-generation.md)
 - **Memory & automation:** [Memory & Dream](https://github.com/HKUDS/nanobot/blob/main/docs/memory.md) · [Scheduled Tasks & Triggers](https://github.com/HKUDS/nanobot/blob/main/docs/automations.md)
 - **Self-hosting & internals:** [Deployment](https://github.com/HKUDS/nanobot/blob/main/docs/deployment.md) · [Configuration](https://github.com/HKUDS/nanobot/blob/main/docs/configuration.md) · [Python SDK](https://github.com/HKUDS/nanobot/blob/main/docs/python-sdk.md) · [Architecture](https://github.com/HKUDS/nanobot/blob/main/docs/architecture.md) · [Troubleshooting](https://github.com/HKUDS/nanobot/blob/main/docs/troubleshooting.md)
@@ -241,7 +241,7 @@ Self-host: [Docker&nbsp;Compose](https://raw.githubusercontent.com/HKUDS/nanobot
 
 ## Releases
 
-**Latest release:** [v0.4.2 release notes](https://github.com/HKUDS/nanobot/releases/tag/v0.4.2) · [Update guide](https://github.com/HKUDS/nanobot/blob/main/docs/updating.md) · [Release archive](https://github.com/HKUDS/nanobot/blob/main/docs/release-archive.md)
+**Latest release:** [v0.5.0 release notes](https://github.com/HKUDS/nanobot/releases/tag/v0.5.0) · [Update guide](https://github.com/HKUDS/nanobot/blob/main/docs/updating.md) · [Release archive](https://github.com/HKUDS/nanobot/blob/main/docs/release-archive.md)
 
 ## Open Source Partners
 
@@ -281,9 +281,10 @@ Everyone is welcome to [open an issue](https://github.com/HKUDS/nanobot/issues) 
 <a href="https://github.com/nikolasdehor"><img src="https://avatars.githubusercontent.com/u/116851567?v=4&s=48" width="48" height="48" alt="nikolasdehor"></a>
 <a href="https://github.com/JiajunBernoulli"><img src="https://avatars.githubusercontent.com/u/45968640?v=4&s=48" width="48" height="48" alt="JiajunBernoulli"></a>
 <a href="https://github.com/flobo3"><img src="https://avatars.githubusercontent.com/u/268352850?v=4&s=48" width="48" height="48" alt="flobo3"></a>
+<a href="https://github.com/KailBug"><img src="https://avatars.githubusercontent.com/u/66873219?v=4&s=48" width="48" height="48" alt="KailBug"></a>
 <a href="https://github.com/hamb1y"><img src="https://avatars.githubusercontent.com/u/88080063?v=4&s=48" width="48" height="48" alt="hamb1y"></a>
-<a href="https://github.com/SergioSV96"><img src="https://avatars.githubusercontent.com/u/20419761?v=4&s=48" width="48" height="48" alt="SergioSV96"></a>
 <a href="https://github.com/morandot"><img src="https://avatars.githubusercontent.com/u/274257964?v=4&s=48" width="48" height="48" alt="morandot"></a>
+<a href="https://github.com/SergioSV96"><img src="https://avatars.githubusercontent.com/u/20419761?v=4&s=48" width="48" height="48" alt="SergioSV96"></a>
 <a href="https://github.com/michaelxer"><img src="https://avatars.githubusercontent.com/u/52305679?v=4&s=48" width="48" height="48" alt="michaelxer"></a>
 <a href="https://github.com/coldxiangyu163"><img src="https://avatars.githubusercontent.com/u/134986317?v=4&s=48" width="48" height="48" alt="coldxiangyu163"></a>
 <a href="https://github.com/boogieLing"><img src="https://avatars.githubusercontent.com/u/64551706?v=4&s=48" width="48" height="48" alt="boogieLing"></a>
@@ -296,7 +297,6 @@ Everyone is welcome to [open an issue](https://github.com/HKUDS/nanobot/issues) 
 <a href="https://github.com/IlyaGusev"><img src="https://avatars.githubusercontent.com/u/2670295?v=4&s=48" width="48" height="48" alt="IlyaGusev"></a>
 <a href="https://github.com/T3chC0wb0y"><img src="https://avatars.githubusercontent.com/u/68530847?v=4&s=48" width="48" height="48" alt="T3chC0wb0y"></a>
 <a href="https://github.com/VITOHJL"><img src="https://avatars.githubusercontent.com/u/166518988?v=4&s=48" width="48" height="48" alt="VITOHJL"></a>
-<a href="https://github.com/KailBug"><img src="https://avatars.githubusercontent.com/u/66873219?v=4&s=48" width="48" height="48" alt="KailBug"></a>
 <a href="https://github.com/macroadster"><img src="https://avatars.githubusercontent.com/u/328366?v=4&s=48" width="48" height="48" alt="macroadster"></a>
 <a href="https://github.com/Hinotoi-agent"><img src="https://avatars.githubusercontent.com/u/275430060?v=4&s=48" width="48" height="48" alt="Hinotoi-agent"></a>
 <a href="https://github.com/kingassune"><img src="https://avatars.githubusercontent.com/u/6126851?v=4&s=48" width="48" height="48" alt="kingassune"></a>
@@ -307,6 +307,7 @@ Everyone is welcome to [open an issue](https://github.com/HKUDS/nanobot/issues) 
 <a href="https://github.com/m11y"><img src="https://avatars.githubusercontent.com/u/1625837?v=4&s=48" width="48" height="48" alt="m11y"></a>
 <a href="https://github.com/LingaoM"><img src="https://avatars.githubusercontent.com/u/26378606?v=4&s=48" width="48" height="48" alt="LingaoM"></a>
 <a href="https://github.com/DaryeDev"><img src="https://avatars.githubusercontent.com/u/54469750?v=4&s=48" width="48" height="48" alt="DaryeDev"></a>
+<a href="https://github.com/dajiaohuang"><img src="https://avatars.githubusercontent.com/u/108231307?v=4&s=48" width="48" height="48" alt="dajiaohuang"></a>
 <a href="https://github.com/CJWTRUST"><img src="https://avatars.githubusercontent.com/u/235565898?v=4&s=48" width="48" height="48" alt="CJWTRUST"></a>
 <a href="https://github.com/xzq-xu"><img src="https://avatars.githubusercontent.com/u/53989315?v=4&s=48" width="48" height="48" alt="xzq-xu"></a>
 <a href="https://github.com/pikaxinge"><img src="https://avatars.githubusercontent.com/u/68273313?v=4&s=48" width="48" height="48" alt="pikaxinge"></a>
@@ -315,24 +316,26 @@ Everyone is welcome to [open an issue](https://github.com/HKUDS/nanobot/issues) 
 <a href="https://github.com/HaisamAbbas"><img src="https://avatars.githubusercontent.com/u/95044189?v=4&s=48" width="48" height="48" alt="HaisamAbbas"></a>
 <a href="https://github.com/anunay999"><img src="https://avatars.githubusercontent.com/u/16853513?v=4&s=48" width="48" height="48" alt="anunay999"></a>
 <a href="https://github.com/flaviovs"><img src="https://avatars.githubusercontent.com/u/1832699?v=4&s=48" width="48" height="48" alt="flaviovs"></a>
-<a href="https://github.com/dajiaohuang"><img src="https://avatars.githubusercontent.com/u/108231307?v=4&s=48" width="48" height="48" alt="dajiaohuang"></a>
+<a href="https://github.com/ZhouJ-sh"><img src="https://avatars.githubusercontent.com/u/9983860?v=4&s=48" width="48" height="48" alt="ZhouJ-sh"></a>
+<a href="https://github.com/bingqilinweimaotai"><img src="https://avatars.githubusercontent.com/u/111987281?v=4&s=48" width="48" height="48" alt="bingqilinweimaotai"></a>
+<a href="https://github.com/Shizoqua"><img src="https://avatars.githubusercontent.com/u/136805224?v=4&s=48" width="48" height="48" alt="Shizoqua"></a>
 <a href="https://github.com/C-Li"><img src="https://avatars.githubusercontent.com/u/20661667?v=4&s=48" width="48" height="48" alt="C-Li"></a>
 <a href="https://github.com/Ho1yShif"><img src="https://avatars.githubusercontent.com/u/75815862?v=4&s=48" width="48" height="48" alt="Ho1yShif"></a>
 <a href="https://github.com/pjhoberman"><img src="https://avatars.githubusercontent.com/u/37924?v=4&s=48" width="48" height="48" alt="pjhoberman"></a>
 <a href="https://github.com/nghiahsgs"><img src="https://avatars.githubusercontent.com/u/24955327?v=4&s=48" width="48" height="48" alt="nghiahsgs"></a>
 <a href="https://github.com/Bahtya"><img src="https://avatars.githubusercontent.com/u/34988899?v=4&s=48" width="48" height="48" alt="Bahtya"></a>
-<a href="https://github.com/ZhouJ-sh"><img src="https://avatars.githubusercontent.com/u/9983860?v=4&s=48" width="48" height="48" alt="ZhouJ-sh"></a>
-<a href="https://github.com/bingqilinweimaotai"><img src="https://avatars.githubusercontent.com/u/111987281?v=4&s=48" width="48" height="48" alt="bingqilinweimaotai"></a>
-<a href="https://github.com/Shizoqua"><img src="https://avatars.githubusercontent.com/u/136805224?v=4&s=48" width="48" height="48" alt="Shizoqua"></a>
-<a href="https://github.com/tangtaizong666"><img src="https://avatars.githubusercontent.com/u/212687958?v=4&s=48" width="48" height="48" alt="tangtaizong666"></a>
+<a href="https://github.com/wzrayyy"><img src="https://avatars.githubusercontent.com/u/143233939?v=4&s=48" width="48" height="48" alt="wzrayyy"></a>
+<a href="https://github.com/2gg-bit"><img src="https://avatars.githubusercontent.com/u/234333961?v=4&s=48" width="48" height="48" alt="2gg-bit"></a>
+<a href="https://github.com/Xalzeroph"><img src="https://avatars.githubusercontent.com/u/203086430?v=4&s=48" width="48" height="48" alt="Xalzeroph"></a>
 <a href="https://github.com/XJPeng12"><img src="https://avatars.githubusercontent.com/u/50786186?v=4&s=48" width="48" height="48" alt="XJPeng12"></a>
 <a href="https://github.com/yanghan-cyber"><img src="https://avatars.githubusercontent.com/u/188783428?v=4&s=48" width="48" height="48" alt="yanghan-cyber"></a>
 <a href="https://github.com/Yuxin-Lou"><img src="https://avatars.githubusercontent.com/u/117000057?v=4&s=48" width="48" height="48" alt="Yuxin-Lou"></a>
 <a href="https://github.com/LeoFYH"><img src="https://avatars.githubusercontent.com/u/184173704?v=4&s=48" width="48" height="48" alt="LeoFYH"></a>
-<a href="https://github.com/claude"><img src="https://avatars.githubusercontent.com/u/81847?v=4&s=48" width="48" height="48" alt="claude"></a>
 <a href="https://github.com/chris-alexander"><img src="https://avatars.githubusercontent.com/u/2815297?v=4&s=48" width="48" height="48" alt="chris-alexander"></a>
 <a href="https://github.com/benlenarts"><img src="https://avatars.githubusercontent.com/u/131161?v=4&s=48" width="48" height="48" alt="benlenarts"></a>
-<a href="https://github.com/wzrayyy"><img src="https://avatars.githubusercontent.com/u/143233939?v=4&s=48" width="48" height="48" alt="wzrayyy"></a>
+<a href="https://github.com/FanouZeng-TT"><img src="https://avatars.githubusercontent.com/u/124567600?v=4&s=48" width="48" height="48" alt="FanouZeng-TT"></a>
+<a href="https://github.com/david-dev666"><img src="https://avatars.githubusercontent.com/u/310195620?v=4&s=48" width="48" height="48" alt="david-dev666"></a>
+<a href="https://github.com/tangtaizong666"><img src="https://avatars.githubusercontent.com/u/212687958?v=4&s=48" width="48" height="48" alt="tangtaizong666"></a>
 <a href="https://github.com/outlook84"><img src="https://avatars.githubusercontent.com/u/96007761?v=4&s=48" width="48" height="48" alt="outlook84"></a>
 <a href="https://github.com/Mrart"><img src="https://avatars.githubusercontent.com/u/5235758?v=4&s=48" width="48" height="48" alt="Mrart"></a>
 <a href="https://github.com/ramonpaolo"><img src="https://avatars.githubusercontent.com/u/53312850?v=4&s=48" width="48" height="48" alt="ramonpaolo"></a>
@@ -356,7 +359,11 @@ Everyone is welcome to [open an issue](https://github.com/HKUDS/nanobot/issues) 
 <a href="https://github.com/tobrien"><img src="https://avatars.githubusercontent.com/u/36787?v=4&s=48" width="48" height="48" alt="tobrien"></a>
 <a href="https://github.com/Shiniese"><img src="https://avatars.githubusercontent.com/u/135589327?v=4&s=48" width="48" height="48" alt="Shiniese"></a>
 <a href="https://github.com/zpljd258"><img src="https://avatars.githubusercontent.com/u/11162658?v=4&s=48" width="48" height="48" alt="zpljd258"></a>
-<a href="https://github.com/FanouZeng-TT"><img src="https://avatars.githubusercontent.com/u/124567600?v=4&s=48" width="48" height="48" alt="FanouZeng-TT"></a>
+<a href="https://github.com/Oxygen56"><img src="https://avatars.githubusercontent.com/u/100782273?v=4&s=48" width="48" height="48" alt="Oxygen56"></a>
+<a href="https://github.com/IndigoC"><img src="https://avatars.githubusercontent.com/u/111633586?v=4&s=48" width="48" height="48" alt="IndigoC"></a>
+<a href="https://github.com/fhgffy"><img src="https://avatars.githubusercontent.com/u/102001626?v=4&s=48" width="48" height="48" alt="fhgffy"></a>
+<a href="https://github.com/pei711"><img src="https://avatars.githubusercontent.com/u/199601925?v=4&s=48" width="48" height="48" alt="pei711"></a>
+<a href="https://github.com/Bdysj"><img src="https://avatars.githubusercontent.com/u/203588179?v=4&s=48" width="48" height="48" alt="Bdysj"></a>
 <a href="https://github.com/shawnWXN"><img src="https://avatars.githubusercontent.com/u/47786182?v=4&s=48" width="48" height="48" alt="shawnWXN"></a>
 <a href="https://github.com/sbyinin"><img src="https://avatars.githubusercontent.com/u/2064038?v=4&s=48" width="48" height="48" alt="sbyinin"></a>
 <a href="https://github.com/nne998"><img src="https://avatars.githubusercontent.com/u/148901?v=4&s=48" width="48" height="48" alt="nne998"></a>
@@ -368,8 +375,6 @@ Everyone is welcome to [open an issue](https://github.com/HKUDS/nanobot/issues) 
 <a href="https://github.com/who96"><img src="https://avatars.githubusercontent.com/u/44131846?v=4&s=48" width="48" height="48" alt="who96"></a>
 <a href="https://github.com/cyzlmh"><img src="https://avatars.githubusercontent.com/u/24603258?v=4&s=48" width="48" height="48" alt="cyzlmh"></a>
 <a href="https://github.com/zhuzhh"><img src="https://avatars.githubusercontent.com/u/41102272?v=4&s=48" width="48" height="48" alt="zhuzhh"></a>
-<a href="https://github.com/cms19859230182-lang"><img src="https://avatars.githubusercontent.com/u/276597748?v=4&s=48" width="48" height="48" alt="cms19859230182-lang"></a>
-<a href="https://github.com/amplifierplus"><img src="https://avatars.githubusercontent.com/u/160200579?v=4&s=48" width="48" height="48" alt="amplifierplus"></a>
 <a href="https://github.com/LZDQ"><img src="https://avatars.githubusercontent.com/u/45907809?v=4&s=48" width="48" height="48" alt="LZDQ"></a>
 <a href="https://github.com/wb213"><img src="https://avatars.githubusercontent.com/u/488412?v=4&s=48" width="48" height="48" alt="wb213"></a>
 <a href="https://github.com/shaun0927"><img src="https://avatars.githubusercontent.com/u/70629228?v=4&s=48" width="48" height="48" alt="shaun0927"></a>
@@ -389,7 +394,14 @@ Everyone is welcome to [open an issue](https://github.com/HKUDS/nanobot/issues) 
 <a href="https://github.com/ethanclaw"><img src="https://avatars.githubusercontent.com/u/262543029?v=4&s=48" width="48" height="48" alt="ethanclaw"></a>
 <a href="https://github.com/Naster17"><img src="https://avatars.githubusercontent.com/u/62520991?v=4&s=48" width="48" height="48" alt="Naster17"></a>
 <a href="https://github.com/L4XB"><img src="https://avatars.githubusercontent.com/u/103962359?v=4&s=48" width="48" height="48" alt="L4XB"></a>
-<a href="https://github.com/Oxygen56"><img src="https://avatars.githubusercontent.com/u/100782273?v=4&s=48" width="48" height="48" alt="Oxygen56"></a>
+<a href="https://github.com/orrinwitt"><img src="https://avatars.githubusercontent.com/u/9917194?v=4&s=48" width="48" height="48" alt="orrinwitt"></a>
+<a href="https://github.com/rudycelekli"><img src="https://avatars.githubusercontent.com/u/47457359?v=4&s=48" width="48" height="48" alt="rudycelekli"></a>
+<a href="https://github.com/CarmeloCampos"><img src="https://avatars.githubusercontent.com/u/31357533?v=4&s=48" width="48" height="48" alt="CarmeloCampos"></a>
+<a href="https://github.com/edualbercas"><img src="https://avatars.githubusercontent.com/u/306499672?v=4&s=48" width="48" height="48" alt="edualbercas"></a>
+<a href="https://github.com/NobseVomBerg"><img src="https://avatars.githubusercontent.com/u/168748760?v=4&s=48" width="48" height="48" alt="NobseVomBerg"></a>
+<a href="https://github.com/pancacake"><img src="https://avatars.githubusercontent.com/u/150592536?v=4&s=48" width="48" height="48" alt="pancacake"></a>
+<a href="https://github.com/cms19859230182-lang"><img src="https://avatars.githubusercontent.com/u/276597748?v=4&s=48" width="48" height="48" alt="cms19859230182-lang"></a>
+<a href="https://github.com/amplifierplus"><img src="https://avatars.githubusercontent.com/u/160200579?v=4&s=48" width="48" height="48" alt="amplifierplus"></a>
 <a href="https://github.com/WufeiHalf"><img src="https://avatars.githubusercontent.com/u/103879607?v=4&s=48" width="48" height="48" alt="WufeiHalf"></a>
 <a href="https://github.com/stutiredboy"><img src="https://avatars.githubusercontent.com/u/345208?v=4&s=48" width="48" height="48" alt="stutiredboy"></a>
 <a href="https://github.com/stupidloud"><img src="https://avatars.githubusercontent.com/u/56048681?v=4&s=48" width="48" height="48" alt="stupidloud"></a>
@@ -407,9 +419,7 @@ Everyone is welcome to [open an issue](https://github.com/HKUDS/nanobot/issues) 
 <a href="https://github.com/hata33"><img src="https://avatars.githubusercontent.com/u/79907651?v=4&s=48" width="48" height="48" alt="hata33"></a>
 <a href="https://github.com/fengxiaohu"><img src="https://avatars.githubusercontent.com/u/23492381?v=4&s=48" width="48" height="48" alt="fengxiaohu"></a>
 <a href="https://github.com/vivganes"><img src="https://avatars.githubusercontent.com/u/2035886?v=4&s=48" width="48" height="48" alt="vivganes"></a>
-<a href="https://github.com/themavik"><img src="https://avatars.githubusercontent.com/u/179817126?v=4&s=48" width="48" height="48" alt="themavik"></a>
 <a href="https://github.com/flyzstu"><img src="https://avatars.githubusercontent.com/u/94161727?v=4&s=48" width="48" height="48" alt="flyzstu"></a>
-<a href="https://github.com/pikaqqqqqq"><img src="https://avatars.githubusercontent.com/u/20340136?v=4&s=48" width="48" height="48" alt="pikaqqqqqq"></a>
 <a href="https://github.com/wyjBot"><img src="https://avatars.githubusercontent.com/u/70993189?v=4&s=48" width="48" height="48" alt="wyjBot"></a>
 <a href="https://github.com/pblocz"><img src="https://avatars.githubusercontent.com/u/9288574?v=4&s=48" width="48" height="48" alt="pblocz"></a>
 <a href="https://github.com/niradler"><img src="https://avatars.githubusercontent.com/u/6292980?v=4&s=48" width="48" height="48" alt="niradler"></a>
@@ -465,6 +475,23 @@ Everyone is welcome to [open an issue](https://github.com/HKUDS/nanobot/issues) 
 <a href="https://github.com/yankeguo"><img src="https://avatars.githubusercontent.com/u/52509957?v=4&s=48" width="48" height="48" alt="yankeguo"></a>
 <a href="https://github.com/nolanchic"><img src="https://avatars.githubusercontent.com/u/14110199?v=4&s=48" width="48" height="48" alt="nolanchic"></a>
 <a href="https://github.com/yanalialiuk"><img src="https://avatars.githubusercontent.com/u/193742981?v=4&s=48" width="48" height="48" alt="yanalialiuk"></a>
+<a href="https://github.com/akinolur"><img src="https://avatars.githubusercontent.com/u/126256260?v=4&s=48" width="48" height="48" alt="akinolur"></a>
+<a href="https://github.com/maxmilian"><img src="https://avatars.githubusercontent.com/u/3001335?v=4&s=48" width="48" height="48" alt="maxmilian"></a>
+<a href="https://github.com/PeterDaveHello"><img src="https://avatars.githubusercontent.com/u/3691490?v=4&s=48" width="48" height="48" alt="PeterDaveHello"></a>
+<a href="https://github.com/kkkhoo"><img src="https://avatars.githubusercontent.com/u/128304090?v=4&s=48" width="48" height="48" alt="kkkhoo"></a>
+<a href="https://github.com/ZedingZhang"><img src="https://avatars.githubusercontent.com/u/50742926?v=4&s=48" width="48" height="48" alt="ZedingZhang"></a>
+<a href="https://github.com/Hugo-DDT"><img src="https://avatars.githubusercontent.com/u/141296842?v=4&s=48" width="48" height="48" alt="Hugo-DDT"></a>
+<a href="https://github.com/LuckVd"><img src="https://avatars.githubusercontent.com/u/37114923?v=4&s=48" width="48" height="48" alt="LuckVd"></a>
+<a href="https://github.com/wkdddd"><img src="https://avatars.githubusercontent.com/u/112396125?v=4&s=48" width="48" height="48" alt="wkdddd"></a>
+<a href="https://github.com/shoaibulhaque"><img src="https://avatars.githubusercontent.com/u/100478548?v=4&s=48" width="48" height="48" alt="shoaibulhaque"></a>
+<a href="https://github.com/gianfrancodemarco"><img src="https://avatars.githubusercontent.com/u/36262716?v=4&s=48" width="48" height="48" alt="gianfrancodemarco"></a>
+<a href="https://github.com/takiAA"><img src="https://avatars.githubusercontent.com/u/119551932?v=4&s=48" width="48" height="48" alt="takiAA"></a>
+<a href="https://github.com/balabommablock-cpu"><img src="https://avatars.githubusercontent.com/u/262621052?v=4&s=48" width="48" height="48" alt="balabommablock-cpu"></a>
+<a href="https://github.com/rybkin-me"><img src="https://avatars.githubusercontent.com/u/40176967?v=4&s=48" width="48" height="48" alt="rybkin-me"></a>
+<a href="https://github.com/ovo-pilot"><img src="https://avatars.githubusercontent.com/u/351813579?v=4&s=48" width="48" height="48" alt="ovo-pilot"></a>
+<a href="https://github.com/tenbbughunters"><img src="https://avatars.githubusercontent.com/u/152317477?v=4&s=48" width="48" height="48" alt="tenbbughunters"></a>
+<a href="https://github.com/themavik"><img src="https://avatars.githubusercontent.com/u/179817126?v=4&s=48" width="48" height="48" alt="themavik"></a>
+<a href="https://github.com/pikaqqqqqq"><img src="https://avatars.githubusercontent.com/u/20340136?v=4&s=48" width="48" height="48" alt="pikaqqqqqq"></a>
 <a href="https://github.com/yongPhone"><img src="https://avatars.githubusercontent.com/u/29919651?v=4&s=48" width="48" height="48" alt="yongPhone"></a>
 <a href="https://github.com/ZXGERIC"><img src="https://avatars.githubusercontent.com/u/25354180?v=4&s=48" width="48" height="48" alt="ZXGERIC"></a>
 <a href="https://github.com/erikmackinnon"><img src="https://avatars.githubusercontent.com/u/40612473?v=4&s=48" width="48" height="48" alt="erikmackinnon"></a>
@@ -485,7 +512,6 @@ Everyone is welcome to [open an issue](https://github.com/HKUDS/nanobot/issues) 
 <a href="https://github.com/Zeknes"><img src="https://avatars.githubusercontent.com/u/117632598?v=4&s=48" width="48" height="48" alt="Zeknes"></a>
 <a href="https://github.com/ZhihaoZhang97"><img src="https://avatars.githubusercontent.com/u/31653817?v=4&s=48" width="48" height="48" alt="ZhihaoZhang97"></a>
 <a href="https://github.com/linziyanleo"><img src="https://avatars.githubusercontent.com/u/24808982?v=4&s=48" width="48" height="48" alt="linziyanleo"></a>
-<a href="https://github.com/akinolur"><img src="https://avatars.githubusercontent.com/u/126256260?v=4&s=48" width="48" height="48" alt="akinolur"></a>
 <a href="https://github.com/alairjt"><img src="https://avatars.githubusercontent.com/u/678781?v=4&s=48" width="48" height="48" alt="alairjt"></a>
 <a href="https://github.com/noki1928"><img src="https://avatars.githubusercontent.com/u/200396425?v=4&s=48" width="48" height="48" alt="noki1928"></a>
 <a href="https://github.com/barreler126"><img src="https://avatars.githubusercontent.com/u/129291861?v=4&s=48" width="48" height="48" alt="barreler126"></a>
@@ -561,33 +587,6 @@ Everyone is welcome to [open an issue](https://github.com/HKUDS/nanobot/issues) 
 <a href="https://github.com/IlyaSemenov"><img src="https://avatars.githubusercontent.com/u/128121?v=4&s=48" width="48" height="48" alt="IlyaSemenov"></a>
 <a href="https://github.com/Tevkanbot"><img src="https://avatars.githubusercontent.com/u/143351134?v=4&s=48" width="48" height="48" alt="Tevkanbot"></a>
 <a href="https://github.com/JakeRowe19"><img src="https://avatars.githubusercontent.com/u/117069245?v=4&s=48" width="48" height="48" alt="JakeRowe19"></a>
-<a href="https://github.com/JamesWrigley"><img src="https://avatars.githubusercontent.com/u/5361518?v=4&s=48" width="48" height="48" alt="JamesWrigley"></a>
-<a href="https://github.com/La-Volpe"><img src="https://avatars.githubusercontent.com/u/5852615?v=4&s=48" width="48" height="48" alt="La-Volpe"></a>
-<a href="https://github.com/JavisPeng"><img src="https://avatars.githubusercontent.com/u/18676680?v=4&s=48" width="48" height="48" alt="JavisPeng"></a>
-<a href="https://github.com/Jefsky"><img src="https://avatars.githubusercontent.com/u/7386165?v=4&s=48" width="48" height="48" alt="Jefsky"></a>
-<a href="https://github.com/letzdoo-js"><img src="https://avatars.githubusercontent.com/u/12003829?v=4&s=48" width="48" height="48" alt="letzdoo-js"></a>
-<a href="https://github.com/95256155o"><img src="https://avatars.githubusercontent.com/u/74103710?v=4&s=48" width="48" height="48" alt="95256155o"></a>
-<a href="https://github.com/joel611"><img src="https://avatars.githubusercontent.com/u/5180124?v=4&s=48" width="48" height="48" alt="joel611"></a>
-<a href="https://github.com/NiceLargeHuo"><img src="https://avatars.githubusercontent.com/u/306099191?v=4&s=48" width="48" height="48" alt="NiceLargeHuo"></a>
-<a href="https://github.com/kamalakarrao"><img src="https://avatars.githubusercontent.com/u/15045455?v=4&s=48" width="48" height="48" alt="kamalakarrao"></a>
-<a href="https://github.com/KEEPSLAMDUNK"><img src="https://avatars.githubusercontent.com/u/155275575?v=4&s=48" width="48" height="48" alt="KEEPSLAMDUNK"></a>
-<a href="https://github.com/krisLu"><img src="https://avatars.githubusercontent.com/u/92515202?v=4&s=48" width="48" height="48" alt="krisLu"></a>
-<a href="https://github.com/kyya"><img src="https://avatars.githubusercontent.com/u/13448248?v=4&s=48" width="48" height="48" alt="kyya"></a>
-<a href="https://github.com/rreben"><img src="https://avatars.githubusercontent.com/u/4026131?v=4&s=48" width="48" height="48" alt="rreben"></a>
-<a href="https://github.com/ATECHPCS"><img src="https://avatars.githubusercontent.com/u/125108010?v=4&s=48" width="48" height="48" alt="ATECHPCS"></a>
-<a href="https://github.com/adrianhoehne"><img src="https://avatars.githubusercontent.com/u/19731088?v=4&s=48" width="48" height="48" alt="adrianhoehne"></a>
-<a href="https://github.com/Aisht669"><img src="https://avatars.githubusercontent.com/u/36147411?v=4&s=48" width="48" height="48" alt="Aisht669"></a>
-<a href="https://github.com/AlbertWang688"><img src="https://avatars.githubusercontent.com/u/36430404?v=4&s=48" width="48" height="48" alt="AlbertWang688"></a>
-<a href="https://github.com/AlexanderMerkel"><img src="https://avatars.githubusercontent.com/u/105279319?v=4&s=48" width="48" height="48" alt="AlexanderMerkel"></a>
-<a href="https://github.com/khmylov"><img src="https://avatars.githubusercontent.com/u/1044282?v=4&s=48" width="48" height="48" alt="khmylov"></a>
-<a href="https://github.com/karimluna"><img src="https://avatars.githubusercontent.com/u/195384419?v=4&s=48" width="48" height="48" alt="karimluna"></a>
-<a href="https://github.com/Bayern4ever-dot"><img src="https://avatars.githubusercontent.com/u/67447782?v=4&s=48" width="48" height="48" alt="Bayern4ever-dot"></a>
-<a href="https://github.com/abhinavaditya811"><img src="https://avatars.githubusercontent.com/u/40894851?v=4&s=48" width="48" height="48" alt="abhinavaditya811"></a>
-<a href="https://github.com/bjoshuanoah"><img src="https://avatars.githubusercontent.com/u/1885253?v=4&s=48" width="48" height="48" alt="bjoshuanoah"></a>
-<a href="https://github.com/hanouticelina"><img src="https://avatars.githubusercontent.com/u/36770234?v=4&s=48" width="48" height="48" alt="hanouticelina"></a>
-<a href="https://github.com/quanmou"><img src="https://avatars.githubusercontent.com/u/7821404?v=4&s=48" width="48" height="48" alt="quanmou"></a>
-<a href="https://github.com/ClaytonWWilson"><img src="https://avatars.githubusercontent.com/u/31804874?v=4&s=48" width="48" height="48" alt="ClaytonWWilson"></a>
-<a href="https://github.com/kaseru"><img src="https://avatars.githubusercontent.com/u/5975972?v=4&s=48" width="48" height="48" alt="kaseru"></a>
-<a
+<a href="https://
 
 *(README truncated for display. [Read the full README on GitHub](https://github.com/HKUDS/nanobot)).*

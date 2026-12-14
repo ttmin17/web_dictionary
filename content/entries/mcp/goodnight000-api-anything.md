@@ -17,21 +17,24 @@ status: active
 quality_percentile: 83
 selection_reason: quality_percentile
 first_seen: 2026-12-07
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: goodnight000/api-anything
   official_vendor: false
   license: MIT
 signals:
-  stars: 4300
-  last_commit: 2026-12-07T01:07:40Z
-  stars_delta_7d: 422
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 4462
+  last_commit: 2026-12-14T02:18:48Z
+  stars_delta_7d: 162
+  stars_growth_pct: 3.8
+  trending_score: 168.1
+  rank_current: 24
+  rank_delta: null
+  velocity_source: snapshot_delta
   sparkline_4w:
     - 4300
+    - 4462
 language: en
 needs_keys: false
 prerequisites:
@@ -40,7 +43,7 @@ readme_source:
   repo: goodnight000/api-anything
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:27.783Z
+  fetched_at: 2026-12-14T17:03:57.369Z
   truncated: false
 type: mcp_server
 launch:
@@ -63,6 +66,7 @@ launch:
 **Give your agent an API for websites that don't have one.**<br>
 Learn a read once from the site's own traffic. Call it as JSON from MCP, the CLI, or your code.
 
+[![Website](https://img.shields.io/badge/website-apianything.sh-2a78d6)](https://apianything.sh)
 [![npm](https://img.shields.io/npm/v/api-anything?color=cb3837&logo=npm&logoColor=white)](https://www.npmjs.com/package/api-anything)
 [![Shared catalog: live](https://img.shields.io/badge/shared%20catalog-live-2a78d6)](https://api-anything-registry.forth-site.workers.dev)
 [![CI](https://github.com/goodnight000/api-anything/actions/workflows/ci.yml/badge.svg)](https://github.com/goodnight000/api-anything/actions/workflows/ci.yml)
@@ -71,16 +75,17 @@ Learn a read once from the site's own traffic. Call it as JSON from MCP, the CLI
 [![api-anything MCP server](https://glama.ai/mcp/servers/goodnight000/api-anything/badges/score.svg)](https://glama.ai/mcp/servers/goodnight000/api-anything)
 [![Node ≥ 22.13](https://img.shields.io/badge/node-%E2%89%A5%2022.13-3c873a?logo=nodedotjs&logoColor=white)](https://raw.githubusercontent.com/goodnight000/api-anything/main/INSTALL.md)
 
-[Quick start](#quick-start) · [Why](#why-not-just-drive-a-browser) · [Example](#whos-talking-about-your-project) · [Benchmarks](#performance) · [Integrations](#use-it-anywhere) · [Docs](#docs)
+[Website](https://apianything.sh) · [Quick start](#quick-start) · [Signed-in sites](#sites-you-are-signed-in-to) · [Why](#why-not-just-drive-a-browser) · [Example](#whos-talking-about-your-project) · [Benchmarks](#performance) · [Integrations](#use-it-anywhere) · [Docs](#docs)
 
 [![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=api-anything&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsImFwaS1hbnl0aGluZyIsIm1jcCJdfQ%3D%3D) [![Install in VS Code](https://img.shields.io/badge/Install%20in-VS%20Code-0098FF?logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=api-anything&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22api-anything%22%2C%22mcp%22%5D%7D)
 
 </div>
 
 Look up a book rating, search for flights, or check who's talking about your project without
-driving a browser for each read. API Anything ships **115 sites and 348 read operations**. It
+driving a browser for each read. API Anything ships **122 sites, 373 read operations** and one write. It
 uses plain HTTP when it can, falls back to the browser when needed, and can repair an operation
-when a site changes. Calls run on your machine, not through the shared catalog.
+when a site changes. For a site you are signed in to, it can [use the sign-in you already
+have](#sites-you-are-signed-in-to). Calls run on your machine, not through the shared catalog.
 
 <p align="center">
   <img alt="Two agents given the same Google Flights question. The one driving a browser takes 51.1 s for five dates; the one using API Anything takes 23.0 s." src="https://raw.githubusercontent.com/goodnight000/api-anything/main/docs/media/agent-race.gif" width="860">
@@ -147,6 +152,8 @@ Config files and notes for Cursor, VS Code, Claude Desktop, Windsurf and Cline a
 [docs/CLIENTS.md](https://github.com/goodnight000/api-anything/blob/main/docs/CLIENTS.md). If a desktop app can't find `npx`, run
 `npx -y api-anything mcp --print-config` for an entry with absolute paths.
 
+To add only the agent skill, the [skills CLI](https://skills.sh) works too: `npx skills add goodnight000/api-anything`.
+
 ### Prompts to paste
 
 This first call needs only Node 22.13 or newer; it needs no browser, account or API key. The
@@ -167,6 +174,39 @@ learning prompt needs a Chromium browser, and the script prompt installs the npm
 verification notes. The commands use `npx -y api-anything`, so they may run a newer release than
 the 0.6.1 verification recorded there.
 
+## Sites you are signed in to
+
+Your inbox, your orders, your saved posts: the reads you want most are often behind your own
+login. There are two ways to give API Anything that sign-in, and neither asks for a password.
+
+**Import the cookies.** `login` copies one site's cookies from the browser you name into a sealed
+file on your machine. Calls then go over plain HTTP where the site allows it.
+
+```sh
+npx -y api-anything login linkedin.com
+```
+
+**Or use the Chrome you have open.** New: against a real Chrome it has found the endpoint and
+reported an unanswered prompt, but a signed-in read after Allow has run only in its tests. In Chrome 144 or later, open `chrome://inspect/#remote-debugging`, turn on
+"Allow remote debugging for this browser instance", then:
+
+```sh
+export API_ANYTHING_CDP=chrome
+export API_ANYTHING_CDP_SESSIONS=user
+npx -y api-anything add mysite myOrders --trigger "https://mysite.example/orders?page={page}" --example page=1 --example2 page=2
+```
+
+Chrome asks you to allow the connection. API Anything opens a background tab of its own, reads the
+page with the sign-in Chrome already holds, and closes the tab. It never touches a tab of yours.
+
+- Only operations you taught yourself, and the bundled ones, run with your sign-ins. An operation
+  pulled from the shared catalog runs signed out, in a separate context.
+- Nothing is written to or cleared from your browser's cookies.
+- A write that needs its page, and a read whose steps click or type, are refused in this mode.
+
+[Every rule of both modes](https://github.com/goodnight000/api-anything/blob/main/docs/REFERENCE.md#your-own-sign-ins-api_anything_cdp_sessionsuser) ·
+[How sessions are stored](https://github.com/goodnight000/api-anything/blob/main/docs/REFERENCE.md#logging-in)
+
 ## Why not just drive a browser?
 
 A browser agent can read any page you can click through, so it is the more general tool. For a read
@@ -179,6 +219,7 @@ to the fields you ask for.
 | A read it knows | Loads and reads the page | One request, with no browser when the site allows plain HTTP |
 | Google Flights, 5 dates (median of 5) | 41.6 s | **21.1 s** |
 | Netflix, 3 episodes (median of 5) | 22.3 s | **9.6 s** |
+| A site behind your login | Signs in again, or drives your browser | Your imported cookies, or a background tab of your own Chrome |
 | Answer size | The agent decides what to keep | `--fields` returns only what you name |
 | Writes | Possible | Off unless you allow them, and sent once |
 
@@ -257,7 +298,7 @@ The same operations work from an agent, a script, or an app.
 
 | Use it from | Start here |
 | --- | --- |
-| **MCP** | [Set up your agent](https://github.com/goodnight000/api-anything/blob/main/docs/QUICKSTART.md) or [connect an agent framework](https://github.com/goodnight000/api-anything/blob/main/docs/INTEGRATIONS.md) |
+| **MCP** | [Set up your agent](https://github.com/goodnight000/api-anything/blob/main/docs/QUICKSTART.md) or [connect an agent framework](https://github.com/goodnight000/api-anything/blob/main/docs/INTEGRATIONS.md): [OpenAI Agents SDK, LangGraph, Vercel AI SDK, Mastra, CrewAI, LlamaIndex, Pydantic AI](https://github.com/goodnight000/api-anything/blob/main/examples/integrations) |
 | **CLI** | [Call operations or batch reads as JSONL](https://github.com/goodnight000/api-anything/blob/main/docs/REFERENCE.md#read-batches-and-stdin) |
 | **TypeScript** | `import { call } from "api-anything"`, or use the [call-only host API](https://github.com/goodnight000/api-anything/blob/main/docs/HOST.md) |
 | **Python** | [Use the Python client](https://github.com/goodnight000/api-anything/blob/main/docs/PYTHON.md) with typed operations or framework adapters |
@@ -305,14 +346,16 @@ features, not whole sites. [How the catalog verifies and promotes operations](ht
   `login` imports a site's cookies from the browser you choose.
   [Session storage and encryption](https://github.com/goodnight000/api-anything/blob/main/docs/REFERENCE.md#logging-in)
 - **Writes are off** unless allowed, sent once, refused as `duplicate` if repeated, and reported
-  `applied` only when a read finds the result. No write operation is bundled.
+  `applied` only when a read finds the result. One write operation is bundled, GitHub's
+  `starRepo`: it was learned from intercepted requests, then sent once to prove it (`applied`).
   [Every write guard](https://github.com/goodnight000/api-anything/blob/main/docs/REFERENCE.md#write-guards-in-short)
 
 ### What leaves your machine
 
 A search sends its words, domain or URL to the catalog, which keeps no search words. With sharing on,
 operations learned from public pages are shared, and so are repairs and reports (the version, the
-outcome, the tier and the time; never your arguments or data). An operation learned signed in goes
+outcome, the tier and the time; never your arguments or data), and a count of writes called or
+refused that names no site. An operation learned signed in goes
 only after you say yes, or once 3 installs on 3 networks learned the identical thing. Background
 verification of new operations is a separate question, and its default is no. With sharing off,
 or with `--local-only`, nothing is shared or reported.
@@ -350,6 +393,13 @@ requested on the [catalog homepage](https://api-anything-registry.forth-site.wor
 
 - The [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.goodnight000/api-anything) as `io.github.goodnight000/api-anything`.
 - [TensorBlock/awesome-mcp-servers](https://github.com/TensorBlock/awesome-mcp-servers/blob/main/docs/browser-automation--web-scraping.md), under browser automation and web scraping.
+- [tolkonepiu/best-of-mcp-servers](https://github.com/tolkonepiu/best-of-mcp-servers#readme).
+- [kyrolabs/awesome-agents](https://github.com/kyrolabs/awesome-agents#readme), under Automation, Browser.
+- [toolsdk-ai/toolsdk-mcp-registry](https://github.com/toolsdk-ai/toolsdk-mcp-registry/blob/main/docs/ALL-MCP-SERVERS.md), under search and data extraction.
+- [0xNyk/awesome-hermes-agent](https://github.com/0xNyk/awesome-hermes-agent#readme).
+- [Awesome Reverse-Engineered](https://awesome.alexgaoth.com/#q=api-anything) by alexgaoth, under RE Tooling, Traffic Interception.
+- [VoltAgent/awesome-agent-skills](https://github.com/VoltAgent/awesome-agent-skills#readme).
+- [MobinX/awesome-mcp-list](https://github.com/MobinX/awesome-mcp-list#readme), under Browser Control.
 
 Using it somewhere that should be on this list? [Open an issue](https://github.com/goodnight000/api-anything/issues/new/choose) or a pull request.
 

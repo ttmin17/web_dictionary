@@ -16,10 +16,10 @@ tags:
   - agentic-ai
   - agentic-retrieval
 status: active
-quality_percentile: 71
+quality_percentile: 70
 selection_reason: quality_percentile
 first_seen: 2026-12-07
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: infiniflow/ragflow
@@ -27,19 +27,19 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 95267
-  last_commit: 2026-12-07T10:48:34Z
-  stars_delta_7d: 333
-  stars_growth_pct: 0.4
-  trending_score: 334.17
-  rank_current: 50
-  rank_delta: -30
+  stars: 95542
+  last_commit: 2026-12-14T13:45:03Z
+  stars_delta_7d: 275
+  stars_growth_pct: 0.3
+  trending_score: 275.79
+  rank_current: 53
+  rank_delta: -3
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 94230
     - 94583
     - 94934
     - 95267
+    - 95542
 language: en
 needs_keys: false
 prerequisites: []
@@ -47,7 +47,7 @@ readme_source:
   repo: infiniflow/ragflow
   path: plugins/ragflow/skills/ragflow-deploy/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:24.295Z
+  fetched_at: 2026-12-14T17:04:59.143Z
   truncated: false
 type: agent_skill
 skill:
@@ -80,7 +80,7 @@ sudo sysctl -w vm.max_map_count=262144   # persist in /etc/sysctl.conf
 
 git clone https://github.com/infiniflow/ragflow.git
 cd ragflow/docker
-git checkout v1.0.0                      # or another release tag
+git checkout v1.1.0                      # or another release tag
 # Before first `up`: set a unique ADMIN_DEFAULT_PASSWORD in docker/.env
 # (used only when the superuser is created) and restrict host access to
 # ADMIN_SVR_HTTP_PORT (default 9381).

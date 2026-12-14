@@ -16,26 +16,26 @@ status: active
 quality_percentile: 92
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: D4Vinci/Scrapling
   official_vendor: false
   license: BSD-3-Clause
 signals:
-  stars: 108371
-  last_commit: 2026-12-07T10:06:06Z
-  stars_delta_7d: 1192
-  stars_growth_pct: 1.1
-  trending_score: 1205.26
+  stars: 109414
+  last_commit: 2026-12-13T18:50:10Z
+  stars_delta_7d: 1043
+  stars_growth_pct: 1
+  trending_score: 1053.04
   rank_current: 9
-  rank_delta: -5
+  rank_delta: 0
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 103464
     - 105155
     - 107179
     - 108371
+    - 109414
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: D4Vinci/Scrapling
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:15.590Z
+  fetched_at: 2026-12-14T17:03:43.203Z
   truncated: false
 type: agent_tool
 tool:
@@ -222,16 +222,6 @@ This prints `10` and saves the quotes and authors to `quotes.json`.
     <td>
     <a href="https://usestring.ai/?utm_source=github-sponsor&utm_campaign=scrapling" target="_blank">String</a>: web search and fetch for AI agents. 99.8% success on 100 bot-protected sites, first of 17 APIs in our own benchmark.
     </td>
-  </tr>
-  <tr>
-    <td width="200">
-      <a href="https://hypersolutions.co/?utm_source=github&utm_medium=readme&utm_campaign=scrapling" target="_blank" title="Bot Protection Bypass API for Akamai, DataDome, Incapsula & Kasada">
-        <img src="https://raw.githubusercontent.com/D4Vinci/Scrapling/main/images/HyperSolutions.png">
-      </a>
-    </td>
-    <td> Scrapling handles Cloudflare Turnstile. For enterprise-grade protection, <a href="https://hypersolutions.co?utm_source=github&utm_medium=readme&utm_campaign=scrapling">
-        <b>Hyper Solutions</b>
-      </a> provides API endpoints that generate valid antibot tokens for <b>Akamai</b>, <b>DataDome</b>, <b>Kasada</b>, and <b>Incapsula</b>. Simple API calls, no browser automation required. </td>
   </tr>
   <tr>
     <td width="200">
@@ -475,7 +465,7 @@ Advanced stealth mode
 from scrapling.fetchers import StealthyFetcher, StealthySession
 
 with StealthySession(headless=True, solve_cloudflare=True) as session:  # Keep the browser open until you finish
-    page = session.fetch('https://nopecha.com/demo/cloudflare', google_search=False)
+    page = session.fetch('https://nopecha.com/demo/cloudflare', google_search=True)
     data = page.css('#padded_content a').getall()
 
 # Or use one-off request style; it opens the browser for this request, then closes it after finishing
@@ -487,7 +477,7 @@ Full browser automation
 from scrapling.fetchers import StealthyFetcher, StealthySession
 
 with StealthySession(headless=True, disable_resources=False, network_idle=True) as session:  # Keep the browser open until you finish
-    page = session.fetch('https://quotes.toscrape.com/', load_dom=False)
+    page = session.fetch('https://quotes.toscrape.com/', load_dom=True)
     data = page.xpath('//span[@class="text"]/text()').getall()  # XPath selector if you prefer it
 
 # Or use one-off request style; it opens the browser for this request, then closes it after finishing

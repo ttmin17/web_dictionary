@@ -15,7 +15,7 @@ status: active
 quality_percentile: 100
 selection_reason: quality_percentile
 first_seen: 2026-11-23
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: BaaRai/ARTEX
@@ -23,18 +23,19 @@ source:
   official_vendor: false
   license: AGPL-3.0
 signals:
-  stars: 33767
-  last_commit: 2026-12-07T10:59:14Z
-  stars_delta_7d: 7456
-  stars_growth_pct: 28.3
-  trending_score: 9568.88
-  rank_current: 2
-  rank_delta: 0
+  stars: 41265
+  last_commit: 2026-12-14T16:40:56Z
+  stars_delta_7d: 7498
+  stars_growth_pct: 22.2
+  trending_score: 9162.94
+  rank_current: 3
+  rank_delta: -1
   velocity_source: snapshot_delta
   sparkline_4w:
     - 16834
     - 26311
     - 33767
+    - 41265
 language: en
 needs_keys: false
 prerequisites: []
@@ -42,7 +43,7 @@ readme_source:
   repo: BaaRai/ARTEX
   path: skills/api-recon/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:32.269Z
+  fetched_at: 2026-12-14T17:05:06.777Z
   truncated: false
 type: agent_skill
 skill:
@@ -60,7 +61,7 @@ skill:
     - scripts/runtime_harvest.js
     - scripts/spider_mpa.py
     - wordlists/api.txt
-  pack_total_skills: 13
+  pack_total_skills: 14
   is_pack_primary: true
   clients:
     - claude-code

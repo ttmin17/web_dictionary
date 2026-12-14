@@ -14,10 +14,10 @@ tags:
   - cli
   - coding-agent
 status: active
-quality_percentile: 63
+quality_percentile: 56
 selection_reason: quality_percentile
 first_seen: 2026-11-30
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: janus-sh/Janus
@@ -26,14 +26,15 @@ source:
 signals:
   stars: 6562
   last_commit: 2026-11-26T11:26:01Z
-  stars_delta_7d: 5
-  stars_growth_pct: 0.1
-  trending_score: 5
-  rank_current: 125
-  rank_delta: null
+  stars_delta_7d: 0
+  stars_growth_pct: 0
+  trending_score: 0
+  rank_current: 138
+  rank_delta: -13
   velocity_source: snapshot_delta
   sparkline_4w:
     - 6557
+    - 6562
     - 6562
 language: en
 needs_keys: false
@@ -43,7 +44,7 @@ readme_source:
   repo: janus-sh/Janus
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:14:36.645Z
+  fetched_at: 2026-12-14T17:05:12.369Z
   truncated: false
 type: agent_tool
 tool:

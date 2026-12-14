@@ -13,29 +13,29 @@ tags:
   - agentic-ai
   - agentic-workflow
 status: active
-quality_percentile: 92
+quality_percentile: 91
 selection_reason: quality_percentile
 first_seen: 2026-11-09
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: ruvnet/ruflo
   official_vendor: false
   license: MIT
 signals:
-  stars: 83044
-  last_commit: 2026-12-07T07:47:03Z
-  stars_delta_7d: 359
-  stars_growth_pct: 0.4
-  trending_score: 360.56
-  rank_current: 11
-  rank_delta: -1
+  stars: 84309
+  last_commit: 2026-12-14T07:22:47Z
+  stars_delta_7d: 1265
+  stars_growth_pct: 1.5
+  trending_score: 1284.27
+  rank_current: 6
+  rank_delta: 5
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 81842
     - 82304
     - 82685
     - 83044
+    - 84309
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: ruvnet/ruflo
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:15.621Z
+  fetched_at: 2026-12-14T17:03:42.895Z
   truncated: false
 type: mcp_server
 launch:
@@ -196,6 +196,8 @@ For static inspection of local applications and binaries, see the [ruRE plugin g
 ---
 
 **Grok Build:** `npx ruflo init --grok` writes the project host surface (`.grok/`, the team bus, and the operator guide) and nothing outside the project; add `--dry-run` to preview. Setup, the `spawn_subagent` contract, the optional status row, and what to re-check when Grok updates: [the Grok operator guide](https://github.com/ruvnet/ruflo/blob/main/v3/@claude-flow/cli/templates/grok/docs/README.md).
+
+**Google Antigravity (agy):** `npx ruflo init --antigravity` writes a `ruflo` hook set to `.agents/hooks.json`, plus the hook script, `.agents/rules/ruflo.md` and 12 core skills in `.agents/skills/`; any hook sets already in the file are kept. Add `--antigravity-mcp` to register the MCP server, which agy stores per user, not per project. Details: [USERGUIDE — Google Antigravity CLI](https://github.com/ruvnet/ruflo/blob/main/docs/USERGUIDE.md).
 
 </details>
 

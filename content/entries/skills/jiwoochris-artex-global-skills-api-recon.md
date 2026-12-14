@@ -14,7 +14,7 @@ status: active
 quality_percentile: 94
 selection_reason: quality_percentile
 first_seen: 2026-11-05
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: jiwoochris/artex-global
@@ -22,19 +22,19 @@ source:
   official_vendor: false
   license: AGPL-3.0
 signals:
-  stars: 6068
+  stars: 6470
   last_commit: 2026-11-19T15:55:08Z
-  stars_delta_7d: 643
-  stars_growth_pct: 11.9
-  trending_score: 719.21
-  rank_current: 33
-  rank_delta: 1
+  stars_delta_7d: 402
+  stars_growth_pct: 6.6
+  trending_score: 428.63
+  rank_current: 44
+  rank_delta: -11
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3546
     - 4591
     - 5425
     - 6068
+    - 6470
 language: zh
 needs_keys: false
 prerequisites: []
@@ -42,7 +42,7 @@ readme_source:
   repo: jiwoochris/artex-global
   path: skills/api-recon/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:45.042Z
+  fetched_at: 2026-12-14T17:05:17.789Z
   truncated: false
 type: agent_skill
 skill:

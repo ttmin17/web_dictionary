@@ -12,27 +12,25 @@ tags:
   - ai-tools
   - claude-code
 status: active
-quality_percentile: 42
+quality_percentile: 39
 selection_reason: quality_percentile
 first_seen: 2026-11-16
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: johannesjo/parallel-code
   official_vendor: false
   license: MIT
 signals:
-  stars: 1105
-  last_commit: 2026-11-21T15:36:21Z
-  stars_delta_7d: 14
-  stars_growth_pct: 1.3
-  trending_score: 14.18
-  rank_current: 107
-  rank_delta: null
-  velocity_source: snapshot_delta
+  stars: 1123
+  last_commit: 2026-12-14T14:13:23Z
+  stars_delta_7d: 26
+  stars_growth_pct: 0
+  trending_score: 0
+  velocity_source: age_velocity
   sparkline_4w:
-    - 1091
     - 1105
+    - 1123
 language: en
 needs_keys: false
 prerequisites:
@@ -41,7 +39,7 @@ readme_source:
   repo: johannesjo/parallel-code
   path: README.md
   branch: main
-  fetched_at: 2026-11-23T10:34:10.821Z
+  fetched_at: 2026-12-14T17:05:17.183Z
   truncated: false
 type: agent_tool
 tool:
@@ -109,8 +107,8 @@ That is the core loop. Everything else is optional and stays out of the way unti
 ## Screenshots
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/johannesjo/parallel-code/main/screens/showcase-board.png" alt="Board with ten agents sorted by what they need from you" width="800"><br>
-  <em>Ten agents across Claude Code, Codex, Gemini and Copilot, sorted by what they need from you</em>
+  <img src="https://raw.githubusercontent.com/johannesjo/parallel-code/main/screens/showcase-board.png" alt="Board with nine agents sorted by what they need from you" width="800"><br>
+  <em>Nine agents across Claude Code, Codex, Gemini and Copilot, sorted by what they need from you</em>
 </p>
 
 | Agents working, waiting for input, and ready to merge | One task in focus with its chat, files, notes, and shell |
@@ -135,7 +133,7 @@ That is the core loop. Everything else is optional and stays out of the way unti
 | If you use…                                           | Parallel Code adds                                                                                                                                               |
 | ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Several terminals or tmux**                         | Worktrees, branches and merges handled for you, and one board that shows which agent is waiting for you                                                          |
-| **One vendor's desktop app** (Claude, Codex, Copilot) | Agents from different vendors on the same board, the same review flow for all of them, and an arena to compare them on one task                                  |
+| **One vendor's desktop app** (Claude, Codex, Copilot) | Agents from different vendors on the same board, and the same review flow for all of them                                                                        |
 | **Another parallel-agent app**                        | Free and MIT licensed with no paid tier, macOS and Linux, a review loop you can send back to the agent, and phone access that connects straight to your computer |
 
 **When something else fits better:** Parallel Code runs agents on your computer, so it is not for agents that keep working in the cloud while your laptop is off.
@@ -181,11 +179,11 @@ Phone access uses port `8777` in development (`npm run dev`) and `7777` in the i
 Each feature is described in [docs/features.md](https://github.com/johannesjo/parallel-code/blob/main/docs/features.md).
 
 - **Review** — inline review comments, a guided tour of the changes, confidence ratings from a separate reviewer model, per-file test coverage, before-and-after screenshots of UI changes, and tours that explain a plan or a file
-- **Planning** — a Kanban project plan kept in `KANBAN.md`, agents that start and manage their own subtasks, an arena that runs one prompt with two to four agents to compare, a mind map and the agent's live reasoning graph, a live Markdown canvas, and notes
+- **Planning** — a Kanban project plan kept in `KANBAN.md`, agents that start and manage their own subtasks, a mind map and the agent's live reasoning graph, a live Markdown canvas, and notes
 - **Running code** — shell terminals per task, a browser preview of your local app, per-project Docker sandboxes (not for Antigravity), direct mode without a worktree, folders without git, and importing existing worktrees
 - **Phone** — a phone UI in any mobile browser, an Android app, and notifications when a task needs you. See [docs/phone.md](https://github.com/johannesjo/parallel-code/blob/main/docs/phone.md)
 - **Integrations** — PR CI status notifications, [Super Productivity](https://super-productivity.com) time tracking (an open-source to-do list and time tracker by the same developer), and a choice of model for code Q&A
-- **Customization** — Focus, Tiles and Board layouts, configurable shortcuts, custom agents, and 10 themes
+- **Customization** — Focus, Tiles and Board layouts, configurable shortcuts, custom agents, and 16 themes
 
 Every action has a keyboard shortcut. Press `Ctrl+/` or `F1` in the app to see them all, or read the [shortcut list](https://github.com/johannesjo/parallel-code/blob/main/docs/features.md#keyboard-shortcuts).
 

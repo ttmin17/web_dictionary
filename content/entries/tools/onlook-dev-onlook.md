@@ -18,26 +18,26 @@ status: active
 quality_percentile: 66
 selection_reason: quality_percentile
 first_seen: 2026-10-26
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: onlook-dev/onlook
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 28209
-  last_commit: 2026-12-07T10:39:36Z
-  stars_delta_7d: 125
+  stars: 28317
+  last_commit: 2026-12-14T16:41:31Z
+  stars_delta_7d: 108
   stars_growth_pct: 0.4
-  trending_score: 125.56
-  rank_current: 43
-  rank_delta: -22
+  trending_score: 108.41
+  rank_current: 52
+  rank_delta: -9
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 27225
     - 27810
     - 28084
     - 28209
+    - 28317
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: onlook-dev/onlook
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:58.838Z
+  fetched_at: 2026-12-14T17:04:33.449Z
   truncated: false
 type: agent_tool
 tool:

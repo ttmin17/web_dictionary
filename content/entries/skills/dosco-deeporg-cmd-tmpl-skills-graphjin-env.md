@@ -15,10 +15,10 @@ tags:
   - ai-agents
   - data-agent
 status: active
-quality_percentile: 56
+quality_percentile: 54
 selection_reason: quality_percentile
 first_seen: 2026-11-23
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: dosco/deeporg
@@ -26,18 +26,19 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 3260
-  last_commit: 2026-12-06T20:29:56Z
-  stars_delta_7d: 10
-  stars_growth_pct: 0.3
-  trending_score: 10.03
-  rank_current: 121
-  rank_delta: 4
+  stars: 3265
+  last_commit: 2026-12-13T18:41:50Z
+  stars_delta_7d: 5
+  stars_growth_pct: 0.2
+  trending_score: 5.01
+  rank_current: 134
+  rank_delta: -13
   velocity_source: snapshot_delta
   sparkline_4w:
     - 3240
     - 3250
     - 3260
+    - 3265
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +46,7 @@ readme_source:
   repo: dosco/deeporg
   path: cmd/tmpl/skills/graphjin-env/SKILL.md
   branch: master
-  fetched_at: 2026-12-07T11:13:32.670Z
+  fetched_at: 2026-12-14T17:04:03.358Z
   truncated: false
 type: agent_skill
 skill:
@@ -95,9 +96,10 @@ than from here — a skill that carries no facts cannot carry stale ones.
   agent's token use never reaches the server, so the efficiency term is
   unmeasured rather than zero.
 - **Never present a small difference as a result.** The same binary run twice
-  against the same suite flips a meaningful number of tasks. Use
-  `training/measure.py`, which prints a confidence interval and the resolution
-  floor, and quote both.
+  against the same suite flips a meaningful number of tasks. Score each model
+  at least twice and treat a difference under roughly 6 points as noise. The
+  Tinker evaluator (`graphjin_env_integrations.tinker.evaluate`) prints a 95%
+  interval to quote; with any other engine, report both runs.
 - **A `GJ_ENV_` variable the server does not read is a startup error**, not a
   default. If the server refuses to start, read the error — it names the
   variable.

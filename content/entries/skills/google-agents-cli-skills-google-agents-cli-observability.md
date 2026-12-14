@@ -17,7 +17,7 @@ status: active
 quality_percentile: 97
 selection_reason: official_vendor
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: google/agents-cli
@@ -25,17 +25,17 @@ source:
   official_vendor: true
   license: Apache-2.0
 signals:
-  stars: 6528
-  last_commit: 2026-12-02T14:12:06Z
-  stars_delta_7d: 64
-  stars_growth_pct: 1
-  trending_score: 64.63
+  stars: 6582
+  last_commit: 2026-12-09T17:01:01Z
+  stars_delta_7d: 54
+  stars_growth_pct: 0.8
+  trending_score: 54.45
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 6359
     - 6395
     - 6464
     - 6528
+    - 6582
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: google/agents-cli
   path: skills/google-agents-cli-observability/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:38.317Z
+  fetched_at: 2026-12-14T17:05:13.821Z
   truncated: false
 type: agent_skill
 skill:

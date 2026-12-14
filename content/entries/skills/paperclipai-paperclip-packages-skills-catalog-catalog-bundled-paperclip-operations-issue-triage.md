@@ -18,7 +18,7 @@ status: active
 quality_percentile: 96
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: paperclipai/paperclip
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 120111
-  last_commit: 2026-12-07T10:36:39Z
-  stars_delta_7d: 1778
+  stars: 121855
+  last_commit: 2026-12-14T16:59:08Z
+  stars_delta_7d: 1744
   stars_growth_pct: 1.5
-  trending_score: 1804.72
+  trending_score: 1769.32
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 114216
     - 116122
     - 118333
     - 120111
+    - 121855
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: paperclipai/paperclip
   path: packages/skills-catalog/catalog/bundled/paperclip-operations/issue-triage/SKILL.md
   branch: master
-  fetched_at: 2026-12-07T11:13:50.054Z
+  fetched_at: 2026-12-14T17:04:21.386Z
   truncated: false
 type: agent_skill
 skill:
@@ -92,7 +92,7 @@ For each issue, classify into exactly one of:
 2. **Wake-needed** — assignee is stalled with no live continuation. Post one comment that names the blocker resolution or the exact next action, then leave `in_progress` or move to `todo` so the assignee picks it up.
 3. **Reassign** — the assignee is not the right specialty. Reassign and set `in_review` only if the new assignee is human, otherwise leave `in_progress`.
 4. **Unblock** — a first-class `blockedByIssueIds` entry is now `done` or `cancelled`. If `cancelled`, replace or remove it from `blockedByIssueIds`. The blockers-resolved wake will fire automatically when all are `done`.
-5. **Escalate** — the issue needs board, CTO, or user input. Create a `request_confirmation`, `ask_user_questions`, or `request_board_approval` and set the issue to `in_review`.
+5. **Escalate** — the issue needs input from the CTO or a user. Create a `request_confirmation`, `ask_user_questions`, or `request_board_approval` and set the issue to `in_review`.
 6. **Close** — work is complete, duplicate, or no longer relevant. Set `done` or `cancelled` with a one-line reason.
 
 If you cannot classify in under a minute of reading, escalate rather than guess.

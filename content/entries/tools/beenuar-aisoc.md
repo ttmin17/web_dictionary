@@ -15,29 +15,29 @@ tags:
   - alert-triage
   - blue-team
 status: active
-quality_percentile: 90
+quality_percentile: 85
 selection_reason: quality_percentile
 first_seen: 2026-05-02T03:30:19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: beenuar/AiSOC
   official_vendor: false
   license: AGPL-3.0
 signals:
-  stars: 9635
-  last_commit: 2026-12-07T10:17:53Z
-  stars_delta_7d: 1048
-  stars_growth_pct: 12.2
-  trending_score: 1175.9
-  rank_current: 10
-  rank_delta: 0
+  stars: 10038
+  last_commit: 2026-12-14T16:27:53Z
+  stars_delta_7d: 403
+  stars_growth_pct: 4.2
+  trending_score: 419.86
+  rank_current: 20
+  rank_delta: -10
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 7901
     - 7481
     - 8587
     - 9635
+    - 10038
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: beenuar/AiSOC
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:32.886Z
+  fetched_at: 2026-12-14T17:04:03.180Z
   truncated: false
 type: agent_tool
 tool:
@@ -65,7 +65,7 @@ tool:
 
 **An open-source, self-hostable AI Security Operations Center.** It ingests your security telemetry, detects and correlates threats, investigates them with AI agents whose reasoning is fully auditable, and proposes responses a human approves.
 
-[![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-22c55e.svg?style=flat-square)](https://raw.githubusercontent.com/beenuar/AiSOC/main/LICENSE) [![Version](https://img.shields.io/badge/version-24.2.0-f59e0b?style=flat-square)](https://raw.githubusercontent.com/beenuar/AiSOC/main/CHANGELOG.md) [![CI](https://img.shields.io/github/actions/workflow/status/beenuar/AiSOC/ci.yml?branch=main&label=CI&style=flat-square)](https://github.com/beenuar/AiSOC/actions/workflows/ci.yml)
+[![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-22c55e.svg?style=flat-square)](https://raw.githubusercontent.com/beenuar/AiSOC/main/LICENSE) [![Version](https://img.shields.io/badge/version-24.4.0-f59e0b?style=flat-square)](https://raw.githubusercontent.com/beenuar/AiSOC/main/CHANGELOG.md) [![CI](https://img.shields.io/github/actions/workflow/status/beenuar/AiSOC/ci.yml?branch=main&label=CI&style=flat-square)](https://github.com/beenuar/AiSOC/actions/workflows/ci.yml)
 [![CodeQL](https://img.shields.io/github/actions/workflow/status/beenuar/AiSOC/codeql.yml?branch=main&label=CodeQL&style=flat-square)](https://github.com/beenuar/AiSOC/actions/workflows/codeql.yml) [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/beenuar/AiSOC/badge)](https://securityscorecards.dev/viewer/?uri=github.com/beenuar/AiSOC) [![Technical Guide](https://img.shields.io/badge/Technical%20Guide-28%20page%20PDF-dc2626?style=flat-square)](https://raw.githubusercontent.com/beenuar/AiSOC/main/apps/web/public/papers/aisoc-technical-guide.pdf)
 
 **[Technical Guide (PDF)](https://raw.githubusercontent.com/beenuar/AiSOC/main/apps/web/public/papers/aisoc-technical-guide.pdf)** · [Docs](https://beenuar.github.io/AiSOC/) · [Architecture](https://raw.githubusercontent.com/beenuar/AiSOC/main/docs/architecture/README.md) · [What actually works](https://github.com/beenuar/AiSOC/blob/main/docs/audit/REPOSITORY_REALITY.md) · [Discussions](https://github.com/beenuar/AiSOC/discussions)
@@ -76,7 +76,7 @@ tool:
 
 ## What AiSOC does
 
-Telemetry arrives from your security tools. AiSOC normalizes it, runs the 3026 executable rules of its 7408-rule library, groups
+Telemetry arrives from your security tools. AiSOC normalizes it, runs the 3027 executable rules of its 7409-rule library, groups
 what fires into incidents, investigates each one with an AI agent whose every prompt and tool call is recorded, and proposes an
 action. New threat intelligence re-sweeps the history you already collected, and a human approves before anything reaches a
 vendor.
@@ -174,7 +174,7 @@ rather than approximating** what it cannot carry, because an almost-right rule i
 ## How it works
 
 Ingest normalizes to a common shape and stamps an **activity projection** on every event — actor, action, resource, location, outcome, with `actor.kind` read from each vendor's own documented field rather than inferred — then Kafka carries it.
-Then fusion runs 3026 executable detection rules, of 7408 on disk, plus 90 sliding-window rules (75 count across events; 15 match a staged chain — A then B then C by the same entity, in event-time order) and three more counters fusion declares in its own Python, applies **your tenant's own tuning** on top — the disables, floors and suppressions the console writes, so a rule you turned off actually stops firing — and decides what becomes an alert.
+Then fusion runs 3027 executable detection rules, of 7409 on disk, plus 90 sliding-window rules (75 count across events; 15 match a staged chain — A then B then C by the same entity, in event-time order) and three more counters fusion declares in its own Python, applies **your tenant's own tuning** on top — the disables, floors and suppressions the console writes, so a rule you turned off actually stops firing — and decides what becomes an alert.
 Correlation groups related alerts, an agent investigates and writes its reasoning to the Investigation Ledger, and a playbook may start from the result. Separately, new threat intelligence sweeps the lake for sightings you already collected, and a hypothesis becomes a hunt without anyone writing a query — the model fills a closed schema and every value is bound as a parameter, so it cannot express a query at all.
 
 **A playbook triggered by an alert previews before it acts.** Three switches must agree — the
@@ -249,7 +249,7 @@ Agents triage alerts and investigate incidents. What they can and cannot do:
 | Capability | Status | Tested | Production ready |
 |---|---|---|---|
 | Ingest → detect → correlate → alert | Stable | E2E + unit | Yes |
-| Detection engine (3026 executable rules) of 7408 | Stable | Replay proof | Yes |
+| Detection engine (3027 executable rules) of 7408 | Stable | Replay proof | Yes |
 | Alert correlation into incidents | Stable | Unit | Yes |
 | REST API + web console | Stable | Unit + integration | Yes |
 | AI triage + Investigation Ledger | Stable | Live Postgres ledger + a PR-gated local-model agent run. No hosted provider has been exercised | Yes, copilot mode |

@@ -1,9 +1,9 @@
 ---
 slug: elementalsouls-claude-bughunter-skills-hunt-cache-poison
 name: hunt-cache-poison
-tagline: Hunting skill for cache poison vulnerabilities. Built from 10 public
-  bug bounty reports including X-Forwarded-Host poisoning,
-  X-HTTP-Method-Override /
+tagline: Hunting skill for cache poison vulnerabilities. Built from 8 cited
+  public bug bounty reports including X-Forwarded-Host poisoning,
+  X-HTTP-Method-Overr
 summary: Cache poisoning is high-value because a single poisoned cache entry can
   affect thousands or millions of victims simultaneously — one request, mass
   exploitation. Payout scales with blast radius.
@@ -18,7 +18,7 @@ status: active
 quality_percentile: 67
 selection_reason: quality_percentile
 first_seen: 2026-11-23
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: elementalsouls/Claude-BugHunter
@@ -26,16 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 36103
-  last_commit: 2026-12-07T04:31:43Z
-  stars_delta_7d: 6794
-  stars_growth_pct: 23.2
-  trending_score: 8368.89
+  stars: 38345
+  last_commit: 2026-12-14T04:36:07Z
+  stars_delta_7d: 2242
+  stars_growth_pct: 6.2
+  trending_score: 2381.23
   velocity_source: snapshot_delta
   sparkline_4w:
     - 18688
     - 29309
     - 36103
+    - 38345
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,12 +44,12 @@ readme_source:
   repo: elementalsouls/Claude-BugHunter
   path: skills/hunt-cache-poison/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:13:58.723Z
+  fetched_at: 2026-12-14T17:04:33.222Z
   truncated: false
 type: agent_skill
 skill:
   skill_name: hunt-cache-poison
-  description: Hunting skill for cache poison vulnerabilities. Built from 10
+  description: Hunting skill for cache poison vulnerabilities. Built from 8 cited
     public bug bounty reports including X-Forwarded-Host poisoning,
     X-HTTP-Method-Override / GCS cache, reflected→stored XSS via cache, classic
     Omer-Gil Web Cache Deception, Cloudflare Cache Deception Armor bypass,

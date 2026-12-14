@@ -15,10 +15,10 @@ tags:
   - ai-seo
   - claude
 status: active
-quality_percentile: 82
+quality_percentile: 81
 selection_reason: quality_percentile
 first_seen: 2026-10-26
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: coreyhaines31/marketingskills
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 64883
-  last_commit: 2026-12-06T21:58:19Z
-  stars_delta_7d: 1366
+  stars: 66279
+  last_commit: 2026-12-14T16:43:59Z
+  stars_delta_7d: 1396
   stars_growth_pct: 2.2
-  trending_score: 1395.38
+  trending_score: 1426.04
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 60667
     - 62140
     - 63517
     - 64883
+    - 66279
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: coreyhaines31/marketingskills
   path: skills/conversion-tracking/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:13:54.689Z
+  fetched_at: 2026-12-14T17:04:29.805Z
   truncated: false
 type: agent_skill
 skill:
@@ -133,7 +133,7 @@ There's one question you should always ask though, because no amount of page ins
 
 **Step 2. Work out how the moment signals success.**
 
-For lead gen, look the tool up in `references/conversion-moments.md` and find its real success signal. Every tool is different (a jQuery event, a DOM event, an embed callback, a redirect), and hooking the wrong one silently tracks attempts instead of outcomes. For a custom-coded form, open the submit handler and read it, because the most common silent failure on custom sites is a success branch with no tracking call in it at all. And if the moment is something only the backend knows about (an account created, a lead received by an API), then no browser event exists to detect, and the send has to come from the server. That doesn't only mean building it yourself. The options for a server-originated send run from your own build against the platform APIs to managed tools with a server-side API and SDK that pair the backend event with the browser's click IDs; they're in `references/server-side.md`. And for a moment with no form tool at all, like a phone call or a download, the universal patterns in the assets are the primary answer, not a fallback. Where the free path has a structural ceiling (a cross-origin iframe, whose submission the shipped snippets can often detect but whose lead details stay locked inside it, a checkout on someone else's domain, a moment only a backend knows), say so plainly and name the paths that get past it: the tool's own webhook or native integration (into Meta CAPI, or into Google Ads passing the gclid, as Google matches email only if its tag saw it), a managed tool, or a server-side send. No amount of tag work clears a structural ceiling.
+For lead gen, look the tool up in `references/conversion-moments.md` and find its real success signal. Every tool is different (a jQuery event, a DOM event, an embed callback, a redirect), and hooking the wrong one silently tracks attempts instead of outcomes. For a custom-coded form, open the submit handler and read it, because the most common silent failure on custom sites is a success branch with no tracking call in it at all. And if the moment is something only the backend knows about (an account created, a lead received by an API), then no browser event exists to detect, and the send has to come from the server. That doesn't only mean building it yourself. The options for a server-originated send run from your own build against the platform APIs to managed tools with a server-side API and SDK that pair the backend event with the browser's click IDs; they're in `references/server-side.md`. And for a moment with no form tool at all, like a phone call or a download, the universal patterns in the assets are the primary browser answer, not a fallback (for Google Ads phone-call setup, forwarding numbers, and choosing between `tel:` clicks and answered-call tracking, see `references/google-ads.md`). Where the free path has a structural ceiling (a cross-origin iframe, whose submission the shipped snippets can often detect but whose lead details stay locked inside it, a checkout on someone else's domain, a moment only a backend knows), say so plainly and name the paths that get past it: the tool's own webhook or native integration (into Meta CAPI, or into Google Ads passing the gclid, as Google matches email only if its tag saw it), a managed tool, or a server-side send. No amount of tag work clears a structural ceiling.
 
 For ecommerce, the order record is the source of truth, so use the platform's own confirmed-order surface rather than rebuilding the inference. On Shopify that means web pixels or a native channel. On WooCommerce it means the server-side order hooks. Platform specifics, including which older methods no longer work, are in `references/ecommerce-platforms.md`.
 
@@ -222,13 +222,13 @@ Load a reference when the task reaches it. Nothing here is optional reading, it'
 | Pixels, tags, and GTM builds, the complete browser-side path | `references/browser-side.md` |
 | Server-side, the options spectrum with prices and honest tradeoffs | `references/server-side.md` |
 | Shopify, WooCommerce, and other store platforms, including the deprecation dates | `references/ecommerce-platforms.md` |
-| Google Ads setup, statuses, the gclid lifecycle, Enhanced Conversions, and its failure catalog | `references/google-ads.md` |
+| Google Ads setup (forms, bookings, and phone calls), statuses, the gclid lifecycle, Enhanced Conversions, and its failure catalog | `references/google-ads.md` |
 | Meta setup, CAPI, deduplication, match quality, and its failure catalog | `references/meta.md` |
 | LinkedIn, TikTok, Microsoft, and the rest | `references/other-platforms.md` |
 | The audit's evidence procedure, scoring, and report template | `references/audit-playbook.md` |
 | Why the numbers never match, loss magnitudes, and the refund asymmetry | `references/discrepancies.md` |
 
-Assets: [`assets/snippets/README.md`](https://github.com/coreyhaines31/marketingskills/blob/main/skills/conversion-tracking/assets/snippets/README.md) holds paste-in success detectors for 22 lead-gen tools, plus four universal patterns for the moments no form tool owns: phone call clicks (the most under-tracked conversion in local services), file downloads, thank-you page arrivals, and a generic AJAX success pattern. [`assets/gtm-recipes/README.md`](https://github.com/coreyhaines31/marketingskills/blob/main/skills/conversion-tracking/assets/gtm-recipes/README.md) holds the importable GTM containers (detection and send, with event names in [`event-map.json`](https://github.com/coreyhaines31/marketingskills/blob/main/skills/conversion-tracking/assets/gtm-recipes/event-map.json)), and `scripts/build_recipe.py` merges them with the user's IDs into one import file.
+Assets: [`assets/snippets/README.md`](https://github.com/coreyhaines31/marketingskills/blob/main/skills/conversion-tracking/assets/snippets/README.md) holds paste-in success detectors for 22 lead-gen tools, plus four universal patterns for the moments no form tool owns: phone call clicks (the most under-tracked conversion in local services), file downloads, thank-you page arrivals, and a generic AJAX success pattern. Note that `phone-click.js` counts `tel:` click intent rather than answered calls; for Google Ads call-conversion setup (Calls from ads, Website call conversions, third-party call trackers, and offline call imports), see `references/google-ads.md`. [`assets/gtm-recipes/README.md`](https://github.com/coreyhaines31/marketingskills/blob/main/skills/conversion-tracking/assets/gtm-recipes/README.md) holds the importable GTM containers (detection and send, with event names in [`event-map.json`](https://github.com/coreyhaines31/marketingskills/blob/main/skills/conversion-tracking/assets/gtm-recipes/event-map.json)), and `scripts/build_recipe.py` merges them with the user's IDs into one import file.
 
 ## Boundaries
 

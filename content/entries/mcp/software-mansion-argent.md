@@ -1,11 +1,12 @@
 ---
 slug: software-mansion-argent
 name: argent
-tagline: MCP server for AI agents to control, debug and profile iOS simulators,
-  Android emulators, MacOS apps and TVs. Made by Software Mansion.
-summary: Argent is an MCP server, a CLI, and a set of skills that let AI coding
-  agents control apps and devices. Agents such as Claude Code, Codex, and Cursor
-  can control iOS simulators and devices, Android emulators and devic...
+tagline: AI agent toolkit for developing and testing iOS, Android, web, macOS,
+  and TV apps. Drive UI, run E2E tests, and profile apps on simulators,
+  emulators,
+summary: Argent is an agent-optimized toolset for verifying, inspecting, and
+  diagnosing mobile, web, and desktop apps. It gives your coding agent fingers
+  to tap through the app and efficient tools to inspect and profile it. Us...
 categories:
   - productivity-ops
 tags:
@@ -14,28 +15,29 @@ tags:
   - ai-agents
   - android
 status: active
-quality_percentile: 56
+quality_percentile: 49
 selection_reason: quality_percentile
 first_seen: 2026-11-23
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: software-mansion/argent
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 3301
-  last_commit: 2026-12-07T11:09:32Z
-  stars_delta_7d: 31
-  stars_growth_pct: 0.9
-  trending_score: 31.29
-  rank_current: 61
-  rank_delta: -10
+  stars: 3368
+  last_commit: 2026-12-14T16:52:18Z
+  stars_delta_7d: 67
+  stars_growth_pct: 2
+  trending_score: 68.36
+  rank_current: 42
+  rank_delta: 19
   velocity_source: snapshot_delta
   sparkline_4w:
     - 3226
     - 3270
     - 3301
+    - 3368
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +46,7 @@ readme_source:
   repo: software-mansion/argent
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:32.554Z
+  fetched_at: 2026-12-14T17:04:03.013Z
   truncated: false
 type: mcp_server
 launch:
@@ -52,7 +54,7 @@ launch:
   command: npx
   args:
     - -y
-    - "@swmansion/argent@latest"
+    - argent@latest
   env_vars: []
   confidence: readme
 ---
@@ -61,14 +63,12 @@ launch:
 
 <p align="center"><a href="https://glama.ai/mcp/servers/software-mansion/argent"><img alt="software-mansion/argent MCP server" src="https://glama.ai/mcp/servers/software-mansion/argent/badges/score.svg" /></a></p>
 
-[![Ad](https://swm-delivery.com/www/images/zone-gh-argent-1?n=1)](https://swm-delivery.com/www/delivery/ck-slug.php?zoneid=zone-gh-argent-1&n=1)
-[![Ad](https://swm-delivery.com/www/images/zone-gh-argent-2?n=1)](https://swm-delivery.com/www/delivery/ck-slug.php?zoneid=zone-gh-argent-2&n=1)
-[![Ad](https://swm-delivery.com/www/images/zone-gh-argent-3?n=1)](https://swm-delivery.com/www/delivery/ck-slug.php?zoneid=zone-gh-argent-3&n=1)
+**[Argent](https://argent.swmansion.com)** is an agent-optimized toolset for verifying, inspecting, and diagnosing mobile, web, and desktop apps. It gives your coding agent fingers to tap through the app and efficient tools to inspect and profile it. Use it to check if a change works or to track down a bug, with faster actions and less context spent along the way.
 
-**[Argent](https://argent.swmansion.com)** is an MCP server, a CLI, and a set of skills that let AI coding agents control apps and devices. Agents such as Claude Code, Codex, and Cursor can control iOS simulators and devices, Android emulators and devices, HarmonyOS devices, and TVs (Apple TV, Android TV, and Fire TV). They can also control Electron and Chromium apps and native Mac apps. Ask your agent to tap a button, profile a screen, or reproduce a bug.
+Argent works across mobile, web, desktop, and TV ([see supported platforms](https://docs.swmansion.com/argent/docs/fundamentals/supported-platforms/)). It supports native apps and frameworks like React Native, Expo, and Flutter. Connect it to agents like Claude Code, Codex, and Cursor via MCP or CLI:
 
 ```bash
-npx @swmansion/argent@latest init  # pnpm: pnpm dlx @swmansion/argent@latest init
+npx argent@latest init  # pnpm: pnpm dlx argent@latest init
 ```
 
 ![Argent in action](https://raw.githubusercontent.com/software-mansion/argent/main/assets/showcase.gif)

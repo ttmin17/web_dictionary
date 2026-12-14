@@ -14,10 +14,10 @@ tags:
   - agent-skills
   - canvas
 status: active
-quality_percentile: 58
+quality_percentile: 57
 selection_reason: quality_percentile
 first_seen: 2026-10-26
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: melonjs/melonJS
@@ -25,17 +25,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 6545
-  last_commit: 2026-12-07T07:32:42Z
-  stars_delta_7d: 9
-  stars_growth_pct: 0.1
-  trending_score: 9.01
+  stars: 6562
+  last_commit: 2026-12-14T10:17:36Z
+  stars_delta_7d: 17
+  stars_growth_pct: 0.3
+  trending_score: 17.04
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 6506
     - 6517
     - 6536
     - 6545
+    - 6562
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: melonjs/melonJS
   path: packages/melonjs/skills/melonjs-effects-and-shaders/SKILL.md
   branch: master
-  fetched_at: 2026-12-07T11:14:23.878Z
+  fetched_at: 2026-12-14T17:04:58.742Z
   truncated: false
 type: agent_skill
 skill:
@@ -877,6 +877,11 @@ and `none` (blending off — the source replaces the destination, alpha included
 `none` is the one mode the Canvas backend does not implement; it reports
 `"normal"` instead.
 
+**On a transparent canvas** (`transparent: true`), where the page shows
+through the alpha the game leaves, `multiply` draws nothing where nothing is
+behind it: its exact colour there needs a blend factor the GPU does not have.
+Canvas shows the source. Over an opaque backdrop it is exact everywhere.
+
 The other eight cannot be expressed as a multiply-add on the destination, so the
 GPU backends capture the destination and composite through `BlendEffect` — one
 capture plus one composite **per draw**: `difference`, `overlay`, `hard-light`,
@@ -922,6 +927,8 @@ same question after construction.
 
 | symptom | cause |
 |---|---|
+| on a transparent canvas, an `exclusion` sprite cuts a hole through to the page | before 20.20 its blend left alpha 0 over an opaque backdrop; upgrade |
+| on a transparent canvas, a `multiply` sprite is invisible where nothing is behind it | as intended on WebGL and WebGPU: multiply needs a backdrop. Draw a backdrop under it, or use `normal` with a darker tint there |
 | a camera's post effect hides another camera drawn before it | before 20.13 a later camera's pass replaced the whole frame; update. Since then each camera's effects apply to what it draws, over the cameras before it |
 | effect does nothing, warning in console | Canvas fallback — no programmable pipeline |
 | effect does nothing on some machines only | GLSL-only shader, `video.AUTO` chose WebGPU |

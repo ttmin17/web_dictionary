@@ -13,29 +13,29 @@ tags:
   - blackmagicdesign
   - davinci-resolve
 status: active
-quality_percentile: 62
+quality_percentile: 68
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: samuelgursky/davinci-resolve-mcp
   official_vendor: false
   license: MIT
 signals:
-  stars: 4634
-  last_commit: 2026-12-07T09:23:07Z
-  stars_delta_7d: 129
+  stars: 4769
+  last_commit: 2026-12-14T10:17:21Z
+  stars_delta_7d: 135
   stars_growth_pct: 2.9
-  trending_score: 132.69
-  rank_current: 29
-  rank_delta: -13
+  trending_score: 138.93
+  rank_current: 27
+  rank_delta: 2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 4124
     - 4302
     - 4505
     - 4634
+    - 4769
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: samuelgursky/davinci-resolve-mcp
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:27.742Z
+  fetched_at: 2026-12-14T17:03:57.349Z
   truncated: false
 type: mcp_server
 launch:
@@ -60,7 +60,7 @@ launch:
 # DaVinci Resolve MCP Server
 English | [简体中文](https://github.com/samuelgursky/davinci-resolve-mcp/blob/main/README.zh-CN.md) | [繁體中文](https://github.com/samuelgursky/davinci-resolve-mcp/blob/main/README.zh-TW.md)
 
-[![Version](https://img.shields.io/badge/version-5.14.2-blue.svg)](https://github.com/samuelgursky/davinci-resolve-mcp/releases)
+[![Version](https://img.shields.io/badge/version-7.1.2-blue.svg)](https://github.com/samuelgursky/davinci-resolve-mcp/releases)
 [![npm](https://img.shields.io/npm/v/davinci-resolve-mcp.svg?label=npm&color=CB3837)](https://www.npmjs.com/package/davinci-resolve-mcp)
 [![API Coverage](https://img.shields.io/badge/API%20Coverage-100%25-brightgreen.svg)](https://raw.githubusercontent.com/samuelgursky/davinci-resolve-mcp/main/docs/reference/api-coverage.md)
 [![Tools](https://img.shields.io/badge/MCP%20Tools-37%20(390%20full)-blue.svg)](#server-modes)
@@ -214,7 +214,7 @@ The command starts a loopback-only server and opens the control panel in your br
 | Mode | Entry point | Tools | Best for |
 |------|-------------|-------|----------|
 | Compound | `src/server.py` | 37 | Default mode for most assistants. Related Resolve operations are grouped behind action parameters to keep context usage low. |
-| Full / granular | `src/server.py --full` or `src/resolve_mcp_server.py` | 390 | Power users who want one MCP tool per Resolve API method. |
+| Full / granular | `src/server.py --full` | 390 | Power users who want one MCP tool per Resolve API method. |
 
 The compound server is recommended unless you specifically need the granular one-tool-per-method surface.
 
@@ -501,7 +501,7 @@ The default server is a local stdio process launched by your MCP client; it does
 |--------|-------|
 | MCP Tools | **37** compound / **390** granular (live server) |
 | Advanced (offline) tools | **18** — .drp/.drt/.drx + DB authoring, no Resolve running |
-| Kernel Actions | **136** guarded workflow actions across 9 compound tools |
+| Kernel Actions | **137** guarded workflow actions across 9 compound tools |
 | API Methods Covered | **361/361** (100%) |
 | Methods Live Tested | **349/361** (96.7%) |
 | Live Test Pass Rate | **349/349** (100%) |

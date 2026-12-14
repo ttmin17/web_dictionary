@@ -17,7 +17,7 @@ status: active
 quality_percentile: 38
 selection_reason: quality_percentile
 first_seen: 2018-08-05T22:05:58
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: txn2/kubefwd
@@ -25,17 +25,17 @@ source:
   license: Apache-2.0
 signals:
   stars: 4188
-  last_commit: 2026-12-01T22:52:32Z
+  last_commit: 2026-12-12T22:14:46Z
   stars_delta_7d: 0
   stars_growth_pct: 0
   trending_score: 0
-  rank_current: 118
-  rank_delta: -13
+  rank_current: 121
+  rank_delta: -3
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 4186
     - 4188
     - 4190
+    - 4188
     - 4188
 language: en
 needs_keys: false
@@ -44,7 +44,7 @@ readme_source:
   repo: txn2/kubefwd
   path: README.md
   branch: master
-  fetched_at: 2026-12-07T11:13:29.117Z
+  fetched_at: 2026-12-14T17:03:58.910Z
   truncated: false
 type: mcp_server
 launch:

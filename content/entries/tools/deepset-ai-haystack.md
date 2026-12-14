@@ -16,26 +16,26 @@ status: active
 quality_percentile: 92
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: deepset-ai/haystack
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 27176
-  last_commit: 2026-12-07T10:46:45Z
-  stars_delta_7d: 43
+  stars: 27228
+  last_commit: 2026-12-14T16:35:36Z
+  stars_delta_7d: 52
   stars_growth_pct: 0.2
-  trending_score: 43.07
-  rank_current: 82
-  rank_delta: -2
+  trending_score: 52.1
+  rank_current: 78
+  rank_delta: 4
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 27014
     - 27082
     - 27133
     - 27176
+    - 27228
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: deepset-ai/haystack
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:14:32.462Z
+  fetched_at: 2026-12-14T17:05:06.891Z
   truncated: false
 type: agent_tool
 tool:
@@ -56,7 +56,7 @@ tool:
 ---
 
 <div align="center">
-  <a href="https://haystack.deepset.ai/"><img src="https://raw.githubusercontent.com/deepset-ai/haystack/main/images/banner.png" alt="Blue banner with the Haystack logo and the text ‘haystack by deepset – The Open Source AI Framework for Production Ready RAG & Agents’ surrounded by abstract icons representing search, documents, agents, pipelines, and cloud systems."></a>
+  <a href="https://haystack-wrapped.deepset.ai"><img src="https://raw.githubusercontent.com/deepset-ai/haystack/main/images/banner.png" alt="Haystack Wrapped banner: What kind of Haystack builder are you? Get your card at haystack-wrapped.deepset.ai, with three builder cards: Breakpoint Hunter, Agent Orchestrator and Context Engineer."></a>
 
 |         |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |

@@ -11,32 +11,32 @@ categories:
 tags:
   - agentic-ai
   - chatbot
-  - deepseek-r1
   - knowledgebase
+  - langchain
 status: active
-quality_percentile: 80
+quality_percentile: 79
 selection_reason: quality_percentile
 first_seen: 2023-09-14T02:05:12
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: 1Panel-dev/MaxKB
   official_vendor: false
   license: GPL-3.0
 signals:
-  stars: 23268
-  last_commit: 2026-12-07T10:26:25Z
-  stars_delta_7d: 33
-  stars_growth_pct: 0.1
-  trending_score: 33.05
-  rank_current: 88
-  rank_delta: -3
+  stars: 23308
+  last_commit: 2026-12-14T11:05:29Z
+  stars_delta_7d: 40
+  stars_growth_pct: 0.2
+  trending_score: 40.07
+  rank_current: 87
+  rank_delta: 1
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 23161
     - 23192
     - 23235
     - 23268
+    - 23308
 language: en
 needs_keys: false
 prerequisites:
@@ -44,8 +44,8 @@ prerequisites:
 readme_source:
   repo: 1Panel-dev/MaxKB
   path: README.md
-  branch: v2
-  fetched_at: 2026-12-07T11:13:16.154Z
+  branch: v3
+  fetched_at: 2026-12-14T17:03:43.413Z
   truncated: false
 type: agent_tool
 tool:
@@ -53,14 +53,7 @@ tool:
   install_command: pip install maxkb
   runtime: python
   execution_mode: local
-  has_mcp_support: true
-  mcp_launch:
-    transport: stdio
-    command: uvx
-    args:
-      - maxkb
-    env_vars: []
-    confidence: manifest
+  has_mcp_support: false
 ---
 
 <p align="center"><img src= "https://github.com/1Panel-dev/maxkb/assets/52996290/c0694996-0eed-40d8-b369-322bf2a380bf" alt="MaxKB" width="300" /></p>
@@ -72,17 +65,23 @@ tool:
   <a href="https://github.com/1Panel-dev/maxkb/releases/latest"><img src="https://img.shields.io/github/v/release/1Panel-dev/maxkb" alt="Latest release"></a>
   <a href="https://github.com/1Panel-dev/maxkb"><img src="https://img.shields.io/github/stars/1Panel-dev/maxkb?color=%231890FF&style=flat-square" alt="Stars"></a>    
   <a href="https://hub.docker.com/r/1panel/maxkb"><img src="https://img.shields.io/docker/pulls/1panel/maxkb?label=downloads" alt="Download"></a><br/>
- [<a href="https://github.com/1Panel-dev/MaxKB/blob/v2/README_CN.md">中文(简体)</a>] | [<a href="https://github.com/1Panel-dev/MaxKB/blob/v2/README.md">English</a>] 
+ [<a href="https://github.com/1Panel-dev/MaxKB/blob/v3/README_CN.md">中文(简体)</a>] | [<a href="https://github.com/1Panel-dev/MaxKB/blob/v3/README.md">English</a>] 
 </p>
 <hr/>
 
 MaxKB = Max Knowledge Brain, it is an open-source platform for building enterprise-grade agents. MaxKB integrates Retrieval-Augmented Generation (RAG) pipelines, supports robust workflows, and provides advanced MCP tool-use capabilities. MaxKB is widely applied in scenarios such as intelligent customer service, corporate internal knowledge bases, academic research, and education.
 
-- **RAG Pipeline**: Supports direct uploading of documents / automatic crawling of online documents, with features for automatic text splitting, vectorization. This effectively reduces hallucinations in large models, providing a superior smart Q&A interaction experience.
-- **Agentic Workflow**: Equipped with a powerful workflow engine, function library and MCP tool-use, enabling the orchestration of AI processes to meet the needs of complex business scenarios.
-- **Seamless Integration**: Facilitates zero-coding rapid integration into third-party business systems, quickly equipping existing systems with intelligent Q&A capabilities to enhance user satisfaction.
-- **Model-Agnostic**: Supports various large models, including private models (such as DeepSeek, Llama, Qwen, etc.) and public models (like OpenAI, Claude, Gemini, MiniMax, etc.).
-- **Multi Modal**: Native support for input and output text, image, audio and video.
+- **Multimodal knowledge foundation — answers grounded in your business**      
+Powered by RAG (Retrieval-Augmented Generation), MaxKB turns enterprise documents, images, and tables into queryable private knowledge assets, automating parsing, chunking, and vectorization. It effectively curbs LLM hallucinations while ensuring complex-layout documents are accurately understood, keeping every answer aligned with real business needs.
+
+- **Flexible orchestration — from intelligent Q&A to business automation**    
+Centered on Workflow nodes and Agent orchestration, MaxKB converts repetitive manual steps into executable AI workflows. With a rich set of built-in tools and nodes, agents go beyond merely "answering" — they "get things done."
+
+- **Open portal — one integration into the mainstream AI office ecosystem**     
+Through the Agent Portal and standardized MCP interfaces, MaxKB exposes its agent and knowledge capabilities and plugs seamlessly into the Skills ecosystem. Developers can connect to AI office agents such as WorkBuddy, Qwen Office, and Doubao Work with their end-user API Key, making MaxKB's knowledge and capabilities available wherever users work.
+
+- **Zero-code embedding — intelligent Q&A for every business system**     
+Without modifying existing systems, MaxKB embeds intelligent Q&A capabilities into third-party business platforms in just a few steps, delivering smart service experiences at zero cost and continuously improving user satisfaction.
 
 ## Quick start
 
@@ -103,12 +102,12 @@ Access MaxKB web interface at `http://your_server_ip:8080` with default admin cr
 
 <table style="border-collapse: collapse; border: 1px solid black;">
   <tr>
-    <td style="padding: 5px;background-color:#fff;"><img src= "https://github.com/user-attachments/assets/eb285512-a66a-4752-8941-c65ed1592238" alt="MaxKB Demo1"   /></td>
-    <td style="padding: 5px;background-color:#fff;"><img src= "https://github.com/user-attachments/assets/f732f1f5-472c-4fd2-93c1-a277eda83d04" alt="MaxKB Demo2"   /></td>
+    <td style="padding: 5px;background-color:#fff;"><img src= "https://github.com/user-attachments/assets/c5798528-7e50-4941-8b81-7a79e3483ea1" alt="MaxKB Demo1"   /></td>
+    <td style="padding: 5px;background-color:#fff;"><img src= "https://github.com/user-attachments/assets/99b47be5-e558-425c-8dc5-9e9bb4d3ea9f" alt="MaxKB Demo2"   /></td>
   </tr>
   <tr>
-    <td style="padding: 5px;background-color:#fff;"><img src= "https://github.com/user-attachments/assets/c927474a-9a23-4830-822f-5db26025c9b2" alt="MaxKB Demo3"   /></td>
-    <td style="padding: 5px;background-color:#fff;"><img src= "https://github.com/user-attachments/assets/e6268996-a46d-4e58-9f30-31139df78ad2" alt="MaxKB Demo4"   /></td>
+    <td style="padding: 5px;background-color:#fff;"><img src= "https://github.com/user-attachments/assets/94cc3f5f-51f4-42c1-947f-506f4bfac6ef" alt="MaxKB Demo3"   /></td>
+    <td style="padding: 5px;background-color:#fff;"><img src= "https://github.com/user-attachments/assets/4e98fc92-e365-4445-b46b-9b321701e01b" alt="MaxKB Demo4"   /></td>
   </tr>
 </table>
 

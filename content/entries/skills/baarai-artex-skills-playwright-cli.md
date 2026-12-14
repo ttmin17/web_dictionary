@@ -16,7 +16,7 @@ status: active
 quality_percentile: 100
 selection_reason: quality_percentile
 first_seen: 2026-11-23
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: BaaRai/ARTEX
@@ -24,16 +24,17 @@ source:
   official_vendor: false
   license: AGPL-3.0
 signals:
-  stars: 33767
-  last_commit: 2026-12-07T10:59:14Z
-  stars_delta_7d: 7456
-  stars_growth_pct: 28.3
-  trending_score: 9568.88
+  stars: 41265
+  last_commit: 2026-12-14T16:40:56Z
+  stars_delta_7d: 7498
+  stars_growth_pct: 22.2
+  trending_score: 9162.94
   velocity_source: snapshot_delta
   sparkline_4w:
     - 16834
     - 26311
     - 33767
+    - 41265
 language: en
 needs_keys: false
 prerequisites: []
@@ -41,7 +42,7 @@ readme_source:
   repo: BaaRai/ARTEX
   path: skills/playwright-cli/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:32.270Z
+  fetched_at: 2026-12-14T17:05:06.778Z
   truncated: false
 type: agent_skill
 skill:
@@ -58,7 +59,7 @@ skill:
     - references/test-generation.md
     - references/tracing.md
     - references/video-recording.md
-  pack_total_skills: 13
+  pack_total_skills: 14
   is_pack_primary: false
   clients:
     - claude-code
@@ -410,11 +411,7 @@ If global `playwright-cli` command is not available, try a local version via `np
 npx --no-install playwright --version
 ```
 
-When local version is available, use `npx playwright cli` in all commands. Otherwise, install `playwright-cli` as a global command at the version ARTEX ships (upgrade deliberately, after reviewing the release):
-
-```bash
-npm install -g @playwright/cli@0.1.25
-```
+When a local project version is available, use `npx --no-install playwright cli`; otherwise use the preinstalled `playwright-cli` binary if present in the environment (`command -v playwright-cli`). Do not run `npm install -g` inside sandboxed worker containers (which do not ship Node/Playwright or allow global installs).
 
 ## Example: Form submission
 
@@ -458,15 +455,6 @@ playwright-cli click e4
 playwright-cli fill e7 "test"
 playwright-cli tracing-stop
 playwright-cli close
-```
-
-## Example: Interactive session
-
-Ask the user for UI review or design feedback. The user draws boxes on the live page and types comments; you receive the annotated screenshot, the snapshot of the marked region, and the user's notes. Use this whenever the user asks for "UI review", "design feedback", or to "ask the user what they think / want / mean":
-
-```bash
-playwright-cli open https://example.com
-playwright-cli show --annotate
 ```
 
 ## Specific tasks

@@ -4,7 +4,7 @@ name: python-sdk
 tagline: "Script RAGFlow with the ragflow-sdk Python package: create datasets,
   upload and parse documents, retrieve chunks, create chat assistants and
   sessions "
-summary: The repository SDK is version 1.0.0 and requires Python 3.13.
+summary: The repository SDK is version 1.1.0 and requires Python 3.13.
 categories:
   - agent-frameworks
 tags:
@@ -13,10 +13,10 @@ tags:
   - agentic-ai
   - agentic-retrieval
 status: active
-quality_percentile: 71
+quality_percentile: 70
 selection_reason: quality_percentile
 first_seen: 2026-12-07
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: infiniflow/ragflow
@@ -24,17 +24,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 95267
-  last_commit: 2026-12-07T10:48:34Z
-  stars_delta_7d: 333
-  stars_growth_pct: 0.4
-  trending_score: 334.17
+  stars: 95542
+  last_commit: 2026-12-14T13:45:03Z
+  stars_delta_7d: 275
+  stars_growth_pct: 0.3
+  trending_score: 275.79
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 94230
     - 94583
     - 94934
     - 95267
+    - 95542
 language: en
 needs_keys: false
 prerequisites: []
@@ -42,7 +42,7 @@ readme_source:
   repo: infiniflow/ragflow
   path: plugins/ragflow/skills/ragflow-python-sdk/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:24.296Z
+  fetched_at: 2026-12-14T17:04:59.143Z
   truncated: false
 type: agent_skill
 skill:
@@ -68,10 +68,10 @@ References: `docs/references/python_api_reference.md`,
 `docs/references/http_api_reference.md`, `sdk/python/ragflow_sdk/`.
 
 ```bash
-python3.13 -m pip install "ragflow-sdk>=1.0.0,<2" openai
+python3.13 -m pip install "ragflow-sdk>=1.1.0,<2" openai
 ```
 
-The repository SDK is version 1.0.0 and requires Python 3.13.
+The repository SDK is version 1.1.0 and requires Python 3.13.
 
 ```python
 import os

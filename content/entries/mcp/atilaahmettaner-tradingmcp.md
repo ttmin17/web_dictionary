@@ -13,24 +13,27 @@ tags:
   - market-data
   - mcp-tools
 status: active
-quality_percentile: 83
+quality_percentile: 78
 selection_reason: quality_percentile
 first_seen: 2026-12-07
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: atilaahmettaner/tradingmcp
   official_vendor: false
   license: MIT
 signals:
-  stars: 5379
+  stars: 5414
   last_commit: 2026-12-06T13:45:37Z
-  stars_delta_7d: 77
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars_delta_7d: 35
+  stars_growth_pct: 0.7
+  trending_score: 35.23
+  rank_current: 63
+  rank_delta: null
+  velocity_source: snapshot_delta
   sparkline_4w:
     - 5379
+    - 5414
 language: en
 needs_keys: false
 prerequisites:
@@ -39,7 +42,7 @@ readme_source:
   repo: atilaahmettaner/tradingmcp
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:27.569Z
+  fetched_at: 2026-12-14T17:03:57.164Z
   truncated: false
 type: mcp_server
 launch:

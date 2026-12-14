@@ -1,11 +1,11 @@
 ---
 slug: garrytan-gstack-careful
 name: careful
-tagline: "Safety guardrails for destructive commands. Use for: be careful, warn
-  before destructive, safety mode. (gstack)"
-summary: Safety mode is now active. Every Bash and PowerShell command will be
-  checked for destructive patterns before running. If a destructive command is
-  detected, you'll be warned and can choose to proceed or cancel.
+tagline: "Safety guardrails for destructive commands (not for general coding
+  cautions). Use for: careful mode, warn before destructive, safety mode.
+  (gstack)"
+summary: Safety mode is active. Every Bash and PowerShell command is checked for
+  destructive patterns before running; you can proceed or cancel any warning.
 categories:
   - coding-agents
 tags:
@@ -14,10 +14,10 @@ tags:
   - claude-code
   - code-review
 status: active
-quality_percentile: 82
+quality_percentile: 81
 selection_reason: quality_percentile
 first_seen: 2026-12-07
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: garrytan/gstack
@@ -25,14 +25,15 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 142771
-  last_commit: 2026-12-07T11:00:52Z
-  stars_delta_7d: 3693
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 144003
+  last_commit: 2026-12-14T16:57:06Z
+  stars_delta_7d: 1232
+  stars_growth_pct: 0.9
+  trending_score: 1242.63
+  velocity_source: snapshot_delta
   sparkline_4w:
     - 142771
+    - 144003
 language: en
 needs_keys: false
 prerequisites: []
@@ -40,13 +41,14 @@ readme_source:
   repo: garrytan/gstack
   path: careful/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:13:50.319Z
+  fetched_at: 2026-12-14T17:04:21.078Z
   truncated: false
 type: agent_skill
 skill:
   skill_name: careful
-  description: "Safety guardrails for destructive commands. Use for: be careful,
-    warn before destructive, safety mode. (gstack)"
+  description: "Safety guardrails for destructive commands (not for general coding
+    cautions). Use for: careful mode, warn before destructive, safety mode.
+    (gstack)"
   folder_path: careful
   extra_files:
     - SKILL.md.tmpl
@@ -67,9 +69,8 @@ skill:
 
 # /careful — Destructive Command Guardrails
 
-Safety mode is now **active**. Every Bash and PowerShell command will be checked
-for destructive patterns before running. If a destructive command is detected, you'll be warned
-and can choose to proceed or cancel.
+Safety mode is **active**. Every Bash and PowerShell command is checked for
+destructive patterns before running; you can proceed or cancel any warning.
 
 ```bash
 GSTACK_STATE_ROOT=$(~/.claude/skills/gstack/bin/gstack-paths --get GSTACK_STATE_ROOT); : "${GSTACK_STATE_ROOT:?gstack-paths failed; reinstall with ./setup or /gstack-upgrade}"

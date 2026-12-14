@@ -15,10 +15,10 @@ tags:
   - berkshire-hathaway
   - charlie-munger
 status: active
-quality_percentile: 95
+quality_percentile: 92
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: xbtlin/ai-berkshire
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 17379
-  last_commit: 2026-12-06T16:46:04Z
-  stars_delta_7d: 85
-  stars_growth_pct: 0.5
-  trending_score: 85.42
+  stars: 17456
+  last_commit: 2026-12-12T18:49:34Z
+  stars_delta_7d: 77
+  stars_growth_pct: 0.4
+  trending_score: 77.34
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 17150
     - 17222
     - 17294
     - 17379
+    - 17456
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: xbtlin/ai-berkshire
   path: codex-skills/investment-memo-craft/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:07.086Z
+  fetched_at: 2026-12-14T17:04:41.188Z
   truncated: false
 type: agent_skill
 skill:
@@ -59,7 +59,7 @@ skill:
   folder_path: codex-skills/investment-memo-craft
   extra_files:
     - agents/openai.yaml
-  pack_total_skills: 23
+  pack_total_skills: 24
   is_pack_primary: false
   clients:
     - codex

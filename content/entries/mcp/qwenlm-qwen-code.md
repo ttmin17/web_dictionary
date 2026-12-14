@@ -12,29 +12,29 @@ tags:
   - ai-coding
   - cli
 status: active
-quality_percentile: 89
+quality_percentile: 88
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: QwenLM/qwen-code
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 31182
-  last_commit: 2026-12-07T11:07:07Z
-  stars_delta_7d: 132
-  stars_growth_pct: 0.4
-  trending_score: 132.56
-  rank_current: 30
-  rank_delta: -10
+  stars: 31377
+  last_commit: 2026-12-14T16:59:36Z
+  stars_delta_7d: 195
+  stars_growth_pct: 0.6
+  trending_score: 196.22
+  rank_current: 21
+  rank_delta: 9
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 30575
     - 30885
     - 31050
     - 31182
+    - 31377
 language: en
 needs_keys: false
 prerequisites:
@@ -43,7 +43,7 @@ readme_source:
   repo: QwenLM/qwen-code
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:14:34.033Z
+  fetched_at: 2026-12-14T17:05:09.209Z
   truncated: false
 type: mcp_server
 launch:

@@ -14,7 +14,7 @@ status: active
 quality_percentile: 93
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: mcp-use/mcp-use
@@ -22,17 +22,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 11057
-  last_commit: 2026-12-04T23:31:07Z
-  stars_delta_7d: 39
-  stars_growth_pct: 0.4
-  trending_score: 39.14
+  stars: 11074
+  last_commit: 2026-12-11T21:47:34Z
+  stars_delta_7d: 17
+  stars_growth_pct: 0.2
+  trending_score: 17.03
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 10979
     - 11004
     - 11018
     - 11057
+    - 11074
 language: en
 needs_keys: false
 prerequisites: []
@@ -40,7 +40,7 @@ readme_source:
   repo: mcp-use/mcp-use
   path: libraries/typescript/packages/server/examples/skills-over-mcp/skills/refunds/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:13:23.376Z
+  fetched_at: 2026-12-14T17:03:51.788Z
   truncated: false
 type: agent_skill
 skill:

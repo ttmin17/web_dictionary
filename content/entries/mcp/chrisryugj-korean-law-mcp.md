@@ -16,26 +16,26 @@ status: active
 quality_percentile: 93
 selection_reason: quality_percentile
 first_seen: 2025-12-19T11:03:22
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: chrisryugj/korean-law-mcp
   official_vendor: false
   license: MIT
 signals:
-  stars: 2975
-  last_commit: 2026-12-06T09:32:53Z
-  stars_delta_7d: 27
+  stars: 3001
+  last_commit: 2026-12-13T04:57:06Z
+  stars_delta_7d: 26
   stars_growth_pct: 0.9
-  trending_score: 27.25
-  rank_current: 64
-  rank_delta: 0
+  trending_score: 26.23
+  rank_current: 71
+  rank_delta: -7
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 2879
     - 2922
     - 2948
     - 2975
+    - 3001
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: chrisryugj/korean-law-mcp
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:32.858Z
+  fetched_at: 2026-12-14T17:04:06.732Z
   truncated: false
 type: mcp_server
 launch:
@@ -123,7 +123,7 @@ launch:
 
 ### 방법 1: Claude Code 플러그인 (한 줄 설치, 가장 쉬움) ⚡
 
-[Claude Code](https://claude.com/claude-code)에서 두 줄이면 됩니다. 설치 중 **법제처 API 키**를 묻습니다(민감정보로 저장, 비워 두면 공용 한도).
+[Claude Code](https://claude.com/claude-code)에서 아래 두 명령을 실행하세요. 플러그인은 공용 한도로 작동하며 개인 API 키를 요청하지 않습니다.
 
 ```
 /plugin marketplace add chrisryugj/korean-law-mcp
@@ -132,7 +132,7 @@ launch:
 
 이후 「근로기준법 제74조 알려줘」, 「민법 제750조 판례 검증해줘」처럼 물으면 `korean-law` 도구가 자동으로 불립니다. 새 버전은 `/plugin marketplace update korean-law-marketplace`로 받습니다.
 
-> 플러그인은 공개 서버 `https://mcp.gomdori.app/law`에 연결합니다(내 컴퓨터에 아무것도 설치하지 않음). 키는 `apikey` 헤더로 보냅니다. 서버를 거치지 않으려면 [방법 4](#방법-4-내-컴퓨터에-직접-설치-오프라인-가능)를 쓰세요.
+> 플러그인은 공개 서버 `https://mcp.gomdori.app/law`에 연결합니다. 개인 키로 직접 실행하려면 [방법 4](#방법-4-내-컴퓨터에-직접-설치-오프라인-가능)를 쓰세요.
 
 <details>
 <summary>설치 중 <code>Permission denied (publickey)</code> 오류가 나면</summary>
@@ -333,8 +333,8 @@ korean-law help search_law                 # 도구별 도움말
 
 ✓ 주택임대차보호법 제3조의2(보증금의 회수) 제2항 실존
 ✓ 주택임대차보호법 제6조의3(계약갱신 요구 등) 제1항 실존
-✗ 주택임대차보호법 제7조(차임 등의 증감청구권) — [NOT_FOUND] 제3항 없음 (최대 제2항)
-✗ 주택임대차보호법 제8조(보증금 중 일정액의 보호) — [NOT_FOUND] 제4항 없음 (최대 제3항)
+✗ 주택임대차보호법 제7조(차임 등의 증감청구권) · [NOT_FOUND] 제3항 없음 (최대 제2항)
+✗ 주택임대차보호법 제8조(보증금 중 일정액의 보호) · [NOT_FOUND] 제4항 없음 (최대 제3항)
 ```
 
 ### 자주 쓰는 옵션
@@ -421,16 +421,21 @@ korean-law help search_law                 # 도구별 도움말
 
 ## 최근 업데이트
 
-현재 버전 **v4.15.43**. 수치는 모두 [CHANGELOG](https://github.com/chrisryugj/korean-law-mcp/blob/main/CHANGELOG.md)의 실측 기록에서 옮겼습니다.
+현재 버전 **v4.15.49**. 수치는 모두 [CHANGELOG](https://github.com/chrisryugj/korean-law-mcp/blob/main/CHANGELOG.md)의 실측 기록에서 옮겼습니다.
 
 | 버전 | 바뀐 점 | 변화 |
 |------|---------|------|
+| 4.15.49 | "제3조의2제1항"처럼 가지번호 뒤에 항이 와도 제3조의2로 조회합니다. 판례 연도는 한국 시간으로 판정하고, 긴 응답은 소수점에서 자르지 않습니다 | "제3조의2제1항": 제3조 조회 → **제3조의2 조회** |
+| 4.15.48 | 법제처 API 가 `Retry-After` 를 초 대신 날짜("Wed, 21 Oct 2015 07:28:00 GMT")로 보내도 그 시각까지 기다렸다가 다시 요청합니다. 대기는 지금처럼 30초를 넘지 않습니다 | 날짜 꼴 `Retry-After`: 0.3~0.45초 만에 재요청 → **그 시각까지 대기(30초 상한)** |
+| 4.15.47 | 현행 조문 조회에는 법령ID를 안내합니다. 같은 법령일련번호에 시행일이 여럿일 때 시행 예정본을 현행본으로 잘못 읽는 문제를 줄였습니다. |
+| 4.15.46 | OpenAI 제출용 `/law/openai`에서 법령과 판례 조회 등 28개 기능을 개별 도구로 제공합니다. 기존 `/law`는 그대로 사용할 수 있습니다. |
+| 4.15.45 | 인용 검증이 인용문의 소수("1.5배")를 소수점에서 잘라 수량을 못 견주던 것과, 날짜("2025년 3월 2일")를 형량으로 읽어 맞는 인용을 경고하던 것을 고쳤습니다 | 제보 재현 오판 3건(소수 2·날짜 1) → **3건 모두 바르게 판정** |
+| 4.15.44 | 인용 검증이 분자에 자릿수 말이 붙은 분수("1천분의 1백")를 "1천분의 1"로 읽던 것을 고쳤습니다. 같은 비율을 다르다고 경고하고, 100배 다른 비율은 통과시키던 오판이 없어집니다 | 제보 재현 4건 중 오판 2건 → **4건 모두 바르게 판정** |
 | 4.15.43 | 인용 검증이 "3분의 2" 같은 분수를 비율로 읽어 인용 수량과 견줍니다. 원문 "3분의 2 이상"을 "2분의 1 이상"으로 옮겨도 통과하던 것을 경고하고, "100분의 50"을 "50퍼센트"로 옮긴 것은 같은 값으로 봅니다 | 분수 인용 오기 3건(재현 표): 통과·오탐 → **바르게 판정** |
 | 4.15.42 | 별표 파서 kordoc 을 4.25.41 로 올렸습니다. 큰 PDF 를 읽는 동안에도 쪽 사이에서 다른 일을 처리합니다. 배포 검사가 별표 파싱 자식 프로세스 파일이 패키지에 있는지 확인합니다 | 210쪽 PDF 가장 긴 멈춤 3,419ms → **101ms** |
 | 4.15.41 | 별표 파서 kordoc 을 4.25.40 으로 올렸습니다. 실제 별표 231건을 두 판으로 견주어 본문 글자가 같은 것을 확인했습니다 | 별표 231건 파싱 5.8초 → **3.9초** · 본문 51만 7천 자 중 차이 4자 |
 | 4.15.40 | 별표 파일 파싱을 따로 띄운 프로세스에서 하고 끝나면 내립니다. 큰 별표 한 건에 서버 메모리가 수백MB씩 늘어 운영 서버가 메모리 한도로 재시작하던 원인입니다. 인용 검증은 "1억 5천만원"과 "150,000,000원"을 같은 금액으로 봅니다 | 같은 PDF 두 번 파싱 뒤 서버 메모리 539MB → **45MB** |
 | 4.15.39 | 요청 하나가 서버 메모리를 크게 올리면 어느 도구였는지 한 줄 기록을 남깁니다(인자 값은 남기지 않음). 운영 서버가 메모리 한도로 재시작하는 원인을 찾기 위한 기록입니다 | 기록 문턱 64MB(`MCP_HEAVY_RSS_MB`) |
-| 4.15.38 | 별표와 별지(서식)가 같은 번호를 쓰고 둘 다 서식 종류로 오는 조례에서, 별표 번호(`bylSeq`)를 정확히 줘도 별지가 나오던 것을 고쳤습니다. 번호가 정확히 맞는 항목을 먼저 고르고, 그래도 둘이면 제목의 별표·별지 표기로 가릅니다 | 안성시 주차장 조례 별표4 요청: 별지4 → **별표4** |
 
 이전 버전 전체 내역은 [CHANGELOG.md](https://github.com/chrisryugj/korean-law-mcp/blob/main/CHANGELOG.md)에 있습니다. 대표 이정표:
 

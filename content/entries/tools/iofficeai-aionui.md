@@ -13,29 +13,29 @@ tags:
   - ai-agent
   - chat
 status: active
-quality_percentile: 45
+quality_percentile: 41
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: iOfficeAI/AionUi
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 34689
+  stars: 34849
   last_commit: 2026-11-05T05:31:20Z
-  stars_delta_7d: 106
-  stars_growth_pct: 0.3
-  trending_score: 106.32
-  rank_current: 50
-  rank_delta: -9
+  stars_delta_7d: 160
+  stars_growth_pct: 0.5
+  trending_score: 160.74
+  rank_current: 39
+  rank_delta: 11
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 34312
     - 34448
     - 34583
     - 34689
+    - 34849
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: iOfficeAI/AionUi
   path: readme.md
   branch: main
-  fetched_at: 2026-12-07T11:13:55.661Z
+  fetched_at: 2026-12-14T17:04:29.957Z
   truncated: false
 type: agent_tool
 tool:

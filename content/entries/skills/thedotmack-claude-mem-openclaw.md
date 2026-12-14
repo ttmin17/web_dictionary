@@ -16,7 +16,7 @@ status: active
 quality_percentile: 67
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: thedotmack/claude-mem
@@ -24,17 +24,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 122086
-  last_commit: 2026-12-07T10:12:29Z
-  stars_delta_7d: 1334
-  stars_growth_pct: 1.1
-  trending_score: 1348.74
+  stars: 122892
+  last_commit: 2026-12-14T16:30:24Z
+  stars_delta_7d: 806
+  stars_growth_pct: 0.7
+  trending_score: 811.32
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 117496
     - 119184
     - 120752
     - 122086
+    - 122892
 language: en
 needs_keys: false
 prerequisites: []
@@ -42,7 +42,7 @@ readme_source:
   repo: thedotmack/claude-mem
   path: openclaw/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:13:50.588Z
+  fetched_at: 2026-12-14T17:04:24.126Z
   truncated: false
 type: agent_skill
 skill:

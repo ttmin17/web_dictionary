@@ -17,26 +17,26 @@ status: active
 quality_percentile: 95
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: open-metadata/OpenMetadata
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 15971
-  last_commit: 2026-12-07T11:09:11Z
-  stars_delta_7d: 55
-  stars_growth_pct: 0.3
-  trending_score: 55.19
-  rank_current: 51
-  rank_delta: -13
+  stars: 16031
+  last_commit: 2026-12-14T16:55:10Z
+  stars_delta_7d: 60
+  stars_growth_pct: 0.4
+  trending_score: 60.23
+  rank_current: 50
+  rank_delta: 1
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 15785
     - 15844
     - 15916
     - 15971
+    - 16031
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: open-metadata/OpenMetadata
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:19.426Z
+  fetched_at: 2026-12-14T17:03:47.038Z
   truncated: false
 type: mcp_server
 launch:

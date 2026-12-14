@@ -1,8 +1,9 @@
 ---
 slug: elementalsouls-claude-bughunter-skills-hunt-csrf
 name: hunt-csrf
-tagline: Hunting skill for csrf vulnerabilities. Built from 15 public bug bounty
-  reports including modern variants — SameSite=Lax sibling-subdomain bypass (Arg
+tagline: Hunting skill for csrf vulnerabilities. Built from 18 cited public bug
+  bounty reports including modern variants — SameSite=Lax sibling-subdomain
+  bypas
 summary: "A raw HTTP client (curl, Burp Repeater, any scripting client) is not a
   browser: it will send whatever Origin/Referer header VALUE you set, from any
   path, on the same connection as your authenticated cookie. Many apps..."
@@ -17,7 +18,7 @@ status: active
 quality_percentile: 67
 selection_reason: quality_percentile
 first_seen: 2026-11-23
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: elementalsouls/Claude-BugHunter
@@ -25,16 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 36103
-  last_commit: 2026-12-07T04:31:43Z
-  stars_delta_7d: 6794
-  stars_growth_pct: 23.2
-  trending_score: 8368.89
+  stars: 38345
+  last_commit: 2026-12-14T04:36:07Z
+  stars_delta_7d: 2242
+  stars_growth_pct: 6.2
+  trending_score: 2381.23
   velocity_source: snapshot_delta
   sparkline_4w:
     - 18688
     - 29309
     - 36103
+    - 38345
 language: en
 needs_keys: false
 prerequisites: []
@@ -42,21 +44,21 @@ readme_source:
   repo: elementalsouls/Claude-BugHunter
   path: skills/hunt-csrf/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:13:58.725Z
+  fetched_at: 2026-12-14T17:04:33.224Z
   truncated: false
 type: agent_skill
 skill:
   skill_name: hunt-csrf
-  description: Hunting skill for csrf vulnerabilities. Built from 15 public bug
-    bounty reports including modern variants — SameSite=Lax sibling-subdomain
-    bypass (Argo CD CVE-2024-22424), GraphQL mutations-via-GET (GitLab $3,370),
-    framework-wide CSRF middleware disabled (Stripe Dashboard $5,000),
-    path-traversal CSRF-token bypass (GitHub Enterprise CVE-2022-23732 $10k),
-    Origin-omission bypass (TikTok $2,500), OAuth-state null-byte (Streamlabs),
-    WebSocket CSRF / CSWSH (Coda), default-SameSite email-change → ATO (YoYo
-    Games $400), social-account-link CSRF (HackerOne), JSON-CSRF via text/plain
-    on email-change (TikTok $500). Use when hunting modern CSRF — heavy emphasis
-    on chain-to-ATO patterns.
+  description: Hunting skill for csrf vulnerabilities. Built from 18 cited public
+    bug bounty reports including modern variants — SameSite=Lax
+    sibling-subdomain bypass (Argo CD CVE-2024-22424), GraphQL mutations-via-GET
+    (GitLab $3,370), framework-wide CSRF middleware disabled (Stripe Dashboard
+    $5,000), path-traversal CSRF-token bypass (GitHub Enterprise CVE-2022-23732
+    $10k), Origin-omission bypass (TikTok $2,500), OAuth-state null-byte
+    (Streamlabs), WebSocket CSRF / CSWSH (Coda), default-SameSite email-change →
+    ATO (YoYo Games $400), social-account-link CSRF (HackerOne), JSON-CSRF via
+    text/plain on email-change (TikTok $500). Use when hunting modern CSRF —
+    heavy emphasis on chain-to-ATO patterns.
   folder_path: skills/hunt-csrf
   extra_files: []
   pack_total_skills: 25

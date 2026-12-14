@@ -14,29 +14,29 @@ tags:
   - claude-code
   - cli
 status: active
-quality_percentile: 87
+quality_percentile: 86
 selection_reason: quality_percentile
 first_seen: 2026-11-23
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: trailhq/Trail-Code
   official_vendor: false
   license: MIT
 signals:
-  stars: 11676
-  last_commit: 2026-12-07T06:05:56Z
-  stars_delta_7d: 119
+  stars: 11792
+  last_commit: 2026-12-12T06:04:33Z
+  stars_delta_7d: 116
   stars_growth_pct: 1
-  trending_score: 120.23
-  rank_current: 31
-  rank_delta: -5
+  trending_score: 117.15
+  rank_current: 30
+  rank_delta: 1
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 11305
     - 11453
     - 11557
     - 11676
+    - 11792
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: trailhq/Trail-Code
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:22.469Z
+  fetched_at: 2026-12-14T17:03:50.543Z
   truncated: true
 type: mcp_server
 launch:
@@ -88,6 +88,7 @@ Trail-code gives Claude Code, Cursor, Codex and other coding agents a map of you
   <img src="https://img.shields.io/badge/License-MIT-20C997?style=for-the-badge" />
   <a href="https://github.com/trailhq/Trail-Code/blob/main/TELEMETRY.md"><img src="https://img.shields.io/badge/telemetry-anonymous%2C%20opt--out-546FFF?style=for-the-badge" /></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/trailhq/Trail-Code"><img src="https://img.shields.io/ossf-scorecard/github.com/trailhq/Trail-Code?style=for-the-badge&label=openssf%20scorecard" /></a>
+  <a href="https://coffeehouse.trailhq.com/open?repo=trailhq/Trail-Code"><img src="https://coffeehouse.trailhq.workers.dev/rooms/16abf5ea08c4251b1a5cc83c/badge/-tgFgNC9fPqrVWq-f-G5Zw" alt="How many people are in our coffeehouse room right now"></a>
 </p>
 
 ### **46% fewer tool calls**, **60% less time**, and more real issues solved.

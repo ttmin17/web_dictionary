@@ -15,10 +15,10 @@ tags:
   - claude-code-skill
   - marketing-automation
 status: active
-quality_percentile: 73
+quality_percentile: 77
 selection_reason: quality_percentile
 first_seen: 2026-11-16
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: AgriciDaniel/claude-seo
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 34997
-  last_commit: 2026-12-01T02:24:56Z
-  stars_delta_7d: 1566
-  stars_growth_pct: 4.7
-  trending_score: 1639.36
+  stars: 35812
+  last_commit: 2026-12-13T14:50:57Z
+  stars_delta_7d: 815
+  stars_growth_pct: 2.3
+  trending_score: 833.98
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 29837
     - 31750
     - 33431
     - 34997
+    - 35812
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: AgriciDaniel/claude-seo
   path: extensions/posthog/skills/seo-posthog/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:13:58.382Z
+  fetched_at: 2026-12-14T17:04:32.941Z
   truncated: false
 type: agent_skill
 skill:
@@ -104,8 +104,9 @@ through the MCP `exec` tool (`call execute-sql`). Options: days (default 28) and
 During `/seo audit`, the orchestrator spawns the `seo-posthog` agent when
 the PostHog MCP `exec` tool is available: `mcp__posthog__exec` when the server
 is registered in lowercase, as this extension's installer does, or
-`mcp__PostHog__exec` otherwise. Either spelling counts. It can run alongside
-`seo-google` and `seo-matomo`.
+`mcp__PostHog__exec` otherwise, or `posthog-exec` under GitHub Copilot CLI.
+Any of these spellings counts. It can run alongside `seo-google` and
+`seo-matomo`.
 
 ## Error Handling
 

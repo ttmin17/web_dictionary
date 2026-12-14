@@ -11,27 +11,28 @@ tags:
   - agentic-ai
   - agents
 status: active
-quality_percentile: 43
+quality_percentile: 39
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: promptise-com/Foundry
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 898
-  last_commit: 2026-12-06T20:31:07Z
-  stars_delta_7d: 1
-  stars_growth_pct: 0.1
-  trending_score: 1
-  rank_current: 134
-  rank_delta: null
+  stars: 901
+  last_commit: 2026-12-11T11:09:53Z
+  stars_delta_7d: 3
+  stars_growth_pct: 0.3
+  trending_score: 3.01
+  rank_current: 129
+  rank_delta: 5
   velocity_source: snapshot_delta
   sparkline_4w:
     - 897
     - 898
+    - 901
 language: en
 needs_keys: false
 prerequisites:
@@ -40,7 +41,7 @@ readme_source:
   repo: promptise-com/Foundry
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:14:47.573Z
+  fetched_at: 2026-12-14T17:05:20.653Z
   truncated: false
 type: agent_tool
 tool:
@@ -127,7 +128,7 @@ def order_status(order_id: str) -> dict:
 
 async def main():
     agent = await build_agent(
-        model="openai:gpt-5-mini",
+        model="openai:gpt-6.1-terra",
         instructions="You are a helpful support assistant.",
         extra_tools=[order_status],
         observe=True,  # traces every step, token and cost
@@ -148,14 +149,14 @@ Any Python function with `@tool` becomes a tool; its type hints are the schema. 
 from promptise.config import HTTPServerSpec
 
 agent = await build_agent(
-    model="openai:gpt-5-mini",
+    model="openai:gpt-6.1-terra",
     servers={"tools": HTTPServerSpec(url="http://localhost:8000/mcp")},
 )
 ```
 
 To start a full project instead, run `promptise init --project my-bot`.
 
-**Any model, one string.** `openai:gpt-5-mini` · `anthropic:claude-sonnet-5-5` · `azure:chat-prod` · `gemini:gemini-3.8-flash` · `bedrock:…` · `ollama:llama3.1`. The same string works in `build_agent()`, `.superagent` files and every CLI command, and `promptise models check <string>` tells you exactly what a provider still needs. → [Model setup](https://docs.promptise.com/getting-started/model-setup/)
+**Any model, one string.** `openai:gpt-6.1-terra` · `anthropic:claude-sonnet-5-5` · `azure:chat-prod` · `gemini:gemini-3.8-flash` · `bedrock:…` · `ollama:llama3.1`. The same string works in `build_agent()`, `.superagent` files and every CLI command, and `promptise models check <string>` tells you exactly what a provider still needs. → [Model setup](https://docs.promptise.com/getting-started/model-setup/)
 
 <br/>
 

@@ -16,26 +16,26 @@ status: active
 quality_percentile: 60
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: rtk-ai/rtk
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 89001
-  last_commit: 2026-12-06T19:28:54Z
-  stars_delta_7d: 737
-  stars_growth_pct: 0.8
-  trending_score: 743.15
-  rank_current: 14
-  rank_delta: 0
+  stars: 89856
+  last_commit: 2026-12-14T16:05:11Z
+  stars_delta_7d: 855
+  stars_growth_pct: 1
+  trending_score: 863.21
+  rank_current: 11
+  rank_delta: 3
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 86706
     - 87544
     - 88264
     - 89001
+    - 89856
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: rtk-ai/rtk
   path: README.md
   branch: develop
-  fetched_at: 2026-12-07T11:13:50.743Z
+  fetched_at: 2026-12-14T17:04:24.307Z
   truncated: false
 type: agent_tool
 tool:

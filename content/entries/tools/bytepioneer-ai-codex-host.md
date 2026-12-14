@@ -13,24 +13,27 @@ tags:
   - antigravity
   - claude-code
 status: active
-quality_percentile: 48
+quality_percentile: 52
 selection_reason: quality_percentile
 first_seen: 2026-12-07
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: BytePioneer-AI/codex-host
   official_vendor: false
   license: LGPL-3.0
 signals:
-  stars: 3799
-  last_commit: 2026-12-07T11:04:37Z
-  stars_delta_7d: 195
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 4111
+  last_commit: 2026-12-14T17:00:45Z
+  stars_delta_7d: 312
+  stars_growth_pct: 8.2
+  trending_score: 337.62
+  rank_current: 25
+  rank_delta: null
+  velocity_source: snapshot_delta
   sparkline_4w:
     - 3799
+    - 4111
 language: en
 needs_keys: false
 prerequisites:
@@ -39,7 +42,7 @@ readme_source:
   repo: BytePioneer-AI/codex-host
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:14:36.626Z
+  fetched_at: 2026-12-14T17:05:12.378Z
   truncated: false
 type: agent_tool
 tool:
@@ -109,12 +112,12 @@ tool:
 
 <table>
 <tr>
-<td width="160" align="center"><a href="https://vibeapi.cc/sign-up?aff=AOYp"><img src="https://raw.githubusercontent.com/BytePioneer-AI/codex-host/main/docs/imgs/sponsors/vibeapi.jpg" alt="VibeAPI" width="145" /></a></td>
-<td>Thanks to <b>VibeAPI</b> for sponsoring CodexHost! Built for developers and teams, VibeAPI provides unified access to Codex, Claude, and leading AI models with a traceable self-managed account pool, 99.9% SLA, 95%+ cache hit rate, 24/7 human support, and enterprise invoicing. <a href="https://vibeapi.cc/sign-up?aff=AOYp">Learn more about VibeAPI →</a></td>
+<td width="160" align="center"><a href="https://ext-stats.chost.dev/go/vibeapi?src=en"><img src="https://raw.githubusercontent.com/BytePioneer-AI/codex-host/main/docs/imgs/sponsors/vibeapi.jpg" alt="VibeAPI" width="145" /></a></td>
+<td>Thanks to <b>VibeAPI</b> for sponsoring CodexHost! Built for developers and teams, VibeAPI provides unified access to Codex, Claude, and leading AI models with a traceable self-managed account pool, 99.9% SLA, 95%+ cache hit rate, 24/7 human support, and enterprise invoicing. <a href="https://ext-stats.chost.dev/go/vibeapi?src=en">Learn more about VibeAPI →</a></td>
 </tr>
 <tr>
-<td width="160" align="center"><a href="https://mtnapi.com/r/chosde"><img src="https://raw.githubusercontent.com/BytePioneer-AI/codex-host/main/docs/imgs/sponsors/mtnapi.png" alt="Mountains API" width="145" /></a></td>
-<td>Thanks to <b>Mountains API</b> for sponsoring CodexHost! Try Mountains API to access ChatGPT models at lower prices. Check in daily to earn credits, and look out for occasional top-up deals. Sign up now and submit a support ticket to claim 1.00 in API credit! <a href="https://mtnapi.com/r/chosde">Sign up for Mountains API →</a></td>
+<td width="160" align="center"><a href="https://ext-stats.chost.dev/go/mtnapi?src=en"><img src="https://raw.githubusercontent.com/BytePioneer-AI/codex-host/main/docs/imgs/sponsors/mtnapi.png" alt="Mountains API" width="145" /></a></td>
+<td>Thanks to <b>Mountains API</b> for sponsoring CodexHost! Try Mountains API to access ChatGPT models at lower prices. Check in daily to earn credits, and look out for occasional top-up deals. Sign up now and submit a support ticket to claim 1.00 in API credit! <a href="https://ext-stats.chost.dev/go/mtnapi?src=en">Sign up for Mountains API →</a></td>
 </tr>
 </table>
 
@@ -280,6 +283,8 @@ In addition to one-click peering, you can also reuse official Codex Desktop remo
 </table>
 
 Windows WinGet: `winget install --id BytePioneer-AI.CodexHost --exact`
+
+You can [configure a separate proxy](https://github.com/BytePioneer-AI/codex-host/blob/main/docs/platforms/windows/desktop-proxy.md) for official Codex Desktop launched by CodexHost on Windows.
 
 macOS one-line install (recommended, no Gatekeeper prompt):
 

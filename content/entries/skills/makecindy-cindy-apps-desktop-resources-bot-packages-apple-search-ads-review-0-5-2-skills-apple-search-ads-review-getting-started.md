@@ -11,10 +11,10 @@ tags:
   - android
   - claude-code
 status: active
-quality_percentile: 77
+quality_percentile: 76
 selection_reason: quality_percentile
 first_seen: 2026-11-02
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: makecindy/cindy
@@ -22,17 +22,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 11063
-  last_commit: 2026-12-07T11:09:38Z
-  stars_delta_7d: 236
-  stars_growth_pct: 2.2
-  trending_score: 241.14
+  stars: 11228
+  last_commit: 2026-12-14T16:57:20Z
+  stars_delta_7d: 165
+  stars_growth_pct: 1.5
+  trending_score: 167.46
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 10204
     - 10460
     - 10827
     - 11063
+    - 11228
 language: zh
 needs_keys: false
 prerequisites: []
@@ -40,7 +40,7 @@ readme_source:
   repo: makecindy/cindy
   path: apps/desktop/resources/bot-packages/apple-search-ads-review/0.5.2/skills/apple-search-ads-review-getting-started/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:10.356Z
+  fetched_at: 2026-12-14T17:04:47.641Z
   truncated: false
 type: agent_skill
 skill:

@@ -16,29 +16,29 @@ tags:
   - agent-orchestration
   - agents
 status: active
-quality_percentile: 85
+quality_percentile: 84
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: omnigent-ai/omnigent
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 11704
-  last_commit: 2026-12-07T11:09:47Z
-  stars_delta_7d: 95
+  stars: 11801
+  last_commit: 2026-12-14T16:59:55Z
+  stars_delta_7d: 97
   stars_growth_pct: 0.8
-  trending_score: 95.78
-  rank_current: 54
-  rank_delta: -5
+  trending_score: 97.8
+  rank_current: 55
+  rank_delta: -1
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 11388
     - 11502
     - 11609
     - 11704
+    - 11801
 language: en
 needs_keys: false
 prerequisites:
@@ -47,7 +47,7 @@ readme_source:
   repo: omnigent-ai/omnigent
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:14:07.318Z
+  fetched_at: 2026-12-14T17:04:41.388Z
   truncated: false
 type: agent_tool
 tool:

@@ -11,29 +11,29 @@ tags:
   - alphaevolve
   - coding-agent
 status: active
-quality_percentile: 57
+quality_percentile: 56
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: algorithmicsuperintelligence/openevolve
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 7956
-  last_commit: 2026-12-05T02:10:47Z
+  stars: 8015
+  last_commit: 2026-12-14T15:59:35Z
   stars_delta_7d: 59
   stars_growth_pct: 0.7
   trending_score: 59.44
   rank_current: 74
-  rank_delta: 13
+  rank_delta: 0
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 7789
     - 7855
     - 7897
     - 7956
+    - 8015
 language: en
 needs_keys: false
 prerequisites:
@@ -42,7 +42,7 @@ readme_source:
   repo: algorithmicsuperintelligence/openevolve
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:14:36.615Z
+  fetched_at: 2026-12-14T17:05:12.427Z
   truncated: false
 type: agent_tool
 tool:
@@ -177,7 +177,7 @@ if __name__ == "__main__":
     print(result.best_code)
 ```
 
-`run_evolution` also takes inline code and an evaluator function. The `__main__` guard is required on macOS and Windows, where multiprocessing uses `spawn`.
+`run_evolution` also takes inline code and an evaluator function. The `__main__` guard is required on macOS and Windows, and - since the evaluation process pool now uses the `spawn` start method everywhere - on Linux as well.
 
 A Docker image is available too:
 

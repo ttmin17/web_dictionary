@@ -14,29 +14,29 @@ tags:
   - chrome-devtools
   - debugging
 status: active
-quality_percentile: 69
+quality_percentile: 74
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: ChromeDevTools/chrome-devtools-mcp
   official_vendor: false
-  license: Apache-2.0
+  license: BSD-3-Clause
 signals:
-  stars: 61581
-  last_commit: 2026-12-03T15:55:33Z
-  stars_delta_7d: 1683
-  stars_growth_pct: 2.8
-  trending_score: 1730.29
-  rank_current: 4
-  rank_delta: 0
+  stars: 63622
+  last_commit: 2026-12-14T10:00:19Z
+  stars_delta_7d: 2041
+  stars_growth_pct: 3.3
+  trending_score: 2108.65
+  rank_current: 3
+  rank_delta: 1
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 57311
     - 58937
     - 59898
     - 61581
+    - 63622
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: ChromeDevTools/chrome-devtools-mcp
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:15.679Z
+  fetched_at: 2026-12-14T17:03:42.886Z
   truncated: false
 type: mcp_server
 launch:
@@ -65,7 +65,7 @@ Model-Context-Protocol (MCP) server and as a [CLI][cli]. Both give your AI
 coding assistant access to the full power of Chrome DevTools for reliable
 automation, in-depth debugging, and performance analysis.
 
-[Tool reference][tool-reference] | [CLI][cli] | [Skills][skills] | [Changelog][changelog] | [Contributing][contributing] | [Troubleshooting][troubleshooting] | [Design Principles][design-principles]
+[Tool reference][tool-reference] | [CLI][cli] | [Skills][skills] | [Changelog][changelog] | [Contributing][contributing] | [Issues][issues] | [Troubleshooting][troubleshooting] | [Design Principles][design-principles]
 
 ## Key features
 
@@ -174,15 +174,16 @@ See the [CLI guide][cli] for all commands and options.
 
 The package includes [skills](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/skills) that teach your agent how to use Chrome DevTools:
 
-| Skill                                                     | Use it to                                       |
-| --------------------------------------------------------- | ----------------------------------------------- |
-| [`chrome-devtools`](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/skills/chrome-devtools)             | Debug and automate pages with the MCP tools.    |
-| [`chrome-devtools-cli`](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/skills/chrome-devtools-cli)     | Run the CLI and write shell scripts with it.    |
-| [`a11y-debugging`](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/skills/a11y-debugging)               | Audit and fix accessibility issues.             |
-| [`cookie-debugging`](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/skills/cookie-debugging)           | Debug cookies, sessions, and authentication.    |
-| [`debug-optimize-lcp`](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/skills/debug-optimize-lcp)       | Debug and improve Largest Contentful Paint.     |
-| [`memory-leak-debugging`](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/skills/memory-leak-debugging) | Find and fix memory leaks.                      |
-| [`troubleshooting`](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/skills/troubleshooting)             | Fix connection problems between MCP and Chrome. |
+| Skill                                                     | Use it to                                         |
+| --------------------------------------------------------- | ------------------------------------------------- |
+| [`chrome-devtools`](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/skills/chrome-devtools)             | Debug and automate pages with the MCP tools.      |
+| [`chrome-devtools-cli`](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/skills/chrome-devtools-cli)     | Run the CLI and write shell scripts with it.      |
+| [`a11y-debugging`](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/skills/a11y-debugging)               | Audit and fix accessibility issues.               |
+| [`cookie-debugging`](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/skills/cookie-debugging)           | Debug cookies, sessions, and authentication.      |
+| [`debug-optimize-lcp`](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/skills/debug-optimize-lcp)       | Debug and improve Largest Contentful Paint.       |
+| [`inspect-in-devtools`](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/skills/inspect-in-devtools)     | Inspect targets and address comments in DevTools. |
+| [`memory-leak-debugging`](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/skills/memory-leak-debugging) | Find and fix memory leaks.                        |
+| [`troubleshooting`](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/skills/troubleshooting)             | Fix connection problems between MCP and Chrome.   |
 
 ### Install skills as a plugin
 
@@ -243,6 +244,12 @@ If you are developing agentic tooling and want to provide an integrated browser 
 
 For a reference implementation, see the [Gemini CLI browser agent documentation](https://geminicli.com/docs/core/subagents/#browser-agent).
 
+## Contributing and reporting issues
+
+The source code lives in [`for_agents/` in DevTools Frontend](https://chromium.googlesource.com/devtools/devtools-frontend/+/main/for_agents); the GitHub repository is a read-only mirror. See [`CONTRIBUTING.md`][contributing] for contribution instructions.
+
+Issues are tracked in the [Chromium issue tracker (`Chromium > Platform > DevTools > CD4A`)][issues]. To report a bug or request a feature, [file an issue on `crbug.com`](https://issues.chromium.org/issues/new?component=2369434).
+
 [advanced-usage-guide]: https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/advanced-usage.md
 [changelog]: https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/CHANGELOG.md
 [cli]: https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/cli.md
@@ -250,6 +257,7 @@ For a reference implementation, see the [Gemini CLI browser agent documentation]
 [configuration-guide]: https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/configuration.md
 [contributing]: https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/CONTRIBUTING.md
 [design-principles]: https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/design-principles.md
+[issues]: https://issues.chromium.org/issues?q=componentid:2369434
 [skills]: #skills
 [slim-tool-reference]: https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/slim-tool-reference.md
 [tool-reference]: https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/tool-reference.md

@@ -15,24 +15,27 @@ tags:
   - desktop-automation
   - hardware
 status: active
-quality_percentile: 17
+quality_percentile: 14
 selection_reason: quality_percentile
 first_seen: 2026-12-07
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: SonicloudTech/mouse-mcp
   official_vendor: false
   license: MIT
 signals:
-  stars: 1079
+  stars: 1077
   last_commit: 2026-12-04T02:26:43Z
-  stars_delta_7d: 151
+  stars_delta_7d: 0
   stars_growth_pct: 0
   trending_score: 0
-  velocity_source: age_velocity
+  rank_current: 122
+  rank_delta: null
+  velocity_source: snapshot_delta
   sparkline_4w:
     - 1079
+    - 1077
 language: en
 needs_keys: false
 prerequisites:
@@ -41,7 +44,7 @@ readme_source:
   repo: SonicloudTech/mouse-mcp
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:43.745Z
+  fetched_at: 2026-12-14T17:04:14.841Z
   truncated: false
 type: mcp_server
 launch:

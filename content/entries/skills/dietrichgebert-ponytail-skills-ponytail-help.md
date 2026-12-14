@@ -13,10 +13,10 @@ tags:
   - claude
   - claude-code
 status: active
-quality_percentile: 57
+quality_percentile: 60
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: DietrichGebert/ponytail
@@ -24,15 +24,15 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 197181
-  last_commit: 2026-11-22T02:31:58Z
-  stars_delta_7d: 8271
+  stars: 213007
+  last_commit: 2026-12-14T16:58:16Z
+  stars_delta_7d: 8030
   stars_growth_pct: 0
   trending_score: 0
   velocity_source: age_velocity
   sparkline_4w:
-    - 184913
     - 197181
+    - 213007
 language: en
 needs_keys: false
 prerequisites: []
@@ -40,7 +40,7 @@ readme_source:
   repo: DietrichGebert/ponytail
   path: skills/ponytail-help/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:32:22.993Z
+  fetched_at: 2026-12-14T17:04:15.787Z
   truncated: false
 type: agent_skill
 skill:
@@ -50,7 +50,7 @@ skill:
     Use for /ponytail-help, "ponytail help", "how do I use ponytail".
   folder_path: skills/ponytail-help
   extra_files: []
-  pack_total_skills: 6
+  pack_total_skills: 7
   is_pack_primary: false
   clients:
     - claude-code
@@ -82,11 +82,12 @@ Level sticks until changed or session end.
 | **ponytail-audit** | `/ponytail-audit` | The same quality review for the whole repo, ranked. |
 | **ponytail-debt** | `/ponytail-debt` | Harvest `shortcut:` comments into a tracked ledger. |
 | **ponytail-gain** | `/ponytail-gain` | Measured-impact scoreboard: less code, less cost, more speed. |
+| **ponytail-task-to-pr** | `/ponytail-task-to-pr` | A task in, a reviewed GitHub PR out: code, PR, then review rounds until nothing is left. Runs only when you call it. |
 | **ponytail-help** | `/ponytail-help` | This card. |
 
 In Codex CLI and the IDE extension, invoke skills with `$ponytail:ponytail`,
 `$ponytail:ponytail-review`, or `$ponytail:ponytail-help`. Claude Code and OpenCode use the
-slash-command forms above (OpenCode ships all six as slash commands).
+slash-command forms above (OpenCode ships them all as slash commands).
 
 ## Deactivate
 

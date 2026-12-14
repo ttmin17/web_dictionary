@@ -15,10 +15,10 @@ tags:
   - bases
   - chatgpt
 status: active
-quality_percentile: 62
+quality_percentile: 59
 selection_reason: quality_percentile
 first_seen: 2026-11-16
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: obsidianmd/obsidian-skills
@@ -26,16 +26,16 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 55195
-  last_commit: 2026-11-26T17:50:16Z
-  stars_delta_7d: 1681
-  stars_growth_pct: 3.1
-  trending_score: 1733.8
-  velocity_source: snapshot_delta
+  stars: 58793
+  last_commit: 2026-12-14T16:22:59Z
+  stars_delta_7d: 1190
+  stars_growth_pct: 0
+  trending_score: 0
+  velocity_source: age_velocity
   sparkline_4w:
-    - 52878
     - 53514
     - 55195
+    - 58793
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: obsidianmd/obsidian-skills
   path: plugins/obsidian/skills/obsidian-bases/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:03.354Z
+  fetched_at: 2026-12-14T17:04:26.970Z
   truncated: false
 type: agent_skill
 skill:
@@ -170,10 +170,16 @@ filters:
         - file.inFolder("Required Reading")
 ```
 
-### Filter Operators
+### Operators
 
 | Operator | Description |
 |----------|-------------|
+| `+` | plus |
+| `-` | minus |
+| `*` | multiply |
+| `/` | divide |
+| `%` | modulo |
+| `( )` | parenthesis |
 | `==` | equals |
 | `!=` | not equal |
 | `>` | greater than |
@@ -387,6 +393,28 @@ Sort options depend on the property type:
 
 You can sort by any property including formulas (`formula.my_formula`), file properties (`file.mtime`), and note properties.
 
+## Custom Summary Formulas
+
+In a summary formula, `values` is the list of values for the mapped property across the view's results. The formula returns a single value. Define it by name in the top-level `summaries`, then map a displayed property to that name in the view's `summaries`.
+
+This table shows the mean size of Markdown files in its `file.size` footer, rounded to three decimal places.
+
+```yaml
+filters: 'file.ext == "md"'
+summaries:
+  mean_size: 'values.mean().round(3)'
+views:
+  - type: table
+    name: "Note sizes"
+    order:
+      - file.name
+      - file.size
+    summaries:
+      file.size: mean_size
+```
+
+If the footer is empty, check that the name in the view's `summaries` matches the top-level one.
+
 ## Default Summary Formulas
 
 | Name | Input Type | Description |
@@ -580,7 +608,14 @@ When embedded inline this way, the `this` keyword refers to the containing note,
 
 ### YAML Syntax Errors
 
-**Unquoted special characters**: Strings containing `:`, `{`, `}`, `[`, `]`, `,`, `&`, `*`, `#`, `?`, `|`, `-`, `<`, `>`, `=`, `%`, `@`, `` ` ``, `!` must be quoted.
+**Unquoted special characters**: A plain (unquoted) value fails to parse or silently changes when it:
+
+- contains `: ` (a colon and a space) or ends with `:`
+- contains ` #` (a space and a hash), which starts a comment, so `Draft #2` becomes `Draft`
+- is just `-`, `?` or `:`, or starts with `- `, `? ` or `: `
+- starts with one of `[`, `]`, `{`, `}`, `,`, `&`, `*`, `#`, `|`, `>`, `'`, `"`, `%`, `@`, `` ` ``, `!`
+
+The same characters in the middle of a value are fine: `Q&A`, `50%`, `x,y` and `a=b` all parse as plain text. When in doubt, quote the value.
 
 ```yaml
 # WRONG - colon in unquoted string

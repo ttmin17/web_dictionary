@@ -18,7 +18,7 @@ status: active
 quality_percentile: 89
 selection_reason: quality_percentile
 first_seen: 2026-11-23
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: nexu-io/openmotion
@@ -26,19 +26,19 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 19030
-  last_commit: 2026-12-07T11:10:47Z
-  stars_delta_7d: 1294
-  stars_growth_pct: 7.3
-  trending_score: 1388.41
-  rank_current: 24
-  rank_delta: -10
+  stars: 19890
+  last_commit: 2026-12-14T12:56:14Z
+  stars_delta_7d: 860
+  stars_growth_pct: 4.5
+  trending_score: 898.86
+  rank_current: 27
+  rank_delta: -3
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 10016
     - 15562
     - 17736
     - 19030
+    - 19890
 language: en
 needs_keys: false
 prerequisites: []
@@ -46,7 +46,7 @@ readme_source:
   repo: nexu-io/openmotion
   path: library/design/skills/8-bit-orbit-video-template/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:05.117Z
+  fetched_at: 2026-12-14T17:04:40.475Z
   truncated: false
 type: agent_skill
 skill:

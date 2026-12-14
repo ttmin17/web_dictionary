@@ -16,10 +16,10 @@ tags:
   - claude-code-skill
   - marketing-automation
 status: active
-quality_percentile: 73
+quality_percentile: 77
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: AgriciDaniel/claude-seo
@@ -27,17 +27,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 34997
-  last_commit: 2026-12-01T02:24:56Z
-  stars_delta_7d: 1566
-  stars_growth_pct: 4.7
-  trending_score: 1639.36
+  stars: 35812
+  last_commit: 2026-12-13T14:50:57Z
+  stars_delta_7d: 815
+  stars_growth_pct: 2.3
+  trending_score: 833.98
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 29837
     - 31750
     - 33431
     - 34997
+    - 35812
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: AgriciDaniel/claude-seo
   path: skills/seo-agentic/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:13:58.382Z
+  fetched_at: 2026-12-14T17:04:32.942Z
   truncated: false
 type: agent_skill
 skill:
@@ -148,7 +148,7 @@ Run the steps in this order and keep every tool's JSON for the report.
 | P2 | API Catalog, OAuth metadata (only if you run APIs) | `well-known:api-catalog`, `well-known:oauth-*` |
 | P3 | A2A agent card, UCP profile (only if you run them) | `well-known:agent-card.json`, `well-known:ucp` |
 | P3 | Declarative WebMCP form attributes (Chrome only) | `webmcp-form-annotations` (static); Lighthouse `webmcp-form-coverage` |
-| P3 (P1 when a catalog URL fails, including a catch-all 200 at the well-known path) | ai-catalog.json (only if you have agent resources) | `ard-catalog` |
+| P3 (P1 when a manifest URL fails, including a catch-all 200 at the well-known path) | ARD manifest at `/.well-known/ard.json` (or `rel="ard"`); only if you have agent resources | `ard-catalog` |
 | P1 | Unknown URLs return a real 404 (a catch-all 200 fails llms-txt and ard-schema in Lighthouse) | `http-404` |
 
 Fix in order P0, then P1. Do not recommend lower priorities while a measured P0
@@ -244,7 +244,7 @@ version changes, and the `CHECKED_ON` constant in `agentic_check.py` together.
 
 | Scenario | Action |
 |---|---|
-| PSI quota exceeded or no key | Say so, suggest configuring a Google API key (`/seo google setup`), and continue with steps 2 and 3. Offer a local run through the guarded bundled script (pins `lighthouse@13.5.0` and routes Chromium through `url_safety.py` and `browser_proxy.py`): `"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run lighthouse_agentic.py <url> --local`. |
+| PSI quota exceeded or no key | Say so, suggest configuring a Google API key (`/seo google setup`), and continue with steps 2 and 3. Offer a local run through the guarded bundled script (pins `lighthouse@13.8.0` and routes Chromium through `url_safety.py` and `browser_proxy.py`): `"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run lighthouse_agentic.py <url> --local`. |
 | Agent-UX `score_status: unavailable` (no Chromium) | Report the heuristic as unavailable and rely on Lighthouse `agent-accessibility-tree` for the tree. Use `html_findings` (when `html_only_fallback` is true) only if `server-rendered` passed; on a client-rendered page they describe the empty app shell. Suggest `/seo setup` for Chromium. |
 | Static WebMCP count differs from Lighthouse | `registerTool_call_sites` counts call sites, not tools. Report the Lighthouse `webmcp-registered-tools` list as the tool count. |
 | No agentic-browsing category in a saved report | The report predates Lighthouse 13.2; rerun with a current version. |

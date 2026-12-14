@@ -15,10 +15,10 @@ tags:
   - agentic-workflow
   - ai-agents
 status: active
-quality_percentile: 76
+quality_percentile: 75
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: bytedance/deer-flow
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 86210
-  last_commit: 2026-12-07T10:20:42Z
-  stars_delta_7d: 222
+  stars: 86442
+  last_commit: 2026-12-14T15:36:13Z
+  stars_delta_7d: 232
   stars_growth_pct: 0.3
-  trending_score: 222.57
+  trending_score: 232.62
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 85389
     - 85643
     - 85988
     - 86210
+    - 86442
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: bytedance/deer-flow
   path: skills/public/image-generation/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:27.341Z
+  fetched_at: 2026-12-14T17:05:05.094Z
   truncated: false
 type: agent_skill
 skill:
@@ -221,12 +221,10 @@ Gemini image data is base64-decoded before the output directory or
 file is created. If decoding fails, an existing output image is preserved and no
 empty output file is left behind.
 
-The OpenAI-compatible path rejects an empty download or an empty data URL before
-the output directory or file is created, so an existing image is preserved too.
-
-The legacy MiniMax `/v1/image_generation` writer opens the destination before
-decoding. If decoding fails, it can leave an empty file or erase an existing
-image. Use a fresh `--output-file` path when you need to keep the previous image.
+The OpenAI-compatible and MiniMax paths reject an empty download or an empty
+data URL before the output directory or file is created, so an existing image
+is preserved too. With `MINIMAX_IMAGE_MODEL=image-01`, the legacy MiniMax writer
+can erase an existing image if decoding fails; use a fresh `--output-file` path.
 
 After generation:
 
@@ -260,7 +258,7 @@ This approach significantly improves generation quality by providing the model w
 This skill auto-selects the provider by environment variables (no CLI change):
 
 - `GEMINI_API_KEY` set → use Gemini (default, unchanged).
-- Otherwise, `MINIMAX_API_KEY` set → use MiniMax (`/v1/image_generation`, model `image-01`).
+- Otherwise, `MINIMAX_API_KEY` set → use MiniMax (`/v1/images/generations`, model `MiniMax-H3-Image`).
 - Otherwise, `IMAGE_GENERATION_API_KEY` set → use an OpenAI-compatible Images API.
 - Otherwise, `BYTEPLUS_AGENTPLAN_API_KEY` set → use BytePlus Agent Plan Seedream (`/api/plan/v3/images/generations`, default model `dola-seedream-5.0-pro`; also powers `ppt-generation` slide decks with the same key).
 - Force one explicitly with `IMAGE_GENERATION_PROVIDER=gemini|minimax|openai|byteplus_agentplan`.
@@ -302,18 +300,18 @@ HTTP 307 or 308 redirects on the same scheme, host, and port. These redirects
 preserve the POST body, including reference images.
 
 MiniMax optional overrides: `MINIMAX_API_HOST` (default `https://api.minimaxi.com`),
-`MINIMAX_IMAGE_MODEL` (default `image-01`). Reference images are sent as the MiniMax
-`subject_reference` character image. The CLI and `--prompt-file` / `--reference-images`
-/ `--output-file` / `--aspect-ratio` arguments are identical for both providers.
+`MINIMAX_IMAGE_MODEL` (default `MiniMax-H3-Image`). Text-to-image uses
+`POST /v1/images/generations`. Reference-image calls use JSON
+`POST /v1/images/edits` with `images[].image_url` data URLs. Setting
+`MINIMAX_IMAGE_MODEL=image-01` keeps the legacy `POST /v1/image_generation` route. The CLI and
+`--prompt-file` / `--reference-images` / `--output-file` / `--aspect-ratio`
+arguments are identical for all providers.
 
 **MiniMax prompt handling (provider-internal).** Authoring is provider-agnostic — write
-the same structured JSON regardless of which provider is active. MiniMax `image-01`
-consumes a single text string, so the MiniMax path itself sends only the JSON `prompt`
-field (the other fields such as `style` / `composition` / `negative_prompt` apply to the
-Gemini path) and enables `prompt_optimizer` so MiniMax expands it server-side. MiniMax
-accepts prompts up to 1500 characters. For longer prompts, the CLI reports the length
-limit on stderr and exits with status 1 before contacting MiniMax or writing the image.
-The Gemini path receives the full structured JSON.
+the same structured JSON regardless of which provider is active. MiniMax consumes a
+single text string, so the MiniMax path itself sends only the JSON `prompt` field
+(the other fields such as `style` / `composition` / `negative_prompt` apply to the
+Gemini path). The Gemini path receives the full structured JSON.
 
 ## Notes
 

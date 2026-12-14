@@ -14,29 +14,29 @@ tags:
   - automation
   - browser
 status: active
-quality_percentile: 64
+quality_percentile: 57
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: nanobrowser/nanobrowser
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 14497
+  stars: 14558
   last_commit: 2026-12-04T13:37:49Z
-  stars_delta_7d: 60
+  stars_delta_7d: 61
   stars_growth_pct: 0.4
-  trending_score: 60.25
-  rank_current: 73
-  rank_delta: -5
+  trending_score: 61.26
+  rank_current: 72
+  rank_delta: 1
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 14318
     - 14372
     - 14437
     - 14497
+    - 14558
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: nanobrowser/nanobrowser
   path: README.md
   branch: master
-  fetched_at: 2026-12-07T11:14:33.718Z
+  fetched_at: 2026-12-14T17:05:07.762Z
   truncated: false
 type: agent_tool
 tool:

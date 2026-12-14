@@ -15,10 +15,10 @@ tags:
   - agentic-ai
   - ai-agent
 status: active
-quality_percentile: 70
+quality_percentile: 69
 selection_reason: quality_percentile
 first_seen: 2026-11-16
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: Abilityai/trinity
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 835
-  last_commit: 2026-12-07T10:39:13Z
-  stars_delta_7d: 15
-  stars_growth_pct: 1.8
-  trending_score: 15.27
+  stars: 865
+  last_commit: 2026-12-14T16:56:00Z
+  stars_delta_7d: 30
+  stars_growth_pct: 3.6
+  trending_score: 31.08
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 777
     - 796
     - 820
     - 835
+    - 865
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: Abilityai/trinity
   path: docs/demos/vc-due-diligence/skills/dd-synthesis/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:47.984Z
+  fetched_at: 2026-12-14T17:05:21.421Z
   truncated: false
 type: agent_skill
 skill:

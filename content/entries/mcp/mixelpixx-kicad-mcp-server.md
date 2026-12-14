@@ -13,29 +13,29 @@ tags:
   - electronics
   - hardware
 status: active
-quality_percentile: 83
+quality_percentile: 78
 selection_reason: quality_percentile
 first_seen: 2026-11-16
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: mixelpixx/KiCAD-MCP-Server
   official_vendor: false
   license: MIT
 signals:
-  stars: 3830
+  stars: 3940
   last_commit: 2026-12-07T00:50:32Z
-  stars_delta_7d: 190
-  stars_growth_pct: 5.2
-  trending_score: 199.92
-  rank_current: 19
-  rank_delta: 2
+  stars_delta_7d: 110
+  stars_growth_pct: 2.9
+  trending_score: 113.16
+  rank_current: 31
+  rank_delta: -12
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3374
     - 3502
     - 3640
     - 3830
+    - 3940
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: mixelpixx/KiCAD-MCP-Server
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:29.121Z
+  fetched_at: 2026-12-14T17:03:58.829Z
   truncated: true
 type: mcp_server
 launch:

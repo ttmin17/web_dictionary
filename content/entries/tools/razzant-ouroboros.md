@@ -16,26 +16,26 @@ status: active
 quality_percentile: 98
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: razzant/ouroboros
   official_vendor: false
   license: MIT
 signals:
-  stars: 1767
-  last_commit: 2026-12-07T11:09:25Z
-  stars_delta_7d: 29
-  stars_growth_pct: 1.7
-  trending_score: 29.48
-  rank_current: 91
-  rank_delta: -1
+  stars: 1794
+  last_commit: 2026-12-14T16:50:31Z
+  stars_delta_7d: 27
+  stars_growth_pct: 1.5
+  trending_score: 27.41
+  rank_current: 94
+  rank_delta: -3
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1671
     - 1700
     - 1738
     - 1767
+    - 1794
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: razzant/ouroboros
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:14:42.329Z
+  fetched_at: 2026-12-14T17:05:17.157Z
   truncated: true
 type: agent_tool
 tool:
@@ -179,6 +179,12 @@ The technical report, [Ouroboros: A Self-Developing Frontier Coding Agent with R
 
 [Talk in Russian](https://www.youtube.com/watch?v=8IWLBsQU7qE&t=4881s): an introduction to Ouroboros and its agent architecture at Practical ML Conf 2026.
 
+On [FrontierHarness Eval v1.1](https://ouroboros-agent.ai/benchmarks/frontierharness/), which runs every harness on the same five open models, Ouroboros ranks first of 23 harnesses: 63.79% of tasks passed at $0.77 per task, against 58.87% at $0.92 for Claude Code (self-reported, December 2026, with [every trace public](https://huggingface.co/datasets/razzant/ouroboros-frontierharness-v1.1)).
+
+<p align="center">
+  <a href="https://ouroboros-agent.ai/benchmarks/frontierharness/"><img src="https://raw.githubusercontent.com/razzant/ouroboros/main/assets/bench-frontierharness.png" width="760" alt="FrontierHarness Eval v1.1, pass rate against cost per task for 23 harnesses on the same five open models. Ouroboros has the highest pass rate, 63.79% at $0.77 per task; ZCode 61.94% at $0.66; Codex CLI 61.13% at $0.57; Claude Code 58.87% at $0.92"></a>
+</p>
+
 The charts below are self-reported results on Terminal-Bench 2.1, OSWorld-Verified, and CL-Bench, measured against Codex, Claude Code, Cursor, and Hermes — on the same model where a matched pair was run, and against the public leaderboard where it was not.
 
 <p align="center">
@@ -215,7 +221,7 @@ Ouroboros first booted on February 16, 2026. During the following 48 hours, the 
 Reviewed skills, transport bridges, tools, and widgets are available through [OuroborosHub](https://github.com/razzant/OuroborosHub).
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/razzant/ouroboros/main/assets/swarm.jpg" width="760" alt="A live subagent swarm inside the Ouroboros chat: nested planner, builder, and researcher tasks with their outcomes">
+  <img src="https://raw.githubusercontent.com/razzant/ouroboros/main/assets/swarm-harnesses.jpg" width="760" alt="The Launch day project room with its helper tasks at work, one nested inside another; each card names the coding harness and model that runs it: Cursor, OpenCode, Claude Code, Antigravity and Codex">
 </p>
 
 ## What Ouroboros Can Do
@@ -233,10 +239,10 @@ Reviewed skills, transport bridges, tools, and widgets are available through [Ou
 - **Check its own work.** Independent reviewers can read its understanding of a request, its plan and its result for any task; changes to its own body also pass deterministic checks, explicit protected surfaces and review, and Git history and restart checks keep them traceable.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/razzant/ouroboros/main/assets/game-demo.png" width="760" alt="A project room where Ouroboros built a 3D game, verified it with a screenshot, and served it locally">
+  <img src="https://raw.githubusercontent.com/razzant/ouroboros/main/assets/chat-game.jpg" width="760" alt="Main Chat with Bunker 9, a playable game shown as a card in the conversation, with Make it a skill and Close under it">
 </p>
 <p align="center">
-  <img src="https://raw.githubusercontent.com/razzant/ouroboros/main/assets/skill-hub.png" width="760" alt="OuroborosHub inside the app: official reviewed skills, each security-reviewed before it can be enabled">
+  <img src="https://raw.githubusercontent.com/razzant/ouroboros/main/assets/consciousness-night.jpg" width="760" alt="Main Chat in the dark theme: the owner asks to ship at seven and goes to sleep; overnight, background consciousness reports a fixed payment test, a switch to the next subscription when one ran dry, all checks green and, at 07:00, the launch">
 </p>
 
 This list is an orientation, not a second specification. [BIBLE.md](https://github.com/razzant/ouroboros/blob/main/BIBLE.md) defines Ouroboros's identity and constitutional boundaries; [docs/ARCHITECTURE.md](https://github.com/razzant/ouroboros/blob/main/docs/ARCHITECTURE.md) and [docs/DEVELOPMENT.md](https://github.com/razzant/ouroboros/blob/main/docs/DEVELOPMENT.md) are the current technical sources of truth.
@@ -245,10 +251,11 @@ This list is an orientation, not a second specification. [BIBLE.md](https://gith
 
 ## Benchmarks
 
-Ouroboros has reproducible self-reported state-of-the-art results on Terminal-Bench 2.1, OSWorld-Verified, and CL-Bench. In those model-matched results, it leads Codex, Claude Code, Cursor, and Hermes. The public SWE-bench Pro matched pair is a statistical tie with Codex CLI. A separate GAIA campaign reports 129/165 for Ouroboros and 131/165 for Claude Code, with strict pass@1 at 128/165 for both; its scrubbed trace capsule is still pending. Upstream review can take time, so open submissions are marked without delaying publication. Read every row as model plus harness because the same model can score differently inside a different harness.
+Ouroboros has reproducible self-reported state-of-the-art results on Terminal-Bench 2.1, OSWorld-Verified, and CL-Bench, and ranks first of 23 harnesses on FrontierHarness Eval v1.1, where every harness runs the same five open models. In those model-matched results, it leads Codex, Claude Code, Cursor, and Hermes. The public SWE-bench Pro matched pair is a statistical tie with Codex CLI. A separate GAIA campaign reports 129/165 for Ouroboros and 131/165 for Claude Code, with strict pass@1 at 128/165 for both; its scrubbed trace capsule is still pending. Upstream review can take time, so open submissions are marked without delaying publication. Read every row as model plus harness because the same model can score differently inside a different harness.
 
 | Benchmark | Model | Ouroboros | Comparison | Status | Evidence |
 |-----------|-------|----------:|------------|--------|----------|
+| FrontierHarness Eval v1.1 | Five open models: GLM-5.3, GLM-5.3-Flash, Kimi-K3, Muse Spark Open, DeepSeek-V4.1-Flash | **63.79%, rank 1 of 23 harnesses**, at $0.77 per task (before the online-lookup screen: 64.68%) | ZCode: 61.94% · Codex CLI: 61.13% · Claude Code: 58.87% at $0.92 per task | Self-reported, full traces | [comparison](https://ouroboros-agent.ai/benchmarks/frontierharness/) · [full traces](https://huggingface.co/datasets/razzant/ouroboros-frontierharness-v1.1) |
 | Terminal-Bench 2.1 | Claude Opus-5 high | **86.74%** after zeroing one disclosed reward-hack trial (raw: 86.97%) | Claude Code + Fable 5: 83.8% | Self-reported; community submissions closed | [submission](https://github.com/harbor-framework/terminal-bench-2-1/pull/175) · [run](https://hub.harborframework.com/jobs/2b145543-edeb-4a3b-b46f-4800310f1182) |
 | Terminal-Bench 2.1 | Claude Opus-4.8 high | **80.22%** | Claude Code: 78.9% | Self-reported, public run | [run](https://hub.harborframework.com/jobs/4b8e244f-8ab0-4d28-8218-7cf346282faa) |
 | Terminal-Bench 2.1 | GPT-5.5 | **84.3%** | Codex CLI: 83.1% | Self-reported, public run | [run](https://hub.harborframework.com/jobs/f02fd019-23e1-495f-af0a-ebd9a65f3079) |
@@ -592,5 +599,8 @@ and the reason.
 ---
 
 ## Version History
+
+<details>
+<summary>Recent release notes, newest first</summary>
 
 *(README truncated for display. [Read the full README on GitHub](https://github.com/razzant/ouroboros)).*

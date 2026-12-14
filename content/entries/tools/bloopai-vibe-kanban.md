@@ -11,29 +11,29 @@ tags:
   - management
   - task-manager
 status: active
-quality_percentile: 71
+quality_percentile: 64
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: BloopAI/vibe-kanban
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 28929
+  stars: 28990
   last_commit: 2026-12-05T10:39:54Z
-  stars_delta_7d: 67
+  stars_delta_7d: 61
   stars_growth_pct: 0.2
-  trending_score: 67.16
-  rank_current: 70
-  rank_delta: -4
+  trending_score: 61.13
+  rank_current: 73
+  rank_delta: -3
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 28701
     - 28793
     - 28862
     - 28929
+    - 28990
 language: en
 needs_keys: false
 prerequisites:
@@ -42,7 +42,7 @@ readme_source:
   repo: BloopAI/vibe-kanban
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:14:32.408Z
+  fetched_at: 2026-12-14T17:05:06.904Z
   truncated: false
 type: agent_tool
 tool:

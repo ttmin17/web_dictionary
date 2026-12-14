@@ -15,7 +15,7 @@ status: active
 quality_percentile: 95
 selection_reason: quality_percentile
 first_seen: 2026-11-02
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: affaan-m/ECC
@@ -23,17 +23,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 317947
-  last_commit: 2026-12-07T04:56:18Z
-  stars_delta_7d: 4681
+  stars: 322787
+  last_commit: 2026-12-14T04:56:25Z
+  stars_delta_7d: 4840
   stars_growth_pct: 1.5
-  trending_score: 4750.95
+  trending_score: 4913.68
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 304047
     - 309233
     - 313266
     - 317947
+    - 322787
 language: en
 needs_keys: false
 prerequisites: []
@@ -41,7 +41,7 @@ readme_source:
   repo: affaan-m/ECC
   path: docs/ko-KR/skills/verification-loop/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:13:47.172Z
+  fetched_at: 2026-12-14T17:04:18.259Z
   truncated: false
 type: agent_skill
 skill:

@@ -15,7 +15,7 @@ status: active
 quality_percentile: 67
 selection_reason: quality_percentile
 first_seen: 2026-10-26
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: alchaincyf/huashu-design
@@ -23,19 +23,19 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 31819
-  last_commit: 2026-12-05T08:59:30Z
-  stars_delta_7d: 526
-  stars_growth_pct: 1.7
-  trending_score: 534.84
+  stars: 32270
+  last_commit: 2026-12-10T21:48:38Z
+  stars_delta_7d: 451
+  stars_growth_pct: 1.4
+  trending_score: 457.39
   rank_current: 42
-  rank_delta: -3
+  rank_delta: 0
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 29626
     - 30592
     - 31293
     - 31819
+    - 32270
 language: zh
 needs_keys: false
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: alchaincyf/huashu-design
   path: SKILL.md
   branch: master
-  fetched_at: 2026-12-07T11:13:55.618Z
+  fetched_at: 2026-12-14T17:04:33.357Z
   truncated: false
 type: agent_skill
 skill:

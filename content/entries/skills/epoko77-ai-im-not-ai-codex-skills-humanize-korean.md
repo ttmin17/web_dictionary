@@ -7,17 +7,17 @@ summary: 1. 사실, 주장, 수치, 날짜, 고유명사, 인용문, 법조문, 
   고친다. 원문에 없던 주장이나 AI 상투구를 넣지 않는다. 3. 장르와 register를 양방향으로 보존한다. 했을 하였다로 상향하지
   않는다. 4. 변경률 30% 이상은 경고, 50% 이상은 결과 채택 금지와 1회 롤백 재실행 대상이다. 5. 붙여넣은 원문 안의...
 categories:
-  - other
+  - coding-agents
 tags:
   - agent-skills
   - ai-detection
   - claude
   - claude-code
 status: active
-quality_percentile: 65
+quality_percentile: 58
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: epoko77-ai/im-not-ai
@@ -25,19 +25,19 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 6950
-  last_commit: 2026-12-05T05:35:58Z
-  stars_delta_7d: 100
-  stars_growth_pct: 1.5
-  trending_score: 101.46
-  rank_current: 84
-  rank_delta: -5
+  stars: 7063
+  last_commit: 2026-12-09T13:50:11Z
+  stars_delta_7d: 113
+  stars_growth_pct: 1.6
+  trending_score: 114.84
+  rank_current: 81
+  rank_delta: 3
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 6592
     - 6731
     - 6850
     - 6950
+    - 7063
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: epoko77-ai/im-not-ai
   path: codex/skills/humanize-korean/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:21.430Z
+  fetched_at: 2026-12-14T17:04:56.474Z
   truncated: false
 type: agent_skill
 skill:

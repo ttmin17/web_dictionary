@@ -15,10 +15,10 @@ tags:
   - mac
   - music
 status: active
-quality_percentile: 84
+quality_percentile: 83
 selection_reason: quality_percentile
 first_seen: 2026-12-07
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: nukeop/nuclear
@@ -26,14 +26,15 @@ source:
   official_vendor: false
   license: AGPL-3.0
 signals:
-  stars: 19112
-  last_commit: 2026-12-06T09:51:08Z
-  stars_delta_7d: 35
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 19166
+  last_commit: 2026-12-13T01:13:35Z
+  stars_delta_7d: 54
+  stars_growth_pct: 0.3
+  trending_score: 54.15
+  velocity_source: snapshot_delta
   sparkline_4w:
     - 19112
+    - 19166
 language: en
 needs_keys: false
 prerequisites: []
@@ -41,7 +42,7 @@ readme_source:
   repo: nukeop/nuclear
   path: packages/player/src-tauri/skills/nuclear-playback/SKILL.md
   branch: master
-  fetched_at: 2026-12-07T11:13:20.096Z
+  fetched_at: 2026-12-14T17:03:47.686Z
   truncated: false
 type: agent_skill
 skill:

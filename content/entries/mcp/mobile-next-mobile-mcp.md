@@ -16,29 +16,29 @@ tags:
   - appium-alternative
   - claude-code
 status: active
-quality_percentile: 87
+quality_percentile: 86
 selection_reason: quality_percentile
 first_seen: 2026-11-02
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: mobile-next/mobile-mcp
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 11167
-  last_commit: 2026-12-06T18:51:08Z
-  stars_delta_7d: 167
+  stars: 11337
+  last_commit: 2026-12-14T15:47:59Z
+  stars_delta_7d: 170
   stars_growth_pct: 1.5
-  trending_score: 169.54
+  trending_score: 172.59
   rank_current: 23
-  rank_delta: -6
+  rank_delta: 0
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 10610
     - 10819
     - 11000
     - 11167
+    - 11337
 language: en
 needs_keys: false
 prerequisites:
@@ -47,7 +47,7 @@ readme_source:
   repo: mobile-next/mobile-mcp
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:22.494Z
+  fetched_at: 2026-12-14T17:03:50.530Z
   truncated: false
 type: mcp_server
 launch:
@@ -195,6 +195,7 @@ How we help to scale mobile automation:
 
 ### Input & Navigation
 - **`mobile_type_keys`** - Type text into focused elements with optional submit
+- **`mobile_fill_text`** - Replace or clear the text of the focused text field
 - **`mobile_press_button`** - Press device buttons (HOME, BACK, VOLUME_UP/DOWN, ENTER, etc.)
 - **`mobile_open_url`** - Open http/https URLs in the device browser
 

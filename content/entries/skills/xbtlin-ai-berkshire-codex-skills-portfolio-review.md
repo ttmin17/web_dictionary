@@ -12,10 +12,10 @@ tags:
   - berkshire-hathaway
   - charlie-munger
 status: active
-quality_percentile: 95
+quality_percentile: 92
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: xbtlin/ai-berkshire
@@ -23,17 +23,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 17379
-  last_commit: 2026-12-06T16:46:04Z
-  stars_delta_7d: 85
-  stars_growth_pct: 0.5
-  trending_score: 85.42
+  stars: 17456
+  last_commit: 2026-12-12T18:49:34Z
+  stars_delta_7d: 77
+  stars_growth_pct: 0.4
+  trending_score: 77.34
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 17150
     - 17222
     - 17294
     - 17379
+    - 17456
 language: zh
 needs_keys: false
 prerequisites: []
@@ -41,7 +41,7 @@ readme_source:
   repo: xbtlin/ai-berkshire
   path: codex-skills/portfolio-review/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:07.087Z
+  fetched_at: 2026-12-14T17:04:41.189Z
   truncated: false
 type: agent_skill
 skill:
@@ -50,7 +50,7 @@ skill:
     skills/portfolio-review.md.'
   folder_path: codex-skills/portfolio-review
   extra_files: []
-  pack_total_skills: 23
+  pack_total_skills: 24
   is_pack_primary: false
   clients:
     - codex
@@ -63,6 +63,7 @@ This skill is generated from `skills/portfolio-review.md` so Claude Code and Cod
 
 - Treat `$ARGUMENTS` as the user's request in the current Codex thread.
 - When the source mentions Claude-only surfaces such as Task, Agent, WebSearch, Bash, Read, or Write, use the closest Codex capability available in this session: subagents when available, web search when needed, shell commands for local tools, and normal file edits for workspace files.
+- If the source uses Claude Code team orchestration (TeamCreate, TaskCreate, TaskUpdate, SendMessage, TeamDelete) and this client has no equivalent, run each role as an independent parallel subagent (or sequentially if subagents are unavailable), collect each role's full report directly, and skip team creation, messaging, shutdown and cleanup steps. Keep every role's research requirements unchanged.
 - Use shared project tools from `tools/` in this repository. Prefer running commands from the repository root with paths like `python3 tools/financial_rigor.py ...`; if the current thread starts outside the repo, locate the actual checkout path first instead of assuming a fixed home-directory path.
 - Before starting research, run the `date` command to confirm today's date; treat it as the baseline for "latest" data and state the data cutoff date in the report header. Never assume the current date from training data.
 - Preserve the research quality rules from `AGENTS.md`: cross-check financial data, use exact arithmetic tools for valuation/math, and clearly label uncertainty and source gaps.
@@ -128,6 +129,15 @@ This skill is generated from `skills/portfolio-review.md` so Claude Code and Cod
 - [ ] **买入论文还完整吗？**
 
 **段永平**："如果你不想持有一只股票10年，那就一天也不要持有。"
+
+#### 没有买入论文时的处理
+
+如果某个持仓在 `reports/` 下找不到 `{公司名}-thesis.md`，用户也说不清当初的买入理由（例如跟风买入）：
+
+1. **如实填写，不替用户补理由**：「买入逻辑是否变化」填 `无买入论文`，「论文健康度」填 `N/A（无基线）`，「买入论文还完整吗」答 `无论文可对照`。没有论文本身就是一条风险，要写进该持仓的体检结论。
+2. **改用另外两个问题判断**：这类持仓的仓位建议只看「今天空仓，还会在当前价格买入吗」和第四步的机会成本排序，不引用不存在的论文。
+3. **建议补建论文**：在调仓建议里列出「待建论文」清单，建议用 `/thesis-tracker {公司名} 建立论文` 补建。如果连 thesis-tracker 的 5 句话都写不出来，说明这只股票不在能力圈内，按框架应考虑减仓或清仓，而不是硬凑一份论文。
+4. **写进组合文件**：第七步保存时，把这些持仓标为「待建论文」。下次审视先检查论文是否已补建；补建后，从下一次审视开始按论文对照。
 
 ### 第四步：组合层面分析
 

@@ -13,29 +13,29 @@ tags:
   - ai-automation
   - aihawk
 status: active
-quality_percentile: 75
+quality_percentile: 74
 selection_reason: quality_percentile
 first_seen: 2026-11-09
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: feder-cr/Jobs_Applier_AI_Agent
   official_vendor: false
   license: MIT
 signals:
-  stars: 32760
-  last_commit: 2026-12-02T05:30:55Z
-  stars_delta_7d: 73
-  stars_growth_pct: 0.2
-  trending_score: 73.16
-  rank_current: 67
-  rank_delta: -2
+  stars: 32846
+  last_commit: 2026-12-10T19:22:42Z
+  stars_delta_7d: 86
+  stars_growth_pct: 0.3
+  trending_score: 86.23
+  rank_current: 60
+  rank_delta: 7
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 32550
     - 32614
     - 32687
     - 32760
+    - 32846
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: feder-cr/Jobs_Applier_AI_Agent
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:14:42.577Z
+  fetched_at: 2026-12-14T17:05:17.377Z
   truncated: false
 type: agent_tool
 tool:

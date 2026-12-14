@@ -15,26 +15,26 @@ status: active
 quality_percentile: 66
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: slopus/happy
   official_vendor: false
   license: MIT
 signals:
-  stars: 24995
-  last_commit: 2026-12-07T10:22:45Z
-  stars_delta_7d: 83
+  stars: 25074
+  last_commit: 2026-12-14T12:20:33Z
+  stars_delta_7d: 79
   stars_growth_pct: 0.3
-  trending_score: 83.28
-  rank_current: 60
-  rank_delta: -20
+  trending_score: 79.25
+  rank_current: 62
+  rank_delta: -2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 24660
     - 24772
     - 24912
     - 24995
+    - 25074
 language: en
 needs_keys: false
 prerequisites:
@@ -43,7 +43,7 @@ readme_source:
   repo: slopus/happy
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:58.839Z
+  fetched_at: 2026-12-14T17:04:37.605Z
   truncated: false
 type: agent_tool
 tool:

@@ -15,29 +15,29 @@ tags:
   - asyncio
   - authentication-middleware
 status: active
-quality_percentile: 97
+quality_percentile: 96
 selection_reason: quality_percentile
 first_seen: 2025-05-08T08:16:59
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: IBM/mcp-context-forge
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 4958
-  last_commit: 2026-12-07T10:10:57Z
-  stars_delta_7d: 44
-  stars_growth_pct: 0.9
-  trending_score: 44.39
-  rank_current: 56
-  rank_delta: -2
+  stars: 4999
+  last_commit: 2026-12-14T16:37:16Z
+  stars_delta_7d: 41
+  stars_growth_pct: 0.8
+  trending_score: 41.34
+  rank_current: 59
+  rank_delta: -3
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 4830
     - 4876
     - 4914
     - 4958
+    - 4999
 language: en
 needs_keys: false
 prerequisites:
@@ -47,7 +47,7 @@ readme_source:
   repo: IBM/mcp-context-forge
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:33.027Z
+  fetched_at: 2026-12-14T17:04:03.474Z
   truncated: false
 type: mcp_server
 launch:
@@ -120,7 +120,7 @@ It runs as a fully compliant MCP server, deployable via PyPI or Docker, and scal
 | **[Getting Help](https://github.com/IBM/mcp-context-forge/issues/2504)** | Support options, FAQ, community channels |
 | **[Issue Guide](https://github.com/IBM/mcp-context-forge/issues/2502)** | How to file bugs, request features, contribute |
 | **[Full Documentation](https://ibm.github.io/mcp-context-forge/)** | Complete guides, tutorials, API reference |
-| **[Deprecations](https://ibm.github.io/mcp-context-forge/deprecations/)** | Deprecated runtime paths and migration guidance |
+| **[Deprecations](https://ibm.github.io/mcp-context-forge/latest/deprecations/)** | Deprecated runtime paths and migration guidance |
 
 ---
 
@@ -911,8 +911,12 @@ make compose-down        # Stop the stack
 ### Manual (Uvicorn)
 
 ```bash
-uvicorn mcpgateway.main:app --host 0.0.0.0 --port 4444 --workers 4
+uvicorn mcpgateway.main:app --no-proxy-headers --host 0.0.0.0 --port 4444 --workers 4
 ```
+
+The application checks the direct peer against `FORWARDED_ALLOW_IPS` before accepting forwarded origin headers. Configure any ingress on that allowlist to replace client-supplied origin headers. For chained proxies, use a custom proxy configuration that accepts origin headers only from identified upstream ingress peers. Restrict access to the inner proxy to those peers.
+`FORWARDED_ALLOW_IPS` requires the original connection peer. Disable server-level proxy processing
+in custom launchers. When you launch the gateway with bare Uvicorn, pass `--no-proxy-headers`.
 
 ---
 

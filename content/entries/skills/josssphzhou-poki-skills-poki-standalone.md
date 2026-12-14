@@ -15,10 +15,10 @@ tags:
   - automation
   - claude-code
 status: active
-quality_percentile: 78
+quality_percentile: 77
 selection_reason: quality_percentile
 first_seen: 2026-12-07
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: JosssphZhou/poki
@@ -26,14 +26,15 @@ source:
   official_vendor: false
   license: AGPL-3.0
 signals:
-  stars: 2489
-  last_commit: 2026-12-07T09:22:26Z
-  stars_delta_7d: 547
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 2591
+  last_commit: 2026-12-14T13:52:06Z
+  stars_delta_7d: 102
+  stars_growth_pct: 4.1
+  trending_score: 106.18
+  velocity_source: snapshot_delta
   sparkline_4w:
     - 2489
+    - 2591
 language: en
 needs_keys: false
 prerequisites: []
@@ -41,7 +42,7 @@ readme_source:
   repo: JosssphZhou/poki
   path: skills/poki-standalone/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:13:36.902Z
+  fetched_at: 2026-12-14T17:04:07.095Z
   truncated: false
 type: agent_skill
 skill:

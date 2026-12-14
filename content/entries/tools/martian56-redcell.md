@@ -13,28 +13,29 @@ tags:
   - bug-bounty
   - cybersecurity
 status: active
-quality_percentile: 47
+quality_percentile: 46
 selection_reason: quality_percentile
 first_seen: 2026-11-23
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: martian56/redcell
   official_vendor: false
   license: MIT
 signals:
-  stars: 511
-  last_commit: 2026-12-06T14:52:07Z
-  stars_delta_7d: 40
-  stars_growth_pct: 8.5
-  trending_score: 43.4
-  rank_current: 81
-  rank_delta: -10
+  stars: 523
+  last_commit: 2026-12-14T02:54:46Z
+  stars_delta_7d: 12
+  stars_growth_pct: 2.3
+  trending_score: 12.28
+  rank_current: 107
+  rank_delta: -26
   velocity_source: snapshot_delta
   sparkline_4w:
     - 417
     - 471
     - 511
+    - 523
 language: en
 needs_keys: false
 prerequisites:
@@ -43,7 +44,7 @@ readme_source:
   repo: martian56/redcell
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:14:47.471Z
+  fetched_at: 2026-12-14T17:05:24.231Z
   truncated: false
 type: agent_tool
 tool:

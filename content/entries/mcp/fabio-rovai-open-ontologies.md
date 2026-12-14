@@ -17,26 +17,26 @@ status: active
 quality_percentile: 73
 selection_reason: quality_percentile
 first_seen: 2026-11-02
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: fabio-rovai/open-ontologies
   official_vendor: false
   license: MIT
 signals:
-  stars: 3196
-  last_commit: 2026-12-07T08:52:41Z
-  stars_delta_7d: 47
-  stars_growth_pct: 1.5
-  trending_score: 47.7
-  rank_current: 53
-  rank_delta: -39
+  stars: 3240
+  last_commit: 2026-12-14T16:56:08Z
+  stars_delta_7d: 44
+  stars_growth_pct: 1.4
+  trending_score: 44.61
+  rank_current: 56
+  rank_delta: -3
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 2909
     - 2946
     - 3149
     - 3196
+    - 3240
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: fabio-rovai/open-ontologies
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:32.560Z
+  fetched_at: 2026-12-14T17:04:03.179Z
   truncated: false
 type: mcp_server
 launch:
@@ -412,8 +412,14 @@ as `open-ontologies validate <file.ttl>`.
 
 ## Connect to Claude
 
-Add this block to `~/.claude/settings.json` for Claude Code, or to
-`~/Library/Application Support/Claude/claude_desktop_config.json` for Claude Desktop:
+For Claude Code, run this from your project directory.
+
+```bash
+claude mcp add --transport stdio open-ontologies -- open-ontologies serve
+```
+
+For Claude Desktop on macOS, add this block to
+`~/Library/Application Support/Claude/claude_desktop_config.json`.
 
 ```json
 {
@@ -426,7 +432,7 @@ Add this block to `~/.claude/settings.json` for Claude Code, or to
 }
 ```
 
-Restart the client and the `onto_*` tools will be there. For Cursor, Windsurf,
+Restart Claude Desktop to load the `onto_*` tools. For Cursor, Windsurf,
 Zed and VS Code, see [docs/quickstart.md](https://github.com/fabio-rovai/open-ontologies/blob/main/docs/quickstart.md).
 
 ## Stars

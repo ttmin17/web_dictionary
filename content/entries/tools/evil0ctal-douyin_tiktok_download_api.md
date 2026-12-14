@@ -15,29 +15,29 @@ tags:
   - douyin
   - douyin-api
 status: active
-quality_percentile: 80
+quality_percentile: 74
 selection_reason: quality_percentile
 first_seen: 2021-11-07T01:35:09
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: Evil0ctal/Douyin_TikTok_Download_API
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 21787
+  stars: 21918
   last_commit: 2026-12-06T07:26:04Z
-  stars_delta_7d: 149
-  stars_growth_pct: 0.7
-  trending_score: 150.03
-  rank_current: 38
-  rank_delta: 10
+  stars_delta_7d: 131
+  stars_growth_pct: 0.6
+  trending_score: 131.79
+  rank_current: 45
+  rank_delta: -7
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 21428
     - 21525
     - 21638
     - 21787
+    - 21918
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: Evil0ctal/Douyin_TikTok_Download_API
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:16.150Z
+  fetched_at: 2026-12-14T17:03:43.470Z
   truncated: false
 type: agent_tool
 tool:

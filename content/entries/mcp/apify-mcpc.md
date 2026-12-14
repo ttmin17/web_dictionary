@@ -14,29 +14,29 @@ tags:
   - claude
   - cli
 status: active
-quality_percentile: 46
+quality_percentile: 49
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: apify/mcpc
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 1130
-  last_commit: 2026-12-03T13:19:03Z
-  stars_delta_7d: 8
-  stars_growth_pct: 0.7
-  trending_score: 8.06
-  rank_current: 92
-  rank_delta: -5
+  stars: 1134
+  last_commit: 2026-12-14T10:42:27Z
+  stars_delta_7d: 4
+  stars_growth_pct: 0.4
+  trending_score: 4.01
+  rank_current: 109
+  rank_delta: -17
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1104
     - 1111
     - 1122
     - 1130
+    - 1134
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: apify/mcpc
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:43.823Z
+  fetched_at: 2026-12-14T17:04:13.696Z
   truncated: true
 type: mcp_server
 launch:
@@ -1103,13 +1103,14 @@ Extensions are the optional, modular parts of MCP, negotiated through the `exten
 client and server capabilities. Where `mcpc` stands on the
 [official ones](https://modelcontextprotocol.io/extensions/client-matrix):
 
-| **Extension**                                                                                                  | **Identifier**                                             | **Status**                                                                    |
-|:----------------------------------------------------------------------------------------------------------------|:------------------------------------------------------------|:--------------------------------------------------------------------------------|
-| [OAuth client credentials](https://modelcontextprotocol.io/extensions/auth/oauth-client-credentials)           | `io.modelcontextprotocol/oauth-client-credentials`         | ✅ `mcpc login <server> --grant client-credentials`                            |
-| [Enterprise-managed authorization](https://modelcontextprotocol.io/extensions/auth/enterprise-managed-authorization) | `io.modelcontextprotocol/enterprise-managed-authorization` | ✅ `mcpc login <server> --grant id-jag`                                        |
-| [Skills](https://modelcontextprotocol.io/extensions/skills/overview)                                           | `io.modelcontextprotocol/skills`                           | ✅ [`skills-list`, `skills-get`, `resources-directory-read`](#skills) (MCP 2026-07-28 servers) |
-| [MCP Apps](https://modelcontextprotocol.io/extensions/apps/overview)                                           | `io.modelcontextprotocol/ui`                               | ❌ Interactive HTML interfaces have no equivalent on a terminal                |
-| [Tasks](https://modelcontextprotocol.io/extensions/tasks/overview)                                             | `io.modelcontextprotocol/tasks`                            | ✅ [`tools-call --task/--detach`, `tasks-get`, `tasks-result`, `tasks-cancel`, `tasks-list`](#async-tasks) (MCP 2026-07-28 servers) |
+| **Extension**                                                                                                  | **Status**                                                                    |
+|:----------------------------------------------------------------------------------------------------------------|:--------------------------------------------------------------------------------|
+| [OAuth client credentials](https://modelcontextprotocol.io/extensions/auth/oauth-client-credentials)           | ✅ `mcpc login <server> --grant client-credentials` ([details](#oauth-client-credentials)) |
+| [Enterprise-managed authorization](https://modelcontextprotocol.io/extensions/auth/enterprise-managed-authorization) | ✅ `mcpc login <server> --grant id-jag` ([details](#enterprise-managed-authorization)) |
+| [Skills](https://modelcontextprotocol.io/extensions/skills/overview)                                           | ✅ `skills-list`, `skills-get`, `resources-directory-read` on MCP 2026-07-28 servers ([details](#skills)) |
+| [MCP Apps](https://modelcontextprotocol.io/extensions/apps/overview)                                           | ❌ Interactive HTML interfaces have no equivalent on a terminal                |
+| [Tasks](https://modelcontextprotocol.io/extensions/tasks/overview)                                             | ✅ `tools-call --task/--detach`, `tasks-get`, `tasks-result`, `tasks-cancel`, `tasks-list` on MCP 2026-07-28 servers ([details](#async-tasks)) |
+| [Events](https://github.com/modelcontextprotocol/ext-events)                                                   | 🚧 Not supported yet, planned                                                  |
 
 The two auth extensions and tasks are the ones a client declares: `mcpc` declares all three to
 every server it connects to, so a server can tell what this client can do before any token is
@@ -1280,5 +1281,7 @@ typed so far as its value (empty for none), and any arguments before it are sent
 server can narrow its suggestions:
 
 ```bash
+# Suggest values for a prompt argument from what's typed so far
+mcpc @apify completion-complete prompt code_review language:=py
 
 *(README truncated for display. [Read the full README on GitHub](https://github.com/apify/mcpc)).*

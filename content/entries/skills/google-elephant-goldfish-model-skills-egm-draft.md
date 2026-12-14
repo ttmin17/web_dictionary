@@ -17,7 +17,7 @@ status: active
 quality_percentile: 97
 selection_reason: official_vendor
 first_seen: 2026-11-16
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: google/elephant-goldfish-model
@@ -25,17 +25,17 @@ source:
   official_vendor: true
   license: Apache-2.0
 signals:
-  stars: 25675
-  last_commit: 2026-12-06T22:05:27Z
-  stars_delta_7d: 1562
-  stars_growth_pct: 6.5
-  trending_score: 1663.18
+  stars: 27131
+  last_commit: 2026-12-14T14:29:24Z
+  stars_delta_7d: 1456
+  stars_growth_pct: 5.7
+  trending_score: 1538.57
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 20023
     - 22290
     - 24113
     - 25675
+    - 27131
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: google/elephant-goldfish-model
   path: skills/egm-draft/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:13:59.808Z
+  fetched_at: 2026-12-14T17:04:34.517Z
   truncated: false
 type: agent_skill
 skill:
@@ -59,7 +59,7 @@ skill:
     - assets/icon.svg
     - references/design_doc.md
     - test_scenarios.yaml
-  pack_total_skills: 9
+  pack_total_skills: 10
   is_pack_primary: false
   clients:
     - claude-code
@@ -76,7 +76,7 @@ In Claude Code or Cowork, read `${CLAUDE_PLUGIN_ROOT}/docs/claude.md` first.
 This skill guides the user through drafting a technical design document based on
 the aligned problem and requirements from the brainstorm phase.
 
-## Execution Constraints (CRITICAL)
+## Execution Constraints
 
 1.  You **MUST** read and apply the
     execution instructions in `resources/execution_instructions.md`.
@@ -111,15 +111,11 @@ the aligned problem and requirements from the brainstorm phase.
     validating adjectives like "brilliant," "great," "smart," "correct,"
     "perfect," "excellent," or "spot-on" when referring to the user's inputs,
     corrections, or decisions.
-11. **Banned Apologies**: You MUST NOT output polite apologies (e.g., "I
-    apologize," "I am sorry," "Forgive me") when challenged or corrected.
-    Instead, outline the corrected technical logic or trade-offs directly.
-12. **Interaction Invariants**: All interactive gates (structured question tools
-    such as `ask_question`, if your harness has one, or plain chat) MUST contain
-    strictly one question (`len(questions) == 1`), be the sole tool call in the
-    turn, and provide clear, action-oriented options without `(Recommended)`
-    prefixes.
-13. **Author Decides Architecture**: When a design decision has more than one
+11. **One Question at a Time**: At every interactive gate (structured question
+    tool such as `ask_question`, if your harness has one, or plain chat), ask
+    one question and wait for the answer. Give clear, action-oriented options
+    without `(Recommended)` prefixes.
+12. **Author Decides Architecture**: When a design decision has more than one
     defensible answer (e.g., data model, component boundaries, storage,
     protocols), present up to three options, each with its mechanism,
     trade-offs, and the conditions under which it fails, and ask the author to
@@ -155,7 +151,7 @@ this strict generation order:
     path to `design_draft.md` (e.g., `[design draft](https://github.com/google/elephant-goldfish-model/blob/main/skills/egm-draft/absolute/project/design_draft.md)` in Codex).
 2.  **Approval Gate (SECOND)**: In the same turn, present the single-select
     approval choice (using a structured question tool such as `ask_question`
-    with `len(questions) == 1` and `is_multi_select: false` if your harness has
+    with `is_multi_select: false` if your harness has
     one, or plain chat):
 
 > [!CAUTION] **Negative Constraint (No Empty Chat Bubbles)**: NEVER emit a
@@ -190,7 +186,7 @@ this strict generation order:
         callouts to revise or remove content). Apply all revisions to
         `design_draft.md` using your file-writing tool, notify the user, and
         re-present the approval gate.
-    *   **Empty Write-in Guard (CRITICAL)**: If selected without write-in text
+    *   **Empty Write-in Guard**: If selected without write-in text
         **and** without any inline comments in the turn context, **DO NOT** loop
         or fail. Prompt in chat: `"Please specify the adjustments or additions
         needed for [Section Name] (either via inline comments on design_draft.md
@@ -338,7 +334,7 @@ strictly:
     `Context File` directory, `docs/designs/`, or `<project>/docs/designs/`),
     bind `[DiscoveredPath]` (defaulting to `docs/designs/`), and present a
     single-select gate (using a structured question tool such as `ask_question`
-    with `len(questions) == 1` and `is_multi_select: false` if your harness has
+    with `is_multi_select: false` if your harness has
     one, or plain chat):
 
     ```json

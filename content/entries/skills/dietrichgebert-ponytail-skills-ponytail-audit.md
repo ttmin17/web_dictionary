@@ -15,10 +15,10 @@ tags:
   - claude
   - claude-code
 status: active
-quality_percentile: 57
+quality_percentile: 60
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-11-23T10:34:45.896Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: DietrichGebert/ponytail
@@ -26,15 +26,15 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 197181
-  last_commit: 2026-11-22T02:31:58Z
-  stars_delta_7d: 8271
+  stars: 213007
+  last_commit: 2026-12-14T16:58:16Z
+  stars_delta_7d: 8030
   stars_growth_pct: 0
   trending_score: 0
   velocity_source: age_velocity
   sparkline_4w:
-    - 184913
     - 197181
+    - 213007
 language: en
 needs_keys: false
 prerequisites: []
@@ -42,7 +42,7 @@ readme_source:
   repo: DietrichGebert/ponytail
   path: skills/ponytail-audit/SKILL.md
   branch: main
-  fetched_at: 2026-11-23T10:32:22.993Z
+  fetched_at: 2026-12-14T17:04:15.786Z
   truncated: false
 type: agent_skill
 skill:
@@ -55,7 +55,7 @@ skill:
     "find bloat", "what can I delete", /ponytail-audit.
   folder_path: skills/ponytail-audit
   extra_files: []
-  pack_total_skills: 6
+  pack_total_skills: 7
   is_pack_primary: true
   clients:
     - claude-code

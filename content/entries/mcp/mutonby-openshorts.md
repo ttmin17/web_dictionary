@@ -17,24 +17,25 @@ status: active
 quality_percentile: 93
 selection_reason: quality_percentile
 first_seen: 2026-11-30
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: mutonby/openshorts
   official_vendor: false
   license: MIT
 signals:
-  stars: 10326
-  last_commit: 2026-12-06T14:45:25Z
-  stars_delta_7d: 229
+  stars: 10561
+  last_commit: 2026-12-14T11:48:04Z
+  stars_delta_7d: 235
   stars_growth_pct: 2.3
-  trending_score: 234.19
+  trending_score: 240.35
   rank_current: 18
-  rank_delta: null
+  rank_delta: 0
   velocity_source: snapshot_delta
   sparkline_4w:
     - 10097
     - 10326
+    - 10561
 language: en
 needs_keys: false
 prerequisites:
@@ -43,7 +44,7 @@ readme_source:
   repo: mutonby/openshorts
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:25.540Z
+  fetched_at: 2026-12-14T17:03:53.578Z
   truncated: false
 type: mcp_server
 launch:
@@ -415,7 +416,7 @@ claude mcp add --transport http openshorts http://localhost:8000/mcp
 claude mcp add openshorts -- python mcp_stdio.py
 ```
 
-Tools: `process_video` (URL or `upload_id`; `captions: false` when the source already has subtitles, `auto_hook: false` to skip the hook line, burned by default like the dashboard), `create_upload` (hand the agent a local file: PUT the bytes, then process), `get_job_status`, `list_clips`, `get_quota`, `add_subtitles`, `recut_clip`, `publish_clip`. A prompt like *"clip this podcast and schedule the best 3 to TikTok"* is now a one-liner in your agent of choice.
+Tools: `process_video` (URL or `upload_id`; `captions: false` when the source already has subtitles, `auto_hook: false` to skip the hook line, burned by default like the dashboard), `create_upload` (hand the agent a local file: PUT the bytes, then process), `get_job_status`, `list_clips`, `get_quota`, `add_subtitles`, `recut_clip`, `publish_clip`, and `send_feedback` (optional: the agent reports a tool that is missing, failing or confusing to the team; on a self-hosted instance it points to the GitHub issues instead). A prompt like *"clip this podcast and schedule the best 3 to TikTok"* is now a one-liner in your agent of choice.
 
 ### REST API + API keys
 

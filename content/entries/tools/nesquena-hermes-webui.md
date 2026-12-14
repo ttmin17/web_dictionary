@@ -14,29 +14,29 @@ tags:
   - hermes-agent
   - nous-research
 status: active
-quality_percentile: 81
+quality_percentile: 80
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: nesquena/hermes-webui
   official_vendor: false
   license: MIT
 signals:
-  stars: 19746
-  last_commit: 2026-12-07T11:01:13Z
-  stars_delta_7d: 74
-  stars_growth_pct: 0.4
-  trending_score: 74.28
-  rank_current: 64
-  rank_delta: 9
+  stars: 19836
+  last_commit: 2026-12-14T11:01:05Z
+  stars_delta_7d: 90
+  stars_growth_pct: 0.5
+  trending_score: 90.41
+  rank_current: 58
+  rank_delta: 6
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 19541
     - 19612
     - 19672
     - 19746
+    - 19836
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: nesquena/hermes-webui
   path: README.md
   branch: master
-  fetched_at: 2026-12-07T11:14:33.683Z
+  fetched_at: 2026-12-14T17:05:07.808Z
   truncated: true
 type: agent_tool
 tool:

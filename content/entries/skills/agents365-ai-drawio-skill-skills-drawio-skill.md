@@ -17,7 +17,7 @@ status: active
 quality_percentile: 62
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: Agents365-ai/drawio-skill
@@ -25,19 +25,19 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 11171
-  last_commit: 2026-12-05T00:29:02Z
-  stars_delta_7d: 117
-  stars_growth_pct: 1.1
-  trending_score: 118.24
-  rank_current: 80
-  rank_delta: -4
+  stars: 11284
+  last_commit: 2026-12-13T00:43:12Z
+  stars_delta_7d: 113
+  stars_growth_pct: 1
+  trending_score: 114.14
+  rank_current: 82
+  rank_delta: -2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 10789
     - 10908
     - 11054
     - 11171
+    - 11284
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: Agents365-ai/drawio-skill
   path: skills/drawio-skill/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:13:22.424Z
+  fetched_at: 2026-12-14T17:03:50.576Z
   truncated: false
 type: agent_skill
 skill:

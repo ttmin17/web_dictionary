@@ -2,8 +2,8 @@
 slug: asgeirtj-system_prompts_leaks-anthropic-claude-code-skills-code-review
 name: code-review
 tagline: Review the current diff, or a PR number/branch/path target, for
-  correctness bugs (plus broken CLAUDE.md rules and cleanups where the model's
-  recipe co
+  correctness bugs (plus, from medium up on most models, broken CLAUDE.md rules;
+  for cle
 summary: high effort → 4 inline angles (bugs + conventions) → dedup (no verify)
   → ≤10 findings
 categories:
@@ -14,10 +14,10 @@ tags:
   - anthropic
   - chatbot
 status: active
-quality_percentile: 82
+quality_percentile: 81
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: asgeirtj/system_prompts_leaks
@@ -25,17 +25,17 @@ source:
   official_vendor: false
   license: CC0-1.0
 signals:
-  stars: 74224
-  last_commit: 2026-12-07T05:37:03Z
-  stars_delta_7d: 468
+  stars: 74653
+  last_commit: 2026-12-13T15:33:02Z
+  stars_delta_7d: 429
   stars_growth_pct: 0.6
-  trending_score: 470.97
+  trending_score: 431.48
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 71532
     - 72477
     - 73756
     - 74224
+    - 74653
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,23 +43,25 @@ readme_source:
   repo: asgeirtj/system_prompts_leaks
   path: Anthropic/claude-code/skills/code-review/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:13:55.181Z
+  fetched_at: 2026-12-14T17:04:29.794Z
   truncated: false
 type: agent_skill
 skill:
   skill_name: code-review
   description: "Review the current diff, or a PR number/branch/path target, for
-    correctness bugs (plus broken CLAUDE.md rules and cleanups where the model's
-    recipe covers them; see /simplify) at the effort level given first, before
+    correctness bugs (plus, from medium up on most models, broken CLAUDE.md
+    rules; for cleanups, see /simplify) at the effort level given first, before
     any target (low|medium|high|xhigh|max: from few high-confidence findings to
     many, some uncertain; ultra: deep multi-agent review in the cloud); with no
     level given, it reuses the level you typed last. Pass --comment to post
     findings as inline PR comments, or --fix to apply them to the working tree
     after the review. Pass --max-findings <n> to report up to n findings, or
     --max-findings all for every finding. The choice stays until you pass
-    --max-findings default. For ultra on a GitHub.com PR target, --post asks to
-    post the finished review’s findings to the PR as a single comment from the
-    user’s GitHub account (not a review; the launch dialog still confirms in
+    --max-findings default. On Opus 5.5 and Fable, at every level but max, nits
+    and bugs that predate the change are left out unless you pass --include-nits
+    or --include-pre-existing. For ultra on a GitHub.com PR target, --post asks
+    to post the finished review’s findings to the PR as a single comment from
+    the user’s GitHub account (not a review; the launch dialog still confirms in
     interactive sessions, while non-interactive mode posts on the flag alone)
     and --no-post hides that option."
   folder_path: Anthropic/claude-code/skills/code-review

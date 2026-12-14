@@ -19,26 +19,26 @@ status: active
 quality_percentile: 90
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: chrisryugj/kordoc
   official_vendor: false
   license: MIT
 signals:
-  stars: 3264
-  last_commit: 2026-12-07T04:16:18Z
-  stars_delta_7d: 87
-  stars_growth_pct: 2.7
-  trending_score: 89.38
-  rank_current: 58
-  rank_delta: 9
+  stars: 3328
+  last_commit: 2026-12-14T14:39:50Z
+  stars_delta_7d: 64
+  stars_growth_pct: 2
+  trending_score: 65.25
+  rank_current: 69
+  rank_delta: -11
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3000
     - 3111
     - 3177
     - 3264
+    - 3328
 language: en
 needs_keys: false
 prerequisites:
@@ -47,7 +47,7 @@ readme_source:
   repo: chrisryugj/kordoc
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:32.501Z
+  fetched_at: 2026-12-14T17:04:03.007Z
   truncated: false
 type: agent_tool
 tool:
@@ -77,7 +77,7 @@ tool:
 
 > *대한민국에서 둘째가라면 서러울 문서지옥. 거기서 7년 버틴 공무원이 만들었습니다.*
 
-한국 공문서를 AI가 읽고 쓸 수 있게 합니다. HWP 3.x·5.x, HWPX, HWPML, PDF, XLS·XLSX, DOCX, PPTX, 이미지(PNG·JPG·WebP·TIFF·GIF·BMP·AVIF·HEIC·PCX)를 Markdown과 구조화 데이터로 바꾸고, Markdown에서 HWPX·HWP 공문서를 만듭니다. 라이브러리·CLI·HTTP API·MCP 서버로 씁니다.
+한국 공문서를 AI가 읽고 쓸 수 있게 합니다. HWP 3.x·5.x, HWPX, HWPML, PDF, XLS·XLSX, DOCX, PPT·PPTX, ODT, 이미지(PNG·JPG·WebP·TIFF·GIF·BMP·AVIF·HEIC·PCX)를 Markdown과 구조화 데이터로 바꾸고, Markdown에서 HWPX·HWP 공문서를 만듭니다. 라이브러리·CLI·HTTP API·MCP 서버로 씁니다.
 
 [English](https://raw.githubusercontent.com/chrisryugj/kordoc/main/README-EN.md) · [Türkçe](https://github.com/chrisryugj/kordoc/blob/main/README-TR.md) · [상세 사용법](https://github.com/chrisryugj/kordoc/blob/main/docs/usage.md) · [벤치마크](https://github.com/chrisryugj/kordoc/blob/main/docs/benchmarks.md) · [변경 이력](https://github.com/chrisryugj/kordoc/blob/main/CHANGELOG.md)
 
@@ -109,9 +109,9 @@ CLI는 설치 없이 `npx kordoc`으로 실행합니다. PDF 글은 패키지에
 
 | 쓰는 곳 | 방법 |
 | --- | --- |
-| Claude Desktop·Claude Code·Cursor·Codex 등 | `npx -y kordoc setup`: 설치된 클라이언트를 찾아 MCP를 등록합니다 |
+| Claude Desktop·Claude Code·Cursor·Codex 등 | `npx -y kordoc@latest setup`: 설치된 클라이언트를 찾아 MCP를 등록합니다 |
 | VS Code·Cursor | 아래 단추로 등록합니다 |
-| Agent skills 마켓플레이스 | [아래](#agent-skills) — `.agents/plugins` 지원 에이전트, Codex, Claude Code |
+| Agent skills 마켓플레이스 | [아래](#agent-skills) · `.agents/plugins` 지원 에이전트, Codex, Claude Code |
 | Claude 앱 | 플러그인 디렉터리에서 kordoc을 찾아 설치합니다 |
 | 그 밖의 MCP 클라이언트 | 공식 MCP 레지스트리 [`io.github.chrisryugj/kordoc`](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.chrisryugj/kordoc) 또는 [수동 등록](https://github.com/chrisryugj/kordoc/blob/main/docs/usage.md) |
 
@@ -121,9 +121,9 @@ CLI는 설치 없이 `npx kordoc`으로 실행합니다. PDF 글은 패키지에
 
 ### Agent skills
 
-`kordoc` 스킬과 MCP 서버를 설치합니다. Codex 목록은 [`.agents/plugins/marketplace.json`](https://github.com/chrisryugj/kordoc/blob/main/.agents/plugins/marketplace.json)에서 확인할 수 있습니다.
+Codex 목록은 [`.agents/plugins/marketplace.json`](https://github.com/chrisryugj/kordoc/blob/main/.agents/plugins/marketplace.json)에서 확인할 수 있습니다.
 
-Codex·Claude Code 도 같은 플러그인 디렉터리(`plugins/kordoc`)를 씁니다.
+Codex는 스킬과 로컬 MCP 서버를 함께 설치합니다. [Claude 공식 디렉터리](https://claude.ai/customize/plugins/id/23a6b941-e118-4efc-8a7a-1e226272277a)와 Claude Code에서는 스킬을 설치합니다. MCP 서버도 필요하면 터미널에서 `npx -y kordoc@latest setup`을 실행하세요.
 
 ```sh
 codex plugin marketplace add chrisryugj/kordoc
@@ -141,7 +141,7 @@ claude plugin install kordoc@kordoc
 npx kordoc 문서.hwpx -o 문서.md
 npx kordoc *.pdf --jobs 4 -d ./결과
 npx kordoc 문서.pdf --format json --pages 1-3
-npx kordoc 스캔본.pdf --ocr -o 스캔본.md
+npx kordoc 스캔본.pdf --ocr-mode on -o 스캔본.md
 npx kordoc generate 보고서.md --preset 보고서 -o 보고서.hwpx
 npx kordoc to-hwpx 문서.hwp -o 문서.hwpx
 npx kordoc to-hwpx ./옛문서   # 폴더째(하위 폴더까지): 각 파일 옆에 .hwpx, 이미 있으면 건너뜀
@@ -211,15 +211,15 @@ await writeFile("보고서.hwpx", Buffer.from(hwpx))
 
 ## 최근 업데이트
 
-최신 배포: **[4.25.52](https://github.com/chrisryugj/kordoc/releases/tag/v4.25.52)** · 2026-12-07
+최신 배포: **[4.25.87](https://github.com/chrisryugj/kordoc/releases/tag/v4.25.87)** · 2026-12-14
 
 | 버전 | 바뀐 점 | 실측 변화 |
 | --- | --- | --- |
-| 4.25.52 | XLSX·XLS 는 경과 시간 서식(`[h]:mm:ss`) 칸을 날짜가 아닌 길이로 냅니다(#288). DOCX 는 위치 탭을 공백으로 내고(#289), 숨긴 글을 빼고 경고하며(#290), 각주·미주를 본문과 같은 방식으로 읽어 문단·탭·하이픈·윗주를 지킵니다(#291) | 근무 시간 합계 1.5 → **36:00:00**(종전 1900-01-01T12:00:00) · 코퍼스 4,353건 중 바뀐 문서 DOCX 1건(각주 이중 공백, 나빠진 문서 0) |
-| 4.25.51 | patch(HWPX): 변경 추적으로 삭제 표시된 표가 남은 문서에서 표 편집이 건너뛰던 것을 고치고, 중첩표 칸 편집이 skipped 없이 빠지던 것을 막았습니다(#287). HWP 는 변경 추적으로 지운 표·그림을 내지 않고(#281), DOCX 는 문단 개요 수준·변경 추적 이동·사용자 XML·줄 나눔 없는 하이픈·윗주 본 글을 읽고(#282~#285), PPTX 는 관계 XML 표기가 달라도 하이퍼링크를 지킵니다(#280) | 제보 재현 편집 반영 1/4 → **4/4** · 코퍼스 HWP·HWPX·DOCX·PPTX 4,280건 중 바뀐 문서 DOCX 2건(제목 3개·하이픈 1개 복원, 나빠진 문서 0) |
-| 4.25.50 | 렌더·다시 짜기: 여러 쪽에 걸친 칸 안 표가 든 큰 칸(다시 짜면 글이 겹쳐 그려지던 것), 글상자 크기, 떠 있는 표 뒤 빈 단 나누기 문단, 앞 쪽 끝에서 시작해 두 쪽 넘게 이어지는 떠 있는 표, 같은 문단에 쌓인 표의 쪽 나눔을 한컴 PDF 에 맞췄습니다 | 한컴 PDF 짝 2,591문서 저장 줄 그대로 쪽 수 일치 2,585 → **2,587**, 다시 짠 조판 2,573 → **2,576**(나빠진 문서 0) · 행정업무운영 편람 다시 짠 조판도 **384쪽** 일치 · 시험 5,638개 실패 0 |
-| 4.25.49 | 다시 짜기: 쪽보다 큰 표·위아래 배치 표·어울림 표의 쪽 나눔, 2단 본문 다음 단의 시작 자리, 칸 안 나눔 표의 첫 쪽 칸 줄을 한컴 저장본에 맞췄습니다. 표기법 검수 낱말표에 국립국어원 자료로 확인한 낱말 61개를 더했습니다(#279) | 한컴 PDF 짝 2,591문서 다시 짠 조판 쪽 수 일치 2,565 → **2,573**, 저장 줄 그대로 **2,585** 그대로(나빠진 문서 0) · 다시 짠 줄의 세로 위치 일치 362,703 → **362,933**줄 · 시험 5,629개 실패 0 |
-| 4.25.48 | 다시 짜기: 빈칸 폭이 없는 한글 글꼴(신명 계열)의 빈칸을 영문 글꼴로 재고, 소프트 하이픈 글머리표 폭을 고쳤습니다. 문서 끝 쪽 나누기 빈 문단의 쪽을 한컴처럼 찍고, HWP 를 HWPX 로 바꾼 사본에 원본을 저장한 한글 판을 적습니다 | 한컴 PDF 짝 2,591문서 저장 줄 그대로 쪽 수 일치 2,583 → **2,585**, 다시 짠 조판 2,562 → **2,565**(나빠진 문서 0) · 영어 시험지 14 → **9쪽**(한컴 8) · 시험 5,613개 실패 0 |
+| 4.25.87 | **가리기를 쓰면 올리기를 권합니다.** 제목 줄·병합이 있는 명단, 칸 안에서 줄이 바뀐 번호, JPEG 미리보기, 문서 이력에 남던 주민등록번호·계좌·이름을 가리고, 읽지 못한 쪽은 미검사로 알립니다. PDF 는 이웃 칸의 두 금액이 한 수로 붙거나 붙임·접수번호·숫자 줄이 빠지던 것을, 만들기는 월·일·연도와 "(주)" 가 지워지던 것을 고쳤습니다. 깨진 HWP 에서 본문이 빠지면 경고합니다 | 코퍼스 PDF 의 숫자 줄 883개가 돌아옴, 큰 그림이 든 HWPX 의 PNG 렌더 실패 133건 중 21 → **0건**, 같은 PDF 25번 읽기 엔진 메모리 1,038 → **71MB** |
+| 4.25.65 | ZIP 사전 검사는 엔트리 수를 속인 문서도 끝까지 세고, DOCX·PPTX 는 그림 아닌 파트를 풀지 않으며, 엑셀 공유 문자열은 DOM 없이 읽습니다. MCP 쓰기 도구는 원본을 덮지 않고 긴 글은 char_offset 으로 이어 읽습니다. 크롬이 인쇄한 PDF 의 낱말 사이·DOCX 칸 각주도 고쳤고, 엑셀 백분율 칸은 xlsxPercent 옵션으로 화면처럼 냅니다 | 엔트리 수 속인 270MB 폭탄 → **거부**, 82MB 공유 문자열 RSS 3.6GB → **0.44GB**, 16만 행 병합 30초 → **이분 탐색**, 크롬 PDF "공간정보시각화기초" → **공간정보 시각화 기초**, PDF 글·표·별표·ODL 문서별 하락 0 |
+| 4.25.64 | PDF 는 시험지 보기 줄의 ③ 을 아래 줄 뒤로 떼지 않고, 엑셀은 0 채움 숫자 서식(000-0000-0000) 칸을 서식대로 읽습니다. CLI 는 파이프로 받는 큰 출력이 64KB 에서 잘리지 않고, DOCX 그림 설명을 imageAlt 옵션으로 냅니다 | 엑셀 전화 칸 1023456789 → **010-2345-6789**, CLI 파이프 출력 64KB 잘림 → **끝까지**, PDF 글·표·별표·ODL 문서별 하락 0 |
+| 4.25.63 | 한글 만들기는 EMF·WMF 그림을 그림으로 넣고(전엔 그 자리에 "image" 글), 표 칸의 밑줄·첨자 표지를 글로 남기고, HWPX 를 압축해 쌉니다. 조판은 크기 0 글자를 자리 없이 두고, PDF 표는 들여쓰기용 빈 열과 합쳐 읽힌 이름 칸을 가릅니다. 가리기는 메모·변경 추적 작성자도 가립니다 | 엑셀 873KB 를 바꾼 HWPX 115MB → **1.6MB**, 다시 짠 결재 문서 2쪽 → **1쪽**(한컴 1쪽), PDF 표 cellF1 0.991757 → 0.991782 |
+| 4.25.62 | 양식 채우기는 주소 칸 값이 쉼표 뒤 동·호·층(101동 202호, 3층)으로 이어지면 끊지 않고, HWP 가리기는 강제 줄바꿈으로 끊긴 주민번호도 가립니다. 렌더는 쪽 절대 좌표 저장 줄을 다시 짠 구역의 단 영역을 다시 쪽 좌표로 옮깁니다(4.25.60 회귀) | 떠 있는 서식 문서(한컴 18쪽) 65 → **22쪽**, 코퍼스 4,165문서 가운데 바뀐 문서는 이 하나 |
 
 이전 버전과 상세 내용은 [변경 이력](https://github.com/chrisryugj/kordoc/blob/main/CHANGELOG.md)에 있습니다.
 
@@ -229,7 +229,7 @@ await writeFile("보고서.hwpx", Buffer.from(hwpx))
 `npx kordoc 문서.hwp -o 문서.md`를 실행합니다. 한컴오피스 없이 파일을 직접 읽으며, 여러 파일은 `npx kordoc *.hwpx -d ./output`으로 함께 바꿉니다.
 
 **Q. Claude·Cursor 같은 AI가 한글 문서를 읽게 하려면?**
-`npx -y kordoc setup`으로 MCP를 등록하면 AI가 파일 경로만 받아 HWP·PDF·엑셀을 읽고, 비교하고, 양식을 채웁니다.
+`npx -y kordoc@latest setup`으로 MCP를 등록하면 AI가 파일 경로만 받아 HWP·PDF·엑셀을 읽고, 비교하고, 양식을 채웁니다.
 
 **Q. 인터넷이 막힌 폐쇄망에서도 되나요?**
 됩니다. `KORDOC_OFFLINE=1`이 외부 통신을 모두 막고, OCR도 API 키 없이 로컬 CPU에서 돕니다. [폐쇄망 설치](https://github.com/chrisryugj/kordoc/blob/main/docs/offline-deployment.md)
@@ -238,7 +238,7 @@ await writeFile("보고서.hwpx", Buffer.from(hwpx))
 `--format chunks`가 제목 경로를 붙인 구조 청크와 독립 표 청크를 냅니다. 표를 HTML 없이 받으려면 `--table-format gfm`(API는 `tableFormat: "gfm"`)을 씁니다. Python·Java에서는 [Python SDK](https://github.com/chrisryugj/kordoc/blob/main/sdk/python/README.md)·[Java SDK](https://github.com/chrisryugj/kordoc/blob/main/sdk/java/README.md)로 부릅니다.
 
 **Q. OCR 줄 좌표나 다른 모델이 필요하면?**
-`--ocr --ocr-lines --format json`이 줄별 상자·신뢰도를 내고(`--ocr-line-candidates 3`이면 줄마다 상위 읽기 후보와 확률도, `--ocr-chars 3`이면 글자마다 신뢰도·상자·대안도), `--ocr-det`·`--ocr-det-long-side`로 검출 모델과 해상도를, `--ocr-rec handwriting|auto`로 손글씨 인식 모델을 고릅니다. `--page-images png`는 OCR 경로가 읽은 페이지를 이미지로 함께 냅니다. [OCR 줄·모델 선택](https://github.com/chrisryugj/kordoc/blob/main/docs/usage.md#ocr-줄모델-선택)
+`--ocr-mode on --ocr-lines --format json`이 줄별 상자·신뢰도를 내고(`--ocr-line-candidates 3`이면 줄마다 상위 읽기 후보와 확률도, `--ocr-chars 3`이면 글자마다 신뢰도·상자·대안도), `--ocr-det`·`--ocr-det-long-side`로 검출 모델과 해상도를, `--ocr-rec handwriting|auto`로 손글씨 인식 모델을 고릅니다. `--page-images png`는 OCR 경로가 읽은 페이지를 이미지로 함께 냅니다. [OCR 줄·모델 선택](https://github.com/chrisryugj/kordoc/blob/main/docs/usage.md#ocr-줄모델-선택)
 
 ## 문서·보안
 

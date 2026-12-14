@@ -12,29 +12,29 @@ tags:
   - autonomous-agents
   - claude-code
 status: active
-quality_percentile: 57
+quality_percentile: 55
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: MaxMiksa/Autonomous-Company
   official_vendor: false
   license: MIT
 signals:
-  stars: 3230
-  last_commit: 2026-12-07T03:43:53Z
-  stars_delta_7d: 5
+  stars: 3236
+  last_commit: 2026-12-11T17:54:43Z
+  stars_delta_7d: 6
   stars_growth_pct: 0.2
-  trending_score: 5.01
-  rank_current: 122
-  rank_delta: -8
+  trending_score: 6.01
+  rank_current: 124
+  rank_delta: -2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3201
     - 3212
     - 3225
     - 3230
+    - 3236
 language: en
 needs_keys: false
 prerequisites:
@@ -43,7 +43,7 @@ readme_source:
   repo: MaxMiksa/Autonomous-Company
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:14:44.758Z
+  fetched_at: 2026-12-14T17:05:17.560Z
   truncated: false
 type: agent_tool
 tool:

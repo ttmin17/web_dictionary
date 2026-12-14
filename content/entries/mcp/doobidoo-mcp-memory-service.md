@@ -18,26 +18,26 @@ status: active
 quality_percentile: 90
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: doobidoo/mcp-memory-service
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 2192
-  last_commit: 2026-12-06T20:02:18Z
-  stars_delta_7d: 22
-  stars_growth_pct: 1
-  trending_score: 22.22
-  rank_current: 71
-  rank_delta: -4
+  stars: 2208
+  last_commit: 2026-12-14T16:20:13Z
+  stars_delta_7d: 16
+  stars_growth_pct: 0.7
+  trending_score: 16.12
+  rank_current: 86
+  rank_delta: -15
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 2130
     - 2149
     - 2170
     - 2192
+    - 2208
 language: en
 needs_keys: false
 prerequisites:
@@ -47,7 +47,7 @@ readme_source:
   repo: doobidoo/mcp-memory-service
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:36.440Z
+  fetched_at: 2026-12-14T17:04:06.753Z
   truncated: false
 type: mcp_server
 launch:

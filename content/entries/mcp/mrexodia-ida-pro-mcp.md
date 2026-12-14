@@ -12,29 +12,29 @@ tags:
   - ida-plugin
   - ida-pro
 status: active
-quality_percentile: 91
+quality_percentile: 86
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: mrexodia/ida-pro-mcp
   official_vendor: false
   license: MIT
 signals:
-  stars: 13711
+  stars: 13756
   last_commit: 2026-12-02T01:21:22Z
-  stars_delta_7d: 72
-  stars_growth_pct: 0.5
-  trending_score: 72.38
-  rank_current: 41
-  rank_delta: -12
+  stars_delta_7d: 45
+  stars_growth_pct: 0.3
+  trending_score: 45.15
+  rank_current: 55
+  rank_delta: -14
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 13488
     - 13546
     - 13639
     - 13711
+    - 13756
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: mrexodia/ida-pro-mcp
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:22.546Z
+  fetched_at: 2026-12-14T17:03:50.549Z
   truncated: false
 type: mcp_server
 launch:

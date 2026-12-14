@@ -17,26 +17,26 @@ status: active
 quality_percentile: 59
 selection_reason: quality_percentile
 first_seen: 2025-12-05T17:58:26
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: YishenTu/claudian
   official_vendor: false
   license: MIT
 signals:
-  stars: 16199
-  last_commit: 2026-12-07T08:26:31Z
-  stars_delta_7d: 67
-  stars_growth_pct: 0.4
-  trending_score: 67.28
-  rank_current: 69
-  rank_delta: -6
+  stars: 16274
+  last_commit: 2026-12-14T16:25:03Z
+  stars_delta_7d: 75
+  stars_growth_pct: 0.5
+  trending_score: 75.35
+  rank_current: 66
+  rank_delta: 3
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 16004
     - 16057
     - 16132
     - 16199
+    - 16274
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: YishenTu/claudian
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:14:01.966Z
+  fetched_at: 2026-12-14T17:04:41.386Z
   truncated: false
 type: agent_tool
 tool:
@@ -87,6 +87,8 @@ An Obsidian plugin that embeds AI coding agents (Claude Code, Codex, Grok Build,
 Open Claudian interface from the ribbon icon or command palette. Everything works like your familiar coding agent, Claude Code, Codex, Grok Build, Antigravity CLI, OpenCode, Pi, and DeepSeek Harness — talk to the agent, and it reads, writes, edits, searches and run commands in your vault.
 
 **Inline Edit** — Select text or start at the cursor position + hotkey to edit directly in notes with word-level diff preview.
+
+**Interactive Widgets** — Ask the agent to create charts, diagrams, or calculators directly in chat. Adjust inputs and see results update without sending another message.
 
 **Projects** — Group sessions that work toward a shared goal. Every member shares the project's instructions and a memory file that the agents keep current, and the agents can cooperate by finding, reading and messaging each other. See the [Projects guide](https://github.com/YishenTu/claudian/blob/main/docs/projects.md).
 

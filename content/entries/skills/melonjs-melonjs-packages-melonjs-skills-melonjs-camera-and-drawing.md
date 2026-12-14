@@ -14,10 +14,10 @@ tags:
   - agent-skills
   - canvas
 status: active
-quality_percentile: 58
+quality_percentile: 57
 selection_reason: quality_percentile
 first_seen: 2026-10-26
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: melonjs/melonJS
@@ -25,17 +25,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 6545
-  last_commit: 2026-12-07T07:32:42Z
-  stars_delta_7d: 9
-  stars_growth_pct: 0.1
-  trending_score: 9.01
+  stars: 6562
+  last_commit: 2026-12-14T10:17:36Z
+  stars_delta_7d: 17
+  stars_growth_pct: 0.3
+  trending_score: 17.04
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 6506
     - 6517
     - 6536
     - 6545
+    - 6562
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: melonjs/melonJS
   path: packages/melonjs/skills/melonjs-camera-and-drawing/SKILL.md
   branch: master
-  fetched_at: 2026-12-07T11:14:23.877Z
+  fetched_at: 2026-12-14T17:04:58.740Z
   truncated: false
 type: agent_skill
 skill:
@@ -653,6 +653,8 @@ const data = await rt.toImageData(0, 0, w, h);
 | a `MaskEffect` closes on the middle of the screen | it closes on `center`, the screen's centre by default: pass the renderable or point |
 | a `rotate()` or `scale()` on the camera is lost | `roll` owns the camera's `currentTransform` and rebuilds it; use `roll` and `zoom` |
 | an SVG path from an editor comes out scrambled | `parseSVGPath` reads absolute commands only, and `H` / `V` as offsets |
+| an SVG path with its numbers run together (`10-5`, `20.5.5`) loses points | before 20.20 `parseSVGPath` split numbers on spaces and commas only; upgrade |
+| a stroked round rectangle with a large radius (a pill) is scrambled on WebGL or WebGPU | before 20.20 `strokeRoundRect` did not limit the radius to half the shorter side as the fill does; upgrade |
 | a hole in a path fills in, on Canvas only | it is wound the same way as the outline; wind it the opposite way |
 | `fill(new Path2D(...))` throws `Invalid geometry for fill/stroke` | that is the browser's `Path2D`; build on `renderer.path2D` and call `fill()` |
 | a repainted `CanvasRenderTarget` still shows the old pixels | call `rt.invalidate(renderer)` after painting |

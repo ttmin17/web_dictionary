@@ -17,7 +17,7 @@ status: active
 quality_percentile: 66
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: backnotprop/plannotator
@@ -25,17 +25,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 16789
-  last_commit: 2026-12-07T06:28:09Z
-  stars_delta_7d: 1002
-  stars_growth_pct: 6.3
-  trending_score: 1065.6
+  stars: 17385
+  last_commit: 2026-12-14T17:00:21Z
+  stars_delta_7d: 596
+  stars_growth_pct: 3.5
+  trending_score: 617.16
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 12132
     - 14557
     - 15787
     - 16789
+    - 17385
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: backnotprop/plannotator
   path: apps/skills/extra/plannotator-setup-goal/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:04.587Z
+  fetched_at: 2026-12-14T17:04:43.919Z
   truncated: false
 type: agent_skill
 skill:

@@ -15,10 +15,10 @@ tags:
   - claude-code
   - claude-skills
 status: active
-quality_percentile: 63
+quality_percentile: 67
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: Egonex-AI/Understand-Anything
@@ -26,17 +26,16 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 94961
-  last_commit: 2026-11-25T06:30:57Z
-  stars_delta_7d: 1226
-  stars_growth_pct: 1.3
-  trending_score: 1242.04
-  velocity_source: snapshot_delta
+  stars: 96400
+  last_commit: 2026-12-13T19:53:50Z
+  stars_delta_7d: 2433
+  stars_growth_pct: 0
+  trending_score: 0
+  velocity_source: age_velocity
   sparkline_4w:
-    - 91658
-    - 92775
     - 93735
     - 94961
+    - 96400
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +43,7 @@ readme_source:
   repo: Egonex-AI/Understand-Anything
   path: understand-anything-plugin/skills/understand-onboard/SKILL.md
   branch: main
-  fetched_at: 2026-11-30T11:21:02.170Z
+  fetched_at: 2026-12-14T17:04:25.451Z
   truncated: false
 type: agent_skill
 skill:

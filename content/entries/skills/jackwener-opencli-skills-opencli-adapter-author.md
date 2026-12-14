@@ -10,15 +10,15 @@ summary: list returns {ok:true,data:{commands,total,nextOffset?}}; use --offset
 categories:
   - browser-web
 tags:
+  - agent-browser
   - ai-agent
   - ai-agents
   - ai-tools
-  - browser-automation
 status: active
-quality_percentile: 71
+quality_percentile: 84
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: jackwener/OpenCLI
@@ -26,15 +26,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 31944
-  last_commit: 2026-12-07T08:15:51Z
-  stars_delta_7d: 835
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 33444
+  last_commit: 2026-12-14T01:22:58Z
+  stars_delta_7d: 1500
+  stars_growth_pct: 4.7
+  trending_score: 1570.44
+  rank_current: 16
+  rank_delta: null
+  velocity_source: snapshot_delta
   sparkline_4w:
-    - 31108
     - 31944
+    - 33444
 language: en
 needs_keys: false
 prerequisites: []
@@ -42,7 +44,7 @@ readme_source:
   repo: jackwener/OpenCLI
   path: skills/opencli-adapter-author/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:31.252Z
+  fetched_at: 2026-12-14T17:04:30.513Z
   truncated: false
 type: agent_skill
 skill:

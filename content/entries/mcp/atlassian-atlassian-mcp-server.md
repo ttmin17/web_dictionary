@@ -15,29 +15,29 @@ tags:
   - bitbucket
   - chatgpt
 status: active
-quality_percentile: 55
+quality_percentile: 49
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: atlassian/atlassian-mcp-server
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 1207
+  stars: 1215
   last_commit: 2026-12-01T23:49:43Z
-  stars_delta_7d: 6
-  stars_growth_pct: 0.5
-  trending_score: 6.03
-  rank_current: 96
-  rank_delta: -20
+  stars_delta_7d: 8
+  stars_growth_pct: 0.7
+  trending_score: 8.05
+  rank_current: 98
+  rank_delta: -2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1166
     - 1186
     - 1201
     - 1207
+    - 1215
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: atlassian/atlassian-mcp-server
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:43.732Z
+  fetched_at: 2026-12-14T17:04:13.734Z
   truncated: false
 type: mcp_server
 launch:

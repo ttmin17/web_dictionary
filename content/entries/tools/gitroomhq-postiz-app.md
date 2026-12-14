@@ -16,24 +16,25 @@ status: active
 quality_percentile: 97
 selection_reason: quality_percentile
 first_seen: 2026-11-30
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: gitroomhq/postiz-app
   official_vendor: false
   license: AGPL-3.0
 signals:
-  stars: 43227
-  last_commit: 2026-12-07T10:41:42Z
-  stars_delta_7d: 522
-  stars_growth_pct: 1.2
-  trending_score: 528.38
-  rank_current: 17
-  rank_delta: null
+  stars: 43775
+  last_commit: 2026-12-14T05:03:36Z
+  stars_delta_7d: 548
+  stars_growth_pct: 1.3
+  trending_score: 554.95
+  rank_current: 15
+  rank_delta: 2
   velocity_source: snapshot_delta
   sparkline_4w:
     - 42705
     - 43227
+    - 43775
 language: en
 needs_keys: false
 prerequisites:
@@ -42,7 +43,7 @@ readme_source:
   repo: gitroomhq/postiz-app
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:14:27.453Z
+  fetched_at: 2026-12-14T17:05:02.061Z
   truncated: false
 type: agent_tool
 tool:

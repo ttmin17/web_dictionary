@@ -15,10 +15,10 @@ tags:
   - ai-second-brain
   - claude-code
 status: active
-quality_percentile: 66
+quality_percentile: 65
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: AgriciDaniel/claude-obsidian
@@ -26,14 +26,15 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 17012
-  last_commit: 2026-12-06T22:22:13Z
-  stars_delta_7d: 485
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 17145
+  last_commit: 2026-12-13T12:46:36Z
+  stars_delta_7d: 133
+  stars_growth_pct: 0.8
+  trending_score: 134.04
+  velocity_source: snapshot_delta
   sparkline_4w:
     - 17012
+    - 17145
 language: en
 needs_keys: false
 prerequisites: []
@@ -41,7 +42,7 @@ readme_source:
   repo: AgriciDaniel/claude-obsidian
   path: skills/obsidian-bases/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:03.957Z
+  fetched_at: 2026-12-14T17:04:43.331Z
   truncated: false
 type: agent_skill
 skill:

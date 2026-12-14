@@ -12,29 +12,29 @@ tags:
   - claude
   - data-science
 status: active
-quality_percentile: 73
+quality_percentile: 72
 selection_reason: quality_percentile
 first_seen: 2026-11-02
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: akfamily/aktools
   official_vendor: false
   license: MIT
 signals:
-  stars: 1591
-  last_commit: 2026-12-06T23:41:07Z
-  stars_delta_7d: 3
-  stars_growth_pct: 0.2
-  trending_score: 3.01
-  rank_current: 107
-  rank_delta: -17
+  stars: 1601
+  last_commit: 2026-12-13T10:08:33Z
+  stars_delta_7d: 10
+  stars_growth_pct: 0.6
+  trending_score: 10.06
+  rank_current: 95
+  rank_delta: 12
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 1568
     - 1579
     - 1588
     - 1591
+    - 1601
 language: zh
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: akfamily/aktools
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:43.135Z
+  fetched_at: 2026-12-14T17:04:13.427Z
   truncated: false
 type: mcp_server
 launch:

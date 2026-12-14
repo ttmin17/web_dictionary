@@ -16,10 +16,10 @@ tags:
   - ai-seo
   - claude
 status: active
-quality_percentile: 82
+quality_percentile: 81
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: coreyhaines31/marketingskills
@@ -27,17 +27,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 64883
-  last_commit: 2026-12-06T21:58:19Z
-  stars_delta_7d: 1366
+  stars: 66279
+  last_commit: 2026-12-14T16:43:59Z
+  stars_delta_7d: 1396
   stars_growth_pct: 2.2
-  trending_score: 1395.38
+  trending_score: 1426.04
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 60667
     - 62140
     - 63517
     - 64883
+    - 66279
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: coreyhaines31/marketingskills
   path: skills/churn-prevention/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:13:54.687Z
+  fetched_at: 2026-12-14T17:04:29.803Z
   truncated: false
 type: agent_skill
 skill:
@@ -144,6 +144,10 @@ Present a targeted offer based on their reason (discount, pause, downgrade, etc.
 **Step 4: Confirmation**
 If they still want to cancel, confirm clearly with end-of-billing-period messaging.
 
+For a customer who has already asked to cancel, address that request first.
+Confirm cancellation only if it is complete. Otherwise, give the verified steps
+to cancel. Any approved offer is optional and must leave those steps available.
+
 **Step 5: Post-Cancel**
 Set expectations, offer easy reactivation path, trigger win-back sequence.
 
@@ -174,6 +178,9 @@ The exit survey is the foundation. Good reason categories:
 The key insight: **match the offer to the reason.** A discount won't save someone who isn't using the product. A feature roadmap won't save someone who can't afford it.
 
 **Offer-to-reason mapping:**
+
+Use these examples to design a flow. In a customer-facing draft, offer discounts,
+pauses, credits, or downgrades only if the business has approved them.
 
 | Cancel Reason | Primary Offer | Fallback Offer |
 |---------------|---------------|----------------|
@@ -379,7 +386,7 @@ Not all failures are the same. Retry strategy by decline type:
 
 **Dunning email best practices:**
 - Direct link to payment update page (no login required if possible)
-- Show what they'll lose (their data, their team's access)
+- Use the billing policy and verified account facts for any retry timing, deadlines, changes to access, or data retention. The sequence above is illustrative. Leave out consequences you cannot verify and flag missing details separately from the draft.
 - Don't blame ("your payment failed" not "you failed to pay")
 - Include support contact for help
 - Plain text performs better than designed emails for dunning

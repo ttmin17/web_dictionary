@@ -12,10 +12,10 @@ tags:
   - berkshire-hathaway
   - charlie-munger
 status: active
-quality_percentile: 95
+quality_percentile: 92
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: xbtlin/ai-berkshire
@@ -23,17 +23,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 17379
-  last_commit: 2026-12-06T16:46:04Z
-  stars_delta_7d: 85
-  stars_growth_pct: 0.5
-  trending_score: 85.42
+  stars: 17456
+  last_commit: 2026-12-12T18:49:34Z
+  stars_delta_7d: 77
+  stars_growth_pct: 0.4
+  trending_score: 77.34
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 17150
     - 17222
     - 17294
     - 17379
+    - 17456
 language: zh
 needs_keys: false
 prerequisites: []
@@ -41,7 +41,7 @@ readme_source:
   repo: xbtlin/ai-berkshire
   path: codex-skills/earnings-review/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:07.084Z
+  fetched_at: 2026-12-14T17:04:41.186Z
   truncated: false
 type: agent_skill
 skill:
@@ -49,7 +49,7 @@ skill:
   description: "AI Berkshire skill: 财报精读：一手资料深度解读. Source: skills/earnings-review.md."
   folder_path: codex-skills/earnings-review
   extra_files: []
-  pack_total_skills: 23
+  pack_total_skills: 24
   is_pack_primary: false
   clients:
     - codex
@@ -62,6 +62,7 @@ This skill is generated from `skills/earnings-review.md` so Claude Code and Code
 
 - Treat `$ARGUMENTS` as the user's request in the current Codex thread.
 - When the source mentions Claude-only surfaces such as Task, Agent, WebSearch, Bash, Read, or Write, use the closest Codex capability available in this session: subagents when available, web search when needed, shell commands for local tools, and normal file edits for workspace files.
+- If the source uses Claude Code team orchestration (TeamCreate, TaskCreate, TaskUpdate, SendMessage, TeamDelete) and this client has no equivalent, run each role as an independent parallel subagent (or sequentially if subagents are unavailable), collect each role's full report directly, and skip team creation, messaging, shutdown and cleanup steps. Keep every role's research requirements unchanged.
 - Use shared project tools from `tools/` in this repository. Prefer running commands from the repository root with paths like `python3 tools/financial_rigor.py ...`; if the current thread starts outside the repo, locate the actual checkout path first instead of assuming a fixed home-directory path.
 - Before starting research, run the `date` command to confirm today's date; treat it as the baseline for "latest" data and state the data cutoff date in the report header. Never assume the current date from training data.
 - Preserve the research quality rules from `AGENTS.md`: cross-check financial data, use exact arithmetic tools for valuation/math, and clearly label uncertainty and source gaps.
@@ -70,7 +71,9 @@ This skill is generated from `skills/earnings-review.md` so Claude Code and Code
 
 对 $ARGUMENTS 进行财报精读分析。
 
-**支持输入格式**：`公司名 季度`，例如：`腾讯 2025Q4`、`PDD 2025年报`、`美团 最新`（默认读取最近一期）
+**支持输入格式**：`公司名 季度`，例如：`腾讯 {YYYY}Q{N}`、`PDD {YYYY}年报`、`美团 最新`（默认读取最近一期）
+
+**确定"最近一期"**：先运行 `date` 确认当日日期，按 `skills/financial-data.md`「最新财报期数与业绩预告规范」推算最新应已披露的财季；A 股同步检索业绩预告/快报，数据源未更新时标注「数据源尚未更新至 {期数}」。
 
 > "我从不看卖方研报，只读原始财报。" —— 李录
 >
@@ -146,9 +149,9 @@ This skill is generated from `skills/earnings-review.md` so Claude Code and Code
 **数据验证**：使用 `tools/financial_rigor.py` 对关键数据进行校验：
 
 ```bash
-# 收入和净利润交叉验证（至少2个来源）
+# 收入和净利润交叉验证（至少2个来源；以下示例单位为元，实际取数须统一币种和单位）
 python3 tools/financial_rigor.py cross-validate \
-  --metric "revenue" --values 108.3e9 107.9e9 --sources "公司财报" "Yahoo Finance"
+  --field "revenue" --values '{"公司财报": 108.3e9, "Yahoo Finance": 107.9e9}' --unit "元"
 
 # 市值校验
 python3 tools/financial_rigor.py verify-market-cap \
@@ -256,7 +259,7 @@ python3 tools/financial_rigor.py verify-valuation \
 
 ### 第七步：保存报告
 
-将报告写入 `reports/{公司名}-earnings-{期间}.md`，例如 `reports/腾讯-earnings-2025Q4.md`
+创建公司目录（如不存在），将精读报告写入 `reports/{公司名}/{公司名}-earnings-{期间}-精读.md`，例如 `reports/腾讯/腾讯-earnings-{YYYY}Q{N}-精读.md`。不带 `-精读` 后缀的文件名留给 `/earnings-team` 的公众号定稿。
 
 ### 第八步：数据抽检（准出流程）
 
@@ -265,14 +268,14 @@ python3 tools/financial_rigor.py verify-valuation \
 ```bash
 # Step 1 — 提取抽检清单
 python3 tools/report_audit.py extract \
-  --report reports/{公司名}-earnings-{期间}.md
+  --report reports/{公司名}/{公司名}-earnings-{期间}-精读.md
 
 # Step 2 — 对清单每项从可靠信源取数（参见 skills/financial-data.md）
 
 # Step 3 — 输出准出/打回判决
 python3 tools/report_audit.py verdict \
   --results '<填好的JSON>' \
-  --report {报告文件名}
+  --report reports/{公司名}/{公司名}-earnings-{期间}-精读.md
 ```
 
 **【准出】** 全部通过 → 发布；**【打回】** 有不通过 → 修正后重审。

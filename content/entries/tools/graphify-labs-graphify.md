@@ -13,29 +13,29 @@ tags:
   - ast
   - claude-code
 status: active
-quality_percentile: 86
+quality_percentile: 85
 selection_reason: quality_percentile
 first_seen: 2026-04-03T15:49:07
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: Graphify-Labs/graphify
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 157995
-  last_commit: 2026-12-06T12:16:56Z
-  stars_delta_7d: 2789
+  stars: 160871
+  last_commit: 2026-12-13T21:58:48Z
+  stars_delta_7d: 2876
   stars_growth_pct: 1.8
-  trending_score: 2839.12
-  rank_current: 2
-  rank_delta: 0
+  trending_score: 2928.35
+  rank_current: 4
+  rank_delta: -2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 148640
     - 152239
     - 155206
     - 157995
+    - 160871
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: Graphify-Labs/graphify
   path: README.md
   branch: v8
-  fetched_at: 2026-12-07T11:13:47.287Z
+  fetched_at: 2026-12-14T17:04:18.416Z
   truncated: false
 type: agent_tool
 tool:
@@ -588,6 +588,21 @@ Commit or share the graph so your whole team queries the same context, and revie
 ## Using the graph directly
 
 Beyond your AI assistant, query `graph.json` straight from the CLI with `graphify query`, `graphify path`, and `graphify explain`. A name that matches several nodes is refused with the candidates listed rather than guessed. Scripts can read the outcome from the exit code: `0` an answer, `3` an ambiguous name, `4` no matching node. See **[Ask better graph questions](https://docs.graphify.com/guides/querying)** and the **[query reference](https://docs.graphify.com/reference/query)**.
+
+For precise `file:line` structural lookups (tens of tokens instead of a full subgraph), use the terse lookup subcommands (`--graph path` supported on all of them; same `0`/`3`/`4` exit codes):
+
+- `graphify def NAME` — where a symbol is defined
+- `graphify callers NAME [--depth N]` — call sites of `NAME`, cross-checked against `rg`
+- `graphify callees NAME` — symbols called by `NAME`
+- `graphify chain FROM TO` — shortest directed call path between two symbols
+- `graphify importers FILE_OR_MODULE` — files importing a module or file
+- `graphify tests NAME` — test functions exercising `NAME`
+- `graphify outline FILE` — symbols defined in `FILE` in line order
+
+Repeated Python calls retain their unique file/line evidence in `also_seen`
+when dependency edges are merged, including raw/incremental graph output.
+`callers` reads those additional locations and still uses `rg` to report
+source matches whose call sites are genuinely absent from the graph.
 
 ---
 

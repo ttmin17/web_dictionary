@@ -13,29 +13,29 @@ tags:
   - claude-code-plugin
   - cli
 status: active
-quality_percentile: 51
+quality_percentile: 50
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: Manavarya09/design-extract
   official_vendor: false
   license: MIT
 signals:
-  stars: 5282
-  last_commit: 2026-12-02T07:23:35Z
-  stars_delta_7d: 41
-  stars_growth_pct: 0.8
-  trending_score: 41.32
-  rank_current: 58
-  rank_delta: -9
+  stars: 5321
+  last_commit: 2026-12-09T06:27:50Z
+  stars_delta_7d: 39
+  stars_growth_pct: 0.7
+  trending_score: 39.29
+  rank_current: 61
+  rank_delta: -3
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 5109
     - 5193
     - 5241
     - 5282
+    - 5321
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: Manavarya09/design-extract
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:27.555Z
+  fetched_at: 2026-12-14T17:03:57.206Z
   truncated: false
 type: mcp_server
 launch:
@@ -123,6 +123,16 @@ launch:
 </p>
 
 ---
+
+# designlang: extract any website's design system and make your AI build on-brand
+
+**designlang is an open-source design system extractor.** It reads any live website's design system (colours, type, spacing, radii, shadows, motion, components) and hands it to your code and your AI editor as design tokens, a Tailwind theme, a shadcn/ui theme, CSS variables, Figma variables and an MCP server, so Cursor, Claude Code and other agents build UI that matches the brand instead of a generic default.
+
+```bash
+npx designlang stripe.com      # free, MIT, no account, Node 20+
+```
+
+That one command writes `./design-extract-output/` with W3C DTCG tokens, `tailwind.config.js`, a shadcn `globals.css` theme, `variables.css`, Figma variables, a `DESIGN.md`-style design-language file and a paste-ready prompt pack. Run `designlang mcp` to serve the result to your AI editor over the Model Context Protocol. Browse 37 extracted systems (Stripe, Linear, Vercel, Notion and more) in the [gallery](https://designlang.app/gallery).
 
 **designlang** points a headless browser at any URL and reads the design system off the live DOM. One command emits 17+ files — DTCG tokens, Tailwind config, shadcn theme, Figma variables, motion tokens, typed component anatomy, brand voice, page-intent labels, and a paste-ready prompt pack for v0 / Lovable / Cursor / Claude Artifacts.
 
@@ -415,7 +425,7 @@ Each run writes 17+ files to `./design-extract-output/`. The headline outputs:
 | File | What it is |
 |---|---|
 | `*-design-language.md` | 19-section markdown — feed any LLM to recreate the design |
-| `*-design-tokens.json` | W3C DTCG tokens (primitive + semantic + composite layers) |
+| `*-design-tokens.json` | DTCG-style tokens (primitive, semantic, and composite layers) |
 | `*-tailwind.config.js` | Drop-in Tailwind theme |
 | `*-shadcn-theme.css` | shadcn/ui `globals.css` variables |
 | `*-figma-variables.json` | Figma Variables import (light + dark) |
@@ -431,6 +441,21 @@ Each run writes 17+ files to `./design-extract-output/`. The headline outputs:
 | `*-remix.<vocab>.html` | **v12.3** Site restyled in another vocabulary — brutalist / swiss / art-deco / cyberpunk / soft-ui / editorial |
 
 Multi-platform (`--platforms web,ios,android,flutter,wordpress,all`) adds `ios/`, `android/`, `flutter/`, and a WordPress block theme. `--emit-agent-rules` adds Cursor / Claude Code / generic agent rule files.
+
+### Token format compatibility
+
+`*-design-tokens.json` uses CSS strings for dimensions such as spacing (`"8px"`).
+`*-motion-tokens.json` uses CSS strings for durations (`"150ms"`),
+named easings (`"ease"`), and spring curves (`"cubic-bezier(0.34, 1.56, 0.64, 1)"`).
+
+[DTCG 2025.10](https://www.designtokens.org/tr/2025.10/format/) uses objects
+for dimensions (`{ "value": 8, "unit": "px" }`) and durations
+(`{ "value": 150, "unit": "ms" }`), and four-number arrays for
+`cubicBezier` curves (`[0.34, 1.56, 0.64, 1]`). If your importer
+requires those typed values, convert the corresponding strings before import.
+Use the four CSS control-point values directly for `cubic-bezier(...)`.
+For the `ease` keyword, use `[0.25, 0.1, 0.25, 1]`, its equivalent in
+[CSS Easing Functions](https://www.w3.org/TR/css-easing-1/#cubic-bezier-easing-functions).
 
 ## Why designlang vs anything else
 
@@ -517,7 +542,7 @@ designlang doctor                           # sanity-check the local install
 | A11y remediation | automatic | Nearest palette color passing AA / AAA for every failing pair |
 | Semantic regions | automatic | nav / hero / pricing / testimonials / cta / footer classification |
 | Reusable components | automatic | DOM subtree + style-vector clustering with variants |
-| DTCG tokens | default | W3C Design Tokens v1 with semantic + composite layers (`--tokens-legacy` for pre-v7) |
+| DTCG-style tokens | default | Layered design tokens with CSS strings for dimensions (`--tokens-legacy` for the pre-v7 flat layout) |
 
 ## Full CLI Reference
 

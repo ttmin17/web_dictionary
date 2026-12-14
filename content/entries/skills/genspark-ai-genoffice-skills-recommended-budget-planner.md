@@ -15,10 +15,10 @@ tags:
   - cli
   - codex
 status: active
-quality_percentile: 77
+quality_percentile: 76
 selection_reason: quality_percentile
 first_seen: 2026-10-26
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: genspark-ai/genoffice
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 13430
-  last_commit: 2026-12-07T03:48:42Z
-  stars_delta_7d: 266
-  stars_growth_pct: 2
-  trending_score: 271.37
+  stars: 14847
+  last_commit: 2026-12-14T12:47:07Z
+  stars_delta_7d: 1417
+  stars_growth_pct: 10.6
+  trending_score: 1566.51
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 12423
     - 12798
     - 13164
     - 13430
+    - 14847
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: genspark-ai/genoffice
   path: skills/recommended/budget-planner/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:10.435Z
+  fetched_at: 2026-12-14T17:04:44.365Z
   truncated: false
 type: agent_skill
 skill:

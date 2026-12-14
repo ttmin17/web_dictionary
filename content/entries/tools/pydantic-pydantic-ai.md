@@ -15,29 +15,29 @@ tags:
   - harness
   - harness-engineering
 status: active
-quality_percentile: 80
+quality_percentile: 79
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: pydantic/pydantic-ai
   official_vendor: false
   license: MIT
 signals:
-  stars: 21573
-  last_commit: 2026-12-07T10:09:25Z
-  stars_delta_7d: 108
-  stars_growth_pct: 0.5
-  trending_score: 108.54
-  rank_current: 49
-  rank_delta: -2
+  stars: 21693
+  last_commit: 2026-12-14T17:00:37Z
+  stars_delta_7d: 120
+  stars_growth_pct: 0.6
+  trending_score: 120.67
+  rank_current: 47
+  rank_delta: 2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 21233
     - 21349
     - 21465
     - 21573
+    - 21693
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: pydantic/pydantic-ai
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:14:50.769Z
+  fetched_at: 2026-12-14T17:05:24.187Z
   truncated: false
 type: agent_tool
 tool:
@@ -113,12 +113,13 @@ uv add pydantic-ai "pydantic-ai-harness[coder]"
 
 ```python
 from pydantic_ai import Agent
-from pydantic_ai.capabilities import WebSearch
+from pydantic_ai.capabilities import LocalWorkspace, WebSearch
 from pydantic_ai_harness import Advisor, Coder
 
 agent = Agent(
     'anthropic:claude-fable-5-2',
     capabilities=[
+        LocalWorkspace('.'),  # or a sandbox: DockerContainer(), E2BSandbox(), ModalSandbox(), ...
         Coder(),  # files, shell, repo context, sub-agents, context management
         WebSearch(),  # look up docs and error messages on the web
         Advisor('openai:gpt-6.1-sol'),  # a second opinion from another model when stuck
@@ -127,11 +128,17 @@ agent = Agent(
 agent.to_cli_sync()
 ```
 
+The agent needs a workspace: without one a run fails at its start. `LocalWorkspace` works in a directory on this
+machine; swap it for any of the [supported workspaces](https://pydantic.dev/docs/ai/core-concepts/workspace/#supported-workspaces),
+from a local Docker container or micro-VM to a Modal, E2B, Daytona or Render sandbox, and the agent's commands run
+there instead.
+
 [`Coder`](https://pydantic.dev/docs/ai/harness/coder/) is a regular [combined capability](https://pydantic.dev/docs/ai/capabilities/custom/#composition-and-middleware-semantics), not a black box: use it whole, or use the blocks it bundles directly; the two are equivalent:
 
 ```python
 capabilities = [
-    FileSystem('.'), Shell(cwd='.'), RepoContext(), SubAgents(...),
+    LocalWorkspace('.'),
+    FileSystem(), Shell(), RepoContext(), SubAgents(...),
     ClearToolResults(), ToolOutputLimits(), RepairToolArguments(),
 ]
 ```
@@ -425,7 +432,7 @@ For the annotated walkthrough and Logfire tracing, see the [same example in the 
 Everything you need to ship production-grade AI agents:
 
 - [Pydantic AI](https://pydantic.dev/pydantic-ai?utm_source=github&utm_medium=readme&utm_campaign=pydantic-ai): the type-safe AI SDK
-- [Pydantic AI Harness](https://pydantic.dev/docs/ai/harness/): the official capability library and harness, from single capabilities to complete agents
+- [Pydantic AI Harness](https://pydantic.dev/docs/ai/harness/): the Harness SDK of ready-made capabilities and complete agents
 - [Pydantic Logfire](https://pydantic.dev/logfire?utm_source=github&utm_medium=readme&utm_campaign=pydantic-ai): AI-first, full-stack observability
 - [Pydantic AI Gateway](https://pydantic.dev/ai-gateway?utm_source=github&utm_medium=readme&utm_campaign=pydantic-ai): one key for every model, with cost monitoring and spending limits
 - [Pydantic Evals](https://pydantic.dev/docs/ai/evals/evals/): evaluate any Python function, agents included, from final outputs to [tool-call trajectories](https://pydantic.dev/docs/ai/evals/evaluators/agentic/), on datasets or [live traffic](https://pydantic.dev/docs/ai/evals/online-evaluation/) (with [production evals on Logfire](https://pydantic.dev/logfire/evals?utm_source=github&utm_medium=readme&utm_campaign=pydantic-ai))

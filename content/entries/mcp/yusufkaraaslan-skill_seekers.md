@@ -17,26 +17,26 @@ status: active
 quality_percentile: 87
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: yusufkaraaslan/Skill_Seekers
   official_vendor: false
   license: MIT
 signals:
-  stars: 15426
-  last_commit: 2026-12-06T08:35:14Z
-  stars_delta_7d: 33
-  stars_growth_pct: 0.2
-  trending_score: 33.07
-  rank_current: 60
-  rank_delta: 0
+  stars: 15506
+  last_commit: 2026-12-07T16:05:33Z
+  stars_delta_7d: 80
+  stars_growth_pct: 0.5
+  trending_score: 80.41
+  rank_current: 35
+  rank_delta: 25
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 15324
     - 15361
     - 15393
     - 15426
+    - 15506
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: yusufkaraaslan/Skill_Seekers
   path: README.md
   branch: development
-  fetched_at: 2026-12-07T11:13:19.377Z
+  fetched_at: 2026-12-14T17:03:46.992Z
   truncated: false
 type: mcp_server
 launch:
@@ -84,11 +84,7 @@ English | [简体中文](https://github.com/yusufkaraaslan/Skill_Seekers/blob/de
 ## 💛 Sponsors
 
 <!-- SPONSORS:START -->
-### Bronze Sponsors
 
-<p align="center">
-  <a href="https://fluxionai.world/register?utm_source=github&utm_medium=sponsor&utm_campaign=skillseekers"><img src="https://raw.githubusercontent.com/yusufkaraaslan/Skill_Seekers/development/docs/assets/sponsors/fluxion-ai.png" alt="Fluxion AI" width="100"></a><br/><sub><b>Sponsor — Bronze</b></sub>
-</p>
 <!-- SPONSORS:END -->
 
 **[Become a sponsor](https://raw.githubusercontent.com/yusufkaraaslan/Skill_Seekers/development/SPONSORSHIP.md)** · [GitHub Sponsors](https://github.com/sponsors/yusufkaraaslan)

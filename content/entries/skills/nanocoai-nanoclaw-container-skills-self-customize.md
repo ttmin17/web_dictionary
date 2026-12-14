@@ -19,7 +19,7 @@ status: active
 quality_percentile: 98
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: nanocoai/nanoclaw
@@ -27,17 +27,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 31223
-  last_commit: 2026-12-07T06:44:30Z
-  stars_delta_7d: 36
-  stars_growth_pct: 0.1
-  trending_score: 36.04
+  stars: 31278
+  last_commit: 2026-12-14T15:55:58Z
+  stars_delta_7d: 55
+  stars_growth_pct: 0.2
+  trending_score: 55.1
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 31118
     - 31145
     - 31187
     - 31223
+    - 31278
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: nanocoai/nanoclaw
   path: container/skills/self-customize/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:13:55.994Z
+  fetched_at: 2026-12-14T17:04:33.693Z
   truncated: false
 type: agent_skill
 skill:

@@ -15,10 +15,10 @@ tags:
   - agent-skills
   - canvas
 status: active
-quality_percentile: 58
+quality_percentile: 57
 selection_reason: quality_percentile
 first_seen: 2026-10-26
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: melonjs/melonJS
@@ -26,19 +26,19 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 6545
-  last_commit: 2026-12-07T07:32:42Z
-  stars_delta_7d: 9
-  stars_growth_pct: 0.1
-  trending_score: 9.01
-  rank_current: 123
-  rank_delta: -4
+  stars: 6562
+  last_commit: 2026-12-14T10:17:36Z
+  stars_delta_7d: 17
+  stars_growth_pct: 0.3
+  trending_score: 17.04
+  rank_current: 121
+  rank_delta: 2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 6506
     - 6517
     - 6536
     - 6545
+    - 6562
 language: en
 needs_keys: false
 prerequisites: []
@@ -46,7 +46,7 @@ readme_source:
   repo: melonjs/melonJS
   path: packages/melonjs/skills/melonjs-20-migration/SKILL.md
   branch: master
-  fetched_at: 2026-12-07T11:14:23.873Z
+  fetched_at: 2026-12-14T17:04:58.731Z
   truncated: false
 type: agent_skill
 skill:
@@ -225,6 +225,10 @@ bundler's `target` setting will never add.
 
 Code written against an early 20.x release can still trip on these:
 
+- **`device.lockOrientation()` returns a promise** (20.20), of whether the
+  screen locked; it never rejects. `if (device.lockOrientation(…))` is now
+  always true: `await` it. It works in Chrome on Android, where it did
+  nothing before.
 - **`world.adapter` is read-only** (20.14): assigning it throws a
   `TypeError`. `app.world.setAdapter(adapter)` switches adapters, rebuilding
   every body from its `bodyDef`.

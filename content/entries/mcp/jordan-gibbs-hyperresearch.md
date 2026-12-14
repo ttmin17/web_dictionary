@@ -14,29 +14,29 @@ tags:
   - citations
   - claude-code
 status: active
-quality_percentile: 56
+quality_percentile: 55
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: jordan-gibbs/hyperresearch
   official_vendor: false
   license: MIT
 signals:
-  stars: 5288
-  last_commit: 2026-12-03T18:56:13Z
-  stars_delta_7d: 100
-  stars_growth_pct: 1.9
-  trending_score: 101.93
-  rank_current: 32
-  rank_delta: -13
+  stars: 5341
+  last_commit: 2026-12-08T19:05:10Z
+  stars_delta_7d: 53
+  stars_growth_pct: 1
+  trending_score: 53.53
+  rank_current: 52
+  rank_delta: -20
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 4815
     - 5020
     - 5188
     - 5288
+    - 5341
 language: en
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: jordan-gibbs/hyperresearch
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:27.612Z
+  fetched_at: 2026-12-14T17:03:57.189Z
   truncated: false
 type: mcp_server
 launch:
@@ -425,6 +425,8 @@ The `[web] provider` setting in `.hyperresearch/config.toml` picks how pages are
 - **`keenable`**: [Keenable](https://keenable.ai)'s search API, with page fetch through the same API ([API docs](https://docs.keenable.ai)). Search results already carry page text, so there is no per-result fetch. Works without a key, rate limited per IP (10 requests per second, 1000 per hour); setting `KEENABLE_API_KEY` lifts the limits. No extra install.
 - **`webrouter`**: [WebRouter](https://pypi.org/project/webrouter/) tries another keyless backend when a web search fails or returns no results. `research --provider webrouter` saves the returned text or snippet for each result. To read a known public page into your vault, use `hyperresearch fetch URL --provider webrouter`. Both commands ignore provider credentials in your environment. Install with `pip install "hyperresearch[webrouter]"`.
 - **`specstream`**: [SpecStream](https://specstream.ai)'s Search API and Extract API on one key ([API docs](https://specstream.ai/docs)). Search returns ranked sources and result rows; pages are read to Markdown in one Extract call per search, falling back to the snippet when a page cannot be read. Needs an API key (`SPECSTREAM_API_KEY`); no extra install.
+- **`sofya`** - [Sofya](https://sofya.co)'s search and fetch API for agents ([API docs](https://sofya.co/docs)). Search results come with page content in one request, and fetch handles PDFs and office documents as well as web pages. Needs an API key; no extra install.
+- **`outcrawl`** - [Outcrawl](https://outcrawl.ai)'s web search and scrape API, which renders pages in a real browser and returns Markdown ([API docs](https://outcrawl.ai/docs)). Search results are scraped to full page text, falling back to the snippet when a page cannot be fetched. Needs an API key (`OUTCRAWL_API_KEY`, free tier of 1,000 credits a month); no extra install.
 
 ```toml
 # .hyperresearch/config.toml

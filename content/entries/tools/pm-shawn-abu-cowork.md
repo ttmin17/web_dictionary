@@ -16,26 +16,26 @@ status: active
 quality_percentile: 63
 selection_reason: quality_percentile
 first_seen: 2026-11-02
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: PM-Shawn/Abu-Cowork
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 426
-  last_commit: 2026-12-06T05:50:40Z
-  stars_delta_7d: 0
-  stars_growth_pct: 0
-  trending_score: 0
-  rank_current: 141
-  rank_delta: -7
+  stars: 429
+  last_commit: 2026-12-13T03:43:21Z
+  stars_delta_7d: 3
+  stars_growth_pct: 0.7
+  trending_score: 3.02
+  rank_current: 127
+  rank_delta: 14
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 421
     - 424
     - 426
     - 426
+    - 429
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: PM-Shawn/Abu-Cowork
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:14:54.089Z
+  fetched_at: 2026-12-14T17:05:31.629Z
   truncated: false
 type: agent_tool
 tool:

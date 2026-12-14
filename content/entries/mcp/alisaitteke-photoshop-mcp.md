@@ -13,29 +13,29 @@ tags:
   - claude
   - creative-automation
 status: active
-quality_percentile: 37
+quality_percentile: 45
 selection_reason: quality_percentile
 first_seen: 2026-10-26
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: alisaitteke/photoshop-mcp
   official_vendor: false
   license: MIT
 signals:
-  stars: 1041
-  last_commit: 2026-11-27T14:45:42Z
-  stars_delta_7d: 49
-  stars_growth_pct: 4.9
-  trending_score: 51.42
-  rank_current: 52
-  rank_delta: -4
+  stars: 1100
+  last_commit: 2026-12-13T08:11:55Z
+  stars_delta_7d: 59
+  stars_growth_pct: 5.7
+  trending_score: 62.34
+  rank_current: 48
+  rank_delta: 4
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 892
     - 942
     - 992
     - 1041
+    - 1100
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: alisaitteke/photoshop-mcp
   path: README.md
   branch: master
-  fetched_at: 2026-12-07T11:13:43.721Z
+  fetched_at: 2026-12-14T17:04:14.830Z
   truncated: false
 type: mcp_server
 launch:

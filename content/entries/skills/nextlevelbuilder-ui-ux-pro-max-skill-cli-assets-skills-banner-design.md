@@ -16,10 +16,10 @@ tags:
   - claude
   - claude-code
 status: active
-quality_percentile: 73
+quality_percentile: 72
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: nextlevelbuilder/ui-ux-pro-max-skill
@@ -27,19 +27,19 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 160152
-  last_commit: 2026-12-07T10:04:39Z
-  stars_delta_7d: 4012
-  stars_growth_pct: 2.6
-  trending_score: 4115.09
-  rank_current: 8
+  stars: 163673
+  last_commit: 2026-12-13T13:04:24Z
+  stars_delta_7d: 3521
+  stars_growth_pct: 2.2
+  trending_score: 3598.41
+  rank_current: 6
   rank_delta: 2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 150143
     - 153054
     - 156140
     - 160152
+    - 163673
 language: en
 needs_keys: false
 prerequisites: []
@@ -47,7 +47,7 @@ readme_source:
   repo: nextlevelbuilder/ui-ux-pro-max-skill
   path: cli/assets/skills/banner-design/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:13:48.279Z
+  fetched_at: 2026-12-14T17:04:19.198Z
   truncated: false
 type: agent_skill
 skill:

@@ -14,10 +14,10 @@ tags:
   - ai-agents
   - data-agent
 status: active
-quality_percentile: 56
+quality_percentile: 54
 selection_reason: quality_percentile
 first_seen: 2026-11-23
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: dosco/deeporg
@@ -25,16 +25,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 3260
-  last_commit: 2026-12-06T20:29:56Z
-  stars_delta_7d: 10
-  stars_growth_pct: 0.3
-  trending_score: 10.03
+  stars: 3265
+  last_commit: 2026-12-13T18:41:50Z
+  stars_delta_7d: 5
+  stars_growth_pct: 0.2
+  trending_score: 5.01
   velocity_source: snapshot_delta
   sparkline_4w:
     - 3240
     - 3250
     - 3260
+    - 3265
 language: en
 needs_keys: false
 prerequisites: []
@@ -42,7 +43,7 @@ readme_source:
   repo: dosco/deeporg
   path: cmd/tmpl/skills/graphjin-eval/SKILL.md
   branch: master
-  fetched_at: 2026-12-07T11:13:32.670Z
+  fetched_at: 2026-12-14T17:04:03.359Z
   truncated: false
 type: agent_skill
 skill:

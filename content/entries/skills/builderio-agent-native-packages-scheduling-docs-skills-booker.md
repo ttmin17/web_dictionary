@@ -16,7 +16,7 @@ status: active
 quality_percentile: 63
 selection_reason: quality_percentile
 first_seen: 2026-11-05
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: BuilderIO/agent-native
@@ -24,17 +24,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 7857
-  last_commit: 2026-12-07T10:19:45Z
-  stars_delta_7d: 47
-  stars_growth_pct: 0.6
-  trending_score: 47.28
+  stars: 7877
+  last_commit: 2026-12-14T16:53:25Z
+  stars_delta_7d: 20
+  stars_growth_pct: 0.3
+  trending_score: 20.05
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 7711
     - 7738
     - 7810
     - 7857
+    - 7877
 language: en
 needs_keys: false
 prerequisites: []
@@ -42,7 +42,7 @@ readme_source:
   repo: BuilderIO/agent-native
   path: packages/scheduling/docs/skills/booker/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:53.815Z
+  fetched_at: 2026-12-14T17:05:27.960Z
   truncated: false
 type: agent_skill
 skill:

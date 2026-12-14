@@ -17,7 +17,7 @@ status: active
 quality_percentile: 65
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: agno-agi/agno
@@ -25,17 +25,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 43418
-  last_commit: 2026-12-07T10:56:57Z
-  stars_delta_7d: 78
+  stars: 43502
+  last_commit: 2026-12-14T15:42:40Z
+  stars_delta_7d: 84
   stars_growth_pct: 0.2
-  trending_score: 78.14
+  trending_score: 84.16
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 43204
     - 43269
     - 43340
     - 43418
+    - 43502
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: agno-agi/agno
   path: libs/agno/agno/company/skills/summary/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:28.305Z
+  fetched_at: 2026-12-14T17:05:06.586Z
   truncated: false
 type: agent_skill
 skill:
@@ -51,7 +51,7 @@ skill:
   description: Deliver the Goal summary through its configured interface and wiki.
   folder_path: libs/agno/agno/company/skills/summary
   extra_files: []
-  pack_total_skills: 7
+  pack_total_skills: 10
   is_pack_primary: false
   clients:
     - claude-code

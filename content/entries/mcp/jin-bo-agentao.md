@@ -17,7 +17,7 @@ status: active
 quality_percentile: 19
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: jin-bo/agentao
@@ -25,17 +25,17 @@ source:
   license: MIT
 signals:
   stars: 317
-  last_commit: 2026-12-07T07:42:24Z
-  stars_delta_7d: 1
-  stars_growth_pct: 0.3
-  trending_score: 1
-  rank_current: 115
+  last_commit: 2026-12-14T16:11:02Z
+  stars_delta_7d: 0
+  stars_growth_pct: 0
+  trending_score: 0
+  rank_current: 126
   rank_delta: -11
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 313
     - 314
     - 316
+    - 317
     - 317
 language: en
 needs_keys: false
@@ -46,7 +46,7 @@ readme_source:
   repo: jin-bo/agentao
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:14:55.005Z
+  fetched_at: 2026-12-14T17:05:31.689Z
   truncated: false
 type: mcp_server
 launch:

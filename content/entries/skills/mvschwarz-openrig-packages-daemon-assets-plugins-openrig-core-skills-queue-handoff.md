@@ -18,7 +18,7 @@ status: active
 quality_percentile: 58
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: mvschwarz/openrig
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 9050
-  last_commit: 2026-12-07T11:07:27Z
-  stars_delta_7d: 36
-  stars_growth_pct: 0.4
-  trending_score: 36.14
+  stars: 9093
+  last_commit: 2026-12-14T16:55:48Z
+  stars_delta_7d: 43
+  stars_growth_pct: 0.5
+  trending_score: 43.2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 8867
     - 8953
     - 9014
     - 9050
+    - 9093
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: mvschwarz/openrig
   path: packages/daemon/assets/plugins/openrig-core/skills/queue-handoff/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:20.552Z
+  fetched_at: 2026-12-14T17:04:54.864Z
   truncated: false
 type: agent_skill
 skill:
@@ -181,7 +181,7 @@ inverted the default-nudge polarity.
 
 ## Every queue row
 
-- **`--summary "<what it is and why this seat>"`** on every `create`, `handoff` and `handoff-and-complete`: one or two plain sentences. It is the row's subject in RECENT, the story and the needs-you view, and a handoff does not inherit it from the source row.
+- **`--summary "<what it is and why this seat>"`** on every `create`, `handoff` and `handoff-and-complete`: one or two plain sentences. It is the row's subject in RECENT, the story and the needs-you view, and a handoff does not inherit it from the source row. Title finished work by what it produced, in the person's words, never by its ids.
 - **Scope tags `project:<id>`, `mission:<id>`, `slice:<id>`** say which frame a row belongs to, so refocus and Studio can find it. Set them when you create the row if you know them (`--tags`; `create` also takes `--mission` and `--slice`). A handoff keeps the source row's tags unless you pass `--tags` or `--gate`, either of which replaces them; repeat the scope tags in `--tags` when you use `--gate`. **Tags can be added later but never removed:** `rig queue tag <id> --add <tag>` works in any state, closed rows included, and the row's history records who added it. **The receiver tags:** senders often don't know the receiving team's missions or services, so when a row reaches you for work you own and it lacks those tags, add them. A row can have two homes: the requester's mission, and the service that carries it out. Don't tag OpenRig's own system rows yourself (sweep findings, custody checks, wake escalations): they're about another row, and a sweep finding already carries that row's scope tags.
 - **Pass work on with `handoff-and-complete`.** It closes your row as done and records the next row as its successor in one step. A `create` followed by `update --state done --closure-reason handed_off_to` records no successor, and the stuck sweep raises a recovery item for it.
 - **Close what you hold.** A row you claimed ends in a handoff or an `update --state done --closure-reason …`; `rig queue overdue` lists claimed rows past their deadline.
@@ -211,8 +211,11 @@ recipient.
   `--body-file <path>` for a body, or `--note-file <path>` for a transition
   note (`update`, `block`, `handoff`, `handoff-and-complete`); `-` reads
   stdin, for one of them at a time. `unclaim` and `fallback` take
-  `--reason-file`, and `rig send` takes `--text-file`. The shell never
-  parses text that arrives this way.
+  `--reason-file`, and `rig send` takes `--text-file`. `rig` reads that
+  text as it is; the shell doesn't parse it. The shell can still expand it
+  on the way into the file or pipe, so write it with your file tool, or a
+  heredoc with a quoted delimiter (`cat <<'EOF'`), not an unquoted heredoc
+  or an `echo` in double quotes.
 - **No raw backticks or `$(...)` in inline text.** Inside double quotes the
   shell treats them as command substitution: it **runs** the command
   before `rig` starts and passes on its output, so the result is more than

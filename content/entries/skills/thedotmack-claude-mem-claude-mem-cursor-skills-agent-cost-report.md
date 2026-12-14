@@ -6,8 +6,8 @@ tagline: "Believable agent cost report for any period, default the last 7 full
   priced "
 summary: 'Resolve the absolute directory containing this SKILL.md; all helper
   paths are relative to that directory. ${CLAUDESKILLDIR} is the shortcut:
-  python3 "${CLAUDESKILLDIR}/scripts/acr.py" …. Python 3.9+ standard library
-  o...'
+  python3 "${CLAUDESKILLDIR}/scripts/acr.py" …. The examples use python3 on
+  ma...'
 categories:
   - databases-memory
 tags:
@@ -19,7 +19,7 @@ status: active
 quality_percentile: 67
 selection_reason: quality_percentile
 first_seen: 2025-08-31T20:50:03
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: thedotmack/claude-mem
@@ -27,19 +27,19 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 122086
-  last_commit: 2026-12-07T10:12:29Z
-  stars_delta_7d: 1334
-  stars_growth_pct: 1.1
-  trending_score: 1348.74
-  rank_current: 25
-  rank_delta: -1
+  stars: 122892
+  last_commit: 2026-12-14T16:30:24Z
+  stars_delta_7d: 806
+  stars_growth_pct: 0.7
+  trending_score: 811.32
+  rank_current: 31
+  rank_delta: -6
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 117496
     - 119184
     - 120752
     - 122086
+    - 122892
 language: en
 needs_keys: false
 prerequisites: []
@@ -47,7 +47,7 @@ readme_source:
   repo: thedotmack/claude-mem
   path: claude-mem-cursor/skills/agent-cost-report/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:13:50.588Z
+  fetched_at: 2026-12-14T17:04:24.125Z
   truncated: false
 type: agent_skill
 skill:
@@ -82,7 +82,9 @@ skill:
 # Agent Cost Report
 **Claude-Mem / Claude Code skill.** Runtime is the `scripts/` pipeline (transcripts → tokens → dollars → Timing-style report) plus a progressive Mem Search review pass that confirms the drafted labels. The Notion draft is SPEC history only — never the product, never the runtime, never the ship vehicle.
 
-Resolve the absolute directory containing this `SKILL.md`; all helper paths are relative to that directory. `${CLAUDE_SKILL_DIR}` is the shortcut: `python3 "${CLAUDE_SKILL_DIR}/scripts/acr.py" …`. Python 3.9+ standard library only, with IANA timezone data for `America/Los_Angeles`; no pip installs. `tzdata` is the only exception to the no-pip-installs rule, and only when `acr.py` exits saying that timezone data is unavailable (stock Windows Python ships none): show the user the lines it printed and ask (AskUserQuestion) before installing it. On a yes, run the line for your shell (the plain quoted line in Bash or cmd, the `PowerShell:` line in PowerShell), then rerun the failed command. Setting `PYTHONTZPATH` instead needs no install. The look lives in `scripts/acr/render.py`, never here.
+Resolve the absolute directory containing this `SKILL.md`; all helper paths are relative to that directory. `${CLAUDE_SKILL_DIR}` is the shortcut: `python3 "${CLAUDE_SKILL_DIR}/scripts/acr.py" …`. The examples use `python3` on macOS and Linux. On Windows, use `py -3 -X utf8` instead of `python3` in each command (including the shortcut above); if the Python launcher is not installed, use a verified Python 3 interpreter as `python -X utf8`. Check that the chosen interpreter reports Python 3.9 or newer with `py -3 --version` or `python --version`. Do not use the Microsoft Store alias as the interpreter.
+
+Python 3.9+ standard library only, with IANA timezone data for `America/Los_Angeles`; no pip installs. `tzdata` is the only exception to the no-pip-installs rule, and only when `acr.py` exits saying that timezone data is unavailable (stock Windows Python ships none): show the user the lines it printed and ask (AskUserQuestion) before installing it. On a yes, run the line for your shell (the plain quoted line in Bash or cmd, the `PowerShell:` line in PowerShell), then rerun the failed command. Setting `PYTHONTZPATH` instead needs no install. The look lives in `scripts/acr/render.py`, never here.
 
 ## Purpose
 

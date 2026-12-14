@@ -13,29 +13,29 @@ tags:
   - chatbot
   - hermes
 status: active
-quality_percentile: 52
+quality_percentile: 51
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: fathah/hermes-desktop
   official_vendor: false
   license: MIT
 signals:
-  stars: 14686
-  last_commit: 2026-12-03T06:46:13Z
-  stars_delta_7d: 26
-  stars_growth_pct: 0.2
-  trending_score: 26.05
-  rank_current: 95
-  rank_delta: -7
+  stars: 14687
+  last_commit: 2026-12-14T10:18:11Z
+  stars_delta_7d: 1
+  stars_growth_pct: 0
+  trending_score: 1
+  rank_current: 135
+  rank_delta: -40
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 14583
     - 14620
     - 14660
     - 14686
+    - 14687
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: fathah/hermes-desktop
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:14:42.569Z
+  fetched_at: 2026-12-14T17:05:17.337Z
   truncated: false
 type: agent_tool
 tool:

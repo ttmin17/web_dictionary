@@ -12,29 +12,29 @@ tags:
   - ai-agent
   - ai-agents
 status: active
-quality_percentile: 85
+quality_percentile: 84
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: agentscope-ai/QwenPaw
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 38557
-  last_commit: 2026-12-07T09:47:55Z
-  stars_delta_7d: 220
+  stars: 38782
+  last_commit: 2026-12-14T08:55:34Z
+  stars_delta_7d: 225
   stars_growth_pct: 0.6
-  trending_score: 221.26
-  rank_current: 26
-  rank_delta: 3
+  trending_score: 226.31
+  rank_current: 30
+  rank_delta: -4
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 37811
     - 38124
     - 38337
     - 38557
+    - 38782
 language: en
 needs_keys: false
 prerequisites:
@@ -43,7 +43,7 @@ readme_source:
   repo: agentscope-ai/QwenPaw
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:14:30.725Z
+  fetched_at: 2026-12-14T17:05:05.358Z
   truncated: false
 type: agent_tool
 tool:
@@ -123,6 +123,8 @@ Your personal AI assistant — deploy locally or in the cloud, extend with Skill
 
 ## News
 
+- [2026-12-14] **v2.3.1** | Mobile Web App for conversations and approvals across cloud and connected local workspaces, conversation forks, a Linux desktop package, and official plugins for local models and agent backends. [v2.3.1 Release Notes →](https://qwenpaw.agentscope.io/release-notes#v2.3.1)
+
 - [2026-11-11] **v2.3.0** | Piccolo local decision models, QwenPaw Community integration, Advisor Mode for collaboration between larger and smaller models, Code Mode; plugin-system refactoring, the plugin SDK, and channels as plugins; image memory, tag browsing, and Console and desktop multi-window improvements. [v2.3.0 Release Notes →](https://qwenpaw.agentscope.io/release-notes#v2.3.0)
 
 - [2026-10-15] **v2.2.2** | Console updates, new QwenPaw-Flash models covering 9B/27B/35B-A3B, PawPort for importing Codex/Qoder data, Creator 2.0.1, and Data 0.3.0. [v2.2.2 Release Notes →](https://qwenpaw.agentscope.io/release-notes#v2.2.2)
@@ -130,8 +132,6 @@ Your personal AI assistant — deploy locally or in the cloud, extend with Skill
 - [2026-09-10] **v2.2.1** | Creator 1.2 blueprint workbench, per-Agent model routing, and unified environment management. [v2.2.1 Release Notes →](https://qwenpaw.agentscope.io/release-notes#v2.2.1)
 
 - [2026-09-03] **v2.2.0** | Self-hosted multi-user QwenPaw Hub, QwenPaw Mail, native QwenPaw Data, unified model routing, Creator 1.1, a unified marketplace, and major Console, Skills, channel, and reliability improvements. [v2.2.0 Release Notes →](https://qwenpaw.agentscope.io/release-notes#v2.2.0)
-
-- [2026-08-13] **v2.1.0** | QwenPaw OS Shell, unified Files workspace, QwenPaw Creator, Codex/Qoder Agent integration, Browser-use, Computer-use, workspace checkpoints, and long-running conversation continuity. [v2.1.0 Release Notes →](https://qwenpaw.agentscope.io/release-notes#v2.1.0)
 
 [All release notes →](https://qwenpaw.agentscope.io/release-notes)
 

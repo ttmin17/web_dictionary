@@ -1,9 +1,9 @@
 ---
 slug: garrytan-gstack-codex
 name: codex
-tagline: "OpenAI Codex CLI wrapper — three modes. Use for: codex review, second
+tagline: "OpenAI Codex CLI wrapper: three modes. Use for: codex review, second
   opinion, outside voice challenge. (gstack)"
-summary: This skill follows gstack shared preamble 61e2cb24e415 (Claims Need
+summary: This skill follows gstack shared preamble e9d45b034bd7 (Claims Need
   Evidence, ground rules, state root, completion status and AskUserQuestion
   pointer). A section or subsection here with a shared heading replaces the s...
 categories:
@@ -14,10 +14,10 @@ tags:
   - claude-code
   - code-review
 status: active
-quality_percentile: 82
+quality_percentile: 81
 selection_reason: quality_percentile
 first_seen: 2026-12-07
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: garrytan/gstack
@@ -25,14 +25,15 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 142771
-  last_commit: 2026-12-07T11:00:52Z
-  stars_delta_7d: 3693
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 144003
+  last_commit: 2026-12-14T16:57:06Z
+  stars_delta_7d: 1232
+  stars_growth_pct: 0.9
+  trending_score: 1242.63
+  velocity_source: snapshot_delta
   sparkline_4w:
     - 142771
+    - 144003
 language: en
 needs_keys: false
 prerequisites: []
@@ -40,12 +41,12 @@ readme_source:
   repo: garrytan/gstack
   path: codex/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:13:50.319Z
+  fetched_at: 2026-12-14T17:04:21.079Z
   truncated: false
 type: agent_skill
 skill:
   skill_name: codex
-  description: "OpenAI Codex CLI wrapper — three modes. Use for: codex review,
+  description: "OpenAI Codex CLI wrapper: three modes. Use for: codex review,
     second opinion, outside voice challenge. (gstack)"
   folder_path: codex
   extra_files:
@@ -70,7 +71,7 @@ skill:
 
 ## Shared preamble (load first)
 
-This skill follows gstack shared preamble `61e2cb24e415` (Claims Need Evidence, ground rules, state root, completion status and AskUserQuestion pointer). A section or subsection here with a shared heading replaces the shared one. Unless the next line loaded that file: if your Read of that file, headed by this id, is still in context, do not read it again; otherwise Read `~/.claude/skills/gstack/codex/sections/preamble.md` in full before the command below.
+This skill follows gstack shared preamble `e9d45b034bd7` (Claims Need Evidence, ground rules, state root, completion status and AskUserQuestion pointer). A section or subsection here with a shared heading replaces the shared one. Unless the next line loaded that file: if your Read of that file, headed by this id, is still in context, do not read it again; otherwise Read `~/.claude/skills/gstack/codex/sections/preamble.md` in full before the command below.
 
 !`~/.claude/skills/gstack/bin/gstack-skill-load preamble ~/.claude/skills/gstack/codex/sections/preamble.md`
 
@@ -191,7 +192,7 @@ and every outside review run as a command, one subcommand per check.
 
 Model order: a model the user names for this request, `GSTACK_CODEX_MODEL`, Codex
 `config.toml` `model` (`review_model` first for `codex review`; honors `$CODEX_HOME`),
-then `gpt-6.2-astra`. Each call prints `CODEX_MODEL: <model> (<kind>; source: ...)` first.
+then `gpt-6.3-astra`. Each call prints `CODEX_MODEL: <model> (<kind>; source: ...)` first.
 For a named model, add `--model '<model>'` to every `select-model`, `probe-model` and
 `role-ready` call, including the probe below. An invalid or unavailable choice stops
 with a repair message, never the default; a named model also wins over a role.
@@ -567,7 +568,7 @@ If token count is not available, display: `Tokens: unknown`
   2. Fix that source and relay its HINT/Repair lines. With `--role plan-review`,
      tier pins outrank native settings; native `model`/`review_model` applies
      only in `host` mode. Without a role, request, `GSTACK_CODEX_MODEL`, then
-     native settings choose the model, falling back to `gpt-6.2-astra`.
+     native settings choose the model, falling back to `gpt-6.3-astra`.
   3. If Codex printed `[notice.model_migrations]`, use that replacement for
      no-role calls. For a role, offer an explicit override; do not silently substitute.
   Never present this as a model stall or a PASS — it is a fail-closed gate result.

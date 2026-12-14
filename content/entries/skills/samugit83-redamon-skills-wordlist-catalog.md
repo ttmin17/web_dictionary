@@ -18,7 +18,7 @@ status: active
 quality_percentile: 94
 selection_reason: quality_percentile
 first_seen: 2026-11-30
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: samugit83/redamon
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 3650
-  last_commit: 2026-12-03T11:21:54Z
-  stars_delta_7d: 105
-  stars_growth_pct: 3
-  trending_score: 108.11
+  stars: 3728
+  last_commit: 2026-12-11T16:17:28Z
+  stars_delta_7d: 78
+  stars_growth_pct: 2.1
+  trending_score: 79.67
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3411
     - 3473
     - 3545
     - 3650
+    - 3728
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: samugit83/redamon
   path: skills/wordlist-catalog/SKILL.md
   branch: master
-  fetched_at: 2026-12-07T11:14:47.347Z
+  fetched_at: 2026-12-14T17:05:20.377Z
   truncated: false
 type: agent_skill
 skill:
@@ -54,7 +54,7 @@ skill:
     their own licences, cleaned of payloads and real-world data and checked by a
     scan independent of the cleaning code, never a named-breach corpus or an
     unlicensed list; catalog.yaml as the source of truth with every path a
-    prompt names required; the index built after the Metasploit refresh; a
+    prompt names required; the index built after the last package install; a
     read-only `wordlists` tool offered beside any wordlist consumer, which sees
     only the run's own project. Trigger: editing mcp/kali-sandbox/wordlists/,
     mcp/servers/wordlists_lib.py or wl.py, tooling/scripts/wordlists/, the
@@ -116,7 +116,7 @@ tool wiring follows `agentic-tool-integration`; tests follow `redamon-testing`.
 - **`hydra -C` takes `user:pass` files only.** Metasploit's `*_userpass.txt` are space-separated:
   name their `/opt/wordlists/derived/<id>-colon.txt` copy for hydra, the original for
   Metasploit's `USERPASS_FILE`.
-- **The index is built after the Metasploit refresh layer, the files are COPYed before it.** A
+- **The index is built after the image's last package install, the files are COPYed before it.** A
   change to how the index is produced must touch a file under `mcp/kali-sandbox/wordlists/`, or
   `redamon.sh update` will not rebuild the image. Bump `SCHEMA_VERSION` in both `build_index.py`
   and `wordlists_lib.py` for an incompatible index; the library refuses an index it does not know.

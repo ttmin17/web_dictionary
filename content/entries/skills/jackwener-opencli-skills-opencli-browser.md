@@ -10,15 +10,15 @@ summary: "Page commands require --session . Reuse that name across a task;
 categories:
   - browser-web
 tags:
+  - agent-browser
   - ai-agent
   - ai-agents
   - ai-tools
-  - browser-automation
 status: active
-quality_percentile: 71
+quality_percentile: 84
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: jackwener/OpenCLI
@@ -26,15 +26,15 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 31944
-  last_commit: 2026-12-07T08:15:51Z
-  stars_delta_7d: 835
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 33444
+  last_commit: 2026-12-14T01:22:58Z
+  stars_delta_7d: 1500
+  stars_growth_pct: 4.7
+  trending_score: 1570.44
+  velocity_source: snapshot_delta
   sparkline_4w:
-    - 31108
     - 31944
+    - 33444
 language: en
 needs_keys: false
 prerequisites: []
@@ -42,7 +42,7 @@ readme_source:
   repo: jackwener/OpenCLI
   path: skills/opencli-browser/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:31.252Z
+  fetched_at: 2026-12-14T17:04:30.513Z
   truncated: false
 type: agent_skill
 skill:
@@ -95,7 +95,8 @@ the affected state before retrying a write.
 - `find` locates elements. Interaction targets accept a ref, CSS selector, or
   semantic flags such as `--role`, `--name`, `--label`, `--text`, `--testid`.
 - Use `--nth` to resolve deliberate multiple matches. On stale refs, read fresh
-  state or locate the element again; refs describe the observed page.
+  state or locate the element again. Use numeric refs from `state` or `find`.
+  Array positions returned by `eval` are unrelated to those refs.
 - `fill` replaces a field and verifies its value; `type` types text. Other actions
   include `click`, `select`, `check`, `upload`, `drag`, `keys` and `dialog`.
 - `get text|value|attributes|html`, `extract`, `screenshot` and `eval` expose page data.
@@ -124,6 +125,17 @@ OPENCLI_CLOSE_OWNED_TAB=1 opencli browser close --session research
 Older Browser Bridge extensions that predate `close-owned-tab` reject this request
 without releasing the lease; if that occurs, fall back to plain
 `opencli browser close --session <name>`.
+
+## Incomplete extraction
+
+If results are empty or partial, check the URL and title with
+`opencli browser state --diagnostics --session research` using the same session.
+Confirm the intended tab before navigating a bound user page. On the right page,
+wait for the content or try `state --source ax` for text missing from the DOM view.
+
+The `extract` cursor covers only loaded text. For virtualized grids, use an export
+or data API, or verify traversal against a row count or end marker. If you cannot
+confirm coverage, report which rows you read and what remains unverified.
 
 ## Network and scripts
 

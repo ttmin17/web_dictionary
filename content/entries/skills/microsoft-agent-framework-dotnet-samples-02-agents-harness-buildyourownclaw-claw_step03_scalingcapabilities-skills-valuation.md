@@ -14,10 +14,10 @@ tags:
   - agents
   - dotnet
 status: active
-quality_percentile: 100
+quality_percentile: 99
 selection_reason: official_vendor
 first_seen: 2026-10-19
-last_updated: 2026-11-16T09:17:13.266Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: microsoft/agent-framework
@@ -25,17 +25,14 @@ source:
   official_vendor: true
   license: MIT
 signals:
-  stars: 14704
-  last_commit: 2026-11-15T17:53:30Z
-  stars_delta_7d: 105
-  stars_growth_pct: 0.7
-  trending_score: 105.76
-  velocity_source: snapshot_delta
+  stars: 341
+  last_commit: 2026-12-14T17:01:06Z
+  stars_delta_7d: 4
+  stars_growth_pct: 0
+  trending_score: 0
+  velocity_source: age_velocity
   sparkline_4w:
-    - 14317
-    - 14546
-    - 14599
-    - 14704
+    - 341
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +40,7 @@ readme_source:
   repo: microsoft/agent-framework
   path: dotnet/samples/02-agents/Harness/BuildYourOwnClaw/Claw_Step03_ScalingCapabilities/skills/valuation/SKILL.md
   branch: main
-  fetched_at: 2026-11-16T09:17:08.075Z
+  fetched_at: 2026-12-14T17:05:34.907Z
   truncated: false
 type: agent_skill
 skill:

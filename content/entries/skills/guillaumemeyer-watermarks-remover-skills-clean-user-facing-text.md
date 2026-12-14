@@ -16,10 +16,10 @@ tags:
   - chatgpt
   - claude
 status: active
-quality_percentile: 72
+quality_percentile: 65
 selection_reason: quality_percentile
 first_seen: 2026-08-11T16:32:38
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: guillaumemeyer/watermarks-remover
@@ -27,19 +27,19 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 29849
-  last_commit: 2026-12-06T22:58:22Z
-  stars_delta_7d: 606
-  stars_growth_pct: 2.1
-  trending_score: 618.56
-  rank_current: 37
-  rank_delta: -4
+  stars: 30511
+  last_commit: 2026-12-11T15:10:17Z
+  stars_delta_7d: 662
+  stars_growth_pct: 2.2
+  trending_score: 676.68
+  rank_current: 34
+  rank_delta: 3
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 27552
     - 28204
     - 29243
     - 29849
+    - 30511
 language: en
 needs_keys: false
 prerequisites: []
@@ -47,7 +47,7 @@ readme_source:
   repo: guillaumemeyer/watermarks-remover
   path: skills/clean-user-facing-text/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:10.689Z
+  fetched_at: 2026-12-14T17:04:44.992Z
   truncated: false
 type: agent_skill
 skill:
@@ -183,6 +183,10 @@ Do not use `--aggressive-homoglyphs`, `--nfkc`, or `--strip-emoji-glue` unless t
 The scripts support plain text, source text, Markdown, and HTML source as text. For mixed Markdown or HTML, inspect hit positions first. If a hit falls inside protected code, attributes, or another non-prose span, do not run whole-file cleanup; clean only the prose segments or leave that hit unchanged. Do not pass binary containers such as PDF, DOCX, images, or archives.
 
 For a chat-only response that is not written to a file, perform the rewrite workflow directly. Do not claim that the chat response received a deterministic post-send Unicode filter.
+
+### Fail-closed execution notice
+
+If the Python runtime or vendored scripts (`clean_text.py`, `inspect_text.py`) are unavailable or error during execution, fail closed immediately: stop, report the execution failure clearly, and do not modify any files. NEVER substitute an unverified assistant-authored rewrite claiming the text has been cleaned (#196).
 
 ## Detector levers
 

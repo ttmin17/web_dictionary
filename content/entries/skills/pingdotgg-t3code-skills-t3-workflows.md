@@ -15,10 +15,10 @@ tags:
   - chatgpt
   - claude
 status: active
-quality_percentile: 86
+quality_percentile: 85
 selection_reason: quality_percentile
 first_seen: 2026-11-23
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: pingdotgg/t3code
@@ -26,19 +26,19 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 91758
-  last_commit: 2026-12-07T11:10:08Z
-  stars_delta_7d: 7257
-  stars_growth_pct: 8.6
-  trending_score: 7880.24
-  rank_current: 4
-  rank_delta: 0
+  stars: 100306
+  last_commit: 2026-12-14T17:00:12Z
+  stars_delta_7d: 8548
+  stars_growth_pct: 9.3
+  trending_score: 9344.32
+  rank_current: 2
+  rank_delta: 2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 62009
     - 73303
     - 84501
     - 91758
+    - 100306
 language: en
 needs_keys: false
 prerequisites: []
@@ -46,7 +46,7 @@ readme_source:
   repo: pingdotgg/t3code
   path: skills/t3-workflows/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:13:50.741Z
+  fetched_at: 2026-12-14T17:04:24.325Z
   truncated: false
 type: agent_skill
 skill:
@@ -248,7 +248,7 @@ Effect.fn(function* () {
 });
 ```
 
-- **Linked environments:** Enable Settings → Labs → Linked environments. The run stays on this server; only the thread runs remotely, bounded by the link's paired access. For a machine per run, create and link it in a `step` (`t3 auth pairing create --json` on the remote, `t3 environment link <url> --pairing-code <code> --access <access>` here), return its id, and delete it in `onEnd`.
+- **Linked environments:** The run stays on this server; only the thread runs remotely, bounded by the link's paired access. For a machine per run, create and link it in a `step` (`t3 auth pairing create --json` on the remote, `t3 environment link <url> --pairing-code <code> --access <access>` here), return its id, and delete it in `onEnd`.
 
 ## Other workflows
 
@@ -272,12 +272,12 @@ workflow(
 );
 ```
 
-| Call                                                              | Where            | Behavior                                                                                                                                                                                                                                                                                                                          |
-| ----------------------------------------------------------------- | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `invoke(name, workflow, payload, { key? })`                       | Body             | Starts a child run and waits for it (including while it is paused). Listed and resumed independently; cancelling the parent cancels the child. Pass the definition `workflow(…)` returned, not its name. `key` names the child run; one already started under that key by something else is refused.                              |
-| `start(workflow, payload, { key, subject? })`                     | `step` / `onEnd` | Fire-and-forget. Returns `{ runId }`. Same `key` returns the same run. Use for fan-out. `subject` is what a new run is about, as `subject(…)` takes it.                                                                                                                                                                           |
-| `runs({ workflow?, status?, keyPrefix?, kind?, tag?, subject? })` | `step` / `onEnd` | Lists up to 500 matching runs (skipped runs included), newest first: `{ id, workflow, key, title, status, detail, tags, subject, startedAt, endedAt }`. `workflow` is a definition or its name; `tag` is one of the run's `tags`; `subject` takes what `subject(…)` does; `kind` matches runs with an open question of that kind. |
-| `cancel(runId, reason)`                                           | `step` / `onEnd` | Cancels another run (stops agents, withdraws questions, cancels invoked children, runs `onEnd`). Cannot cancel self—use `stop`.                                                                                                                                                                                                   |
+| Call                                                                               | Where            | Behavior                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| ---------------------------------------------------------------------------------- | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `invoke(name, workflow, payload, { key? })`                                        | Body             | Starts a child run and waits for it (including while it is paused). Listed and resumed independently; cancelling the parent cancels the child. Pass the definition `workflow(…)` returned, not its name. `key` names the child run; one already started under that key by something else is refused.                                                                                                                                                            |
+| `start(workflow, payload, { key, subject? })`                                      | `step` / `onEnd` | Fire-and-forget. Returns `{ runId }`. Same `key` returns the same run. Use for fan-out. `subject` is what a new run is about, as `subject(…)` takes it.                                                                                                                                                                                                                                                                                                         |
+| `runs({ workflow?, status?, keyPrefix?, kind?, tag?, subject?, limit?, before? })` | `step` / `onEnd` | Lists up to `limit` matching runs (1–500, default 500; skipped runs included), newest first; for the next page pass the last run's `id` as `before`, until a page comes back shorter than `limit`: `{ id, workflow, key, title, status, detail, tags, subject, startedAt, endedAt }`. `workflow` is a definition or its name; `tag` is one of the run's `tags`; `subject` takes what `subject(…)` does; `kind` matches runs with an open question of that kind. |
+| `cancel(runId, reason)`                                                            | `step` / `onEnd` | Cancels another run (stops agents, withdraws questions, cancels invoked children, runs `onEnd`). Cannot cancel self—use `stop`.                                                                                                                                                                                                                                                                                                                                 |
 
 To find the runs about an issue or pull request, give them a `subject` and use `runs({ subject: issue })`. When matching on keys instead, end them with a separator (e.g. `issue/412/`), so `runs({ workflow: fix, keyPrefix: "issue/412/" })` does not match `issue/4120`.
 

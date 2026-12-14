@@ -13,29 +13,29 @@ tags:
   - claude
   - claude-code
 status: active
-quality_percentile: 74
+quality_percentile: 78
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: 54yyyu/zotero-mcp
   official_vendor: false
   license: MIT
 signals:
-  stars: 6317
-  last_commit: 2026-12-02T21:17:50Z
-  stars_delta_7d: 189
-  stars_growth_pct: 3.1
-  trending_score: 194.83
-  rank_current: 20
-  rank_delta: 8
+  stars: 6433
+  last_commit: 2026-12-12T22:56:52Z
+  stars_delta_7d: 116
+  stars_growth_pct: 1.8
+  trending_score: 118.13
+  rank_current: 29
+  rank_delta: -9
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 5931
     - 6033
     - 6128
     - 6317
+    - 6433
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: 54yyyu/zotero-mcp
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:25.841Z
+  fetched_at: 2026-12-14T17:03:56.991Z
   truncated: false
 type: mcp_server
 launch:
@@ -160,7 +160,7 @@ or add the server by hand to `claude_desktop_config.json`:
 <details>
 <summary><b>Claude Code, Codex, Cursor and other agents with a shell</b></summary>
 
-Teach the agent to drive `zotero-cli` (the cheaper route, see [below](#mcp-server-or-agent-skill)):
+Teach the agent to drive `zotero-cli` (how its context cost compares: [below](#mcp-server-or-agent-skill)):
 
 ```bash
 zotero-mcp install-skill
@@ -199,8 +199,8 @@ The base install covers search, reading, annotations, and writes. Heavier featur
 
 | Extra | What it adds | Install command |
 |-------|-------------|-----------------|
-| `semantic` | Semantic search via ChromaDB, sentence-transformers, OpenAI/Gemini embeddings | `pip install "zotero-mcp-server[semantic]"` |
-| `pdf` | PDF outlines, page layout and page images (PyMuPDF), EPUB annotations | `pip install "zotero-mcp-server[pdf]"` |
+| `semantic` | Semantic search via ChromaDB, sentence-transformers, OpenAI/Gemini embeddings; PyMuPDF (AGPL), to read scanned PDFs' OCR layers | `pip install "zotero-mcp-server[semantic]"` |
+| `pdf` | PDF outlines, page layout and page images (PyMuPDF, AGPL), EPUB annotations | `pip install "zotero-mcp-server[pdf]"` |
 | `scite` | [Scite](https://scite.ai) citation tallies and retraction alerts (no account needed) | `pip install "zotero-mcp-server[scite]"` |
 | `all` | Everything above | `pip install "zotero-mcp-server[all]"` |
 
@@ -218,13 +218,13 @@ An MCP server sends every tool's schema on every request, before you type anythi
 
 | Route | In context | Paid |
 |---|---:|---|
-| MCP server, default profile (38 tools) | **7,752** | every request |
-| MCP server, all tools (51) | 10,971 | every request |
+| MCP server, default profile (38 tools) | **7,891** | every request |
+| MCP server, all tools (51) | 11,147 | every request |
 | Agent skill, frontmatter only | **98** | always |
-| Agent skill, body loaded | 2,755 | when it fires |
-| Agent skill + full command reference | 7,944 | only if the agent opens it |
+| Agent skill, body loaded | 2,991 | when it fires |
+| Agent skill + full command reference | 8,312 | only if the agent opens it |
 
-Use the MCP server when your client speaks MCP but has no shell (Claude Desktop, ChatGPT); use the skill when it has a shell. Both share one config. Details: [CLI and agent skill](https://github.com/54yyyu/zotero-mcp/blob/main/docs/cli.md).
+So the skill saves context before it is used, and on every request where Zotero is not needed. Once it fires and the agent reads the full reference, it costs about the same as the default MCP tools (8,312 against 7,891). Pick by client, not by cost: the MCP server when your client speaks MCP but has no shell (Claude Desktop, ChatGPT), the skill when it has a shell. Both share one config. Details: [CLI and agent skill](https://github.com/54yyyu/zotero-mcp/blob/main/docs/cli.md).
 
 ## Zotero Agent: chat inside Zotero
 
@@ -248,7 +248,7 @@ A plugin that adds a chat panel to Zotero itself, driven by your own Claude Code
 | [Tools](https://github.com/54yyyu/zotero-mcp/blob/main/docs/tools.md) | Every MCP tool, tool groups (`ZOTERO_MCP_TOOLSETS`), related items, PDF annotation extraction |
 | [CLI and agent skill](https://github.com/54yyyu/zotero-mcp/blob/main/docs/cli.md) | `zotero-cli` command reference, `--json` output, `install-skill` |
 | [Zotero Agent plugin](https://github.com/54yyyu/zotero-mcp/blob/main/docs/chat-plugin.md) | The chat panel inside Zotero: install, first run, agents and sign-in, privacy |
-| [Docker](https://github.com/54yyyu/zotero-mcp/blob/main/docs/docker-images.md) | Container images and runtime modes |
+| [Docker](https://github.com/54yyyu/zotero-mcp/blob/main/docs/docker-images.md) | Container images, runtime modes, and Docker Desktop MCP Toolkit |
 | [Troubleshooting](https://github.com/54yyyu/zotero-mcp/blob/main/docs/troubleshooting.md) | Common problems and fixes |
 | [For AI agents](https://github.com/54yyyu/zotero-mcp/blob/main/docs/for-agents.md) | One guide for an agent setting up or using Zotero MCP |
 

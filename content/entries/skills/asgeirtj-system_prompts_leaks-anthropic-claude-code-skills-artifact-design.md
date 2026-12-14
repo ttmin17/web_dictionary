@@ -13,10 +13,10 @@ tags:
   - anthropic
   - chatbot
 status: active
-quality_percentile: 82
+quality_percentile: 81
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: asgeirtj/system_prompts_leaks
@@ -24,17 +24,17 @@ source:
   official_vendor: false
   license: CC0-1.0
 signals:
-  stars: 74224
-  last_commit: 2026-12-07T05:37:03Z
-  stars_delta_7d: 468
+  stars: 74653
+  last_commit: 2026-12-13T15:33:02Z
+  stars_delta_7d: 429
   stars_growth_pct: 0.6
-  trending_score: 470.97
+  trending_score: 431.48
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 71532
     - 72477
     - 73756
     - 74224
+    - 74653
 language: en
 needs_keys: false
 prerequisites: []
@@ -42,7 +42,7 @@ readme_source:
   repo: asgeirtj/system_prompts_leaks
   path: Anthropic/claude-code/skills/artifact-design/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:13:55.175Z
+  fetched_at: 2026-12-14T17:04:29.781Z
   truncated: false
 type: agent_skill
 skill:

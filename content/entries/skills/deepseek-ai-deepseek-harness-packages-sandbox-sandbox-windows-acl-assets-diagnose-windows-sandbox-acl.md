@@ -17,7 +17,7 @@ status: active
 quality_percentile: 57
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-09T09:28:46.976Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: deepseek-ai/deepseek-harness
@@ -25,17 +25,14 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 276996
-  last_commit: 2026-11-04T13:06:39Z
-  stars_delta_7d: 3556
-  stars_growth_pct: 1.3
-  trending_score: 3602.24
-  velocity_source: snapshot_delta
+  stars: 294960
+  last_commit: 2026-12-14T08:37:38Z
+  stars_delta_7d: 16691
+  stars_growth_pct: 0
+  trending_score: 0
+  velocity_source: age_velocity
   sparkline_4w:
-    - 253669
-    - 261818
-    - 273440
-    - 276996
+    - 294960
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +40,7 @@ readme_source:
   repo: deepseek-ai/deepseek-harness
   path: packages/sandbox/sandbox-windows-acl/assets/diagnose-windows-sandbox-acl/SKILL.md
   branch: master
-  fetched_at: 2026-11-09T09:28:09.119Z
+  fetched_at: 2026-12-14T17:04:59.854Z
   truncated: false
 type: agent_skill
 skill:
@@ -56,7 +53,7 @@ skill:
   folder_path: packages/sandbox/sandbox-windows-acl/assets/diagnose-windows-sandbox-acl
   extra_files:
     - scripts/diagnose-windows-sandbox-acl.ps1
-  pack_total_skills: 12
+  pack_total_skills: 10
   is_pack_primary: false
   clients:
     - claude-code

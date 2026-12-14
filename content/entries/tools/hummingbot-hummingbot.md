@@ -14,29 +14,29 @@ tags:
   - arbitrage
   - backtesting
 status: active
-quality_percentile: 94
+quality_percentile: 92
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: hummingbot/hummingbot
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 21534
-  last_commit: 2026-12-04T23:47:04Z
-  stars_delta_7d: 92
-  stars_growth_pct: 0.4
-  trending_score: 92.39
-  rank_current: 56
-  rank_delta: 3
+  stars: 21743
+  last_commit: 2026-12-09T23:08:36Z
+  stars_delta_7d: 209
+  stars_growth_pct: 1
+  trending_score: 211.03
+  rank_current: 33
+  rank_delta: 23
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 21232
     - 21361
     - 21442
     - 21534
+    - 21743
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: hummingbot/hummingbot
   path: README.md
   branch: master
-  fetched_at: 2026-12-07T11:14:33.813Z
+  fetched_at: 2026-12-14T17:05:07.878Z
   truncated: false
 type: agent_tool
 tool:

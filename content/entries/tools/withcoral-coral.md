@@ -16,24 +16,25 @@ status: active
 quality_percentile: 62
 selection_reason: quality_percentile
 first_seen: 2026-11-30
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: withcoral/coral
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 5043
-  last_commit: 2026-12-07T07:12:50Z
-  stars_delta_7d: 11
-  stars_growth_pct: 0.2
-  trending_score: 11.02
-  rank_current: 108
-  rank_delta: null
+  stars: 5049
+  last_commit: 2026-12-14T14:29:02Z
+  stars_delta_7d: 6
+  stars_growth_pct: 0.1
+  trending_score: 6.01
+  rank_current: 122
+  rank_delta: -14
   velocity_source: snapshot_delta
   sparkline_4w:
     - 5032
     - 5043
+    - 5049
 language: en
 needs_keys: false
 prerequisites:
@@ -42,7 +43,7 @@ readme_source:
   repo: withcoral/coral
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:27.546Z
+  fetched_at: 2026-12-14T17:03:57.221Z
   truncated: false
 type: agent_tool
 tool:

@@ -14,7 +14,7 @@ status: active
 quality_percentile: 97
 selection_reason: quality_percentile
 first_seen: 2026-12-07
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: langchain4j/langchain4j
@@ -22,14 +22,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 13489
-  last_commit: 2026-12-07T10:35:23Z
-  stars_delta_7d: 75
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 13508
+  last_commit: 2026-12-14T16:41:47Z
+  stars_delta_7d: 19
+  stars_growth_pct: 0.1
+  trending_score: 19.03
+  rank_current: 119
+  rank_delta: null
+  velocity_source: snapshot_delta
   sparkline_4w:
     - 13489
+    - 13508
 language: en
 needs_keys: false
 prerequisites: []
@@ -37,7 +40,7 @@ readme_source:
   repo: langchain4j/langchain4j
   path: experimental/langchain4j-experimental-skills-shell/src/test/resources/skills/greeting-user/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:34.356Z
+  fetched_at: 2026-12-14T17:05:09.595Z
   truncated: false
 type: agent_skill
 skill:

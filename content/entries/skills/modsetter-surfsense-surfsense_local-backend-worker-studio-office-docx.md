@@ -14,10 +14,10 @@ tags:
   - electron
   - flashcards
 status: active
-quality_percentile: 91
+quality_percentile: 87
 selection_reason: quality_percentile
 first_seen: 2026-11-30
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: MODSetter/SurfSense
@@ -25,15 +25,16 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 17421
-  last_commit: 2026-12-06T23:39:54Z
-  stars_delta_7d: 169
-  stars_growth_pct: 1
-  trending_score: 170.66
+  stars: 17503
+  last_commit: 2026-12-11T07:05:13Z
+  stars_delta_7d: 82
+  stars_growth_pct: 0.5
+  trending_score: 82.39
   velocity_source: snapshot_delta
   sparkline_4w:
     - 17252
     - 17421
+    - 17503
 language: en
 needs_keys: false
 prerequisites: []
@@ -41,7 +42,7 @@ readme_source:
   repo: MODSetter/SurfSense
   path: surfsense_local/backend/worker/studio/office/docx/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:13:21.142Z
+  fetched_at: 2026-12-14T17:03:48.567Z
   truncated: false
 type: agent_skill
 skill:

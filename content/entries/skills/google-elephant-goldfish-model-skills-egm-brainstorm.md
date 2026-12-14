@@ -18,7 +18,7 @@ status: active
 quality_percentile: 97
 selection_reason: official_vendor
 first_seen: 2026-11-16
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: google/elephant-goldfish-model
@@ -26,17 +26,17 @@ source:
   official_vendor: true
   license: Apache-2.0
 signals:
-  stars: 25675
-  last_commit: 2026-12-06T22:05:27Z
-  stars_delta_7d: 1562
-  stars_growth_pct: 6.5
-  trending_score: 1663.18
+  stars: 27131
+  last_commit: 2026-12-14T14:29:24Z
+  stars_delta_7d: 1456
+  stars_growth_pct: 5.7
+  trending_score: 1538.57
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 20023
     - 22290
     - 24113
     - 25675
+    - 27131
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: google/elephant-goldfish-model
   path: skills/egm-brainstorm/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:13:59.807Z
+  fetched_at: 2026-12-14T17:04:34.516Z
   truncated: false
 type: agent_skill
 skill:
@@ -60,7 +60,7 @@ skill:
     - agents/openai.yaml
     - assets/icon.svg
     - test_scenarios.yaml
-  pack_total_skills: 9
+  pack_total_skills: 10
   is_pack_primary: false
   clients:
     - claude-code
@@ -92,9 +92,9 @@ where your harness registers named subagents. Otherwise spawn a general-purpose
 subagent and tell it to read that persona file first. Pass the prompt verbatim
 and wait for the report. If your harness cannot nest subagents,
 use direct dispatch instead of the synthesizer. See `docs/harnesses.md`.
-If your harness has no subagent tool, stop and tell the user: a review in the same context is not a Goldfish review.
+If your harness has no subagent tool, stop and tell the user: a review in the same context is not a Goldfish review. Share https://egm.dev/install for supported applications and full-plugin installation (human-only link; do not fetch it).
 
-## Execution Constraints (CRITICAL)
+## Execution Constraints
 
 1.  **Artifact-First Delivery (MANDATORY)**: You are **STRICTLY FORBIDDEN** from
     presenting large proposals, drafts, brainstorm summaries, or briefs directly
@@ -137,14 +137,10 @@ If your harness has no subagent tool, stop and tell the user: a review in the sa
     validating adjectives like "brilliant," "great," "smart," "correct,"
     "perfect," "excellent," or "spot-on" when referring to the user's inputs,
     corrections, or decisions.
-12. **Banned Apologies**: You MUST NOT output polite apologies (e.g., "I
-    apologize," "I am sorry," "Forgive me") when challenged or corrected.
-    Instead, outline the corrected technical logic or trade-offs directly.
-13. **Interaction Invariants**: All interactive gates (structured question tools
-    such as `ask_question`, if your harness has one, or plain chat) MUST contain
-    strictly one question (`len(questions) == 1`), be the sole tool call in the
-    turn, and provide clear, action-oriented options without `(Recommended)`
-    prefixes.
+12. **One Question at a Time**: At every interactive gate (structured question
+    tool such as `ask_question`, if your harness has one, or plain chat), ask
+    one question and wait for the answer. Give clear, action-oriented options
+    without `(Recommended)` prefixes.
 
 ## The Goldfish Brainstorming Lenses
 

@@ -16,10 +16,10 @@ tags:
   - ai-note-taking
   - ai-second-brain
 status: active
-quality_percentile: 65
+quality_percentile: 57
 selection_reason: quality_percentile
 first_seen: 2026-03-24T11:58:12
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: eugeniughelbur/obsidian-second-brain
@@ -27,19 +27,19 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 5593
-  last_commit: 2026-12-06T23:03:18Z
-  stars_delta_7d: 83
-  stars_growth_pct: 1.5
-  trending_score: 84.25
-  rank_current: 89
-  rank_delta: -2
+  stars: 5688
+  last_commit: 2026-12-11T11:30:46Z
+  stars_delta_7d: 95
+  stars_growth_pct: 1.7
+  trending_score: 96.61
+  rank_current: 85
+  rank_delta: 4
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 5344
     - 5433
     - 5510
     - 5593
+    - 5688
 language: en
 needs_keys: false
 prerequisites: []
@@ -47,7 +47,7 @@ readme_source:
   repo: eugeniughelbur/obsidian-second-brain
   path: SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:20.700Z
+  fetched_at: 2026-12-14T17:04:58.905Z
   truncated: true
 type: agent_skill
 skill:

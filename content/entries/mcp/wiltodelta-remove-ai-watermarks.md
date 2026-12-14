@@ -4,9 +4,8 @@ name: remove-ai-watermarks
 tagline: "Remove visible and invisible AI watermarks from images and video,
   clean supported audio watermarks, and strip AI provenance metadata. Python
   library, "
-summary: "- known visible labels such as the Google Gemini sparkle watermark and
-  vendor text marks; - invisible pixel watermarks through direct local-format
-  disruption or diffusion regeneration; - compatible public audio waterm..."
+summary: "Remove AI provenance marks from images, video, and audio you generated
+  yourself:"
 categories:
   - media-creative
 tags:
@@ -18,26 +17,26 @@ status: active
 quality_percentile: 59
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: wiltodelta/remove-ai-watermarks
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 6667
-  last_commit: 2026-12-06T22:39:46Z
-  stars_delta_7d: 74
-  stars_growth_pct: 1.1
-  trending_score: 74.83
-  rank_current: 40
-  rank_delta: -15
+  stars: 6771
+  last_commit: 2026-12-14T06:00:06Z
+  stars_delta_7d: 104
+  stars_growth_pct: 1.6
+  trending_score: 105.62
+  rank_current: 32
+  rank_delta: 8
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 6406
     - 6486
     - 6593
     - 6667
+    - 6771
 language: en
 needs_keys: false
 prerequisites:
@@ -47,7 +46,7 @@ readme_source:
   repo: wiltodelta/remove-ai-watermarks
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:14:10.549Z
+  fetched_at: 2026-12-14T17:04:44.879Z
   truncated: false
 type: mcp_server
 launch:
@@ -60,6 +59,8 @@ launch:
 ---
 
 # Remove AI Watermarks
+By [Victor Kuznetsov](https://wiltodelta.com/) · [project page](https://wiltodelta.com/projects/remove-ai-watermarks/) · hosted at [raiw.cc](https://raiw.cc).
+
 Remove AI provenance marks from images, video, and audio you generated yourself:
 
 - known visible labels such as the Google Gemini sparkle watermark and vendor text marks;
@@ -87,6 +88,19 @@ regeneration for video SynthID and Seedance removal.
 > included and nothing to install. Visible mark and metadata removal at Standard
 > output up to 12 MP are free there; original resolution above 12 MP and invisible
 > watermark removal are paid. [Project page](https://wiltodelta.com/projects/raiw/) · by [Victor Kuznetsov](https://wiltodelta.com/).
+
+> **Standalone open-weight models (Apache-2.0, usable without this library):**
+> - **AI Image Detector & 10-Provider Classifier (`61.4 MB` CPU, no PyTorch, `0.0%` FPR on 200 non-AI traps, `86.2%` AI recall / `95.2%` native):**
+>   [GitHub (`wiltodelta/raiw-source-classify`)](https://github.com/wiltodelta/raiw-source-classify) ·
+>   [Hugging Face](https://huggingface.co/wiltodelta/ai-image-detector) ·
+>   [CPU Demo Space](https://huggingface.co/spaces/wiltodelta/ai-image-detector) ·
+>   [Replicate API](https://replicate.com/wiltodelta/ai-image-detector) ·
+>   [20-Detector Leaderboard](https://huggingface.co/spaces/wiltodelta/ai-image-detector-leaderboard)
+> - **AI Text Humanizer (`Qwen3.5-9B`, 9 languages, `100%` GPTZero 5.0b Human, `97.2%` numeric fidelity, Ollama GGUF & Apple Silicon MLX):**
+>   [GitHub (`wiltodelta/ai-text-humanizer`)](https://github.com/wiltodelta/ai-text-humanizer) ·
+>   [Hugging Face GGUF](https://huggingface.co/wiltodelta/ai-text-humanizer) ·
+>   [ZeroGPU Demo Space](https://huggingface.co/spaces/wiltodelta/ai-text-humanizer) ·
+>   `ollama run hf.co/wiltodelta/ai-text-humanizer:Q4_K_M`
 
 [![PyPI](https://img.shields.io/pypi/v/remove-ai-watermarks?logo=pypi&logoColor=white)](https://pypi.org/project/remove-ai-watermarks/)
 [![Python](https://img.shields.io/pypi/pyversions/remove-ai-watermarks?logo=python&logoColor=white)](https://pypi.org/project/remove-ai-watermarks/)
@@ -295,6 +309,10 @@ remove-ai-watermarks video visible dola.mp4 --mark dola -o dola_clean.mp4
 remove-ai-watermarks video visible hailuo.mp4 --mark hailuo -o hailuo_clean.mp4
 remove-ai-watermarks video visible kling.mp4 --mark kling -o kling_clean.mp4
 ```
+
+For portrait exports with verified CapCut C2PA, the video path recognizes the
+standalone `Ai` sparkle. With `--invisible --profile auto`, it also selects the
+Seedance pixel profile for that export.
 
 This path scans the complete sequence before changing pixels. It accepts only a
 mark that repeats at a stable position across adjacent frames, then reuses the
@@ -514,15 +532,18 @@ Visible mark support includes:
   Yuanbao, Dola, WorkBuddy, Baidu, LiblibAI's bottom-center wordmark and compact
   top-left pill, RunningHub, MindVideo AI, Higgsfield AI, CapCut AI, and
   Jianying AI (`剪映AI`) labels;
+- the Meta AI wordmark, Dreamina badge and wordmark, TikTok `AI-generated` pill,
+  and vivo's top-right sparkle `AI` badge;
 - calibrated Microsoft top-right white and beige AI-badge layouts;
-- calibrated Italian, Korean, Russian, English, Spanish, and French Samsung
-  Galaxy AI disclosures;
+- calibrated Italian, Korean, Russian, English, Spanish, French, and Japanese
+  Samsung Galaxy AI disclosures;
 - a generic brand-less bottom-right `AI生成` fallback for OS/gallery-level
   AI-edit stamps that carry no vendor wordmark of their own (vivo and Xiaomi
   Gallery confirmed); synthetic-only calibration, weaker evidence than the
   vendor-tuned detectors above;
 - the OpenArt and Genspark center-frame marks, placed at the frame center rather
-  than a corner (provisional calibration; see the supported-signals matrix).
+  than a corner (provisional calibration; see the supported-signals matrix), and
+  Genspark's small bottom-right copy.
 
 Metadata and provenance inspection covers C2PA, EXIF, XMP, IPTC, common
 generator parameters in image and video containers, China TC260 AIGC labels,

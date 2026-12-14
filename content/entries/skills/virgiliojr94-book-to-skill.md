@@ -13,10 +13,10 @@ tags:
   - book-to-skill
   - context-engineering
 status: active
-quality_percentile: 72
+quality_percentile: 71
 selection_reason: quality_percentile
 first_seen: 2026-05-01T02:09:39
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: virgiliojr94/book-to-skill
@@ -24,19 +24,19 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 39876
-  last_commit: 2026-12-06T21:21:54Z
-  stars_delta_7d: 537
-  stars_growth_pct: 1.4
-  trending_score: 544.33
+  stars: 40341
+  last_commit: 2026-12-13T21:21:54Z
+  stars_delta_7d: 465
+  stars_growth_pct: 1.2
+  trending_score: 470.42
   rank_current: 41
-  rank_delta: 4
+  rank_delta: 0
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 38032
     - 38820
     - 39339
     - 39876
+    - 40341
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: virgiliojr94/book-to-skill
   path: SKILL.md
   branch: master
-  fetched_at: 2026-12-07T11:14:14.157Z
+  fetched_at: 2026-12-14T17:04:48.954Z
   truncated: false
 type: agent_skill
 skill:
@@ -67,7 +67,7 @@ skill:
     - .github/workflows/ci.yml
     - .github/workflows/codeql.yml
     - .github/workflows/deploy-docs.yml
-  pack_total_skills: 1
+  pack_total_skills: 2
   is_pack_primary: true
   clients:
     - claude-code

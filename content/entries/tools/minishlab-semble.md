@@ -14,26 +14,26 @@ status: active
 quality_percentile: 62
 selection_reason: quality_percentile
 first_seen: 2026-04-06T14:56:45
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: MinishLab/semble
   official_vendor: false
   license: MIT
 signals:
-  stars: 6532
-  last_commit: 2026-12-05T12:52:51Z
-  stars_delta_7d: 28
-  stars_growth_pct: 0.4
-  trending_score: 28.12
-  rank_current: 92
-  rank_delta: 7
+  stars: 6564
+  last_commit: 2026-12-12T08:05:36Z
+  stars_delta_7d: 32
+  stars_growth_pct: 0.5
+  trending_score: 32.16
+  rank_current: 90
+  rank_delta: 2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 6430
     - 6477
     - 6504
     - 6532
+    - 6564
 language: en
 needs_keys: false
 prerequisites:
@@ -42,7 +42,7 @@ readme_source:
   repo: MinishLab/semble
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:25.840Z
+  fetched_at: 2026-12-14T17:03:57.039Z
   truncated: false
 type: agent_tool
 tool:

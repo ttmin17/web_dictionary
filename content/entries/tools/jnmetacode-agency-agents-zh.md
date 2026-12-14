@@ -15,29 +15,29 @@ tags:
   - ai-agents
   - ai-roles
 status: active
-quality_percentile: 77
+quality_percentile: 71
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: jnMetaCode/agency-agents-zh
   official_vendor: false
   license: MIT
 signals:
-  stars: 22574
+  stars: 22721
   last_commit: 2026-12-02T09:29:47Z
-  stars_delta_7d: 156
+  stars_delta_7d: 147
   stars_growth_pct: 0.7
-  trending_score: 157.09
-  rank_current: 36
-  rank_delta: 2
+  trending_score: 147.96
+  rank_current: 43
+  rank_delta: -7
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 22115
     - 22272
     - 22418
     - 22574
+    - 22721
 language: zh
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: jnMetaCode/agency-agents-zh
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:58.847Z
+  fetched_at: 2026-12-14T17:04:37.636Z
   truncated: true
 type: agent_tool
 tool:

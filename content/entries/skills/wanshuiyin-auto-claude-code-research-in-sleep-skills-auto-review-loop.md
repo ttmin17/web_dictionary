@@ -14,10 +14,10 @@ tags:
   - aris
   - autonomous-agent
 status: active
-quality_percentile: 84
+quality_percentile: 87
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: wanshuiyin/Auto-claude-code-research-in-sleep
@@ -25,17 +25,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 20529
-  last_commit: 2026-12-02T05:04:44Z
-  stars_delta_7d: 373
-  stars_growth_pct: 1.9
-  trending_score: 379.9
+  stars: 20854
+  last_commit: 2026-12-14T06:20:38Z
+  stars_delta_7d: 325
+  stars_growth_pct: 1.6
+  trending_score: 330.15
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 19278
     - 19641
     - 20156
     - 20529
+    - 20854
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: wanshuiyin/Auto-claude-code-research-in-sleep
   path: skills/auto-review-loop/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:13:22.329Z
+  fetched_at: 2026-12-14T17:03:50.412Z
   truncated: true
 type: agent_skill
 skill:
@@ -362,6 +362,23 @@ older invocation.
 **Step 0 — Snapshot current-round state:** After Step -1 resolves `auto`, set `round_backend = <current REVIEWER_BACKEND>` and `round_requires_external_acquittal = <current requires_external_acquittal, default false>`. These variables label the backend and obligation that actually governed the CURRENT round. If compatibility-drive escalation occurs later in Phase B.5.1 (`copilot` → codex/manual), the snapshots retain their pre-escalation values while the forward-looking state is updated for the NEXT round. A native dispatch failure is different because no review occurred: replace both snapshots with the external fallback values before that reviewer call, as specified in Phase A. A successful native call never sets the finalizer obligation. Phase E uses only the resulting snapshots when documenting or writing a finalizer receipt.
 
 #### Phase A: Review
+
+For empirical work, include the following questions in **every reviewer
+prompt**, including fresh nightmare checks, follow-ups and finalizers. Provide
+the original goal, the current claim and the Stage 2 decision in `findings.md`
+when available, alongside the underlying evidence.
+
+> What decision would this result change? Why prefer this approach to the
+> strongest credible alternative on representative tasks under comparable
+> conditions? Knowing these results, would you still pursue the original idea?
+> Explain the contribution in your existing assessment. For a narrower or
+> diagnostic claim, state what failed, what would falsify the new claim and
+> which independent evidence supports it. Apply the same standard to both.
+> A valid negative finding can matter. If the only improvement is removing
+> counterexamples from scope, return `not ready`.
+
+Use the existing score and verdict. Preserve the reviewer's actual answer.
+Record the contribution assessment in reviewer memory for the next round.
 
 **Route by REVIEWER_BACKEND and REVIEWER_DIFFICULTY.**
 
@@ -972,7 +989,7 @@ For each action item (highest priority first):
 Prioritization rules:
 - Skip fixes requiring excessive compute (flag for manual follow-up)
 - Skip fixes requiring external data/models not available
-- Prefer reframing/analysis over new experiments when both address the concern
+- Correct overstated claims immediately. Reframing alone cannot supply missing evidence or establish significance.
 - Add a metric when it resolves a specific review concern that the existing results cannot settle. Use existing measurements when they already answer it.
 
 #### Phase D: Wait for Results

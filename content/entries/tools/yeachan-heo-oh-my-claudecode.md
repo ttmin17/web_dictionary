@@ -14,26 +14,26 @@ status: active
 quality_percentile: 67
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: Yeachan-Heo/oh-my-claudecode
   official_vendor: false
   license: MIT
 signals:
-  stars: 41241
-  last_commit: 2026-12-07T10:40:25Z
-  stars_delta_7d: 113
+  stars: 41355
+  last_commit: 2026-12-14T15:23:27Z
+  stars_delta_7d: 114
   stars_growth_pct: 0.3
-  trending_score: 113.31
-  rank_current: 47
-  rank_delta: 4
+  trending_score: 114.32
+  rank_current: 49
+  rank_delta: -2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 40853
     - 41024
     - 41128
     - 41241
+    - 41355
 language: en
 needs_keys: false
 prerequisites:
@@ -42,7 +42,7 @@ readme_source:
   repo: Yeachan-Heo/oh-my-claudecode
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:51.865Z
+  fetched_at: 2026-12-14T17:04:26.196Z
   truncated: false
 type: agent_tool
 tool:

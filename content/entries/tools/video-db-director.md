@@ -13,26 +13,28 @@ tags:
   - framework
   - llm
 status: active
-quality_percentile: 47
+quality_percentile: 46
 selection_reason: quality_percentile
 first_seen: 2026-11-16
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: video-db/Director
   official_vendor: false
   license: MIT
 signals:
-  stars: 1602
-  last_commit: 2026-12-04T18:57:37Z
-  stars_delta_7d: 14
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 1608
+  last_commit: 2026-12-10T13:35:19Z
+  stars_delta_7d: 6
+  stars_growth_pct: 0.4
+  trending_score: 6.02
+  rank_current: 120
+  rank_delta: null
+  velocity_source: snapshot_delta
   sparkline_4w:
-    - 1587
     - 1591
     - 1602
+    - 1608
 language: en
 needs_keys: false
 prerequisites:
@@ -41,7 +43,7 @@ readme_source:
   repo: video-db/Director
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:14:54.092Z
+  fetched_at: 2026-12-14T17:05:28.131Z
   truncated: false
 type: agent_tool
 tool:

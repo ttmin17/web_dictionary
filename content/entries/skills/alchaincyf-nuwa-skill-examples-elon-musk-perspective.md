@@ -15,10 +15,10 @@ tags:
   - claude-code
   - claude-code-skills
 status: active
-quality_percentile: 73
+quality_percentile: 72
 selection_reason: quality_percentile
 first_seen: 2026-11-09
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: alchaincyf/nuwa-skill
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 39928
-  last_commit: 2026-12-05T08:59:30Z
-  stars_delta_7d: 554
-  stars_growth_pct: 1.4
-  trending_score: 561.79
+  stars: 40440
+  last_commit: 2026-12-10T21:48:40Z
+  stars_delta_7d: 512
+  stars_growth_pct: 1.3
+  trending_score: 518.57
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 38389
     - 38863
     - 39374
     - 39928
+    - 40440
 language: zh
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: alchaincyf/nuwa-skill
   path: examples/elon-musk-perspective/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:13:53.536Z
+  fetched_at: 2026-12-14T17:04:31.575Z
   truncated: false
 type: agent_skill
 skill:

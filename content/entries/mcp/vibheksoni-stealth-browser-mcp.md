@@ -16,26 +16,26 @@ status: active
 quality_percentile: 50
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: vibheksoni/stealth-browser-mcp
   official_vendor: false
   license: MIT
 signals:
-  stars: 3416
-  last_commit: 2026-11-30T17:19:41Z
-  stars_delta_7d: 16
-  stars_growth_pct: 0.5
-  trending_score: 16.08
-  rank_current: 81
-  rank_delta: 1
+  stars: 3439
+  last_commit: 2026-12-07T17:30:07Z
+  stars_delta_7d: 23
+  stars_growth_pct: 0.7
+  trending_score: 23.15
+  rank_current: 78
+  rank_delta: 3
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3366
     - 3387
     - 3400
     - 3416
+    - 3439
 language: en
 needs_keys: false
 prerequisites:
@@ -45,7 +45,7 @@ readme_source:
   repo: vibheksoni/stealth-browser-mcp
   path: README.md
   branch: master
-  fetched_at: 2026-12-07T11:13:32.567Z
+  fetched_at: 2026-12-14T17:04:02.974Z
   truncated: false
 type: mcp_server
 launch:

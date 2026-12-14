@@ -1,0 +1,1083 @@
+{
+  "week": "2026-W51",
+  "generated_at": "2026-12-14T17:05:36.746Z",
+  "added": [
+    {
+      "slug": "repowise-dev-repowise",
+      "name": "repowise",
+      "type": "mcp_server",
+      "stars": 8602,
+      "repo": "repowise-dev/repowise"
+    },
+    {
+      "slug": "masscodeio-masscode",
+      "name": "massCode",
+      "type": "agent_tool",
+      "stars": 7130,
+      "repo": "massCodeIO/massCode"
+    },
+    {
+      "slug": "xinatian-mroffice",
+      "name": "MROffice",
+      "type": "mcp_server",
+      "stars": 5030,
+      "repo": "XinaTian/MROffice"
+    },
+    {
+      "slug": "googleanalytics-google-analytics-mcp",
+      "name": "google-analytics-mcp",
+      "type": "mcp_server",
+      "stars": 3980,
+      "repo": "googleanalytics/google-analytics-mcp"
+    },
+    {
+      "slug": "ibm-opensource-assetopsbench",
+      "name": "AssetOpsBench",
+      "type": "agent_tool",
+      "stars": 2589,
+      "repo": "ibm-opensource/AssetOpsBench"
+    },
+    {
+      "slug": "kentucky-ai-opentakeoff",
+      "name": "opentakeoff",
+      "type": "mcp_server",
+      "stars": 1152,
+      "repo": "Kentucky-ai/opentakeoff"
+    },
+    {
+      "slug": "dietrichgebert-ponytail-skills-ponytail-audit",
+      "name": "audit",
+      "type": "agent_skill",
+      "stars": 213007,
+      "repo": "DietrichGebert/ponytail"
+    },
+    {
+      "slug": "dietrichgebert-ponytail-skills-ponytail-debt",
+      "name": "debt",
+      "type": "agent_skill",
+      "stars": 213007,
+      "repo": "DietrichGebert/ponytail"
+    },
+    {
+      "slug": "dietrichgebert-ponytail-skills-ponytail-gain",
+      "name": "gain",
+      "type": "agent_skill",
+      "stars": 213007,
+      "repo": "DietrichGebert/ponytail"
+    },
+    {
+      "slug": "dietrichgebert-ponytail-skills-ponytail-help",
+      "name": "help",
+      "type": "agent_skill",
+      "stars": 213007,
+      "repo": "DietrichGebert/ponytail"
+    },
+    {
+      "slug": "dietrichgebert-ponytail-skills-ponytail-review",
+      "name": "review",
+      "type": "agent_skill",
+      "stars": 213007,
+      "repo": "DietrichGebert/ponytail"
+    },
+    {
+      "slug": "dietrichgebert-ponytail-skills-ponytail-task-to-pr",
+      "name": "task-to-pr",
+      "type": "agent_skill",
+      "stars": 213007,
+      "repo": "DietrichGebert/ponytail"
+    },
+    {
+      "slug": "dietrichgebert-ponytail-skills-ponytail",
+      "name": "ponytail",
+      "type": "agent_skill",
+      "stars": 213007,
+      "repo": "DietrichGebert/ponytail"
+    },
+    {
+      "slug": "blader-humanizer",
+      "name": "humanizer",
+      "type": "agent_skill",
+      "stars": 80641,
+      "repo": "blader/humanizer"
+    },
+    {
+      "slug": "egonex-ai-understand-anything-understand-anything-plugin-skills-understand-chat",
+      "name": "understand-chat",
+      "type": "agent_skill",
+      "stars": 96400,
+      "repo": "Egonex-AI/Understand-Anything"
+    },
+    {
+      "slug": "egonex-ai-understand-anything-understand-anything-plugin-skills-understand-dashboard",
+      "name": "understand-dashboard",
+      "type": "agent_skill",
+      "stars": 96400,
+      "repo": "Egonex-AI/Understand-Anything"
+    },
+    {
+      "slug": "egonex-ai-understand-anything-understand-anything-plugin-skills-understand-diff",
+      "name": "understand-diff",
+      "type": "agent_skill",
+      "stars": 96400,
+      "repo": "Egonex-AI/Understand-Anything"
+    },
+    {
+      "slug": "egonex-ai-understand-anything-understand-anything-plugin-skills-understand-domain",
+      "name": "understand-domain",
+      "type": "agent_skill",
+      "stars": 96400,
+      "repo": "Egonex-AI/Understand-Anything"
+    },
+    {
+      "slug": "egonex-ai-understand-anything-understand-anything-plugin-skills-understand-explain",
+      "name": "understand-explain",
+      "type": "agent_skill",
+      "stars": 96400,
+      "repo": "Egonex-AI/Understand-Anything"
+    },
+    {
+      "slug": "egonex-ai-understand-anything-understand-anything-plugin-skills-understand-figma",
+      "name": "understand-figma",
+      "type": "agent_skill",
+      "stars": 96400,
+      "repo": "Egonex-AI/Understand-Anything"
+    },
+    {
+      "slug": "egonex-ai-understand-anything-understand-anything-plugin-skills-understand-knowledge",
+      "name": "understand-knowledge",
+      "type": "agent_skill",
+      "stars": 96400,
+      "repo": "Egonex-AI/Understand-Anything"
+    },
+    {
+      "slug": "egonex-ai-understand-anything-understand-anything-plugin-skills-understand-onboard",
+      "name": "understand-onboard",
+      "type": "agent_skill",
+      "stars": 96400,
+      "repo": "Egonex-AI/Understand-Anything"
+    },
+    {
+      "slug": "egonex-ai-understand-anything-understand-anything-plugin-skills-understand",
+      "name": "understand",
+      "type": "agent_skill",
+      "stars": 96400,
+      "repo": "Egonex-AI/Understand-Anything"
+    },
+    {
+      "slug": "obsidianmd-obsidian-skills-plugins-obsidian-skills-defuddle",
+      "name": "defuddle",
+      "type": "agent_skill",
+      "stars": 58793,
+      "repo": "obsidianmd/obsidian-skills"
+    },
+    {
+      "slug": "obsidianmd-obsidian-skills-plugins-obsidian-skills-json-canvas",
+      "name": "json-canvas",
+      "type": "agent_skill",
+      "stars": 58793,
+      "repo": "obsidianmd/obsidian-skills"
+    },
+    {
+      "slug": "obsidianmd-obsidian-skills-plugins-obsidian-skills-knap",
+      "name": "knap",
+      "type": "agent_skill",
+      "stars": 58793,
+      "repo": "obsidianmd/obsidian-skills"
+    },
+    {
+      "slug": "obsidianmd-obsidian-skills-plugins-obsidian-skills-obsidian-bases",
+      "name": "obsidian-bases",
+      "type": "agent_skill",
+      "stars": 58793,
+      "repo": "obsidianmd/obsidian-skills"
+    },
+    {
+      "slug": "obsidianmd-obsidian-skills-plugins-obsidian-skills-obsidian-cli",
+      "name": "obsidian-cli",
+      "type": "agent_skill",
+      "stars": 58793,
+      "repo": "obsidianmd/obsidian-skills"
+    },
+    {
+      "slug": "obsidianmd-obsidian-skills-plugins-obsidian-skills-obsidian-headless",
+      "name": "obsidian-headless",
+      "type": "agent_skill",
+      "stars": 58793,
+      "repo": "obsidianmd/obsidian-skills"
+    },
+    {
+      "slug": "obsidianmd-obsidian-skills-plugins-obsidian-skills-obsidian-markdown",
+      "name": "obsidian-markdown",
+      "type": "agent_skill",
+      "stars": 58793,
+      "repo": "obsidianmd/obsidian-skills"
+    },
+    {
+      "slug": "asgeirtj-system_prompts_leaks-anthropic-claude-code-skills-claude-science-migration",
+      "name": "science-migration",
+      "type": "agent_skill",
+      "stars": 74653,
+      "repo": "asgeirtj/system_prompts_leaks"
+    },
+    {
+      "slug": "asgeirtj-system_prompts_leaks-anthropic-claude-code-skills-cowork-plugin",
+      "name": "cowork-plugin",
+      "type": "agent_skill",
+      "stars": 74653,
+      "repo": "asgeirtj/system_prompts_leaks"
+    },
+    {
+      "slug": "mukul975-anthropic-cybersecurity-skills-skills-abusing-dpapi-for-credential-access",
+      "name": "abusing-dpapi-for-credential-access",
+      "type": "agent_skill",
+      "stars": 37554,
+      "repo": "mukul975/Anthropic-Cybersecurity-Skills"
+    },
+    {
+      "slug": "mukul975-anthropic-cybersecurity-skills-skills-abusing-shadow-credentials-for-privesc",
+      "name": "abusing-shadow-credentials-for-privesc",
+      "type": "agent_skill",
+      "stars": 37554,
+      "repo": "mukul975/Anthropic-Cybersecurity-Skills"
+    },
+    {
+      "slug": "mukul975-anthropic-cybersecurity-skills-skills-achieving-cmmc-level-2-compliance",
+      "name": "achieving-cmmc-level-2-compliance",
+      "type": "agent_skill",
+      "stars": 37554,
+      "repo": "mukul975/Anthropic-Cybersecurity-Skills"
+    },
+    {
+      "slug": "mukul975-anthropic-cybersecurity-skills-skills-acquiring-disk-image-with-dd-and-dcfldd",
+      "name": "acquiring-disk-image-with-dd-and-dcfldd",
+      "type": "agent_skill",
+      "stars": 37554,
+      "repo": "mukul975/Anthropic-Cybersecurity-Skills"
+    },
+    {
+      "slug": "mukul975-anthropic-cybersecurity-skills-skills-analyzing-active-directory-acl-abuse",
+      "name": "analyzing-active-directory-acl-abuse",
+      "type": "agent_skill",
+      "stars": 37554,
+      "repo": "mukul975/Anthropic-Cybersecurity-Skills"
+    },
+    {
+      "slug": "mukul975-anthropic-cybersecurity-skills-skills-analyzing-android-malware-with-apktool",
+      "name": "analyzing-android-malware-with-apktool",
+      "type": "agent_skill",
+      "stars": 37554,
+      "repo": "mukul975/Anthropic-Cybersecurity-Skills"
+    },
+    {
+      "slug": "mukul975-anthropic-cybersecurity-skills-skills-analyzing-api-gateway-access-logs",
+      "name": "analyzing-api-gateway-access-logs",
+      "type": "agent_skill",
+      "stars": 37554,
+      "repo": "mukul975/Anthropic-Cybersecurity-Skills"
+    },
+    {
+      "slug": "mukul975-anthropic-cybersecurity-skills-skills-analyzing-apt-group-with-mitre-navigator",
+      "name": "analyzing-apt-group-with-mitre-navigator",
+      "type": "agent_skill",
+      "stars": 37554,
+      "repo": "mukul975/Anthropic-Cybersecurity-Skills"
+    },
+    {
+      "slug": "mukul975-anthropic-cybersecurity-skills-skills-analyzing-azure-activity-logs-for-threats",
+      "name": "analyzing-azure-activity-logs-for-threats",
+      "type": "agent_skill",
+      "stars": 37554,
+      "repo": "mukul975/Anthropic-Cybersecurity-Skills"
+    },
+    {
+      "slug": "mukul975-anthropic-cybersecurity-skills-skills-analyzing-bootkit-and-rootkit-samples",
+      "name": "analyzing-bootkit-and-rootkit-samples",
+      "type": "agent_skill",
+      "stars": 37554,
+      "repo": "mukul975/Anthropic-Cybersecurity-Skills"
+    },
+    {
+      "slug": "mukul975-anthropic-cybersecurity-skills-skills-analyzing-browser-forensics-with-hindsight",
+      "name": "analyzing-browser-forensics-with-hindsight",
+      "type": "agent_skill",
+      "stars": 37554,
+      "repo": "mukul975/Anthropic-Cybersecurity-Skills"
+    },
+    {
+      "slug": "mukul975-anthropic-cybersecurity-skills-skills-analyzing-campaign-attribution-evidence",
+      "name": "analyzing-campaign-attribution-evidence",
+      "type": "agent_skill",
+      "stars": 37554,
+      "repo": "mukul975/Anthropic-Cybersecurity-Skills"
+    },
+    {
+      "slug": "mukul975-anthropic-cybersecurity-skills-skills-analyzing-certificate-transparency-for-phishing",
+      "name": "analyzing-certificate-transparency-for-phishing",
+      "type": "agent_skill",
+      "stars": 37554,
+      "repo": "mukul975/Anthropic-Cybersecurity-Skills"
+    },
+    {
+      "slug": "mukul975-anthropic-cybersecurity-skills-skills-analyzing-cloud-storage-access-patterns",
+      "name": "analyzing-cloud-storage-access-patterns",
+      "type": "agent_skill",
+      "stars": 37554,
+      "repo": "mukul975/Anthropic-Cybersecurity-Skills"
+    },
+    {
+      "slug": "mukul975-anthropic-cybersecurity-skills-skills-analyzing-cobalt-strike-beacon-configuration",
+      "name": "analyzing-cobalt-strike-beacon-configuration",
+      "type": "agent_skill",
+      "stars": 37554,
+      "repo": "mukul975/Anthropic-Cybersecurity-Skills"
+    },
+    {
+      "slug": "mukul975-anthropic-cybersecurity-skills-skills-analyzing-cobaltstrike-malleable-c2-profiles",
+      "name": "analyzing-cobaltstrike-malleable-c2-profiles",
+      "type": "agent_skill",
+      "stars": 37554,
+      "repo": "mukul975/Anthropic-Cybersecurity-Skills"
+    },
+    {
+      "slug": "mukul975-anthropic-cybersecurity-skills-skills-analyzing-command-and-control-communication",
+      "name": "analyzing-command-and-control-communication",
+      "type": "agent_skill",
+      "stars": 37554,
+      "repo": "mukul975/Anthropic-Cybersecurity-Skills"
+    },
+    {
+      "slug": "mukul975-anthropic-cybersecurity-skills-skills-analyzing-cyber-kill-chain",
+      "name": "analyzing-cyber-kill-chain",
+      "type": "agent_skill",
+      "stars": 37554,
+      "repo": "mukul975/Anthropic-Cybersecurity-Skills"
+    },
+    {
+      "slug": "mukul975-anthropic-cybersecurity-skills-skills-analyzing-disk-image-with-autopsy",
+      "name": "analyzing-disk-image-with-autopsy",
+      "type": "agent_skill",
+      "stars": 37554,
+      "repo": "mukul975/Anthropic-Cybersecurity-Skills"
+    },
+    {
+      "slug": "mukul975-anthropic-cybersecurity-skills-skills-analyzing-dns-logs-for-exfiltration",
+      "name": "analyzing-dns-logs-for-exfiltration",
+      "type": "agent_skill",
+      "stars": 37554,
+      "repo": "mukul975/Anthropic-Cybersecurity-Skills"
+    },
+    {
+      "slug": "mukul975-anthropic-cybersecurity-skills-skills-analyzing-docker-container-forensics",
+      "name": "analyzing-docker-container-forensics",
+      "type": "agent_skill",
+      "stars": 37554,
+      "repo": "mukul975/Anthropic-Cybersecurity-Skills"
+    },
+    {
+      "slug": "mukul975-anthropic-cybersecurity-skills-skills-analyzing-email-headers-for-phishing-investigation",
+      "name": "analyzing-email-headers-for-phishing-investigation",
+      "type": "agent_skill",
+      "stars": 37554,
+      "repo": "mukul975/Anthropic-Cybersecurity-Skills"
+    },
+    {
+      "slug": "mukul975-anthropic-cybersecurity-skills-skills-analyzing-ethereum-smart-contract-vulnerabilities",
+      "name": "analyzing-ethereum-smart-contract-vulnerabilities",
+      "type": "agent_skill",
+      "stars": 37554,
+      "repo": "mukul975/Anthropic-Cybersecurity-Skills"
+    },
+    {
+      "slug": "mukul975-anthropic-cybersecurity-skills-skills-analyzing-golang-malware-with-ghidra",
+      "name": "analyzing-golang-malware-with-ghidra",
+      "type": "agent_skill",
+      "stars": 37554,
+      "repo": "mukul975/Anthropic-Cybersecurity-Skills"
+    },
+    {
+      "slug": "mukul975-anthropic-cybersecurity-skills-skills-analyzing-heap-spray-exploitation",
+      "name": "analyzing-heap-spray-exploitation",
+      "type": "agent_skill",
+      "stars": 37554,
+      "repo": "mukul975/Anthropic-Cybersecurity-Skills"
+    },
+    {
+      "slug": "kkkkhazix-khazix-skills-agent-cast",
+      "name": "agent-cast",
+      "type": "agent_skill",
+      "stars": 23803,
+      "repo": "KKKKhazix/khazix-skills"
+    },
+    {
+      "slug": "kkkkhazix-khazix-skills-aihot",
+      "name": "aihot",
+      "type": "agent_skill",
+      "stars": 23803,
+      "repo": "KKKKhazix/khazix-skills"
+    },
+    {
+      "slug": "kkkkhazix-khazix-skills-hv-analysis",
+      "name": "hv-analysis",
+      "type": "agent_skill",
+      "stars": 23803,
+      "repo": "KKKKhazix/khazix-skills"
+    },
+    {
+      "slug": "kkkkhazix-khazix-skills-khazix-writer",
+      "name": "khazix-writer",
+      "type": "agent_skill",
+      "stars": 23803,
+      "repo": "KKKKhazix/khazix-skills"
+    },
+    {
+      "slug": "kkkkhazix-khazix-skills-leader",
+      "name": "leader",
+      "type": "agent_skill",
+      "stars": 23803,
+      "repo": "KKKKhazix/khazix-skills"
+    },
+    {
+      "slug": "kkkkhazix-khazix-skills-neat-freak",
+      "name": "neat-freak",
+      "type": "agent_skill",
+      "stars": 23803,
+      "repo": "KKKKhazix/khazix-skills"
+    },
+    {
+      "slug": "kkkkhazix-khazix-skills-storage-analyzer",
+      "name": "storage-analyzer",
+      "type": "agent_skill",
+      "stars": 23803,
+      "repo": "KKKKhazix/khazix-skills"
+    },
+    {
+      "slug": "doorlessai-stickman-video-director-skills-directing-stickman-videos",
+      "name": "directing-stickman-videos",
+      "type": "agent_skill",
+      "stars": 11729,
+      "repo": "doorlessai/stickman-video-director"
+    },
+    {
+      "slug": "ethanplusai-sellbird",
+      "name": "sellbird",
+      "type": "agent_tool",
+      "stars": 11169,
+      "repo": "ethanplusai/sellbird"
+    },
+    {
+      "slug": "billy-enrizky-openbrowser-ai",
+      "name": "openbrowser-ai",
+      "type": "mcp_server",
+      "stars": 449,
+      "repo": "billy-enrizky/openbrowser-ai"
+    },
+    {
+      "slug": "deepseek-ai-deepseek-harness-packages-connector-dingtalk-skills-dingtalk",
+      "name": "dingtalk",
+      "type": "agent_skill",
+      "stars": 294960,
+      "repo": "deepseek-ai/deepseek-harness"
+    },
+    {
+      "slug": "deepseek-ai-deepseek-harness-packages-connector-feishu-skills-feishu",
+      "name": "feishu",
+      "type": "agent_skill",
+      "stars": 294960,
+      "repo": "deepseek-ai/deepseek-harness"
+    },
+    {
+      "slug": "deepseek-ai-deepseek-harness-packages-connector-tencent-meeting-skills-tencent-meeting",
+      "name": "tencent-meeting",
+      "type": "agent_skill",
+      "stars": 294960,
+      "repo": "deepseek-ai/deepseek-harness"
+    },
+    {
+      "slug": "deepseek-ai-deepseek-harness-packages-connector-wecom-skills-wecom",
+      "name": "wecom",
+      "type": "agent_skill",
+      "stars": 294960,
+      "repo": "deepseek-ai/deepseek-harness"
+    },
+    {
+      "slug": "deepseek-ai-deepseek-harness-packages-experimental-inspector-skills-inspector-trace",
+      "name": "inspector-trace",
+      "type": "agent_skill",
+      "stars": 294960,
+      "repo": "deepseek-ai/deepseek-harness"
+    },
+    {
+      "slug": "deepseek-ai-deepseek-harness-packages-preset-agent-preset-skills-dsh-doc",
+      "name": "doc",
+      "type": "agent_skill",
+      "stars": 294960,
+      "repo": "deepseek-ai/deepseek-harness"
+    },
+    {
+      "slug": "deepseek-ai-deepseek-harness-packages-preset-agent-preset-skills-dsh-upgrade-plugin",
+      "name": "upgrade-plugin",
+      "type": "agent_skill",
+      "stars": 294960,
+      "repo": "deepseek-ai/deepseek-harness"
+    },
+    {
+      "slug": "deepseek-ai-deepseek-harness-packages-sandbox-sandbox-windows-acl-assets-diagnose-windows-sandbox-acl",
+      "name": "diagnose-windows-sandbox-acl",
+      "type": "agent_skill",
+      "stars": 294960,
+      "repo": "deepseek-ai/deepseek-harness"
+    },
+    {
+      "slug": "deepseek-ai-deepseek-harness-packages-skill-skill-office-assets-office",
+      "name": "office",
+      "type": "agent_skill",
+      "stars": 294960,
+      "repo": "deepseek-ai/deepseek-harness"
+    },
+    {
+      "slug": "deepseek-ai-deepseek-harness-snapshots-session-dingtalk-skills-workspace-dws-skills-dingtalk-shared",
+      "name": "dingtalk-shared",
+      "type": "agent_skill",
+      "stars": 294960,
+      "repo": "deepseek-ai/deepseek-harness"
+    },
+    {
+      "slug": "codebuffai-freebuff",
+      "name": "freebuff",
+      "type": "agent_tool",
+      "stars": 14703,
+      "repo": "CodebuffAI/freebuff"
+    },
+    {
+      "slug": "inferstep-atlas",
+      "name": "ATLAS",
+      "type": "agent_tool",
+      "stars": 2117,
+      "repo": "inferstep/ATLAS"
+    },
+    {
+      "slug": "johannesjo-parallel-code",
+      "name": "parallel-code",
+      "type": "agent_tool",
+      "stars": 1123,
+      "repo": "johannesjo/parallel-code"
+    },
+    {
+      "slug": "copperheadhq-copperhead",
+      "name": "copperhead",
+      "type": "agent_tool",
+      "stars": 782,
+      "repo": "copperheadhq/copperhead"
+    },
+    {
+      "slug": "melih-unsal-demogpt",
+      "name": "DemoGPT",
+      "type": "agent_tool",
+      "stars": 1907,
+      "repo": "melih-unsal/DemoGPT"
+    },
+    {
+      "slug": "crestalnetwork-intentkit-server-systools-skills-intentkit-help",
+      "name": "help",
+      "type": "agent_skill",
+      "stars": 6510,
+      "repo": "crestalnetwork/intentkit"
+    },
+    {
+      "slug": "lofcz-llmtornado-src-llmtornado-agents-samples-claude-skills-skills-research-synthesis-workflow",
+      "name": "research-synthesis-workflow",
+      "type": "agent_skill",
+      "stars": 655,
+      "repo": "lofcz/LLMTornado"
+    },
+    {
+      "slug": "lofcz-llmtornado-src-llmtornado-agents-samples-claude-skills-skills-skill-generator",
+      "name": "generator",
+      "type": "agent_skill",
+      "stars": 655,
+      "repo": "lofcz/LLMTornado"
+    },
+    {
+      "slug": "lofcz-llmtornado-src-llmtornado-demo-static-files-skills-ability-generator",
+      "name": "ability-generator",
+      "type": "agent_skill",
+      "stars": 655,
+      "repo": "lofcz/LLMTornado"
+    },
+    {
+      "slug": "lofcz-llmtornado-src-llmtornado-demo-static-files-skills-codebase-context-extractor",
+      "name": "codebase-context-extractor",
+      "type": "agent_skill",
+      "stars": 655,
+      "repo": "lofcz/LLMTornado"
+    },
+    {
+      "slug": "lofcz-llmtornado-src-llmtornado-demo-static-files-skills-company-product-context",
+      "name": "company-product-context",
+      "type": "agent_skill",
+      "stars": 655,
+      "repo": "lofcz/LLMTornado"
+    },
+    {
+      "slug": "lofcz-llmtornado-src-llmtornado-demo-static-files-skills-deep-researcher",
+      "name": "deep-researcher",
+      "type": "agent_skill",
+      "stars": 655,
+      "repo": "lofcz/LLMTornado"
+    },
+    {
+      "slug": "lofcz-llmtornado-src-llmtornado-demo-static-files-skills-llmtornado-tutorial-generator",
+      "name": "tutorial-generator",
+      "type": "agent_skill",
+      "stars": 655,
+      "repo": "lofcz/LLMTornado"
+    },
+    {
+      "slug": "lofcz-llmtornado-src-llmtornado-demo-static-files-skills-pdf-processor",
+      "name": "pdf-processor",
+      "type": "agent_skill",
+      "stars": 655,
+      "repo": "lofcz/LLMTornado"
+    },
+    {
+      "slug": "lofcz-llmtornado-src-llmtornado-demo-static-files-skills-skill-creator",
+      "name": "creator",
+      "type": "agent_skill",
+      "stars": 655,
+      "repo": "lofcz/LLMTornado"
+    },
+    {
+      "slug": "microsoft-agent-framework-dotnet-samples-02-agents-agentskills-agent_step01_filebasedskills-skills-unit-converter",
+      "name": "unit-converter",
+      "type": "agent_skill",
+      "stars": 341,
+      "repo": "microsoft/agent-framework"
+    },
+    {
+      "slug": "microsoft-agent-framework-dotnet-samples-02-agents-harness-buildyourownclaw-claw_step03_scalingcapabilities-skills-risk-scoring",
+      "name": "risk-scoring",
+      "type": "agent_skill",
+      "stars": 341,
+      "repo": "microsoft/agent-framework"
+    },
+    {
+      "slug": "microsoft-agent-framework-dotnet-samples-02-agents-harness-buildyourownclaw-claw_step03_scalingcapabilities-skills-valuation",
+      "name": "valuation",
+      "type": "agent_skill",
+      "stars": 341,
+      "repo": "microsoft/agent-framework"
+    },
+    {
+      "slug": "microsoft-agent-framework-dotnet-samples-02-agents-harness-harness_step04_codeexecution-skills-regex-tester",
+      "name": "regex-tester",
+      "type": "agent_skill",
+      "stars": 341,
+      "repo": "microsoft/agent-framework"
+    },
+    {
+      "slug": "microsoft-agent-framework-dotnet-samples-04-hosting-foundryhostedagents-responses-hosted-agentskills-skills-escalation-policy",
+      "name": "escalation-policy",
+      "type": "agent_skill",
+      "stars": 341,
+      "repo": "microsoft/agent-framework"
+    },
+    {
+      "slug": "microsoft-agent-framework-dotnet-samples-04-hosting-foundryhostedagents-responses-hosted-agentskills-skills-support-style",
+      "name": "support-style",
+      "type": "agent_skill",
+      "stars": 341,
+      "repo": "microsoft/agent-framework"
+    },
+    {
+      "slug": "microsoft-agent-framework-python-samples-02-agents-skills-skill_filtering-skills-length-converter",
+      "name": "length-converter",
+      "type": "agent_skill",
+      "stars": 341,
+      "repo": "microsoft/agent-framework"
+    },
+    {
+      "slug": "microsoft-agent-framework-python-samples-02-agents-skills-skill_filtering-skills-volume-converter",
+      "name": "volume-converter",
+      "type": "agent_skill",
+      "stars": 341,
+      "repo": "microsoft/agent-framework"
+    },
+    {
+      "slug": "microsoft-agent-framework-python-scripts-sample_validation-skills-foundry-config-setup",
+      "name": "foundry-config-setup",
+      "type": "agent_skill",
+      "stars": 341,
+      "repo": "microsoft/agent-framework"
+    },
+    {
+      "slug": "microsoft-agent-framework-python-scripts-sample_validation-skills-foundry-hosted-agent-validation",
+      "name": "foundry-hosted-agent-validation",
+      "type": "agent_skill",
+      "stars": 341,
+      "repo": "microsoft/agent-framework"
+    },
+    {
+      "slug": "microsoft-agent-framework-skills-agent-framework-builder-dotnet",
+      "name": "builder-dotnet",
+      "type": "agent_skill",
+      "stars": 341,
+      "repo": "microsoft/agent-framework"
+    },
+    {
+      "slug": "microsoft-agent-framework-skills-agent-framework-builder-python",
+      "name": "builder-python",
+      "type": "agent_skill",
+      "stars": 341,
+      "repo": "microsoft/agent-framework"
+    }
+  ],
+  "removed": [
+    "0x0funky-agent-sprite-forge-skills-codeart2d",
+    "0x0funky-agent-sprite-forge-skills-generate2dmap",
+    "0x0funky-agent-sprite-forge-skills-generate2dmedia",
+    "0x0funky-agent-sprite-forge-skills-generate2dsprite",
+    "0x0funky-agent-sprite-forge-skills-video2dsprite",
+    "alchaincyf-zhangxuefeng-skill",
+    "asgeirtj-system_prompts_leaks-anthropic-claude-code-skills-dataviz",
+    "asgeirtj-system_prompts_leaks-anthropic-claude-code-skills-debug",
+    "avids2-memorix",
+    "bgauryy-octocode",
+    "builderio-agent-native-skills-visualize-repo",
+    "davepoon-buildwithclaude-plugins-all-skills-skills-asana-automation",
+    "dreammis-social-auto-upload-skills-alipay-upload",
+    "dreammis-social-auto-upload-skills-baijiahao-upload",
+    "dreammis-social-auto-upload-skills-bilibili-upload",
+    "dreammis-social-auto-upload-skills-dayu-upload",
+    "dreammis-social-auto-upload-skills-douyin-upload",
+    "dreammis-social-auto-upload-skills-facebook-upload",
+    "dreammis-social-auto-upload-skills-hupu-upload",
+    "dreammis-social-auto-upload-skills-instagram-upload",
+    "dreammis-social-auto-upload-skills-kuaishou-upload",
+    "dreammis-social-auto-upload-skills-meta-upload",
+    "dreammis-social-auto-upload-skills-social-auto-upload",
+    "dreammis-social-auto-upload-skills-tencent-upload",
+    "dreammis-social-auto-upload-skills-tiktok-upload",
+    "dreammis-social-auto-upload-skills-wechat-upload",
+    "dreammis-social-auto-upload-skills-weibo-upload",
+    "dreammis-social-auto-upload-skills-xiaohongshu-upload",
+    "dreammis-social-auto-upload-skills-xueqiu-upload",
+    "dreammis-social-auto-upload-skills-youtube-upload",
+    "dreammis-social-auto-upload-skills-zhihu-upload",
+    "duty1g-x64dbg-mcp-server",
+    "eclipse-theia-theia-ide",
+    "el4cteo-blender-skills-skills-blender-stylized-npr",
+    "el4cteo-blender-skills-skills-blender-texture-baking",
+    "el4cteo-blender-skills-skills-blender-texturing",
+    "el4cteo-blender-skills-skills-blender-time-of-day",
+    "elie222-rakazo-examples-plugins-hello-world-skills-say-hello",
+    "elie222-rakazo-examples-plugins-mcp-server-skills-search-docs",
+    "ghostwright-phantom",
+    "ibm-assetopsbench",
+    "juliusbrussee-caveman-plugins-caveman-skills-cavecrew",
+    "juliusbrussee-caveman-plugins-caveman-skills-caveman",
+    "juliusbrussee-caveman-plugins-caveman-skills-caveman-compress",
+    "juliusbrussee-caveman-plugins-caveman-skills-caveman-stats",
+    "juliusbrussee-caveman-plugins-caveman-skills-megacave",
+    "juliusbrussee-caveman-plugins-caveman-skills-ultracave",
+    "juliusbrussee-caveman-skills-caveman-commit",
+    "juliusbrussee-caveman-skills-caveman-discover",
+    "juliusbrussee-caveman-skills-caveman-evidence-review",
+    "juliusbrussee-caveman-skills-caveman-explore",
+    "juliusbrussee-caveman-skills-caveman-help",
+    "juliusbrussee-caveman-skills-caveman-learn",
+    "juliusbrussee-caveman-skills-caveman-manage",
+    "juliusbrussee-caveman-skills-caveman-optimize",
+    "juliusbrussee-caveman-skills-caveman-review",
+    "juliusbrussee-caveman-skills-caveman-setup",
+    "juliusbrussee-caveman-skills-investigate-first",
+    "juliusbrussee-caveman-skills-lean-build",
+    "juliusbrussee-caveman-skills-migration",
+    "juliusbrussee-caveman-skills-safe-refactor",
+    "kaomei-stickman-video-director-skills-directing-stickman-videos",
+    "marker-inc-korea-autorag-internal-skills-organize",
+    "marker-inc-korea-autorag-plugins-dazzi-skills-search",
+    "marker-inc-korea-autorag-plugins-hermes-skills-automate",
+    "marker-inc-korea-autorag-plugins-hermes-skills-schedule",
+    "marker-inc-korea-autorag-plugins-hermes-skills-setup",
+    "marker-inc-korea-autorag-skills-autorag",
+    "marker-inc-korea-autorag-skills-autorag-doctor",
+    "marker-inc-korea-autorag-skills-autorag-lite-setup",
+    "mofa-org-mofa-examples-skills-pdf_processing",
+    "mofa-org-mofa-examples-skills-text_analysis",
+    "mofa-org-mofa-examples-skills-web_scraping",
+    "mvschwarz-openrig-packages-daemon-specs-agents-shared-skills-core-cross-host-rig-commands",
+    "nousresearch-hermes-agent",
+    "nvidia-nemoclaw-skills-nemoclaw-user-guide",
+    "nvidia-nemoclaw-test-e2e-fixtures-hermes-skill-runtime",
+    "openinterpreter-openinterpreter-codex-rs-skills-src-assets-samples-plugin-creator",
+    "openinterpreter-openinterpreter-codex-rs-skills-src-assets-samples-qa-testing",
+    "osaurus-ai-osaurus-docs-examples-osaurus-bundle-example-skills-triage-ticket",
+    "pipeshub-ai-pipeshub-ai-backend-python-app-agents-agent_loop-skills-builtin_packs-action-items",
+    "pipeshub-ai-pipeshub-ai-backend-python-app-agents-agent_loop-skills-builtin_packs-data-analysis",
+    "pipeshub-ai-pipeshub-ai-backend-python-app-agents-agent_loop-skills-builtin_packs-data-visualization",
+    "pipeshub-ai-pipeshub-ai-backend-python-app-agents-agent_loop-skills-builtin_packs-docx",
+    "pipeshub-ai-pipeshub-ai-backend-python-app-agents-agent_loop-skills-builtin_packs-draft-reply",
+    "pipeshub-ai-pipeshub-ai-backend-python-app-agents-agent_loop-skills-builtin_packs-file-conversion",
+    "pipeshub-ai-pipeshub-ai-backend-python-app-agents-agent_loop-skills-builtin_packs-office-utils",
+    "pipeshub-ai-pipeshub-ai-backend-python-app-agents-agent_loop-skills-builtin_packs-pdf",
+    "pipeshub-ai-pipeshub-ai-backend-python-app-agents-agent_loop-skills-builtin_packs-pptx",
+    "pipeshub-ai-pipeshub-ai-backend-python-app-agents-agent_loop-skills-builtin_packs-summarize",
+    "pipeshub-ai-pipeshub-ai-backend-python-app-agents-agent_loop-skills-builtin_packs-xlsx",
+    "pixel-agents-hq-pixel-agents",
+    "rllm-org-rllm",
+    "sbroenne-mcp-server-excel",
+    "scenario-labs-skills-skills-dcc-blender-scenario-blender-animation",
+    "scenario-labs-skills-skills-dcc-blender-scenario-blender-blockout",
+    "scenario-labs-skills-skills-dcc-blender-scenario-blender-expert",
+    "scenario-labs-skills-skills-dcc-blender-scenario-blender-export",
+    "scenario-labs-skills-skills-dcc-blender-scenario-blender-geometry-nodes",
+    "scenario-labs-skills-skills-dcc-blender-scenario-blender-grease-pencil",
+    "scenario-labs-skills-skills-dcc-blender-scenario-blender-hair",
+    "scenario-labs-skills-skills-dcc-blender-scenario-blender-hard-surface",
+    "scenario-labs-skills-skills-dcc-blender-scenario-blender-lighting-rendering",
+    "scenario-labs-skills-skills-dcc-blender-scenario-blender-previs-storyboard",
+    "scenario-labs-skills-skills-dcc-blender-scenario-blender-retopology",
+    "scenario-labs-skills-skills-dcc-blender-scenario-blender-rigging",
+    "scenario-labs-skills-skills-dcc-blender-scenario-blender-sculpting",
+    "sylphxai-anymd",
+    "thedotmack-claude-mem-plugin-skills-handoff",
+    "vercel-labs-agent-desktop-skills-jev-desktop",
+    "winfunc-opcode",
+    "yikart-aitoearn-skills-claude-plugin-aitoearn-skills-image-creation"
+  ],
+  "surging": [
+    {
+      "slug": "stablyai-orca-resources-native-chat-visuals-skills-orca-chat-visuals",
+      "name": "chat-visuals",
+      "type": "agent_skill",
+      "stars": 182429,
+      "stars_delta_7d": 20467,
+      "stars_growth_pct": 12.6,
+      "trending_score": 23053.4
+    },
+    {
+      "slug": "pingdotgg-t3code-skills-t3-workflows",
+      "name": "t3-workflows",
+      "type": "agent_skill",
+      "stars": 100306,
+      "stars_delta_7d": 8548,
+      "stars_growth_pct": 9.3,
+      "trending_score": 9344.32
+    },
+    {
+      "slug": "baarai-artex-skills-api-recon",
+      "name": "api-recon",
+      "type": "agent_skill",
+      "stars": 41265,
+      "stars_delta_7d": 7498,
+      "stars_growth_pct": 22.2,
+      "trending_score": 9162.94
+    },
+    {
+      "slug": "morluto-rea",
+      "name": "rea",
+      "type": "agent_tool",
+      "stars": 499250,
+      "stars_delta_7d": 7291,
+      "stars_growth_pct": 1.5,
+      "trending_score": 7399.06
+    },
+    {
+      "slug": "heygen-com-hyperframes",
+      "name": "hyperframes",
+      "type": "mcp_server",
+      "stars": 103490,
+      "stars_delta_7d": 6596,
+      "stars_growth_pct": 6.8,
+      "trending_score": 7045.02
+    },
+    {
+      "slug": "purpledoubled-locally-uncensored",
+      "name": "locally-uncensored",
+      "type": "agent_tool",
+      "stars": 8971,
+      "stars_delta_7d": 3798,
+      "stars_growth_pct": 73.4,
+      "trending_score": 6586.48
+    },
+    {
+      "slug": "tt-a1i-archify-archify-pr",
+      "name": "pr",
+      "type": "agent_skill",
+      "stars": 110155,
+      "stars_delta_7d": 5333,
+      "stars_growth_pct": 5.1,
+      "trending_score": 5604.33
+    },
+    {
+      "slug": "affaan-m-ecc-docs-ko-kr-skills-backend-patterns",
+      "name": "backend-patterns",
+      "type": "agent_skill",
+      "stars": 322787,
+      "stars_delta_7d": 4840,
+      "stars_growth_pct": 1.5,
+      "trending_score": 4913.68
+    },
+    {
+      "slug": "nextlevelbuilder-ui-ux-pro-max-skill-cli-assets-skills-banner-design",
+      "name": "banner-design",
+      "type": "agent_skill",
+      "stars": 163673,
+      "stars_delta_7d": 3521,
+      "stars_growth_pct": 2.2,
+      "trending_score": 3598.41
+    },
+    {
+      "slug": "pbakaus-impeccable-cursor-plugin-skills-impeccable",
+      "name": "impeccable",
+      "type": "agent_skill",
+      "stars": 126462,
+      "stars_delta_7d": 3209,
+      "stars_growth_pct": 2.6,
+      "trending_score": 3292.55
+    },
+    {
+      "slug": "koala73-worldmonitor",
+      "name": "worldmonitor",
+      "type": "agent_tool",
+      "stars": 94702,
+      "stars_delta_7d": 3126,
+      "stars_growth_pct": 3.4,
+      "trending_score": 3232.71
+    },
+    {
+      "slug": "graphify-labs-graphify",
+      "name": "graphify",
+      "type": "agent_tool",
+      "stars": 160871,
+      "stars_delta_7d": 2876,
+      "stars_growth_pct": 1.8,
+      "trending_score": 2928.35
+    },
+    {
+      "slug": "mvanhorn-last30days-skill-skills-last30days",
+      "name": "last30days",
+      "type": "agent_skill",
+      "stars": 84381,
+      "stars_delta_7d": 2707,
+      "stars_growth_pct": 3.3,
+      "trending_score": 2796.72
+    },
+    {
+      "slug": "leonxlnx-taste-skill-skills-taste-skill",
+      "name": "design-taste-frontend",
+      "type": "agent_skill",
+      "stars": 129226,
+      "stars_delta_7d": 2638,
+      "stars_growth_pct": 2.1,
+      "trending_score": 2692.97
+    },
+    {
+      "slug": "panniantong-agent-reach",
+      "name": "Agent-Reach",
+      "type": "agent_tool",
+      "stars": 120284,
+      "stars_delta_7d": 2526,
+      "stars_growth_pct": 2.1,
+      "trending_score": 2580.18
+    },
+    {
+      "slug": "juneyaooo-rea-video-skills-rea-video",
+      "name": "rea-video",
+      "type": "agent_skill",
+      "stars": 19073,
+      "stars_delta_7d": 2184,
+      "stars_growth_pct": 12.9,
+      "trending_score": 2466.42
+    },
+    {
+      "slug": "elementalsouls-claude-bughunter-skills-apk-redteam-pipeline",
+      "name": "apk-redteam-pipeline",
+      "type": "agent_skill",
+      "stars": 38345,
+      "stars_delta_7d": 2242,
+      "stars_growth_pct": 6.2,
+      "trending_score": 2381.23
+    },
+    {
+      "slug": "yetone-magpie-internal-cli-testdata-magpie-setup",
+      "name": "setup",
+      "type": "agent_skill",
+      "stars": 48693,
+      "stars_delta_7d": 2219,
+      "stars_growth_pct": 4.8,
+      "trending_score": 2324.95
+    },
+    {
+      "slug": "xerj-org-xerj",
+      "name": "xerj",
+      "type": "mcp_server",
+      "stars": 27258,
+      "stars_delta_7d": 1960,
+      "stars_growth_pct": 7.7,
+      "trending_score": 2111.85
+    },
+    {
+      "slug": "chromedevtools-chrome-devtools-mcp",
+      "name": "chrome-devtools-mcp",
+      "type": "mcp_server",
+      "stars": 63622,
+      "stars_delta_7d": 2041,
+      "stars_growth_pct": 3.3,
+      "trending_score": 2108.65
+    },
+    {
+      "slug": "cathrynlavery-diagram-design-skills-diagram-design",
+      "name": "diagram-design",
+      "type": "agent_skill",
+      "stars": 82077,
+      "stars_delta_7d": 1946,
+      "stars_growth_pct": 2.4,
+      "trending_score": 1993.26
+    },
+    {
+      "slug": "paperclipai-paperclip-integrations-assistant-plugins-claude-paperclip-skills-delegate-work",
+      "name": "delegate-work",
+      "type": "agent_skill",
+      "stars": 121855,
+      "stars_delta_7d": 1744,
+      "stars_growth_pct": 1.5,
+      "trending_score": 1769.32
+    },
+    {
+      "slug": "vincentwei1021-video-shotcraft",
+      "name": "video-shotcraft",
+      "type": "agent_skill",
+      "stars": 27049,
+      "stars_delta_7d": 1542,
+      "stars_growth_pct": 6,
+      "trending_score": 1635.22
+    },
+    {
+      "slug": "farion1231-cc-switch",
+      "name": "cc-switch",
+      "type": "agent_tool",
+      "stars": 161210,
+      "stars_delta_7d": 1571,
+      "stars_growth_pct": 1,
+      "trending_score": 1586.46
+    },
+    {
+      "slug": "jackwener-opencli-skills-opencli-adapter-author",
+      "name": "adapter-author",
+      "type": "agent_skill",
+      "stars": 33444,
+      "stars_delta_7d": 1500,
+      "stars_growth_pct": 4.7,
+      "trending_score": 1570.44
+    }
+  ],
+  "summary": {
+    "week": "2026-W51",
+    "generated_at": "2026-12-14T17:05:36.746Z",
+    "added_count": 104,
+    "removed_count": 112,
+    "surging_count": 25,
+    "total_stars_gained": 205810
+  }
+}

@@ -13,29 +13,29 @@ tags:
   - agentic-workflow
   - ai-chat
 status: active
-quality_percentile: 47
+quality_percentile: 46
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: mario-andreschak/FLUJO
   official_vendor: false
   license: MIT
 signals:
-  stars: 677
-  last_commit: 2026-12-06T18:25:40Z
-  stars_delta_7d: 1
-  stars_growth_pct: 0.1
-  trending_score: 1
-  rank_current: 111
-  rank_delta: -8
+  stars: 679
+  last_commit: 2026-12-14T16:23:48Z
+  stars_delta_7d: 2
+  stars_growth_pct: 0.3
+  trending_score: 2.01
+  rank_current: 112
+  rank_delta: -1
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 675
     - 674
     - 676
     - 677
+    - 679
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: mario-andreschak/FLUJO
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:14:47.494Z
+  fetched_at: 2026-12-14T17:05:24.221Z
   truncated: false
 type: mcp_server
 launch:
@@ -70,7 +70,7 @@ launch:
 [**Install FLUJO ↓**](#-quick-install-recommended) · [**Explore features ↓**](#-key-features) · [**Watch the walkthrough →**](https://flujo.com.co/film/) · [**Website →**](https://flujo.com.co/) · [**Online demo →**](https://try.flujo.com.co/)
 
 [![MIT License](https://img.shields.io/badge/License-MIT-blue.svg)](https://raw.githubusercontent.com/mario-andreschak/FLUJO/main/LICENSE)
-[![Version](https://img.shields.io/badge/version-3.48.13-green.svg)](https://raw.githubusercontent.com/mario-andreschak/FLUJO/main/package.json)
+[![Version](https://img.shields.io/badge/version-3.49.12-green.svg)](https://raw.githubusercontent.com/mario-andreschak/FLUJO/main/package.json)
 
 </div>
 
@@ -90,7 +90,7 @@ Your workspace is stored on your computer. Cloud models and connected services r
 
 ## Quick install
 
-The installers set up FLUJO and useful tool runtimes such as Git, Node.js, Python, uv and ripgrep. They download dependencies and need an internet connection.
+The installers set up FLUJO and useful tool runtimes such as Git, Node.js, Python, uv and ripgrep. They download dependencies and need an internet connection. On Windows, FLUJO comes ready-made: nothing is built on your computer.
 
 **Windows installer:** [Download the latest flujo-setup.exe](https://github.com/mario-andreschak/FLUJO/releases/latest/download/flujo-setup.exe).
 
@@ -112,7 +112,7 @@ curl -fsSL https://raw.githubusercontent.com/mario-andreschak/FLUJO/main/scripts
 npx flujo-ai@latest
 ```
 
-Open [localhost:4200](http://localhost:4200) and keep the FLUJO server running. Some connected tools need additional runtimes or credentials. Shell installers follow the development branch by default; check the release notes for a Windows installer's version and channel.
+Open [localhost:4200](http://localhost:4200) and keep the FLUJO server running. Some connected tools need additional runtimes or credentials. The Windows installers install a released version; the Linux/macOS shell installer builds the development branch by default.
 
 [All installation choices](https://github.com/mario-andreschak/FLUJO/blob/main/docs/start-here/install.md) · [Windows](https://github.com/mario-andreschak/FLUJO/blob/main/docs/start-here/windows.md) · [Linux/macOS](https://github.com/mario-andreschak/FLUJO/blob/main/docs/start-here/unix.md) · [npm](https://github.com/mario-andreschak/FLUJO/blob/main/docs/start-here/npm.md) · [Docker](https://github.com/mario-andreschak/FLUJO/blob/main/docs/start-here/docker.md) · [Build from source](https://github.com/mario-andreschak/FLUJO/blob/main/docs/start-here/source.md)
 

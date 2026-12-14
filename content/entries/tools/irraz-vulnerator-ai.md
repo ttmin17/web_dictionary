@@ -13,24 +13,27 @@ tags:
   - kali-linux
   - llm-agents
 status: active
-quality_percentile: 43
+quality_percentile: 42
 selection_reason: quality_percentile
 first_seen: 2026-12-07
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: irraz/vulnerator-ai
   official_vendor: false
   license: MIT
 signals:
-  stars: 336
-  last_commit: 2026-12-07T03:13:16Z
-  stars_delta_7d: 44
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 386
+  last_commit: 2026-12-14T03:12:34Z
+  stars_delta_7d: 50
+  stars_growth_pct: 14.9
+  trending_score: 57.44
+  rank_current: 75
+  rank_delta: null
+  velocity_source: snapshot_delta
   sparkline_4w:
     - 336
+    - 386
 language: en
 needs_keys: false
 prerequisites:
@@ -39,7 +42,7 @@ readme_source:
   repo: irraz/vulnerator-ai
   path: README.md
   branch: master
-  fetched_at: 2026-12-07T11:14:50.789Z
+  fetched_at: 2026-12-14T17:05:24.163Z
   truncated: false
 type: agent_tool
 tool:

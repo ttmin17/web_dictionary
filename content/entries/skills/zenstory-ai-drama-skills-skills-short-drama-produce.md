@@ -11,10 +11,10 @@ tags:
   - ai-video
   - aigc
 status: active
-quality_percentile: 72
+quality_percentile: 70
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: zenstory-ai/drama-skills
@@ -22,17 +22,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 5470
-  last_commit: 2026-12-01T10:17:22Z
-  stars_delta_7d: 233
-  stars_growth_pct: 4.4
-  trending_score: 243.37
+  stars: 5777
+  last_commit: 2026-12-09T07:38:45Z
+  stars_delta_7d: 307
+  stars_growth_pct: 5.6
+  trending_score: 324.23
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 4327
     - 4816
     - 5237
     - 5470
+    - 5777
 language: zh
 needs_keys: false
 prerequisites: []
@@ -40,7 +40,7 @@ readme_source:
   repo: zenstory-ai/drama-skills
   path: skills/short-drama-produce/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:25.663Z
+  fetched_at: 2026-12-14T17:05:00.301Z
   truncated: false
 type: agent_skill
 skill:
@@ -130,5 +130,12 @@ skill:
 ## 中断恢复与下游衔接
 
 异步任务拿到供应商返回的任务 ID 后，会在开始轮询前先落盘写入 `handle_path`。中途断网或轮询中断时，先运行 `audit` 检查是否存在 `orphaned_provider_job`（`action: collect_before_retry`），再用 `collect` 直接取回原远端任务结果（不重复扣费，也不消耗新确认码）；仅当远端任务确已失败且无法取回时，才对 `retryable` 任务重新确认重跑。
+
+生成服务的内容审核拒绝分两种，排查方法不同：
+
+- **提交即拒（输入审核）**：由提示词措辞或参考图触发，把触发处改成中性描述后重提，台词与剧情不动。
+- **生成后才拒（输出审核）**：改措辞往往无效。先把合生组拆成逐镜分别提交，找出被拒的那一镜；再只换这一镜的输入组合，例如去掉或替换某张参考图，或改挂人物、地点设定图而不挂首帧。参考图里的画面细节与文字一样会触发审核。
+
+有的服务限制输入图里的写实人脸，按该服务的人像授权或虚拟人像流程登记素材；真人肖像未经授权不得用于生成。拆镜、改词或换参考都是新的付费任务，照常预览并经创作者确认，不沿用旧确认码；要改的是文档里的提示词正文或参考项时，按下文退回上游技能修订后再跑。
 
 运行完成后如实汇报产出路径、媒体类型与运行状态；若问题出在提示词或参考素材本身，退回对应上游技能修订。后续套剪成片转 `short-drama-edit` 技能，成片审片转 `short-drama-review` 技能。

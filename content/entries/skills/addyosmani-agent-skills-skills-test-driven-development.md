@@ -15,10 +15,10 @@ tags:
   - claude-code
   - codex
 status: active
-quality_percentile: 67
+quality_percentile: 60
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: addyosmani/agent-skills
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 123183
+  stars: 124728
   last_commit: 2026-12-03T05:46:19Z
-  stars_delta_7d: 1694
-  stars_growth_pct: 1.4
-  trending_score: 1717.62
+  stars_delta_7d: 1545
+  stars_growth_pct: 1.3
+  trending_score: 1564.38
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 118091
     - 119887
     - 121489
     - 123183
+    - 124728
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: addyosmani/agent-skills
   path: skills/test-driven-development/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:13:50.033Z
+  fetched_at: 2026-12-14T17:04:21.227Z
   truncated: false
 type: agent_skill
 skill:

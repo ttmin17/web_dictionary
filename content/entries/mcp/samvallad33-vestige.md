@@ -1,11 +1,11 @@
 ---
 slug: samvallad33-vestige
 name: vestige
-tagline: Local Rust guardrails, signed audit logs, and cross-session memory that
-  stop AI coding agents from breaking your repo or forgetting decisions.
-summary: The installer detects Antigravity, Claude Code, Cursor, Codex, and
-  Windsurf on your machine, sets up the local MCP server, and connects the
-  pre-execution safety hooks. Restart your editor once it finishes.
+tagline: Stateful control plane for Claude Code, Cursor, and MCP agents in Rust.
+  Pre-execution authority, causal memory, and signed commit provenance that stop
+summary: Each installer verifies SHA-256 checksums and installs vestige-mcp,
+  vestige, vestige-hook, vestige-restore, and vestige-upgrade locally. Restart
+  your editor once connected.
 categories:
   - security-auth
 tags:
@@ -17,21 +17,24 @@ status: active
 quality_percentile: 39
 selection_reason: quality_percentile
 first_seen: 2026-12-07
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: samvallad33/vestige
   official_vendor: false
   license: AGPL-3.0
 signals:
-  stars: 666
-  last_commit: 2026-12-04T05:20:24Z
-  stars_delta_7d: 14
-  stars_growth_pct: 0
-  trending_score: 0
-  velocity_source: age_velocity
+  stars: 667
+  last_commit: 2026-12-14T01:46:36Z
+  stars_delta_7d: 1
+  stars_growth_pct: 0.2
+  trending_score: 1
+  rank_current: 116
+  rank_delta: null
+  velocity_source: snapshot_delta
   sparkline_4w:
     - 666
+    - 667
 language: en
 needs_keys: false
 prerequisites:
@@ -40,7 +43,7 @@ readme_source:
   repo: samvallad33/vestige
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:14:42.313Z
+  fetched_at: 2026-12-14T17:05:17.400Z
   truncated: false
 type: mcp_server
 launch:
@@ -58,29 +61,39 @@ Vestige stops AI coding agents from breaking your repository, leaking secrets, o
 
 [![Rust](https://img.shields.io/badge/Rust-000000)](https://github.com/samvallad33/vestige)
 [![License: AGPL-3.0](https://img.shields.io/github/license/samvallad33/vestige)](https://raw.githubusercontent.com/samvallad33/vestige/main/LICENSE)
-[![Release](https://img.shields.io/github/v/release/samvallad33/vestige)](https://github.com/samvallad33/vestige/releases/tag/v7.1.1)
+[![Release](https://img.shields.io/github/v/release/samvallad33/vestige)](https://github.com/samvallad33/vestige/releases/tag/v7.2.1)
 [![Glama Score](https://glama.ai/mcp/servers/samvallad33/vestige/badges/score.svg)](https://glama.ai/mcp/servers/samvallad33/vestige)
-[![Add to Cursor](https://img.shields.io/badge/Cursor-Install_MCP-000000)](https://raw.githubusercontent.com/samvallad33/vestige/main/cursor://anysphere.cursor-deeplink/mcp/install?name=vestige&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsInZlc3RpZ2UtbWNwLXNlcnZlciJdfQ==)
-[![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_MCP-0098FF)](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%7B%22name%22%3A%22vestige%22%2C%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22vestige-mcp-server%22%5D%7D)
+[![Add to Cursor](https://img.shields.io/badge/Cursor-Install_MCP-000000)](https://raw.githubusercontent.com/samvallad33/vestige/main/cursor://anysphere.cursor-deeplink/mcp/install?name=vestige&config=eyJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyJ2ZXN0aWdlLW1jcCJdfQ==)
+[![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_MCP-0098FF)](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%7B%22name%22%3A%22vestige%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22vestige-mcp%22%5D%7D)
 
 ## Install in one command
 
 ```bash
-npx @vestige/init
+# macOS / Linux via Homebrew
+brew install samvallad33/tap/vestige
+
+# Cross-platform via uvx (PyPI binary wheels)
+uvx vestige-mcp
+
+# macOS / Linux shell installer (all 5 binaries)
+curl -fsSL https://raw.githubusercontent.com/samvallad33/vestige/main/scripts/install.sh | sh
+
+# Windows PowerShell installer (all 5 binaries)
+irm https://raw.githubusercontent.com/samvallad33/vestige/main/scripts/install.ps1 | iex
 ```
 
-The installer detects Antigravity, Claude Code, Cursor, Codex, and Windsurf on your machine, sets up the local MCP server, and connects the pre-execution safety hooks. Restart your editor once it finishes.
+Each installer verifies SHA-256 checksums and installs `vestige-mcp`, `vestige`, `vestige-hook`, `vestige-restore`, and `vestige-upgrade` locally. Restart your editor once connected.
 
 <details>
-<summary>Homebrew, standalone binaries, manual MCP JSON, Nix, and GitHub Actions</summary>
+<summary>Scoop, Docker OCI, standalone binaries, manual MCP JSON, Nix, and GitHub Actions</summary>
 
-- Homebrew on macOS and Linux: `brew install samvallad33/tap/vestige`
-- Shell installer on macOS and Linux: `curl -fsSL https://raw.githubusercontent.com/samvallad33/vestige/main/scripts/install.sh | sh`
-- Windows and prebuilt binaries: [GitHub Releases](https://github.com/samvallad33/vestige/releases/tag/v7.1.1)
+- Scoop on Windows: `scoop bucket add vestige https://github.com/samvallad33/scoop-bucket && scoop install vestige`
+- OCI container: `docker run -i --rm ghcr.io/samvallad33/vestige:7.2.1`
+- Prebuilt binaries for macOS, Linux, Windows, and Android: [GitHub Releases v7.2.1](https://github.com/samvallad33/vestige/releases/tag/v7.2.1)
 - Nix: `nix run github:samvallad33/vestige`
-- Manual MCP config: `{"mcpServers":{"vestige":{"command":"npx","args":["-y","vestige-mcp-server"]}}}`
+- Manual MCP config: `{"mcpServers":{"vestige":{"command":"uvx","args":["vestige-mcp"]}}}`
 - Proof-Carrying PR Action: `uses: samvallad33/proof-carrying-pr-action@v1`
-- Causal Gate and Shield PR Action: `uses: samvallad33/vestige@v7.1.1`
+- Causal Gate and Shield PR Action: `uses: samvallad33/vestige@v7.2.1`
 
 </details>
 
@@ -144,4 +157,4 @@ You can reproduce every number locally with `bash benchmarks/run_all.sh`, read t
 
 ## Docs and license
 
-[How Hooks and Strata Work](https://github.com/samvallad33/vestige/blob/main/docs/HOW-HOOKS-AND-STRATA-WORK.md) · [Proof-Carrying PRs](https://github.com/samvallad33/vestige/blob/main/docs/PROOF-CARRYING-PRS.md) · [Decision Receipts](https://github.com/samvallad33/vestige/blob/main/docs/DECISION_RECEIPTS.md) · [Cursor Setup](https://github.com/samvallad33/vestige/blob/main/docs/integrations/cursor.md) · [Codex Setup](https://github.com/samvallad33/vestige/blob/main/docs/integrations/codex.md) · [Storage and Backups](https://github.com/samvallad33/vestige/blob/main/docs/STORAGE.md) · [Cognitive Sandwich](https://github.com/samvallad33/vestige/blob/main/docs/COGNITIVE_SANDWICH.md) · [Commercial Licensing](https://github.com/samvallad33/vestige/blob/main/COMMERCIAL-LICENSE.md) · [Changelog](https://github.com/samvallad33/vestige/blob/main/CHANGELOG.md) · [AGPL-3.0](https://github.com/samvallad33/vestige/blob/main/LICENSE) by [@samvallad33](https://github.com/samvallad33)
+[How Hooks and Strata Work](https://github.com/samvallad33/vestige/blob/main/docs/HOW-HOOKS-AND-STRATA-WORK.md) · [Proof-Carrying PRs](https://github.com/samvallad33/vestige/blob/main/docs/PROOF-CARRYING-PRS.md) · [Decision Receipts](https://github.com/samvallad33/vestige/blob/main/docs/DECISION_RECEIPTS.md) · [Cursor Setup](https://github.com/samvallad33/vestige/blob/main/docs/integrations/cursor.md) · [Codex Setup](https://github.com/samvallad33/vestige/blob/main/docs/integrations/codex.md) · [Storage and Backups](https://github.com/samvallad33/vestige/blob/main/docs/STORAGE.md) · [Cognitive Sandwich](https://github.com/samvallad33/vestige/blob/main/docs/COGNITIVE_SANDWICH.md) · [Gendlin Focusing](https://github.com/samvallad33/vestige/blob/main/docs/GENDLIN_FOCUSING.md) · [Commercial Licensing](https://github.com/samvallad33/vestige/blob/main/COMMERCIAL-LICENSE.md) · [Changelog](https://github.com/samvallad33/vestige/blob/main/CHANGELOG.md) · [AGPL-3.0](https://github.com/samvallad33/vestige/blob/main/LICENSE) by [@samvallad33](https://github.com/samvallad33)

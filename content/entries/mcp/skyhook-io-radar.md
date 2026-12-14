@@ -17,26 +17,26 @@ status: active
 quality_percentile: 61
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: skyhook-io/radar
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 4374
-  last_commit: 2026-12-07T10:10:30Z
-  stars_delta_7d: 89
-  stars_growth_pct: 2.1
-  trending_score: 90.85
-  rank_current: 34
-  rank_delta: 2
+  stars: 4441
+  last_commit: 2026-12-14T09:11:55Z
+  stars_delta_7d: 67
+  stars_growth_pct: 1.5
+  trending_score: 68.03
+  rank_current: 43
+  rank_delta: -9
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 4133
     - 4210
     - 4285
     - 4374
+    - 4441
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: skyhook-io/radar
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:27.808Z
+  fetched_at: 2026-12-14T17:03:58.798Z
   truncated: false
 type: mcp_server
 launch:
@@ -339,6 +339,7 @@ Interactive graph showing how your Kubernetes resources are connected in real-ti
 - Two modes: **Resources** (full hierarchy) and **Traffic** (network flow path)
 - Group by namespace, app label, or view ungrouped
 - Filter by resource kind — click any node for full details
+- See what is changing now: a rollout moving or a GitOps sync running spins and its ownership edges march; a rollout waiting for approval (an Argo Rollout to promote, a Flagger gate) is marked amber, and one whose new revision cannot start is marked red; a collapsed namespace counts what moves and what waits
 - Auto-layout powered by ELK.js, live updates via SSE
 
 ### Resources

@@ -18,7 +18,7 @@ status: active
 quality_percentile: 94
 selection_reason: quality_percentile
 first_seen: 2026-11-30
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: samugit83/redamon
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 3650
-  last_commit: 2026-12-03T11:21:54Z
-  stars_delta_7d: 105
-  stars_growth_pct: 3
-  trending_score: 108.11
+  stars: 3728
+  last_commit: 2026-12-11T16:17:28Z
+  stars_delta_7d: 78
+  stars_growth_pct: 2.1
+  trending_score: 79.67
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3411
     - 3473
     - 3545
     - 3650
+    - 3728
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: samugit83/redamon
   path: skills/logs-management/SKILL.md
   branch: master
-  fetched_at: 2026-12-07T11:14:47.345Z
+  fetched_at: 2026-12-14T17:05:20.375Z
   truncated: false
 type: agent_skill
 skill:

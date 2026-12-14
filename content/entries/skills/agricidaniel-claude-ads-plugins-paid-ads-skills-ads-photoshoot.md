@@ -14,10 +14,10 @@ tags:
   - claude-code
   - claude-code-skill
 status: active
-quality_percentile: 77
+quality_percentile: 76
 selection_reason: quality_percentile
 first_seen: 2026-12-07
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: AgriciDaniel/claude-ads
@@ -25,17 +25,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 11602
-  last_commit: 2026-12-02T00:01:44Z
-  stars_delta_7d: 167
-  stars_growth_pct: 1.5
-  trending_score: 169.44
+  stars: 11768
+  last_commit: 2026-12-13T10:35:50Z
+  stars_delta_7d: 166
+  stars_growth_pct: 1.4
+  trending_score: 168.38
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 11070
     - 11262
     - 11435
     - 11602
+    - 11768
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: AgriciDaniel/claude-ads
   path: plugins/paid-ads/skills/ads-photoshoot/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:10.217Z
+  fetched_at: 2026-12-14T17:04:47.373Z
   truncated: false
 type: agent_skill
 skill:

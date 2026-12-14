@@ -16,10 +16,10 @@ tags:
   - gemini
   - gemini-api
 status: active
-quality_percentile: 80
+quality_percentile: 79
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: google-gemini/gemini-cli
@@ -27,17 +27,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 109723
-  last_commit: 2026-12-07T09:44:56Z
-  stars_delta_7d: 312
-  stars_growth_pct: 0.3
-  trending_score: 312.89
+  stars: 109966
+  last_commit: 2026-12-14T11:16:39Z
+  stars_delta_7d: 243
+  stars_growth_pct: 0.2
+  trending_score: 243.54
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 108865
     - 109017
     - 109411
     - 109723
+    - 109966
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: google-gemini/gemini-cli
   path: packages/core/src/skills/builtin/antigravity-support/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:13:16.018Z
+  fetched_at: 2026-12-14T17:03:43.266Z
   truncated: false
 type: agent_skill
 skill:

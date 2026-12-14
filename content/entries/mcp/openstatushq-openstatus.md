@@ -2,8 +2,8 @@
 slug: openstatushq-openstatus
 name: openstatus
 tagline: Open-source status page, incident response and uptime monitoring
-summary: The open-source status page, incident response and uptime monitoring
-  platform. Learn more » Documentation · Website · Discord
+summary: The open-source status page, backed by real checks. Learn more »
+  Documentation · Website · Discord
 categories:
   - cloud-infra
 tags:
@@ -12,29 +12,29 @@ tags:
   - monitoring
   - monitoring-as-code
 status: active
-quality_percentile: 84
+quality_percentile: 86
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: openstatusHQ/openstatus
   official_vendor: false
   license: AGPL-3.0
 signals:
-  stars: 9297
-  last_commit: 2026-12-05T13:33:12Z
-  stars_delta_7d: 9
+  stars: 9309
+  last_commit: 2026-12-14T16:14:24Z
+  stars_delta_7d: 12
   stars_growth_pct: 0.1
-  trending_score: 9.01
-  rank_current: 91
-  rank_delta: 0
+  trending_score: 12.02
+  rank_current: 94
+  rank_delta: -3
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 9270
     - 9279
     - 9288
     - 9297
+    - 9309
 language: en
 needs_keys: false
 prerequisites:
@@ -43,7 +43,7 @@ readme_source:
   repo: openstatusHQ/openstatus
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:13:25.544Z
+  fetched_at: 2026-12-14T17:03:53.549Z
   truncated: false
 type: mcp_server
 launch:
@@ -58,7 +58,7 @@ launch:
 
   <h3 align="center">openstatus</h3>
 
-  <p align="center">The open-source status page, incident response and uptime monitoring platform.
+  <p align="center">The open-source status page, backed by real checks.
     <br />
     <a href="https://www.openstatus.dev"><strong>Learn more »</strong></a>
     <br />
@@ -82,9 +82,9 @@ launch:
 
 ## About openstatus
 
-openstatus is the open-source **status page**, **incident response** and **uptime monitoring** platform built for **infra as code**. Run incidents from Slack or your AI agent. Declare monitors and status pages in code. Let your agents update them.
+openstatus is the open-source **status page**, backed by real checks. Publish a branded status page on your own domain, let **uptime monitoring** from 27 regions set its status, and send **incident updates** to your subscribers. One flat price, no per-seat or per-subscriber fees.
 
-Monitors, status pages, and notification channels are declared in YAML or Terraform, applied from the CLI or CI, and operable from Claude, ChatGPT, or Cursor over MCP. Available as a managed service or self-hosted.
+Incident response is built in, and everything is also declared in YAML or Terraform, applied from the CLI or CI, and operable from Claude, ChatGPT, or Cursor over MCP. Available as a managed service or self-hosted.
 
 <p align="center">
   <img src="https://www.openstatus.dev/assets/landing/statuspage-meow.png" alt="openstatus status page" width="720" />
@@ -92,14 +92,14 @@ Monitors, status pages, and notification channels are declared in YAML or Terraf
 
 ## Why openstatus?
 
+- **Status pages + monitoring in one tool** — the page shows what the checks measure, with no separate monitoring service to wire up
+- **27 global regions** checking in parallel across 3 cloud providers
+- **Flat pricing** — unlimited members on paid plans, no per-seat or per-subscriber charges
+- **Open source & self-hostable** — AGPL-3.0, private-locations run in a single 8.5MB Docker image
+- **Incident communication** — subscriber notifications via email, RSS, and webhooks
+- **Incident response** — declare and run incidents from the dashboard or Slack, with severity, commander, and a full timeline
 - **Infra as code** — monitors, status pages, and notifications in YAML or Terraform, applied from the CLI or CI
 - **Built for humans and agents** — MCP server, `--json` CLI, typed API, read-only or read-write key scopes, every mutation in the audit log
-- **Status pages + monitoring in one tool** — no need to wire up a separate monitoring service
-- **28 global regions** checking in parallel across 3 cloud providers
-- **Flat pricing, unlimited members** — no per-seat or per-subscriber charges
-- **Open source & self-hostable** — AGPL-3.0, private-locations run in a single 8.5MB Docker image
-- **Incident response** — declare and run incidents from the dashboard or Slack, with severity, commander, and a full timeline
-- **Incident communication** — subscriber notifications via email, RSS, and webhooks
 
 ### Status pages
 
@@ -107,7 +107,7 @@ Beautiful, customizable status pages with custom domains, password protection, m
 
 ### Uptime Monitoring
 
-Monitor your servers, websites and APIs from 28 regions across multiple cloud providers globally. Get notified via Slack, Discord, PagerDuty, email, and more when your services are down or slow.
+Monitor your servers, websites and APIs from 27 regions across multiple cloud providers globally. Get notified via Slack, Discord, PagerDuty, email, and more when your services are down or slow.
 
 ### Incident response
 

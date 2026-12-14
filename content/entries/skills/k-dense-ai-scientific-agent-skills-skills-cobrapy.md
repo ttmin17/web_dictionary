@@ -19,7 +19,7 @@ status: active
 quality_percentile: 65
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: K-Dense-AI/scientific-agent-skills
@@ -27,17 +27,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 59809
-  last_commit: 2026-12-07T09:22:48Z
-  stars_delta_7d: 801
-  stars_growth_pct: 1.4
-  trending_score: 811.87
+  stars: 60543
+  last_commit: 2026-12-14T09:21:10Z
+  stars_delta_7d: 734
+  stars_growth_pct: 1.2
+  trending_score: 743.01
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 57384
     - 58168
     - 59008
     - 59809
+    - 60543
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: K-Dense-AI/scientific-agent-skills
   path: skills/cobrapy/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:17.352Z
+  fetched_at: 2026-12-14T17:04:51.814Z
   truncated: false
 type: agent_skill
 skill:

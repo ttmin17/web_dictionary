@@ -16,7 +16,7 @@ status: active
 quality_percentile: 99
 selection_reason: quality_percentile
 first_seen: 2026-12-07
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: open-multi-agent/open-multi-agent
@@ -24,17 +24,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 7095
-  last_commit: 2026-12-06T17:28:06Z
-  stars_delta_7d: 7
-  stars_growth_pct: 0.1
-  trending_score: 7.01
+  stars: 7110
+  last_commit: 2026-12-13T16:45:10Z
+  stars_delta_7d: 15
+  stars_growth_pct: 0.2
+  trending_score: 15.03
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 7060
     - 7071
     - 7088
     - 7095
+    - 7110
 language: en
 needs_keys: false
 prerequisites: []
@@ -42,7 +42,7 @@ readme_source:
   repo: open-multi-agent/open-multi-agent
   path: packages/projects/templates/research-consulting/skills/decision-report/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:51.754Z
+  fetched_at: 2026-12-14T17:05:25.522Z
   truncated: false
 type: agent_skill
 skill:

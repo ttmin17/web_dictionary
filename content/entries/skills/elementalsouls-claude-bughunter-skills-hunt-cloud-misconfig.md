@@ -17,7 +17,7 @@ status: active
 quality_percentile: 67
 selection_reason: quality_percentile
 first_seen: 2026-11-23
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: elementalsouls/Claude-BugHunter
@@ -25,16 +25,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 36103
-  last_commit: 2026-12-07T04:31:43Z
-  stars_delta_7d: 6794
-  stars_growth_pct: 23.2
-  trending_score: 8368.89
+  stars: 38345
+  last_commit: 2026-12-14T04:36:07Z
+  stars_delta_7d: 2242
+  stars_growth_pct: 6.2
+  trending_score: 2381.23
   velocity_source: snapshot_delta
   sparkline_4w:
     - 18688
     - 29309
     - 36103
+    - 38345
 language: en
 needs_keys: false
 prerequisites: []
@@ -42,7 +43,7 @@ readme_source:
   repo: elementalsouls/Claude-BugHunter
   path: skills/hunt-cloud-misconfig/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:13:58.724Z
+  fetched_at: 2026-12-14T17:04:33.223Z
   truncated: false
 type: agent_skill
 skill:

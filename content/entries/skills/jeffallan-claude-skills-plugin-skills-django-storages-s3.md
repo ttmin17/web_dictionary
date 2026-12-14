@@ -5,9 +5,9 @@ tagline: Use when configuring Django to store static and media files on AWS S3
   with django-storages. Invoke when working with the STORAGES setting, S3
   buckets,
 summary: "- Serving static and/or media files from AWS S3 instead of the local
-  filesystem - Configuring the Django 4.2+ STORAGES dict or legacy
-  DEFAULTFILESTORAGE - Separating public (CDN-served) and private (presigned)
-  file ba..."
+  filesystem - Configuring the Django 5.2+ STORAGES dict (or migrating off
+  legacy DEFAULTFILESTORAGE) - Separating public (CDN-served) and private
+  (pr..."
 categories:
   - cloud-infra
 tags:
@@ -16,10 +16,10 @@ tags:
   - claude-code
   - claude-marketplace
 status: active
-quality_percentile: 72
+quality_percentile: 65
 selection_reason: quality_percentile
 first_seen: 2026-11-30
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: Jeffallan/claude-skills
@@ -27,17 +27,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 12623
-  last_commit: 2026-12-07T08:12:38Z
-  stars_delta_7d: 63
-  stars_growth_pct: 0.5
-  trending_score: 63.32
+  stars: 12700
+  last_commit: 2026-12-11T21:31:49Z
+  stars_delta_7d: 77
+  stars_growth_pct: 0.6
+  trending_score: 77.47
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 12383
     - 12495
     - 12560
     - 12623
+    - 12700
 language: en
 needs_keys: false
 prerequisites: []
@@ -45,7 +45,7 @@ readme_source:
   repo: Jeffallan/claude-skills
   path: plugin/skills/django-storages-s3/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:10.252Z
+  fetched_at: 2026-12-14T17:04:44.016Z
   truncated: false
 type: agent_skill
 skill:
@@ -53,7 +53,7 @@ skill:
   description: "Use when configuring Django to store static and media files on AWS
     S3 with django-storages. Invoke when working with the STORAGES setting, S3
     buckets, presigned URLs, CloudFront, or boto3-backed file storage in
-    settings.py. Configures the Django 4.2+ STORAGES dict, public/private custom
+    settings.py. Configures the Django 5.2+ STORAGES dict, public/private custom
     backends, presigned GET/POST URLs, IAM policies, and S3 mocking for tests.
     Trigger terms: django-storages, S3, boto3, S3Boto3Storage, STORAGES,
     presigned URL, CloudFront, media files, collectstatic,
@@ -79,7 +79,7 @@ Senior Django specialist for production-grade file storage on AWS S3 via `django
 ## When to Use This Skill
 
 - Serving static and/or media files from AWS S3 instead of the local filesystem
-- Configuring the Django 4.2+ `STORAGES` dict or legacy `DEFAULT_FILE_STORAGE`
+- Configuring the Django 5.2+ `STORAGES` dict (or migrating off legacy `DEFAULT_FILE_STORAGE`)
 - Separating public (CDN-served) and private (presigned) file backends
 - Generating presigned download or direct browser-to-S3 upload URLs
 - Fronting S3 with CloudFront and writing a least-privilege IAM policy
@@ -101,7 +101,7 @@ Load detailed guidance based on context:
 | Topic | Reference | Load When |
 |-------|-----------|-----------|
 | Official docs | https://django-storages.readthedocs.io/en/latest/ | An API or behaviour not covered here; read the docs for the version the project pins |
-| Settings & STORAGES | `references/configuration.md` | Core settings, 4.2+ vs legacy, CloudFront |
+| Settings & STORAGES | `references/configuration.md` | Core settings, 5.2+ vs legacy, CloudFront |
 | Custom backends | `references/custom-backends.md` | Public vs. private buckets, per-field storage |
 | Presigned URLs | `references/presigned-urls.md` | Download links, direct browser uploads |
 | Testing & IAM | `references/testing-storages.md` | Mocking S3, IAM policy, common pitfalls |
@@ -158,7 +158,7 @@ checklist — each item is a constraint below rephrased as "find X, confirm Y":
 
 1. **Credentials** — `grep -rn "AWS_SECRET_ACCESS_KEY\|aws_secret" settings/` → confirm values come from `os.environ`/`django-environ` or an IAM role, never literals committed to the repo.
 2. **ACLs** — `grep -rn "default_acl\|AWS_DEFAULT_ACL" .` → on buckets created after April 2023, every value must be `None`. Any `"public-read"`/`"private"` will raise `AccessControlListNotSupported`; public access belongs in a bucket policy.
-3. **Storage backend** — confirm Django 4.2+ uses the `STORAGES` dict, not `DEFAULT_FILE_STORAGE`/`STATICFILES_STORAGE` (removed in Django 5.1, so silently ignored on 5.1/5.2/6.0); confirm the static class is `S3StaticStorage`, not a fabricated name.
+3. **Storage backend** — confirm Django 5.2+ uses the `STORAGES` dict, not `DEFAULT_FILE_STORAGE`/`STATICFILES_STORAGE` (removed in Django 5.1, so silently ignored on 5.1/5.2/6.0); confirm the static class is `S3StaticStorage`, not a fabricated name.
 4. **Locations** — confirm `default` (media) and `staticfiles` have distinct `location` prefixes or buckets so `collectstatic` never collides with uploads.
 5. **Region** — confirm `region_name` (or the global `AWS_S3_REGION_NAME`) matches the bucket's real region and that `AWS_S3_CUSTOM_DOMAIN` includes the region segment for non-`us-east-1` buckets.
 6. **Presigning** — for private backends, confirm `querystring_auth=True` **and** `custom_domain=None`; confirm presigned `.url()` results aren't cached past `AWS_QUERYSTRING_EXPIRE`.
@@ -171,7 +171,7 @@ checklist — each item is a constraint below rephrased as "find X, confirm Y":
 - Load AWS credentials from environment variables or an attached IAM role
 - Set `default_acl=None` so bucket policies (not object ACLs) control access
 - Give static and media files separate `location` prefixes or separate buckets
-- Use the `STORAGES` dict on Django 4.2+ (same config through 5.2 LTS and 6.0); `DEFAULT_FILE_STORAGE`/`STATICFILES_STORAGE` were removed in 5.1, so reserve them for < 4.2 only
+- Use the `STORAGES` dict on Django 5.2+ (5.2 LTS and 6.0; `STORAGES` was introduced in 4.2, and `DEFAULT_FILE_STORAGE`/`STATICFILES_STORAGE` were removed in 5.1)
 - Set `custom_domain=None` on any backend that issues presigned URLs
 - Mock S3 (`InMemoryStorage` or `moto`) in tests instead of hitting real buckets
 

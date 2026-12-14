@@ -17,26 +17,26 @@ status: active
 quality_percentile: 62
 selection_reason: quality_percentile
 first_seen: 2023-08-16T11:03:36
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: JoeanAmier/XHS-Downloader
   official_vendor: false
   license: GPL-3.0
 signals:
-  stars: 13548
-  last_commit: 2026-12-06T02:40:12Z
-  stars_delta_7d: 82
-  stars_growth_pct: 0.6
-  trending_score: 82.5
-  rank_current: 37
-  rank_delta: -2
+  stars: 13640
+  last_commit: 2026-12-12T10:22:39Z
+  stars_delta_7d: 92
+  stars_growth_pct: 0.7
+  trending_score: 92.62
+  rank_current: 33
+  rank_delta: 4
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 13307
     - 13387
     - 13466
     - 13548
+    - 13640
 language: zh
 needs_keys: false
 prerequisites:
@@ -46,7 +46,7 @@ readme_source:
   repo: JoeanAmier/XHS-Downloader
   path: README.md
   branch: master
-  fetched_at: 2026-12-07T11:13:22.505Z
+  fetched_at: 2026-12-14T17:03:50.915Z
   truncated: false
 type: mcp_server
 launch:
@@ -814,7 +814,7 @@ A: 由于权限限制，您无法直接触发主仓库的 Actions。请通过 Fo
 <li>作者微信: Downloader_Tools</li>
 <li>微信公众号: Downloader Tools</li>
 <li><b>Discord 社区</b>: <a href="https://discord.com/invite/ZYtmgKud9Y">点击加入社区</a></li>
-<li>QQ 群聊: <a href="https://github.com/JoeanAmier/XHS-Downloader/blob/master/static/QQ%E7%BE%A4%E8%81%8A%E4%BA%8C%E7%BB%B4%E7%A0%81.png">扫码加入群聊</a></li>
+<li>QQ 群聊: <a href="https://github.com/JoeanAmier/XHS-Downloader/blob/master/static/other/QQ群聊二维码.png">扫码加入群聊</a></li>
 </ul>
 <p><b>说明：</b>QQ 群聊仅限于讨论项目使用问题，严禁发布任何广告，严禁讨论任何账号交易、账号流量、流量变现、灰色产业等相关的内容！</p>
 <p>✨ <b>作者的其他开源项目：</b></p>

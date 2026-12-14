@@ -14,10 +14,10 @@ tags:
   - agent-skills
   - canvas
 status: active
-quality_percentile: 58
+quality_percentile: 57
 selection_reason: quality_percentile
 first_seen: 2026-10-26
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: melonjs/melonJS
@@ -25,17 +25,17 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 6545
-  last_commit: 2026-12-07T07:32:42Z
-  stars_delta_7d: 9
-  stars_growth_pct: 0.1
-  trending_score: 9.01
+  stars: 6562
+  last_commit: 2026-12-14T10:17:36Z
+  stars_delta_7d: 17
+  stars_growth_pct: 0.3
+  trending_score: 17.04
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 6506
     - 6517
     - 6536
     - 6545
+    - 6562
 language: en
 needs_keys: false
 prerequisites: []
@@ -43,7 +43,7 @@ readme_source:
   repo: melonjs/melonJS
   path: packages/melonjs/skills/melonjs-input/SKILL.md
   branch: master
-  fetched_at: 2026-12-07T11:14:23.879Z
+  fetched_at: 2026-12-14T17:04:58.743Z
   truncated: false
 type: agent_skill
 skill:
@@ -271,6 +271,12 @@ Consuming a **move** also takes the pointer away from the regions below: each
 one still holding it gets its `pointerleave`, because it is covered now and
 being inside its own bounds no longer decides. Consuming a press, a release or a
 wheel does not, since none of those says where the pointer is.
+
+A move tells the regions it took the pointer **out of** first, before any
+region is entered, as a browser does, so a tooltip one item slot sets in
+`onOver` and every slot resets in `onOut` holds whichever way the pointer goes
+from slot to slot. What a `pointerleave` callback returns does not stop the
+region under the pointer from being entered.
 
 ### Meshes under a `Camera3d`: the ray through the pointer
 
@@ -561,6 +567,7 @@ input.triggerKeyEvent(input.KEY.LEFT, false);   // release
 | one half of a stick does nothing | each half is a separate `bindGamepad`, chosen by the sign of `threshold` |
 | a key stays pressed after its pad is unplugged, or a stick bound on one side holds its key after coming back to the centre (before 20.12) | update: an unplugged pad lets go of what it held, and a stick lets go when it returns to rest, even just past the centre |
 | a widget under an overlapping panel still lights up | the panel consumes no hover: return `false` from its `onOver` (presses already stop at UI elements; `UIPanel` with `blocking` does both) |
+| a tooltip shared by several slots resets to its hint when the pointer goes straight from one slot to the next, one way only (before 20.21) | the slot entered was told before the slot left when drawn over it, so the leave undid the enter: update, or reset in `onOut` only the text that slot set |
 | a widget stays highlighted after the pointer moves onto a panel over it | the panel consumes no `pointermove`, so nothing takes the pointer off the widget |
 | a child's big `z` does not put it in front of another container | `pos.z` is container-local — use `ancestor.moveToTop()` on the container |
 | every click in the game stops working | a handler on `app.viewport` returning `false`, which is asked first |

@@ -13,10 +13,10 @@ tags:
   - agent-orchestration
   - agent2agent
 status: active
-quality_percentile: 59
+quality_percentile: 55
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-11-30T11:22:32.587Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: lofcz/LLMTornado
@@ -24,19 +24,16 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 656
-  last_commit: 2026-11-25T02:39:53Z
-  stars_delta_7d: 0
+  stars: 655
+  last_commit: 2026-12-11T07:01:42Z
+  stars_delta_7d: 4
   stars_growth_pct: 0
   trending_score: 0
-  rank_current: 140
-  rank_delta: -7
-  velocity_source: snapshot_delta
+  velocity_source: age_velocity
   sparkline_4w:
-    - 652
-    - 654
     - 656
     - 656
+    - 655
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +41,7 @@ readme_source:
   repo: lofcz/LLMTornado
   path: src/LlmTornado.Agents.Samples/claude-skills/Skills/research-synthesis-workflow/SKILL.md
   branch: master
-  fetched_at: 2026-11-30T11:22:30.798Z
+  fetched_at: 2026-12-14T17:05:33.927Z
   truncated: false
 type: agent_skill
 skill:

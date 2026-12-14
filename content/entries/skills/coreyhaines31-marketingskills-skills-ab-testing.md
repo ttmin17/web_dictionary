@@ -16,10 +16,10 @@ tags:
   - ai-seo
   - claude
 status: active
-quality_percentile: 82
+quality_percentile: 81
 selection_reason: quality_percentile
 first_seen: 2026-10-14
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: coreyhaines31/marketingskills
@@ -27,19 +27,19 @@ source:
   official_vendor: false
   license: MIT
 signals:
-  stars: 64883
-  last_commit: 2026-12-06T21:58:19Z
-  stars_delta_7d: 1366
+  stars: 66279
+  last_commit: 2026-12-14T16:43:59Z
+  stars_delta_7d: 1396
   stars_growth_pct: 2.2
-  trending_score: 1395.38
-  rank_current: 23
-  rank_delta: 3
+  trending_score: 1426.04
+  rank_current: 21
+  rank_delta: 2
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 60667
     - 62140
     - 63517
     - 64883
+    - 66279
 language: en
 needs_keys: false
 prerequisites: []
@@ -47,7 +47,7 @@ readme_source:
   repo: coreyhaines31/marketingskills
   path: skills/ab-testing/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:13:54.684Z
+  fetched_at: 2026-12-14T17:04:29.799Z
   truncated: false
 type: agent_skill
 skill:
@@ -202,6 +202,7 @@ When a change only reaches visitors who interact with it (a hero video, a calcul
 - Single, meaningful change
 - Bold enough to make a difference
 - True to the hypothesis
+- In a factorial design (two headlines × two images), cells that share a level are identical on it. Write the shared element once and reuse it word for word. A cell that also changes structure, staging, or adds a claim confounds the factor it was meant to isolate
 
 ---
 
@@ -249,6 +250,7 @@ When a change only reaches visitors who interact with it (a hero video, a calcul
 - Monitor for technical issues
 - Check segment quality
 - Document external factors
+- Log ad-platform setting changes as confounds, with their dates: a new default (such as Meta product browsing sending taps to an in-app page) can shift who reaches the page mid-test
 
 **Avoid:**
 - Peek at results and stop early

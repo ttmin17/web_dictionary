@@ -16,26 +16,26 @@ status: active
 quality_percentile: 63
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: openlit/openlit
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 3140
-  last_commit: 2026-12-07T10:37:22Z
-  stars_delta_7d: 27
-  stars_growth_pct: 0.9
-  trending_score: 27.23
-  rank_current: 94
-  rank_delta: 15
+  stars: 3158
+  last_commit: 2026-12-14T13:44:16Z
+  stars_delta_7d: 18
+  stars_growth_pct: 0.6
+  trending_score: 18.1
+  rank_current: 98
+  rank_delta: -4
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 3083
     - 3097
     - 3113
     - 3140
+    - 3158
 language: en
 needs_keys: false
 prerequisites:
@@ -44,7 +44,7 @@ readme_source:
   repo: openlit/openlit
   path: README.md
   branch: main
-  fetched_at: 2026-12-07T11:14:38.439Z
+  fetched_at: 2026-12-14T17:05:13.933Z
   truncated: false
 type: agent_tool
 tool:

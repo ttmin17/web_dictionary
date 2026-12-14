@@ -18,7 +18,7 @@ status: active
 quality_percentile: 63
 selection_reason: quality_percentile
 first_seen: 2026-10-19
-last_updated: 2026-12-07T11:14:56.796Z
+last_updated: 2026-12-14T17:05:36.877Z
 source:
   kind: github_repo
   repo: openinterpreter/openinterpreter
@@ -26,17 +26,17 @@ source:
   official_vendor: false
   license: Apache-2.0
 signals:
-  stars: 69035
-  last_commit: 2026-12-07T06:32:03Z
-  stars_delta_7d: 26
-  stars_growth_pct: 0
-  trending_score: 26.01
+  stars: 69070
+  last_commit: 2026-12-14T07:46:15Z
+  stars_delta_7d: 35
+  stars_growth_pct: 0.1
+  trending_score: 35.02
   velocity_source: snapshot_delta
   sparkline_4w:
-    - 68894
     - 68950
     - 69009
     - 69035
+    - 69070
 language: en
 needs_keys: false
 prerequisites: []
@@ -44,7 +44,7 @@ readme_source:
   repo: openinterpreter/openinterpreter
   path: codex-rs/skills/src/assets/samples/skill-creator/SKILL.md
   branch: main
-  fetched_at: 2026-12-07T11:14:34.831Z
+  fetched_at: 2026-12-14T17:05:10.079Z
   truncated: false
 type: agent_skill
 skill:
